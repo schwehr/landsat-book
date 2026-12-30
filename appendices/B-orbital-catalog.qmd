@@ -38,6 +38,8 @@ Several archival and operational subtleties in @tbl-appB-satcat warrant explicit
 4. **Landsat 4 Natural Decay (`2025-10-08`) and Landsat 7 Decommissioning (`2025-06-04`)**: After ceasing active imaging decades earlier and drifting gradually under upper-atmospheric drag, Landsat 4 (`13367`) decayed naturally on October 8, 2025—over 43 years after its July 16, 1982 launch [@celestrak_satcat_l4]. Landsat 7 (`25682`) was formally decommissioned by the U.S. Geological Survey (USGS) on June 4, 2025 after operating in a lowered, drifting orbit; it remains on orbit at `679 × 681 km` with `OPS_STATUS_CODE = -` [@usgs_l7_decomm_2025].
 5. **Landsat 10 Preliminary Baseline**: All Landsat 10 figures reflect the *preliminary restructured single-observatory baseline as of May 2026* [@usgs_landsat10_baseline], targeting a near-circular `653 km` sun-synchronous orbit (~`98.0°` inclination) on the 18-day, 265-path Worldwide Reference System 3 (WRS-3) grid, with a Launch Readiness Date (LRD) target of no later than December 2031. Final catalog identifiers will be assigned only after orbital insertion.
 
+**NASA GCMD Keywords:** *Science:* [ORBITAL CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4809f1e1-1b36-46a7-a7ae-ce55523424e6), [RADAR CROSS-SECTION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/9613f08d-da11-4ed0-989e-c0c830870044), [ANGLE OF INCLINATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/025d666e-a5bb-48b5-9890-129e60104611); *Platforms:* [LANDSAT-1](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/d41eb9c0-7683-428a-ac86-5643bbfa3985), [LANDSAT-6](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/b912164c-36a5-4d93-9638-1afb3e4c4354), [LANDSAT-8](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8), [LANDSAT-9](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/5d3ce672-39fb-4dd5-be5e-55f81fb7f40f); *Data Formats:* [JSON](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/6a602f95-1d4d-483f-90e6-674dec7bc01b).
+
 ---
 
 ## Fleet Orbital Altitude Evolution {#sec-appB-altitudes}
@@ -52,6 +54,8 @@ Four distinct physical regimes emerge from the fleet snapshot:
 - **Natural Decay and End-of-Life Disposal (Landsats 4 and 5)**: Both WRS-2 pioneers exited the `705 km` operational band. Landsat 4 completed natural atmospheric decay on October 8, 2025 (`146 × 160 km` final catalog entry), whereas Landsat 5 executed end-of-life perigee-lowering burns prior to its June 2013 decommissioning [@usgs_l5_decomm_2013], leaving it in an eccentric disposal orbit (`504 × 597 km`, a `93 km` radial span) designed to accelerate passive decay relative to a circular `705 km` orbit.
 - **Lowered Decommissioned Orbit (Landsat 7)**: Prior to decommissioning on June 4, 2025 [@usgs_l7_decomm_2025], Landsat 7 stepped down to ~`680 km` (`679 × 681 km`), well clear of the active `702–703 km` WRS-2 constellation plane.
 - **Active Phased Constellation (Landsats 8 and 9)**: Both active observatories occupy virtually identical mean orbits (`702 × 703 km`, `98.21°`, `98.83 min`), phased 180° apart in orbital longitude (8 days apart in WRS-2 ground-track repeat) to deliver an effective 8-day combined revisit cadence.
+
+**NASA GCMD Keywords:** *Science:* [ORBIT TYPE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e709d2f9-c110-4e71-b4da-ff1a7c382d99), [SATELLITE ORBITS/REVOLUTION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/71278ba7-9a13-43ba-9ec3-62ae2b39de88); *Platforms:* [LANDSAT-4](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/0db82778-12de-4cac-9a86-8f2b97feb7f1), [LANDSAT-5](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/fe920fff-7852-42cf-b1dc-b2223b24cf2e), [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4), [LANDSAT-8](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8), [LANDSAT-9](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/5d3ce672-39fb-4dd5-be5e-55f81fb7f40f).
 
 ---
 
@@ -97,6 +101,8 @@ Column 69 on both Line 1 and Line 2 verifies transmission integrity against sing
 ### Beyond Legacy 5-Digit TLEs: Alpha-5 and CCSDS OMM
 
 Because active mega-constellations and debris cataloging have driven 18 SDS catalog numbers past `99999`, CelesTrak and Space-Track.org recommend transitioning modern software pipelines from fixed-column TLEs to **General Perturbations (GP)** messages structured according to the CCSDS **Orbit Mean-Elements Message (OMM)** standard (`CCSDS 502.0-B-3`) in JSON, XML, CSV, or KVN encodings [@ccsds502_omm; @celestrak_gp_docs]. All seven in-orbit (cataloged, non-decayed) Landsat spacecraft still possess legacy 5-digit identifiers (`06126`–`49260`), so standard TLE format remains lossless and fully compatible across all archival tools.
+
+**NASA GCMD Keywords:** *Science:* [ORBITAL CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4809f1e1-1b36-46a7-a7ae-ce55523424e6), [ANGLE OF INCLINATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/025d666e-a5bb-48b5-9890-129e60104611); *Data Formats:* [TLE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33), [ASCII](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/8e128326-b9cb-44c7-9e6b-4bd950a08753), [CCSDS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/2da9aa88-c3d4-4307-a86f-e048b6297899).
 
 ---
 
@@ -151,6 +157,8 @@ Notice two revealing operational details directly visible in the raw TLE snapsho
 1. **Precision Twin Phasing**: On December 29, 2026, Landsat 8 (`39084`) and Landsat 9 (`49260`) share nearly identical ascending-node right ascensions ($\Omega = 71.5123^\circ$ vs. $71.4774^\circ$, matching within $0.035^\circ$, reflecting co-planar sun-synchronous geometry) and mean motions (`14.57115604` vs. `14.57117823` $\mathrm{rev\,d}^{-1}$), yielding nearly identical nodal precession rates ($\dot{\Omega} = +0.9870$ vs. $+0.9868^\circ\,\mathrm{d}^{-1}$). Their *arguments of latitude* ($u = \omega + M$) are both $0.13^\circ$ modulo $360^\circ$ at their respective epochs—which lie `49.40 min` apart. Propagating Landsat 9 forward by `49.40 min` to Landsat 8's `22:32:57 UTC` epoch advances its argument of latitude to $180.09^\circ$, confirming their **179.96°** (nominally 180°) out-of-phase operational separation.
 2. **Negative $B^*$ Drag Term on Landsat 2**: Landsat 2 exhibits a negative pseudo-drag coefficient (`-11933-3`, i.e., $B^* = -0.11933 \times 10^{-3}\ R_E^{-1}$). Near `900 km` altitude, neutral atmospheric drag is tiny, so unmodeled forces—principally solar radiation pressure (SRP) and tracking residuals—can yield a small negative empirical fit to $B^*$ inside SGP4 without implying physical atmospheric thrust [@vallado2006revisiting].
 
+**NASA GCMD Keywords:** *Platforms:* [LANDSAT-1](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/d41eb9c0-7683-428a-ac86-5643bbfa3985), [LANDSAT-2](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/dbaddf64-af69-4e82-a4a8-41f5c76ee496), [LANDSAT-3](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/8d323d5a-0332-4e58-80c5-8dd9f486f482), [LANDSAT-5](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/fe920fff-7852-42cf-b1dc-b2223b24cf2e), [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4), [LANDSAT-8](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8), [LANDSAT-9](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/5d3ce672-39fb-4dd5-be5e-55f81fb7f40f); *Data Formats:* [TLE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33).
+
 ---
 
 ## Secular $J_2$ Precession and SGP4 Propagation {#sec-appB-j2}
@@ -194,6 +202,8 @@ The divergence in @tbl-appB-tle-summary among retired missions vividly illustrat
 - **Landsat 5** (`504 × 597 km`, `98.0775°`) precesses even faster ($\dot{\Omega} = +1.0478^\circ\,\mathrm{d}^{-1}$) because lowering $a$ increases $(R_E/p)^2 n$ sharply despite a lower inclination.
 - **Landsat 7** (`97.8666°`) precesses *slower* than the Sun ($\dot{\Omega} = +0.9566^\circ\,\mathrm{d}^{-1}$), reflecting its deliberate late-mission equatorial crossing time drift as station-keeping maneuvers ended [@usgs_l7_decomm_2025].
 
+**NASA GCMD Keywords:** *Science:* [SATELLITE ORBITS/REVOLUTION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/71278ba7-9a13-43ba-9ec3-62ae2b39de88), [ORBITAL CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4809f1e1-1b36-46a7-a7ae-ce55523424e6), [ANGLE OF INCLINATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/025d666e-a5bb-48b5-9890-129e60104611), [SPHERICAL HARMONIC MODELS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8fb5ea8a-96ba-47cf-91cd-c7b64fbcd54a).
+
 ---
 
 ## Reproducible Offline Verification Walkthrough {#sec-appB-repro}
@@ -224,6 +234,8 @@ print(f"L9 dOmega/dt = {d_raan:+.4f} deg/day, domega/dt = {d_argp:+.4f} deg/day"
 ```
 
 To refresh the repository snapshots in a networked environment, retrieve the latest JSON SATCAT records from `https://celestrak.org/satcat/records.php?CATNR=<id>` and current GP/TLE sets from `https://celestrak.org/NORAD/elements/gp.php?CATNR=<id>&FORMAT=TLE`, record the new UTC fetch timestamp in `data/satcat_landsat.json` and the header of `data/tle_landsat.txt`, and re-run `code/appB_orbit_propagator.py`.
+
+**NASA GCMD Keywords:** *Science:* [DATA ANALYSIS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/51273f3b-9024-46eb-a0dd-4981e1ad268f), [SATELLITE ORBITS/REVOLUTION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/71278ba7-9a13-43ba-9ec3-62ae2b39de88); *Data Formats:* [TLE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33), [JSON](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/6a602f95-1d4d-483f-90e6-674dec7bc01b), [PNG](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/131c1f06-d827-4b0f-b2cf-d0585f221be1).
 
 ---
 

@@ -1,0 +1,2845 @@
+{
+  "concept_count": 405,
+  "concepts": {
+    "DataFormat/131c1f06-d827-4b0f-b2cf-d0585f221be1": {
+      "full_path": "PNG",
+      "label": "PNG",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "131c1f06-d827-4b0f-b2cf-d0585f221be1"
+    },
+    "DataFormat/23a0f833-fc2b-4922-8998-371a4a18bd17": {
+      "full_path": "COG",
+      "label": "COG",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "23a0f833-fc2b-4922-8998-371a4a18bd17"
+    },
+    "DataFormat/2648d5e0-a8fd-4cd0-8060-0c63e15d3a67": {
+      "full_path": "GeoJSON",
+      "label": "GeoJSON",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "2648d5e0-a8fd-4cd0-8060-0c63e15d3a67"
+    },
+    "DataFormat/2da9aa88-c3d4-4307-a86f-e048b6297899": {
+      "full_path": "CCSDS",
+      "label": "CCSDS",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "2da9aa88-c3d4-4307-a86f-e048b6297899"
+    },
+    "DataFormat/3a3d2a90-5cf6-4ddd-a3c4-c88fa0c6941d": {
+      "full_path": "Binary",
+      "label": "Binary",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "3a3d2a90-5cf6-4ddd-a3c4-c88fa0c6941d"
+    },
+    "DataFormat/5cd15e09-8082-4049-98ae-f402e54929a4": {
+      "full_path": "Little-Endian",
+      "label": "Little-Endian",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "5cd15e09-8082-4049-98ae-f402e54929a4"
+    },
+    "DataFormat/668db73b-2a1c-4e92-8e0e-fda3131b4aac": {
+      "full_path": "GeoTIFF",
+      "label": "GeoTIFF",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "668db73b-2a1c-4e92-8e0e-fda3131b4aac"
+    },
+    "DataFormat/6a602f95-1d4d-483f-90e6-674dec7bc01b": {
+      "full_path": "JSON",
+      "label": "JSON",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "6a602f95-1d4d-483f-90e6-674dec7bc01b"
+    },
+    "DataFormat/8e128326-b9cb-44c7-9e6b-4bd950a08753": {
+      "full_path": "ASCII",
+      "label": "ASCII",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "8e128326-b9cb-44c7-9e6b-4bd950a08753"
+    },
+    "DataFormat/9efbc54a-b45c-47af-bac7-20e504483dc4": {
+      "full_path": "XML",
+      "label": "XML",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "9efbc54a-b45c-47af-bac7-20e504483dc4"
+    },
+    "DataFormat/ac392872-1571-4bfd-94dd-81f93d9f1fd0": {
+      "full_path": "PDF",
+      "label": "PDF",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "ac392872-1571-4bfd-94dd-81f93d9f1fd0"
+    },
+    "DataFormat/d896a8cc-4fce-4a8d-86bc-185b324fab2b": {
+      "full_path": "HTML",
+      "label": "HTML",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "d896a8cc-4fce-4a8d-86bc-185b324fab2b"
+    },
+    "DataFormat/de132e9b-fc00-4c79-8a65-57f774d9a673": {
+      "full_path": "YAML",
+      "label": "YAML",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "de132e9b-fc00-4c79-8a65-57f774d9a673"
+    },
+    "DataFormat/ed9804d8-e1ad-4209-8fea-30fba3d47ed7": {
+      "full_path": "Zarr",
+      "label": "Zarr",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "ed9804d8-e1ad-4209-8fea-30fba3d47ed7"
+    },
+    "DataFormat/f831ec03-4d23-4322-a789-f9404187aa33": {
+      "full_path": "TLE",
+      "label": "TLE",
+      "long_name": "",
+      "scheme": "DataFormat",
+      "uuid": "f831ec03-4d23-4322-a789-f9404187aa33"
+    },
+    "ProjectionName/0793e236-b391-4331-b53d-df4d898325ee": {
+      "full_path": "Universal Transverse Mercator",
+      "label": "Universal Transverse Mercator",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "0793e236-b391-4331-b53d-df4d898325ee"
+    },
+    "ProjectionName/175c8ba4-4e82-4017-a3eb-2513a3899332": {
+      "full_path": "NAD83 / UTM zone 17N",
+      "label": "NAD83 / UTM zone 17N",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "175c8ba4-4e82-4017-a3eb-2513a3899332"
+    },
+    "ProjectionName/2a75423c-60b8-4010-b87d-4f9d6ed1b4ba": {
+      "full_path": "WGS 84 / UTM zone 24N",
+      "label": "WGS 84 / UTM zone 24N",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "2a75423c-60b8-4010-b87d-4f9d6ed1b4ba"
+    },
+    "ProjectionName/5abf21a9-e78d-42db-8425-5bf114720088": {
+      "full_path": "Space Oblique Mercator",
+      "label": "Space Oblique Mercator",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "5abf21a9-e78d-42db-8425-5bf114720088"
+    },
+    "ProjectionName/5ed83cee-33fe-40fb-bdad-06f565810942": {
+      "full_path": "Albers Equal-Area Conic",
+      "label": "Albers Equal-Area Conic",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "5ed83cee-33fe-40fb-bdad-06f565810942"
+    },
+    "ProjectionName/8dd2020b-4806-4450-8a82-451aebb693e3": {
+      "full_path": "Military Grid Reference",
+      "label": "Military Grid Reference",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "8dd2020b-4806-4450-8a82-451aebb693e3"
+    },
+    "ProjectionName/e2a7a67f-6087-4faf-8962-c42c90f58758": {
+      "full_path": "WGS 84 / Antarctic Polar Stereographic",
+      "label": "WGS 84 / Antarctic Polar Stereographic",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "e2a7a67f-6087-4faf-8962-c42c90f58758"
+    },
+    "ProjectionName/fda3baa2-2e51-4e4a-abea-2677657d2eb6": {
+      "full_path": "WGS84 - World Geodetic System 1984",
+      "label": "WGS84 - World Geodetic System 1984",
+      "long_name": "",
+      "scheme": "ProjectionName",
+      "uuid": "fda3baa2-2e51-4e4a-abea-2677657d2eb6"
+    },
+    "horizontalresolutionrange/437daa1f-f584-4afc-9104-b245f3a3d26d": {
+      "full_path": "30 meters - < 100 meters",
+      "label": "30 meters - < 100 meters",
+      "long_name": "",
+      "scheme": "horizontalresolutionrange",
+      "uuid": "437daa1f-f584-4afc-9104-b245f3a3d26d"
+    },
+    "instruments/029feed6-79dc-4316-b8ac-be8f1e557f89": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Positioning/Navigation > GPS > GPS RECEIVERS",
+      "label": "GPS RECEIVERS",
+      "long_name": "GPS RECEIVERS",
+      "scheme": "instruments",
+      "uuid": "029feed6-79dc-4316-b8ac-be8f1e557f89"
+    },
+    "instruments/0c5b0ed1-205b-497d-84b5-9ea87b5ad7b1": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > MSS",
+      "label": "MSS",
+      "long_name": "Multispectral Scanner",
+      "scheme": "instruments",
+      "uuid": "0c5b0ed1-205b-497d-84b5-9ea87b5ad7b1"
+    },
+    "instruments/1138ec18-a2a5-4cff-84bc-ce5fdfe29f0a": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > ECOSTRESS",
+      "label": "ECOSTRESS",
+      "long_name": "ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station",
+      "scheme": "instruments",
+      "uuid": "1138ec18-a2a5-4cff-84bc-ce5fdfe29f0a"
+    },
+    "instruments/16da019f-39a2-4ccf-9dbc-b4de1e14c6cd": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > ALI",
+      "label": "ALI",
+      "long_name": "Advanced Land Imager",
+      "scheme": "instruments",
+      "uuid": "16da019f-39a2-4ccf-9dbc-b4de1e14c6cd"
+    },
+    "instruments/18919103-a3e9-4c28-a5cb-81c76e3baeaa": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Radar Altimeters > SWARM-STR",
+      "label": "SWARM-STR",
+      "long_name": "Swarm Star Tracker",
+      "scheme": "instruments",
+      "uuid": "18919103-a3e9-4c28-a5cb-81c76e3baeaa"
+    },
+    "instruments/19b1f097-50a4-4a8b-9a2e-8b02fdc80855": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Photon/Optical Detectors > Cameras > RBV",
+      "label": "RBV",
+      "long_name": "Return Beam Vidicon",
+      "scheme": "instruments",
+      "uuid": "19b1f097-50a4-4a8b-9a2e-8b02fdc80855"
+    },
+    "instruments/20b24a77-036d-46d0-9d3d-34dc924586cf": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Spectrometers > TEMPO",
+      "label": "TEMPO",
+      "long_name": "Tropospheric Emissions: Monitoring of Pollution",
+      "scheme": "instruments",
+      "uuid": "20b24a77-036d-46d0-9d3d-34dc924586cf"
+    },
+    "instruments/2380ecc6-b5ae-4ad8-a56a-9740166465aa": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Radar Altimeters > Star Tracker",
+      "label": "Star Tracker",
+      "long_name": "Star Tracker",
+      "scheme": "instruments",
+      "uuid": "2380ecc6-b5ae-4ad8-a56a-9740166465aa"
+    },
+    "instruments/2878f334-35dc-47a7-a3ae-8c5da1adccd3": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > MODIS",
+      "label": "MODIS",
+      "long_name": "Moderate-Resolution Imaging Spectroradiometer",
+      "scheme": "instruments",
+      "uuid": "2878f334-35dc-47a7-a3ae-8c5da1adccd3"
+    },
+    "instruments/296313a6-101e-4441-9c04-c49c5d3b0436": {
+      "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PS2",
+      "label": "PS2",
+      "long_name": "2nd Generation Dove Classic",
+      "scheme": "instruments",
+      "uuid": "296313a6-101e-4441-9c04-c49c5d3b0436"
+    },
+    "instruments/2ca3bf89-4e0d-4dcd-a5f3-5494d5601b1c": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Photon/Optical Detectors > Cameras > WPM",
+      "label": "WPM",
+      "long_name": "Multispectral and Panchromatic Wide-Scan Camera",
+      "scheme": "instruments",
+      "uuid": "2ca3bf89-4e0d-4dcd-a5f3-5494d5601b1c"
+    },
+    "instruments/3a3c2498-8e0e-4138-b5a2-7c2a80e1b598": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > LISS-III",
+      "label": "LISS-III",
+      "long_name": "Linear Imaging Self Scanning Sensor III",
+      "scheme": "instruments",
+      "uuid": "3a3c2498-8e0e-4138-b5a2-7c2a80e1b598"
+    },
+    "instruments/3d84cea2-1361-46fc-b0e2-eab9cc393258": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > HRV",
+      "label": "HRV",
+      "long_name": "High Resolution Visible Imaging System",
+      "scheme": "instruments",
+      "uuid": "3d84cea2-1361-46fc-b0e2-eab9cc393258"
+    },
+    "instruments/3e488a04-58da-4ef3-b30c-a8bb21a79630": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > LAC",
+      "label": "LAC",
+      "long_name": "LAC (Linear Etalon Imaging Spectrometer Array (LEISA) Atmospheric Corrector",
+      "scheme": "instruments",
+      "uuid": "3e488a04-58da-4ef3-b30c-a8bb21a79630"
+    },
+    "instruments/42265517-3396-4f51-8016-89b9dd143a2a": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Magnetic Field/Electric Field Instruments > NUCLEAR PRECESSION MAGNETOMETER",
+      "label": "NUCLEAR PRECESSION MAGNETOMETER",
+      "long_name": "Scanning Microwave Spectrometer",
+      "scheme": "instruments",
+      "uuid": "42265517-3396-4f51-8016-89b9dd143a2a"
+    },
+    "instruments/456fc7e9-f39a-48f8-9fbc-86c2a219e0f2": {
+      "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PS1",
+      "label": "PS1",
+      "long_name": "1st Generation Dove Classic",
+      "scheme": "instruments",
+      "uuid": "456fc7e9-f39a-48f8-9fbc-86c2a219e0f2"
+    },
+    "instruments/4dbe7764-a2ea-4a19-b754-696c35ac3205": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > ETM+",
+      "label": "ETM+",
+      "long_name": "Enhanced Thematic Mapper Plus",
+      "scheme": "instruments",
+      "uuid": "4dbe7764-a2ea-4a19-b754-696c35ac3205"
+    },
+    "instruments/5218fe2e-bea7-4654-bc54-7b9ec5503b60": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Lidar/Laser Altimeters > GEDI",
+      "label": "GEDI",
+      "long_name": "Global Ecosystem Dynamics Investigation",
+      "scheme": "instruments",
+      "uuid": "5218fe2e-bea7-4654-bc54-7b9ec5503b60"
+    },
+    "instruments/54463ca7-4d5b-43a3-bd50-7e68870f1871": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > Umbra X-SAR",
+      "label": "Umbra X-SAR",
+      "long_name": "Umbra X-band Synthetic Aperature Radar (X-SAR)",
+      "scheme": "instruments",
+      "uuid": "54463ca7-4d5b-43a3-bd50-7e68870f1871"
+    },
+    "instruments/5455b670-66d7-417b-b616-877b94caafe0": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Hyperspectral Spectrometers/Radiometers > HSI",
+      "label": "HSI",
+      "long_name": "Hyerspectral Imager",
+      "scheme": "instruments",
+      "uuid": "5455b670-66d7-417b-b616-877b94caafe0"
+    },
+    "instruments/58207caf-121d-4f88-bd79-11cafefa3f5b": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > TIRS",
+      "label": "TIRS",
+      "long_name": "Thermal Infrared Sensor",
+      "scheme": "instruments",
+      "uuid": "58207caf-121d-4f88-bd79-11cafefa3f5b"
+    },
+    "instruments/58bed5a3-e96b-48d7-97b1-11b337d62143": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > TIRS-2",
+      "label": "TIRS-2",
+      "long_name": "Thermal Infrared Sensor 2",
+      "scheme": "instruments",
+      "uuid": "58bed5a3-e96b-48d7-97b1-11b337d62143"
+    },
+    "instruments/65ed042c-df53-4afb-8b6a-1ea16958015d": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > OLCI",
+      "label": "OLCI",
+      "long_name": "Ocean and Land Colour Imager",
+      "scheme": "instruments",
+      "uuid": "65ed042c-df53-4afb-8b6a-1ea16958015d"
+    },
+    "instruments/6ad03566-0766-4e23-bb6c-1a89bf74329b": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > EMIT Imaging Spectrometer",
+      "label": "EMIT Imaging Spectrometer",
+      "long_name": "Earth Surface Mineral Dust Source Investigation (EMIT) Imaging Spectrometer",
+      "scheme": "instruments",
+      "uuid": "6ad03566-0766-4e23-bb6c-1a89bf74329b"
+    },
+    "instruments/74ee2866-0e9e-4c20-8003-0621af6552f3": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > TROPOMI",
+      "label": "TROPOMI",
+      "long_name": "TROPOspheric Monitoring Instrument",
+      "scheme": "instruments",
+      "uuid": "74ee2866-0e9e-4c20-8003-0621af6552f3"
+    },
+    "instruments/80b5c374-728b-4ae3-b3e9-f86cc70475e0": {
+      "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PSB.SD",
+      "label": "PSB.SD",
+      "long_name": "SuperDove",
+      "scheme": "instruments",
+      "uuid": "80b5c374-728b-4ae3-b3e9-f86cc70475e0"
+    },
+    "instruments/87a3848a-9791-4039-8005-2692f3818762": {
+      "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PS2.SD",
+      "label": "PS2.SD",
+      "long_name": "Dove-R",
+      "scheme": "instruments",
+      "uuid": "87a3848a-9791-4039-8005-2692f3818762"
+    },
+    "instruments/8d1de077-bdb4-4530-8c23-a1ee9fa74968": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Radiometers > HRIR",
+      "label": "HRIR",
+      "long_name": "High-Resolution Infrared Radiometer",
+      "scheme": "instruments",
+      "uuid": "8d1de077-bdb4-4530-8c23-a1ee9fa74968"
+    },
+    "instruments/9b1a9aa9-65ed-466d-bb24-e00c110b5a2f": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Photon/Optical Detectors > Cameras > AVCS",
+      "label": "AVCS",
+      "long_name": "Advanced Vidicon Camera System",
+      "scheme": "instruments",
+      "uuid": "9b1a9aa9-65ed-466d-bb24-e00c110b5a2f"
+    },
+    "instruments/ac65054e-932d-4f59-b000-7fb3becd5509": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > Capella X-SAR",
+      "label": "Capella X-SAR",
+      "long_name": "Capella X-band Synthetic Aperature Radar (X-SAR)",
+      "scheme": "instruments",
+      "uuid": "ac65054e-932d-4f59-b000-7fb3becd5509"
+    },
+    "instruments/b08d8f27-9552-45f8-b5b1-f2ce993811ff": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Radar Altimeters > STR",
+      "label": "STR",
+      "long_name": "Star Tracker",
+      "scheme": "instruments",
+      "uuid": "b08d8f27-9552-45f8-b5b1-f2ce993811ff"
+    },
+    "instruments/b3684b4b-4f0b-48aa-8997-e3758fd04155": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Lidar/Laser Altimeters > ATLAS",
+      "label": "ATLAS",
+      "long_name": "Advanced Topographic Laser Altimeter System",
+      "scheme": "instruments",
+      "uuid": "b3684b4b-4f0b-48aa-8997-e3758fd04155"
+    },
+    "instruments/b83c7872-9b24-4ffe-97b3-a410d669f88e": {
+      "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PS0",
+      "label": "PS0",
+      "long_name": "0th Generation Dove Classic",
+      "scheme": "instruments",
+      "uuid": "b83c7872-9b24-4ffe-97b3-a410d669f88e"
+    },
+    "instruments/bfc07fb2-ca22-48e6-8171-84527b0faae7": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > TM",
+      "label": "TM",
+      "long_name": "Thematic Mapper",
+      "scheme": "instruments",
+      "uuid": "bfc07fb2-ca22-48e6-8171-84527b0faae7"
+    },
+    "instruments/c6c96647-5ff7-4407-992a-ff343ba158ca": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > OLI-2",
+      "label": "OLI-2",
+      "long_name": "Operational Land Imager 2",
+      "scheme": "instruments",
+      "uuid": "c6c96647-5ff7-4407-992a-ff343ba158ca"
+    },
+    "instruments/c811bdaf-649f-4e23-b495-940d64e675f4": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > ASTER",
+      "label": "ASTER",
+      "long_name": "Advanced Spaceborne Thermal Emission and Reflection Radiometer",
+      "scheme": "instruments",
+      "uuid": "c811bdaf-649f-4e23-b495-940d64e675f4"
+    },
+    "instruments/dd7c719e-5767-4ceb-b83a-66c1401dab4a": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > VIIRS",
+      "label": "VIIRS",
+      "long_name": "Visible-Infrared Imager-Radiometer Suite",
+      "scheme": "instruments",
+      "uuid": "dd7c719e-5767-4ceb-b83a-66c1401dab4a"
+    },
+    "instruments/e1539872-b5fd-43e9-b67b-7b4252885aa0": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Radar Altimeters > UTIG IMU",
+      "label": "UTIG IMU",
+      "long_name": "University of Texas Inertial Measurement Unit",
+      "scheme": "instruments",
+      "uuid": "e1539872-b5fd-43e9-b67b-7b4252885aa0"
+    },
+    "instruments/e5c4d64f-fb76-40e1-84f0-d3019b70642d": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > KaRIn",
+      "label": "KaRIn",
+      "long_name": "Ka-band Radar Interferometer",
+      "scheme": "instruments",
+      "uuid": "e5c4d64f-fb76-40e1-84f0-d3019b70642d"
+    },
+    "instruments/e64e83bd-02b3-4a47-830d-00e1aa4b04d3": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > AVHRR",
+      "label": "AVHRR",
+      "long_name": "Advanced Very High Resolution Radiometer",
+      "scheme": "instruments",
+      "uuid": "e64e83bd-02b3-4a47-830d-00e1aa4b04d3"
+    },
+    "instruments/e8a6f9ad-e376-495c-869e-3467526b49ec": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > OLI",
+      "label": "OLI",
+      "long_name": "Operational Land Imager",
+      "scheme": "instruments",
+      "uuid": "e8a6f9ad-e376-495c-869e-3467526b49ec"
+    },
+    "instruments/ecb3b826-7409-4b0b-be34-51bfd8cd9ab5": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Magnetic Field/Electric Field Instruments > MAGNETOMETERS > MGM",
+      "label": "MGM",
+      "long_name": "Magnetometer",
+      "scheme": "instruments",
+      "uuid": "ecb3b826-7409-4b0b-be34-51bfd8cd9ab5"
+    },
+    "instruments/f0aac4fb-b886-4333-a947-3fede8da1f5b": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Spectrometers/Radiometers > Lidar/Laser Spectrometers > ATLAS",
+      "label": "ATLAS",
+      "long_name": "Airborne Tunable Laser Absorption Spectrometer",
+      "scheme": "instruments",
+      "uuid": "f0aac4fb-b886-4333-a947-3fede8da1f5b"
+    },
+    "instruments/fc57a9a0-a287-4bcf-a517-20811b55596b": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > Sentinel-2 MSI",
+      "label": "Sentinel-2 MSI",
+      "long_name": "Sentinel-2 Multispectral Imager",
+      "scheme": "instruments",
+      "uuid": "fc57a9a0-a287-4bcf-a517-20811b55596b"
+    },
+    "platforms/007c3084-89db-458e-8387-14e192b6cb8e": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-1",
+      "label": "Sentinel-1",
+      "long_name": "Copernicus: Sentinel-1",
+      "scheme": "platforms",
+      "uuid": "007c3084-89db-458e-8387-14e192b6cb8e"
+    },
+    "platforms/0303de56-025a-416c-8a2e-ac14979dc455": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > China-Brazil Earth Resources Satellite (CBERS) > CBERS-1",
+      "label": "CBERS-1",
+      "long_name": "China-Brazil Earth Resource Satellite 1",
+      "scheme": "platforms",
+      "uuid": "0303de56-025a-416c-8a2e-ac14979dc455"
+    },
+    "platforms/0a7dad22-dace-4cdc-9a5b-7dfde4aa2822": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Ice, Cloud and Land Elevation Satellite (ICESat) > ICESat-2",
+      "label": "ICESat-2",
+      "long_name": "Ice, Cloud, and land Elevation Satellite-2",
+      "scheme": "platforms",
+      "uuid": "0a7dad22-dace-4cdc-9a5b-7dfde4aa2822"
+    },
+    "platforms/0db82778-12de-4cac-9a86-8f2b97feb7f1": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-4",
+      "label": "LANDSAT-4",
+      "long_name": "LANDSAT-4",
+      "scheme": "platforms",
+      "uuid": "0db82778-12de-4cac-9a86-8f2b97feb7f1"
+    },
+    "platforms/12fff8c1-4062-48ce-a85e-ef85cc6fc370": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Satelite de Aplicaciones Cientifico (SAC) > SAC-C",
+      "label": "SAC-C",
+      "long_name": "Satelite de Aplicaciones Cientifico - C",
+      "scheme": "platforms",
+      "uuid": "12fff8c1-4062-48ce-a85e-ef85cc6fc370"
+    },
+    "platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-8",
+      "label": "LANDSAT-8",
+      "long_name": "LANDSAT-8",
+      "scheme": "platforms",
+      "uuid": "13e3a08a-0d28-4e3f-a306-a20d9fb4fff8"
+    },
+    "platforms/14bedb8d-7d18-4ae6-9882-9cf87bd3824e": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > CORONA",
+      "label": "CORONA",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "14bedb8d-7d18-4ae6-9882-9cf87bd3824e"
+    },
+    "platforms/19a621c6-f735-4972-ab32-fcf001a38a46": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > EO-1",
+      "label": "EO-1",
+      "long_name": "Earth Observing 1",
+      "scheme": "platforms",
+      "uuid": "19a621c6-f735-4972-ab32-fcf001a38a46"
+    },
+    "platforms/2ce20983-98b2-40b9-bb0e-a08074fb93b3": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-2",
+      "label": "Sentinel-2",
+      "long_name": "Copernicus: Sentinel-2",
+      "scheme": "platforms",
+      "uuid": "2ce20983-98b2-40b9-bb0e-a08074fb93b3"
+    },
+    "platforms/2fe09793-1571-4a43-8b42-8fd4dedf6d0c": {
+      "full_path": "Air-based Platforms > Propeller > AIRCRAFT",
+      "label": "AIRCRAFT",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "2fe09793-1571-4a43-8b42-8fd4dedf6d0c"
+    },
+    "platforms/3c6f91fd-5abc-4007-ad96-cc585b38b1b1": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > China-Brazil Earth Resources Satellite (CBERS) > CBERS-4A",
+      "label": "CBERS-4A",
+      "long_name": "China-Brazil Earth Resources Satellite-4A",
+      "scheme": "platforms",
+      "uuid": "3c6f91fd-5abc-4007-ad96-cc585b38b1b1"
+    },
+    "platforms/3cc4a1e8-3b94-4567-90b3-32137aec2d9e": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat",
+      "label": "Landsat",
+      "long_name": "LANDSAT",
+      "scheme": "platforms",
+      "uuid": "3cc4a1e8-3b94-4567-90b3-32137aec2d9e"
+    },
+    "platforms/51bf313d-a403-412e-b672-a1312e823675": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Television Infrared Observation Satellite (TIROS) > TIROS-N",
+      "label": "TIROS-N",
+      "long_name": "Television Infrared Observation Satellite-N",
+      "scheme": "platforms",
+      "uuid": "51bf313d-a403-412e-b672-a1312e823675"
+    },
+    "platforms/522e3ca9-7997-4b7b-9c8d-f10699e4ee32": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-2 > Sentinel-2C",
+      "label": "Sentinel-2C",
+      "long_name": "Sentinel-2C",
+      "scheme": "platforms",
+      "uuid": "522e3ca9-7997-4b7b-9c8d-f10699e4ee32"
+    },
+    "platforms/586db0b3-5f94-466e-b7c1-a2dbedc0c1fc": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Joint Polar Satellite System (JPSS) > NOAA-20",
+      "label": "NOAA-20",
+      "long_name": "Joint Polar Satellite System - 1",
+      "scheme": "platforms",
+      "uuid": "586db0b3-5f94-466e-b7c1-a2dbedc0c1fc"
+    },
+    "platforms/5d3ce672-39fb-4dd5-be5e-55f81fb7f40f": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-9",
+      "label": "LANDSAT-9",
+      "long_name": "LANDSAT-9",
+      "scheme": "platforms",
+      "uuid": "5d3ce672-39fb-4dd5-be5e-55f81fb7f40f"
+    },
+    "platforms/6096b1ec-25d5-4b9b-9358-a17d8b481646": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Television Infrared Observation Satellite (TIROS) > TIROS",
+      "label": "TIROS",
+      "long_name": "Television Infrared Observation Satellite",
+      "scheme": "platforms",
+      "uuid": "6096b1ec-25d5-4b9b-9358-a17d8b481646"
+    },
+    "platforms/63b6f3d6-3e9a-40c9-ae91-13f580c7b6c3": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > NASA Decadal Survey > SWOT",
+      "label": "SWOT",
+      "long_name": "Surface Water Ocean Topography",
+      "scheme": "platforms",
+      "uuid": "63b6f3d6-3e9a-40c9-ae91-13f580c7b6c3"
+    },
+    "platforms/64dfed70-dca2-4656-83d9-63e74c1b0740": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Defense Meteorological Satellite Program (DMSP) > DMSP",
+      "label": "DMSP",
+      "long_name": "Defense Meteorological Satellite Program",
+      "scheme": "platforms",
+      "uuid": "64dfed70-dca2-4656-83d9-63e74c1b0740"
+    },
+    "platforms/6b956645-9c85-4b3d-8771-159a62005911": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Nimbus > Nimbus-4",
+      "label": "Nimbus-4",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "6b956645-9c85-4b3d-8771-159a62005911"
+    },
+    "platforms/6b9ee582-1641-4f3b-8ce2-22ad3aae93fa": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Geostationary Operational Environmental Satellite (GOES) > GOES",
+      "label": "GOES",
+      "long_name": "NOAA Geostationary Operational Environmental Satellites",
+      "scheme": "platforms",
+      "uuid": "6b9ee582-1641-4f3b-8ce2-22ad3aae93fa"
+    },
+    "platforms/6f1c359b-b1a6-47c1-979e-0689e637fbdc": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-2 > Sentinel-2A",
+      "label": "Sentinel-2A",
+      "long_name": "Sentinel-2A",
+      "scheme": "platforms",
+      "uuid": "6f1c359b-b1a6-47c1-979e-0689e637fbdc"
+    },
+    "platforms/6fffd5bf-1d22-487a-8b4c-495992ef3b28": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > PlanetScope",
+      "label": "PlanetScope",
+      "long_name": "PlanetScope",
+      "scheme": "platforms",
+      "uuid": "6fffd5bf-1d22-487a-8b4c-495992ef3b28"
+    },
+    "platforms/72ebfb29-14dd-4306-a28c-ecfc25fc8ad6": {
+      "full_path": "Space-based Platforms > Solar/Space Observation Satellites > Geostationary Operational Environmental Satellite (GOES) > GOES-16",
+      "label": "GOES-16",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "72ebfb29-14dd-4306-a28c-ecfc25fc8ad6"
+    },
+    "platforms/77d92504-8160-4f72-90b9-a7c9640f4361": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT",
+      "label": "LANDSAT",
+      "long_name": "LANDSAT",
+      "scheme": "platforms",
+      "uuid": "77d92504-8160-4f72-90b9-a7c9640f4361"
+    },
+    "platforms/7d97b6ca-83de-44e1-8d3b-f45755e38a8d": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > HEXAGON KH-9",
+      "label": "HEXAGON KH-9",
+      "long_name": "HEXAGON KH-9 Reconnaissance Satellite",
+      "scheme": "platforms",
+      "uuid": "7d97b6ca-83de-44e1-8d3b-f45755e38a8d"
+    },
+    "platforms/7ee03239-24ff-433e-ab7e-8be8b9b2636b": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > NASA Decadal Survey > SMAP",
+      "label": "SMAP",
+      "long_name": "Soil Moisture Active and Passive Observatory",
+      "scheme": "platforms",
+      "uuid": "7ee03239-24ff-433e-ab7e-8be8b9b2636b"
+    },
+    "platforms/807f2f4d-1c2e-43ed-87f2-17d7dcced093": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Systeme Probatoire Pour l'Observation de la Terre (SPOT) > SPOT-1",
+      "label": "SPOT-1",
+      "long_name": "Systeme Probatoire Pour l'Observation de la Terre-1",
+      "scheme": "platforms",
+      "uuid": "807f2f4d-1c2e-43ed-87f2-17d7dcced093"
+    },
+    "platforms/808fa0c2-1d97-4347-a5dd-2b285000c6f2": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > China-Brazil Earth Resources Satellite (CBERS) > CBERS-2",
+      "label": "CBERS-2",
+      "long_name": "China-Brazil Earth Resource Satellite 2",
+      "scheme": "platforms",
+      "uuid": "808fa0c2-1d97-4347-a5dd-2b285000c6f2"
+    },
+    "platforms/80eca755-c564-4616-b910-a4c4387b7c54": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Terra",
+      "label": "Terra",
+      "long_name": "Earth Observing System, Terra (AM-1)",
+      "scheme": "platforms",
+      "uuid": "80eca755-c564-4616-b910-a4c4387b7c54"
+    },
+    "platforms/85a52725-e6a1-430a-8506-c08c59ef31c7": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Joint Polar Satellite System (JPSS) > Suomi-NPP",
+      "label": "Suomi-NPP",
+      "long_name": "Suomi National Polar-orbiting Partnership",
+      "scheme": "platforms",
+      "uuid": "85a52725-e6a1-430a-8506-c08c59ef31c7"
+    },
+    "platforms/8d323d5a-0332-4e58-80c5-8dd9f486f482": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-3",
+      "label": "LANDSAT-3",
+      "long_name": "LANDSAT-3",
+      "scheme": "platforms",
+      "uuid": "8d323d5a-0332-4e58-80c5-8dd9f486f482"
+    },
+    "platforms/9b6da136-51c7-4941-8023-5826be7a9273": {
+      "full_path": "Air-based Platforms > Uncrewed Aerial Vehicles > UAV",
+      "label": "UAV",
+      "long_name": "Unmanned Aerial Vehicle",
+      "scheme": "platforms",
+      "uuid": "9b6da136-51c7-4941-8023-5826be7a9273"
+    },
+    "platforms/a6fddcb3-881b-484a-bbc9-39591b6359ab": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > NISAR",
+      "label": "NISAR",
+      "long_name": "NASA-ISRO SAR Mission",
+      "scheme": "platforms",
+      "uuid": "a6fddcb3-881b-484a-bbc9-39591b6359ab"
+    },
+    "platforms/a915ab2f-46c5-493b-9f18-aeb3383ee72b": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Earth Explorers > CRYOSAT-2",
+      "label": "CRYOSAT-2",
+      "long_name": "CRYOSAT-2",
+      "scheme": "platforms",
+      "uuid": "a915ab2f-46c5-493b-9f18-aeb3383ee72b"
+    },
+    "platforms/b6c5c7d5-ad6a-4cdd-82cc-9259377ff044": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > UARS",
+      "label": "UARS",
+      "long_name": "Upper Atmosphere Research Satellite",
+      "scheme": "platforms",
+      "uuid": "b6c5c7d5-ad6a-4cdd-82cc-9259377ff044"
+    },
+    "platforms/b912164c-36a5-4d93-9638-1afb3e4c4354": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-6",
+      "label": "LANDSAT-6",
+      "long_name": "LANDSAT-6",
+      "scheme": "platforms",
+      "uuid": "b912164c-36a5-4d93-9638-1afb3e4c4354"
+    },
+    "platforms/bac2e743-1d02-4868-8bd6-b8b8741e3794": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > CORIOLIS",
+      "label": "CORIOLIS",
+      "long_name": "Coriolis",
+      "scheme": "platforms",
+      "uuid": "bac2e743-1d02-4868-8bd6-b8b8741e3794"
+    },
+    "platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-7",
+      "label": "LANDSAT-7",
+      "long_name": "LANDSAT-7",
+      "scheme": "platforms",
+      "uuid": "c7a09e9f-3c99-4b31-a521-313c379ba2b4"
+    },
+    "platforms/cbc78fde-7247-4906-b553-92c125fd848d": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Geostationary Operational Environmental Satellite (GOES) > GOES-16",
+      "label": "GOES-16",
+      "long_name": "Geostationary Operational Environmental Satellite 16",
+      "scheme": "platforms",
+      "uuid": "cbc78fde-7247-4906-b553-92c125fd848d"
+    },
+    "platforms/d109e6f1-c4b6-45bc-9e1a-4d23a2bae1b1": {
+      "full_path": "Space-based Platforms > Solar/Space Observation Satellites > SMM",
+      "label": "SMM",
+      "long_name": "Solar Maximum Mission",
+      "scheme": "platforms",
+      "uuid": "d109e6f1-c4b6-45bc-9e1a-4d23a2bae1b1"
+    },
+    "platforms/d41eb9c0-7683-428a-ac86-5643bbfa3985": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-1",
+      "label": "LANDSAT-1",
+      "long_name": "LANDSAT-1",
+      "scheme": "platforms",
+      "uuid": "d41eb9c0-7683-428a-ac86-5643bbfa3985"
+    },
+    "platforms/dbaddf64-af69-4e82-a4a8-41f5c76ee496": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-2",
+      "label": "LANDSAT-2",
+      "long_name": "LANDSAT-2",
+      "scheme": "platforms",
+      "uuid": "dbaddf64-af69-4e82-a4a8-41f5c76ee496"
+    },
+    "platforms/dfb49f10-0755-464f-96b1-fc037802c86d": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Worldview > WORLDVIEW-3",
+      "label": "WORLDVIEW-3",
+      "long_name": "DigitalGlobe WORLDVIEW-3",
+      "scheme": "platforms",
+      "uuid": "dfb49f10-0755-464f-96b1-fc037802c86d"
+    },
+    "platforms/e5eb6afb-5d3e-4767-ad08-5293c5b2d88b": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > TOPEX/POSEIDON",
+      "label": "TOPEX/POSEIDON",
+      "long_name": "Ocean Topography Experiment",
+      "scheme": "platforms",
+      "uuid": "e5eb6afb-5d3e-4767-ad08-5293c5b2d88b"
+    },
+    "platforms/e9611632-822d-468b-9748-a392991a0718": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > SkySat",
+      "label": "SkySat",
+      "long_name": "SkySat constellation",
+      "scheme": "platforms",
+      "uuid": "e9611632-822d-468b-9748-a392991a0718"
+    },
+    "platforms/ea7fd15d-190d-43f3-bdd3-75f5d88dc3f8": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Aqua",
+      "label": "Aqua",
+      "long_name": "Earth Observing System, Aqua",
+      "scheme": "platforms",
+      "uuid": "ea7fd15d-190d-43f3-bdd3-75f5d88dc3f8"
+    },
+    "platforms/edd3cc77-31a1-4ed3-8da4-64a9554aa6fa": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > EnMAP",
+      "label": "EnMAP",
+      "long_name": "Environmental Monitoring and Analysis Program",
+      "scheme": "platforms",
+      "uuid": "edd3cc77-31a1-4ed3-8da4-64a9554aa6fa"
+    },
+    "platforms/f75e34e2-ebe7-4a6c-8bf6-da596a36b632": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > GRACE-FO",
+      "label": "GRACE-FO",
+      "long_name": "Gravity Recovery and Climate Experiment Follow-On",
+      "scheme": "platforms",
+      "uuid": "f75e34e2-ebe7-4a6c-8bf6-da596a36b632"
+    },
+    "platforms/fc1b2147-7086-4164-a2e5-596f83e1431c": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Nimbus > Nimbus-1",
+      "label": "Nimbus-1",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "fc1b2147-7086-4164-a2e5-596f83e1431c"
+    },
+    "platforms/fe920fff-7852-42cf-b1dc-b2223b24cf2e": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-5",
+      "label": "LANDSAT-5",
+      "long_name": "LANDSAT-5",
+      "scheme": "platforms",
+      "uuid": "fe920fff-7852-42cf-b1dc-b2223b24cf2e"
+    },
+    "projects/0d753886-ad92-4fe5-b487-cb09f52e001e": {
+      "full_path": "G - I > HLS",
+      "label": "HLS",
+      "long_name": "Harmonized Landsat Sentinel-2",
+      "scheme": "projects",
+      "uuid": "0d753886-ad92-4fe5-b487-cb09f52e001e"
+    },
+    "projects/2152ab3d-a5fe-4878-b607-be79b6584088": {
+      "full_path": "J - L > LANDSAT 7",
+      "label": "LANDSAT 7",
+      "long_name": "",
+      "scheme": "projects",
+      "uuid": "2152ab3d-a5fe-4878-b607-be79b6584088"
+    },
+    "projects/309eb110-b4cd-45f2-9722-b4041d669ed8": {
+      "full_path": "S - U > SEAS",
+      "label": "SEAS",
+      "long_name": "Shipboard Environmental Aquisition System",
+      "scheme": "projects",
+      "uuid": "309eb110-b4cd-45f2-9722-b4041d669ed8"
+    },
+    "projects/3a7e051c-befd-4904-a36e-9e720b9471b8": {
+      "full_path": "A - C > ASTER GED",
+      "label": "ASTER GED",
+      "long_name": "Advanced Spaceborne Thermal Emission and Reflection Radiometer on NASA's Terra Spacecraft Global Emissivity Database",
+      "scheme": "projects",
+      "uuid": "3a7e051c-befd-4904-a36e-9e720b9471b8"
+    },
+    "projects/3a80883a-00a9-45a9-b0e0-bd7d846b52ba": {
+      "full_path": "M - O > NMP",
+      "label": "NMP",
+      "long_name": "New Millennium Program",
+      "scheme": "projects",
+      "uuid": "3a80883a-00a9-45a9-b0e0-bd7d846b52ba"
+    },
+    "projects/3d1847aa-4eba-4c78-b4fc-f4223ca16539": {
+      "full_path": "D - F > EOS",
+      "label": "EOS",
+      "long_name": "Earth Observing System",
+      "scheme": "projects",
+      "uuid": "3d1847aa-4eba-4c78-b4fc-f4223ca16539"
+    },
+    "projects/3e2cc17e-c2c4-4451-905b-e44381447f71": {
+      "full_path": "J - L > LANDSAT-7",
+      "label": "LANDSAT-7",
+      "long_name": "Landsat-7 Project",
+      "scheme": "projects",
+      "uuid": "3e2cc17e-c2c4-4451-905b-e44381447f71"
+    },
+    "projects/426079ee-fb66-4e15-a23b-b91e58669e4d": {
+      "full_path": "G - I > GFW",
+      "label": "GFW",
+      "long_name": "Global Forest Watch",
+      "scheme": "projects",
+      "uuid": "426079ee-fb66-4e15-a23b-b91e58669e4d"
+    },
+    "projects/4d703a80-e5c6-4476-86f8-81e778d1197c": {
+      "full_path": "J - L > LEDAPS",
+      "label": "LEDAPS",
+      "long_name": "Landsat Ecosystem Disturbance Adaptive Processing System",
+      "scheme": "projects",
+      "uuid": "4d703a80-e5c6-4476-86f8-81e778d1197c"
+    },
+    "projects/59a1345e-c0b6-435d-9e0a-510a70fb0436": {
+      "full_path": "S - U > SBG",
+      "label": "SBG",
+      "long_name": "Surface Biology and Geology",
+      "scheme": "projects",
+      "uuid": "59a1345e-c0b6-435d-9e0a-510a70fb0436"
+    },
+    "projects/67f93e65-5991-4ffa-85ec-a26bd324181e": {
+      "full_path": "S - U > UNFCCC",
+      "label": "UNFCCC",
+      "long_name": "United Nations Framework Convention on Climate Change",
+      "scheme": "projects",
+      "uuid": "67f93e65-5991-4ffa-85ec-a26bd324181e"
+    },
+    "projects/7583957b-e902-4daf-a2b9-81b65c3f3b8f": {
+      "full_path": "M - O > MERRA-2",
+      "label": "MERRA-2",
+      "long_name": "The second Modern-Era Retrospective analysis for Research and Applications",
+      "scheme": "projects",
+      "uuid": "7583957b-e902-4daf-a2b9-81b65c3f3b8f"
+    },
+    "projects/776d08e1-814b-4772-883b-d3a1a81ddabe": {
+      "full_path": "J - L > LDCM",
+      "label": "LDCM",
+      "long_name": "Landsat Data Continuity Mission",
+      "scheme": "projects",
+      "uuid": "776d08e1-814b-4772-883b-d3a1a81ddabe"
+    },
+    "projects/7e9895b9-496e-4e49-8f46-383a9a34e82e": {
+      "full_path": "G - I > GEOSS",
+      "label": "GEOSS",
+      "long_name": "Global Earth Observation System of Systems",
+      "scheme": "projects",
+      "uuid": "7e9895b9-496e-4e49-8f46-383a9a34e82e"
+    },
+    "projects/83f29d58-ae4a-4825-984d-a9d198607ab0": {
+      "full_path": "A - C > Cloud Mask",
+      "label": "Cloud Mask",
+      "long_name": "",
+      "scheme": "projects",
+      "uuid": "83f29d58-ae4a-4825-984d-a9d198607ab0"
+    },
+    "projects/992c1887-5567-4b7e-b069-02982c672db6": {
+      "full_path": "J - L > LCLUC",
+      "label": "LCLUC",
+      "long_name": "Land-Cover and Land-Use Change",
+      "scheme": "projects",
+      "uuid": "992c1887-5567-4b7e-b069-02982c672db6"
+    },
+    "projects/9a6bdacb-6ff5-4852-9575-43048576a83b": {
+      "full_path": "V - Z > VIIRS+Cris Fusion",
+      "label": "VIIRS+Cris Fusion",
+      "long_name": "",
+      "scheme": "projects",
+      "uuid": "9a6bdacb-6ff5-4852-9575-43048576a83b"
+    },
+    "projects/b4ee0e0e-56b3-4833-842d-ac04a4d78984": {
+      "full_path": "A - C > AERONET",
+      "label": "AERONET",
+      "long_name": "Aerosol Robotic Network",
+      "scheme": "projects",
+      "uuid": "b4ee0e0e-56b3-4833-842d-ac04a4d78984"
+    },
+    "projects/b54b8b20-4e3d-47b5-bdf6-2c6e5a3b6071": {
+      "full_path": "D - F > FEWS NET",
+      "label": "FEWS NET",
+      "long_name": "FEWS NET Land Data Assimilation System",
+      "scheme": "projects",
+      "uuid": "b54b8b20-4e3d-47b5-bdf6-2c6e5a3b6071"
+    },
+    "projects/bb2151c0-a808-4e9f-8960-c5841ff040b6": {
+      "full_path": "M - O > Nimbus",
+      "label": "Nimbus",
+      "long_name": "",
+      "scheme": "projects",
+      "uuid": "bb2151c0-a808-4e9f-8960-c5841ff040b6"
+    },
+    "projects/d313966a-c22e-4c20-898e-b741d9d2138d": {
+      "full_path": "D - F > DMSP",
+      "label": "DMSP",
+      "long_name": "Defense Meteorological Satellite Program",
+      "scheme": "projects",
+      "uuid": "d313966a-c22e-4c20-898e-b741d9d2138d"
+    },
+    "projects/d3e59590-c9b4-46f2-9f66-e7de357935f5": {
+      "full_path": "A - C > AMERIFLUX",
+      "label": "AMERIFLUX",
+      "long_name": "",
+      "scheme": "projects",
+      "uuid": "d3e59590-c9b4-46f2-9f66-e7de357935f5"
+    },
+    "projects/e8c70f5e-290f-4459-b906-3d2fe5539f7d": {
+      "full_path": "S - U > SRTM",
+      "label": "SRTM",
+      "long_name": "Shuttle Radar Topography Mission",
+      "scheme": "projects",
+      "uuid": "e8c70f5e-290f-4459-b906-3d2fe5539f7d"
+    },
+    "projects/f6ee137c-80ea-4ca3-85d3-21d331671a98": {
+      "full_path": "A - C > ARD",
+      "label": "ARD",
+      "long_name": "Norwegian and Russian Arctic Resources",
+      "scheme": "projects",
+      "uuid": "f6ee137c-80ea-4ca3-85d3-21d331671a98"
+    },
+    "projects/fc35b6d6-ab5b-407f-bc83-871d9cf73cc1": {
+      "full_path": "D - F > Fluxnet",
+      "label": "Fluxnet",
+      "long_name": "Fluxnet",
+      "scheme": "projects",
+      "uuid": "fc35b6d6-ab5b-407f-bc83-871d9cf73cc1"
+    },
+    "providers/0111fbd3-e6ec-464a-bc65-2323c2328e7c": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI",
+      "label": "DOI",
+      "long_name": "U.S. Department of the Interior",
+      "scheme": "providers",
+      "uuid": "0111fbd3-e6ec-464a-bc65-2323c2328e7c"
+    },
+    "providers/06e0386c-0c62-479c-ba21-c14ccb2c3f5e": {
+      "full_path": "ACADEMIC > UMD/GLAD",
+      "label": "UMD/GLAD",
+      "long_name": "Global Land Disturbance Mapping for JPL OPERA (Observational Products for End-Users from Remote Sensing Analysis), University of Maryland",
+      "scheme": "providers",
+      "uuid": "06e0386c-0c62-479c-ba21-c14ccb2c3f5e"
+    },
+    "providers/1e555eb1-d504-4d91-8f21-1afa6c7303ae": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOD > DOD/NGA",
+      "label": "DOD/NGA",
+      "long_name": "National Geospatial-Intelligence Agency, U. S. Department of Defense",
+      "scheme": "providers",
+      "uuid": "1e555eb1-d504-4d91-8f21-1afa6c7303ae"
+    },
+    "providers/2161b9f9-9195-4d7e-a2a1-8bfe90c54181": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DHS > DHS/FEMA",
+      "label": "DHS/FEMA",
+      "long_name": "Federal Emergency Management Agency, U.S. Department of Homeland Security",
+      "scheme": "providers",
+      "uuid": "2161b9f9-9195-4d7e-a2a1-8bfe90c54181"
+    },
+    "providers/25f797ae-a37d-4fab-85fe-d51c09b63429": {
+      "full_path": "CONSORTIA/INSTITUTIONS > CEOS WGISS",
+      "label": "CEOS WGISS",
+      "long_name": "Committee on Earth Observing Satellites (CEOS) Working Group on Information Systems and Services(WGISS)",
+      "scheme": "providers",
+      "uuid": "25f797ae-a37d-4fab-85fe-d51c09b63429"
+    },
+    "providers/27d6e0ad-375e-45cb-b279-6762035778b2": {
+      "full_path": "COMMERCIAL > MS",
+      "label": "MS",
+      "long_name": "Microsoft Corporation",
+      "scheme": "providers",
+      "uuid": "27d6e0ad-375e-45cb-b279-6762035778b2"
+    },
+    "providers/283815b3-8467-422e-9def-114d3436b772": {
+      "full_path": "MULTINATIONAL ORGANIZATIONS > GEO",
+      "label": "GEO",
+      "long_name": "Group on Earth Observations",
+      "scheme": "providers",
+      "uuid": "283815b3-8467-422e-9def-114d3436b772"
+    },
+    "providers/28c18820-a23c-4f76-9538-2d4ed31e4db0": {
+      "full_path": "COMMERCIAL > Planet Labs",
+      "label": "Planet Labs",
+      "long_name": "",
+      "scheme": "providers",
+      "uuid": "28c18820-a23c-4f76-9538-2d4ed31e4db0"
+    },
+    "providers/2e91a3a8-bd80-4d68-bcae-74bc513b09e9": {
+      "full_path": "MULTINATIONAL ORGANIZATIONS > ESA/EO",
+      "label": "ESA/EO",
+      "long_name": "Observing the Earth, European Space Agency",
+      "scheme": "providers",
+      "uuid": "2e91a3a8-bd80-4d68-bcae-74bc513b09e9"
+    },
+    "providers/2f9d7c12-c02d-41fb-a168-4d91794187f7": {
+      "full_path": "ACADEMIC > GERMANY > DE/DLR",
+      "label": "DE/DLR",
+      "long_name": "German Aerospace Center (DLR)",
+      "scheme": "providers",
+      "uuid": "2f9d7c12-c02d-41fb-a168-4d91794187f7"
+    },
+    "providers/303fb7b7-099e-4665-93ee-9b4a7ea00574": {
+      "full_path": "COMMERCIAL > DEVSEED",
+      "label": "DEVSEED",
+      "long_name": "Development Seed",
+      "scheme": "providers",
+      "uuid": "303fb7b7-099e-4665-93ee-9b4a7ea00574"
+    },
+    "providers/37e8cd0f-4d14-4f87-8c23-b33fb3b89c12": {
+      "full_path": "COMMERCIAL > AWS",
+      "label": "AWS",
+      "long_name": "AWS Convergence Technologies, Inc.",
+      "scheme": "providers",
+      "uuid": "37e8cd0f-4d14-4f87-8c23-b33fb3b89c12"
+    },
+    "providers/3cb2890a-5f19-4c27-b6f5-1c2b7ae498dc": {
+      "full_path": "ACADEMIC > DRI",
+      "label": "DRI",
+      "long_name": "Desert Research Institute",
+      "scheme": "providers",
+      "uuid": "3cb2890a-5f19-4c27-b6f5-1c2b7ae498dc"
+    },
+    "providers/3e9c36c0-854e-4c21-817f-3da526e173f6": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > USDA > USDA/FS/FIA",
+      "label": "USDA/FS/FIA",
+      "long_name": "Forest Inventory and Analysis, Forest Service, U.S. Department of Agriculture",
+      "scheme": "providers",
+      "uuid": "3e9c36c0-854e-4c21-817f-3da526e173f6"
+    },
+    "providers/4fd0aa9d-1a80-4dde-8452-c69b5c4d08cc": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > NASA",
+      "label": "NASA",
+      "long_name": "National Aeronautics and Space Administration",
+      "scheme": "providers",
+      "uuid": "4fd0aa9d-1a80-4dde-8452-c69b5c4d08cc"
+    },
+    "providers/54160e11-1dcc-4e8a-9733-ee1e6c897d1a": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > DOC/NIST",
+      "label": "DOC/NIST",
+      "long_name": "National Institute of Standards and Technology, U.S. Department of Commerce",
+      "scheme": "providers",
+      "uuid": "54160e11-1dcc-4e8a-9733-ee1e6c897d1a"
+    },
+    "providers/60a2a918-d6ff-4a39-8038-92e55abfa5c2": {
+      "full_path": "GOVERNMENT AGENCIES-NON-US > GERMANY > DE/DLR/DFD",
+      "label": "DE/DLR/DFD",
+      "long_name": "German Remote Sensing Data Center, Deutsches Fernerkundungsdatenzentrum (DFD),German Aerospace Center,  Germany",
+      "scheme": "providers",
+      "uuid": "60a2a918-d6ff-4a39-8038-92e55abfa5c2"
+    },
+    "providers/62906a96-a51d-471e-8cd6-08f15440306d": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > NASA > NASA/GSFC/SSDOO/NSSDCA",
+      "label": "NASA/GSFC/SSDOO/NSSDCA",
+      "long_name": "National Space Science Data Center Coordinated Archive, Space Science Data Operation Office, Goddard Space Flight Center, NASA",
+      "scheme": "providers",
+      "uuid": "62906a96-a51d-471e-8cd6-08f15440306d"
+    },
+    "providers/6c2cfb98-2ea8-4a4e-b3be-badc637587f0": {
+      "full_path": "COMMERCIAL > GDAIS",
+      "label": "GDAIS",
+      "long_name": "General Dynamics Advanced Information Systems",
+      "scheme": "providers",
+      "uuid": "6c2cfb98-2ea8-4a4e-b3be-badc637587f0"
+    },
+    "providers/6ff3874c-607c-48dc-a4a3-78b49cddeca6": {
+      "full_path": "COMMERCIAL > GOOGLE",
+      "label": "GOOGLE",
+      "long_name": "Google",
+      "scheme": "providers",
+      "uuid": "6ff3874c-607c-48dc-a4a3-78b49cddeca6"
+    },
+    "providers/71a5b7b8-b944-4d42-8338-80811fdf335e": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > NOAA > DOC/NOAA/NESDIS",
+      "label": "DOC/NOAA/NESDIS",
+      "long_name": "National Environmental Satellite, Data, and Information Services, NOAA, U.S. Department of Commerce",
+      "scheme": "providers",
+      "uuid": "71a5b7b8-b944-4d42-8338-80811fdf335e"
+    },
+    "providers/7f108a54-e4e4-4630-a0fc-e3c1311623ef": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > USGS > DOI/USGS/EROS",
+      "label": "DOI/USGS/EROS",
+      "long_name": "Earth Resources Observation and Science Center, U.S. Geological Survey, U.S. Department of the Interior",
+      "scheme": "providers",
+      "uuid": "7f108a54-e4e4-4630-a0fc-e3c1311623ef"
+    },
+    "providers/870aeecd-7c75-40c8-8883-7acfac18140d": {
+      "full_path": "COMMERCIAL > Sinergise",
+      "label": "Sinergise",
+      "long_name": "",
+      "scheme": "providers",
+      "uuid": "870aeecd-7c75-40c8-8883-7acfac18140d"
+    },
+    "providers/8885d56e-58ca-40c1-aa6a-3e79fb6f34e3": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > NOAA > DOC/NOAA",
+      "label": "DOC/NOAA",
+      "long_name": "National Oceanic & Atmospheric Administration",
+      "scheme": "providers",
+      "uuid": "8885d56e-58ca-40c1-aa6a-3e79fb6f34e3"
+    },
+    "providers/8fae8701-a78b-426e-8b7a-c10efcb3d8c3": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > NASA > NASA/GSFC",
+      "label": "NASA/GSFC",
+      "long_name": "",
+      "scheme": "providers",
+      "uuid": "8fae8701-a78b-426e-8b7a-c10efcb3d8c3"
+    },
+    "providers/97d229ff-6693-4b97-bc16-33ab5c9f1661": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > DOI",
+      "label": "DOI",
+      "long_name": "U.S. Department of the Interior",
+      "scheme": "providers",
+      "uuid": "97d229ff-6693-4b97-bc16-33ab5c9f1661"
+    },
+    "providers/9a3a209f-1d22-4a48-bbb2-dbfbca2959b1": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOD",
+      "label": "DOD",
+      "long_name": "U.S. Department of Defense",
+      "scheme": "providers",
+      "uuid": "9a3a209f-1d22-4a48-bbb2-dbfbca2959b1"
+    },
+    "providers/9b76ff3e-600c-45b0-a7d6-d1af8986e4bc": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > USGS > DOI/USGS/EROS/GISDATA",
+      "label": "DOI/USGS/EROS/GISDATA",
+      "long_name": "GISDATA Map Studio, Earth Resources Observation Systems Data Center, U.S. Geological Survey, U.S. Department of the Interior",
+      "scheme": "providers",
+      "uuid": "9b76ff3e-600c-45b0-a7d6-d1af8986e4bc"
+    },
+    "providers/9bd682fd-cdc5-44b2-9e52-eeedce97e758": {
+      "full_path": "ACADEMIC > UMN/PGC",
+      "label": "UMN/PGC",
+      "long_name": "Polar Geospatial Center",
+      "scheme": "providers",
+      "uuid": "9bd682fd-cdc5-44b2-9e52-eeedce97e758"
+    },
+    "providers/a0ba81a8-4e86-43c5-a702-46c9bbcddb67": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > NOAA > NSIDC",
+      "label": "NSIDC",
+      "long_name": "National Snow and Ice Data Center",
+      "scheme": "providers",
+      "uuid": "a0ba81a8-4e86-43c5-a702-46c9bbcddb67"
+    },
+    "providers/a2a32c05-1e5c-4198-99b6-37bd14573532": {
+      "full_path": "GOVERNMENT AGENCIES-NON-US > AUSTRALIA > AU/GA",
+      "label": "AU/GA",
+      "long_name": "Geoscience Australia, Australia",
+      "scheme": "providers",
+      "uuid": "a2a32c05-1e5c-4198-99b6-37bd14573532"
+    },
+    "providers/a6ce1f8b-fd7a-4196-b6a5-ac99ac81b96f": {
+      "full_path": "GOVERNMENT AGENCIES-NON-US > FRANCE > FR/CNES",
+      "label": "FR/CNES",
+      "long_name": "Centre National d'Etudes Spatiales, France",
+      "scheme": "providers",
+      "uuid": "a6ce1f8b-fd7a-4196-b6a5-ac99ac81b96f"
+    },
+    "providers/b84e7c7b-588b-4df7-8d6a-2010371dcf90": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > USGS > DOI/USGS",
+      "label": "DOI/USGS",
+      "long_name": "U.S. Geological Survey, U.S. Department of the Interior",
+      "scheme": "providers",
+      "uuid": "b84e7c7b-588b-4df7-8d6a-2010371dcf90"
+    },
+    "providers/c1f25c07-eb90-4086-8b4e-6567546d6b84": {
+      "full_path": "GOVERNMENT AGENCIES-NON-US > BRAZIL > BR/INPE",
+      "label": "BR/INPE",
+      "long_name": "National Institute for Space Research, Brazil",
+      "scheme": "providers",
+      "uuid": "c1f25c07-eb90-4086-8b4e-6567546d6b84"
+    },
+    "providers/c373186f-c8be-454d-8308-069d57d10039": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > USDA > USDA/NASS",
+      "label": "USDA/NASS",
+      "long_name": "National Agricultural Statistics Service, U. S. Department of Agriculture",
+      "scheme": "providers",
+      "uuid": "c373186f-c8be-454d-8308-069d57d10039"
+    },
+    "providers/c4ed1f0f-dc81-483a-b32f-61783d0585ba": {
+      "full_path": "ACADEMIC > UMD/GEOG",
+      "label": "UMD/GEOG",
+      "long_name": "Department of Geographical Sciences, University of Maryland",
+      "scheme": "providers",
+      "uuid": "c4ed1f0f-dc81-483a-b32f-61783d0585ba"
+    },
+    "providers/c56b4a86-82f8-4f15-98ba-c5f7abe8ee5a": {
+      "full_path": "MULTINATIONAL ORGANIZATIONS > ESA/ESRIN",
+      "label": "ESA/ESRIN",
+      "long_name": "ESRIN Earth Observation, European Space Agency",
+      "scheme": "providers",
+      "uuid": "c56b4a86-82f8-4f15-98ba-c5f7abe8ee5a"
+    },
+    "providers/d0826e81-05fd-4bb4-aeaf-9ae1b40d27d7": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > NASA > NASA/GSFC/SED/ESD/LANDSAT",
+      "label": "NASA/GSFC/SED/ESD/LANDSAT",
+      "long_name": "Landsat, Earth Sciences Division, Science and Exploration Directorate, Goddard Space Flight Center, NASA",
+      "scheme": "providers",
+      "uuid": "d0826e81-05fd-4bb4-aeaf-9ae1b40d27d7"
+    },
+    "providers/d8027d67-d7c0-4e91-881b-f43dd8a01a9c": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > CIA",
+      "label": "CIA",
+      "long_name": "Central Intelligence Agency",
+      "scheme": "providers",
+      "uuid": "d8027d67-d7c0-4e91-881b-f43dd8a01a9c"
+    },
+    "providers/dc6a4b6d-8fa0-4ebf-9488-9d8f10da9211": {
+      "full_path": "NON-GOVERNMENT/NON-PROFIT ORGANIZATIONS > OSGEO",
+      "label": "OSGEO",
+      "long_name": "Open Source Geospatial Foundation",
+      "scheme": "providers",
+      "uuid": "dc6a4b6d-8fa0-4ebf-9488-9d8f10da9211"
+    },
+    "providers/df9ee7c7-f3c0-4cf1-97db-a7729a3dffa5": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > NOAA > DOC/NOAA/NESDIS/CRW",
+      "label": "DOC/NOAA/NESDIS/CRW",
+      "long_name": "Coral Reef Watch, NESDIS, NOAA, U.S. Department of Commerce",
+      "scheme": "providers",
+      "uuid": "df9ee7c7-f3c0-4cf1-97db-a7729a3dffa5"
+    },
+    "providers/e30c80aa-0afb-41ce-8abf-c09c2a6b0250": {
+      "full_path": "GOVERNMENT AGENCIES-NON-US > UNITED KINGDOM > UK/NERC/BAS",
+      "label": "UK/NERC/BAS",
+      "long_name": "British Antarctic Survey, Natural Environment Research Council, United Kingdom",
+      "scheme": "providers",
+      "uuid": "e30c80aa-0afb-41ce-8abf-c09c2a6b0250"
+    },
+    "providers/e6d000ce-2591-4a2e-87d5-69a1f267f58c": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > NOAA > DOC/NOAA/NWS/NCEP/SWPC",
+      "label": "DOC/NOAA/NWS/NCEP/SWPC",
+      "long_name": "Space Weather Prediction Center, National Centers for Environmental Protection, National Weather Service, NOAA, U.S. Department of Commerce",
+      "scheme": "providers",
+      "uuid": "e6d000ce-2591-4a2e-87d5-69a1f267f58c"
+    },
+    "providers/e7528cb7-9b1c-473d-8664-d9903194896e": {
+      "full_path": "COMMERCIAL > KSAT",
+      "label": "KSAT",
+      "long_name": "Kongsberg Satellite Services",
+      "scheme": "providers",
+      "uuid": "e7528cb7-9b1c-473d-8664-d9903194896e"
+    },
+    "providers/eecf4b61-8315-4bed-8dda-f03f873ef827": {
+      "full_path": "CONSORTIA/INSTITUTIONS > Radiant Earth Foundation",
+      "label": "Radiant Earth Foundation",
+      "long_name": "Radiant Earth Foundation",
+      "scheme": "providers",
+      "uuid": "eecf4b61-8315-4bed-8dda-f03f873ef827"
+    },
+    "providers/f274fd77-02d2-4c98-b3c4-a9073b9c2e5a": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > USDA > USDA/FS",
+      "label": "USDA/FS",
+      "long_name": "Forest Service, U. S. Department of Agriculture",
+      "scheme": "providers",
+      "uuid": "f274fd77-02d2-4c98-b3c4-a9073b9c2e5a"
+    },
+    "providers/f30a086a-f7e6-4708-9df0-7d38b58782e3": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC > NOAA > DOC/NOAA/NWS/NCEP",
+      "label": "DOC/NOAA/NWS/NCEP",
+      "long_name": "National Centers for Environmental Prediction, National Weather Service, NOAA, U.S. Department of Commerce",
+      "scheme": "providers",
+      "uuid": "f30a086a-f7e6-4708-9df0-7d38b58782e3"
+    },
+    "rucontenttype/118a19f2-ea68-400d-b139-4c32632e2602": {
+      "full_path": "DistributionURL > GET CAPABILITIES > STAC",
+      "label": "STAC",
+      "long_name": "",
+      "scheme": "rucontenttype",
+      "uuid": "118a19f2-ea68-400d-b139-4c32632e2602"
+    },
+    "rucontenttype/86b8b121-d710-4c5b-84b0-7b40717f6c76": {
+      "full_path": "PublicationURL > VIEW RELATED INFORMATION > REQUIREMENTS AND DESIGN",
+      "label": "REQUIREMENTS AND DESIGN",
+      "long_name": "",
+      "scheme": "rucontenttype",
+      "uuid": "86b8b121-d710-4c5b-84b0-7b40717f6c76"
+    },
+    "rucontenttype/914cbb7e-5b20-4bcd-86e3-ffcfa26f0a73": {
+      "full_path": "PublicationURL > VIEW RELATED INFORMATION > ANOMALIES",
+      "label": "ANOMALIES",
+      "long_name": "",
+      "scheme": "rucontenttype",
+      "uuid": "914cbb7e-5b20-4bcd-86e3-ffcfa26f0a73"
+    },
+    "rucontenttype/fc3c1abb-92c1-49c2-90d4-161c70cff44a": {
+      "full_path": "PublicationURL > VIEW RELATED INFORMATION > INSTRUMENT/SENSOR CALIBRATION DOCUMENTATION",
+      "label": "INSTRUMENT/SENSOR CALIBRATION DOCUMENTATION",
+      "long_name": "",
+      "scheme": "rucontenttype",
+      "uuid": "fc3c1abb-92c1-49c2-90d4-161c70cff44a"
+    },
+    "sciencekeywords/025d666e-a5bb-48b5-9890-129e60104611": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GRAVITY/GRAVITATIONAL FIELD > SATELLITE ORBITS/REVOLUTION > ANGLE OF INCLINATION",
+      "label": "ANGLE OF INCLINATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "025d666e-a5bb-48b5-9890-129e60104611"
+    },
+    "sciencekeywords/02d92216-70c6-437c-8c15-2b76f2132921": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING",
+      "label": "DATA MANAGEMENT/DATA HANDLING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "02d92216-70c6-437c-8c15-2b76f2132921"
+    },
+    "sciencekeywords/037f42a2-cdda-4b72-b49c-bdec74d03e0a": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > GEOGRAPHIC INFORMATION SYSTEMS > WEB-BASED GEOGRAPHIC INFORMATION SYSTEMS",
+      "label": "WEB-BASED GEOGRAPHIC INFORMATION SYSTEMS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "037f42a2-cdda-4b72-b49c-bdec74d03e0a"
+    },
+    "sciencekeywords/03f0c0a3-04a7-4ef8-8ec0-3c2266510815": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > VISIBLE WAVELENGTHS > VISIBLE IMAGERY",
+      "label": "VISIBLE IMAGERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "03f0c0a3-04a7-4ef8-8ec0-3c2266510815"
+    },
+    "sciencekeywords/05dd9887-0b58-45f2-b3ea-6e26bbee6990": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE THERMAL PROPERTIES > HEAT FLUX > LATENT HEAT FLUX",
+      "label": "LATENT HEAT FLUX",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "05dd9887-0b58-45f2-b3ea-6e26bbee6990"
+    },
+    "sciencekeywords/061f7fd0-67af-42bf-bc9f-5a007c146f65": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > ABSORPTION",
+      "label": "ABSORPTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "061f7fd0-67af-42bf-bc9f-5a007c146f65"
+    },
+    "sciencekeywords/067a4ce7-c7d1-499c-bc86-4a9f747f89ca": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > VEGETATION INDEX > ENHANCED VEGETATION INDEX (EVI)",
+      "label": "ENHANCED VEGETATION INDEX (EVI)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "067a4ce7-c7d1-499c-bc86-4a9f747f89ca"
+    },
+    "sciencekeywords/06c1281f-e306-4511-bdab-ed6c0694f0f9": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS > VOLCANIC ERUPTIONS",
+      "label": "VOLCANIC ERUPTIONS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "06c1281f-e306-4511-bdab-ed6c0694f0f9"
+    },
+    "sciencekeywords/0cf44d92-1959-41af-9890-b916008efbae": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > DATA PROCESSING SERVICES > WEB IMAGE CLASSIFICATION SERVICE",
+      "label": "WEB IMAGE CLASSIFICATION SERVICE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "0cf44d92-1959-41af-9890-b916008efbae"
+    },
+    "sciencekeywords/0eaf009f-f92b-48b5-8a71-9c44c80d03d4": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > WATER QUALITY/WATER CHEMISTRY > WATER CHARACTERISTICS > TURBIDITY",
+      "label": "TURBIDITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "0eaf009f-f92b-48b5-8a71-9c44c80d03d4"
+    },
+    "sciencekeywords/0ef4a2f0-8a29-4f5e-9396-b4f6a71c8bf6": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ENVIRONMENTAL GOVERNANCE/MANAGEMENT > FIRE MANAGEMENT",
+      "label": "FIRE MANAGEMENT",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "0ef4a2f0-8a29-4f5e-9396-b4f6a71c8bf6"
+    },
+    "sciencekeywords/0f3573bc-3cb7-4cec-a5bb-1bb6b7ab9057": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA INTEROPERABILITY",
+      "label": "DATA INTEROPERABILITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "0f3573bc-3cb7-4cec-a5bb-1bb6b7ab9057"
+    },
+    "sciencekeywords/12a00b9e-52b3-44d0-bbfc-d8bb74173323": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > DATA APPLICATION SERVICES",
+      "label": "DATA APPLICATION SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "12a00b9e-52b3-44d0-bbfc-d8bb74173323"
+    },
+    "sciencekeywords/13354468-9b4c-4a42-9d21-447b34723283": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > VEGETATION INDEX > NORMALIZED DIFFERENCE SNOW INDEX (NDSI)",
+      "label": "NORMALIZED DIFFERENCE SNOW INDEX (NDSI)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "13354468-9b4c-4a42-9d21-447b34723283"
+    },
+    "sciencekeywords/136b1de3-4b2e-49e6-80cd-cf2e9bac2c48": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE RADIATIVE PROPERTIES > ALBEDO",
+      "label": "ALBEDO",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "136b1de3-4b2e-49e6-80cd-cf2e9bac2c48"
+    },
+    "sciencekeywords/14555831-70ae-4650-8983-956d65595575": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ENVIRONMENTAL GOVERNANCE/MANAGEMENT > WATER MANAGEMENT",
+      "label": "WATER MANAGEMENT",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "14555831-70ae-4650-8983-956d65595575"
+    },
+    "sciencekeywords/14b19e68-0fb3-43b1-a102-537c4e33c338": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEODETICS > COORDINATE REFERENCE SYSTEM",
+      "label": "COORDINATE REFERENCE SYSTEM",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "14b19e68-0fb3-43b1-a102-537c4e33c338"
+    },
+    "sciencekeywords/14edbe59-89a4-45ce-ac61-0143fb311da6": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > SENSOR CHARACTERISTICS > VIEWING GEOMETRY",
+      "label": "VIEWING GEOMETRY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "14edbe59-89a4-45ce-ac61-0143fb311da6"
+    },
+    "sciencekeywords/15029eb0-6342-4066-8ac9-c50f7dbfb392": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC WATER VAPOR > WATER VAPOR INDICATORS > WATER VAPOR",
+      "label": "WATER VAPOR",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "15029eb0-6342-4066-8ac9-c50f7dbfb392"
+    },
+    "sciencekeywords/16ab0040-7763-44f6-b2e2-be41857bb32b": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PANCHROMATIC IMAGERY",
+      "label": "PANCHROMATIC IMAGERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "16ab0040-7763-44f6-b2e2-be41857bb32b"
+    },
+    "sciencekeywords/18e0fad3-b6f4-4120-9221-f82fb2ffd384": {
+      "full_path": "EARTH SCIENCE > OCEANS > OCEAN CHEMISTRY > ORGANIC MATTER > COLORED DISSOLVED ORGANIC MATTER",
+      "label": "COLORED DISSOLVED ORGANIC MATTER",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "18e0fad3-b6f4-4120-9221-f82fb2ffd384"
+    },
+    "sciencekeywords/1d550f3a-1c8c-4ef5-beff-74cfe7794f12": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES",
+      "label": "WEB SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "1d550f3a-1c8c-4ef5-beff-74cfe7794f12"
+    },
+    "sciencekeywords/1f0765e3-4ea3-42be-8ed5-3e26bdebb219": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > CLOUDS > CLOUD PROPERTIES > CLOUD BASE HEIGHT",
+      "label": "CLOUD BASE HEIGHT",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "1f0765e3-4ea3-42be-8ed5-3e26bdebb219"
+    },
+    "sciencekeywords/1faaede0-2cd6-4447-b28b-0a28d9e2d067": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > TECTONICS > VOLCANIC ACTIVITY",
+      "label": "VOLCANIC ACTIVITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "1faaede0-2cd6-4447-b28b-0a28d9e2d067"
+    },
+    "sciencekeywords/204b482b-449b-42c9-a5bb-f6da42bee3a4": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEOMAGNETISM > MAGNETIC FIELD",
+      "label": "MAGNETIC FIELD",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "204b482b-449b-42c9-a5bb-f6da42bee3a4"
+    },
+    "sciencekeywords/2297a00a-80f5-466e-b28e-b9ca42562d3f": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > VEGETATION INDEX > NORMALIZED DIFFERENCE VEGETATION INDEX (NDVI)",
+      "label": "NORMALIZED DIFFERENCE VEGETATION INDEX (NDVI)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "2297a00a-80f5-466e-b28e-b9ca42562d3f"
+    },
+    "sciencekeywords/2426eba5-3817-466a-9be1-879be097227b": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > VEGETATION INDEX > NORMALIZED DIFFERENCE WATER INDEX (NDWI)",
+      "label": "NORMALIZED DIFFERENCE WATER INDEX (NDWI)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "2426eba5-3817-466a-9be1-879be097227b"
+    },
+    "sciencekeywords/26fc4850-7ba9-44d8-a156-5c623e17b72f": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC WATER VAPOR > WATER VAPOR PROCESSES > EVAPOTRANSPIRATION",
+      "label": "EVAPOTRANSPIRATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "26fc4850-7ba9-44d8-a156-5c623e17b72f"
+    },
+    "sciencekeywords/2dc96cc9-a128-4dc8-b8c8-1d799201b5c6": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEOCHEMISTRY > GEOCHEMICAL PROPERTIES > ROCK-EVAL PRYOLYSIS",
+      "label": "ROCK-EVAL PRYOLYSIS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "2dc96cc9-a128-4dc8-b8c8-1d799201b5c6"
+    },
+    "sciencekeywords/2f72ebfd-bbbd-4cda-bfc1-0d650272b51d": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > LAND USE/LAND COVER > LAND USE/LAND COVER CHANGE",
+      "label": "LAND USE/LAND COVER CHANGE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "2f72ebfd-bbbd-4cda-bfc1-0d650272b51d"
+    },
+    "sciencekeywords/31ab3c10-1f10-4372-82d4-4c0c4be5999f": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > TRANSFORMATION/CONVERSION",
+      "label": "TRANSFORMATION/CONVERSION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "31ab3c10-1f10-4372-82d4-4c0c4be5999f"
+    },
+    "sciencekeywords/32212cbf-e2ba-44c9-930c-8b454ea88bee": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > SENSOR COUNTS",
+      "label": "SENSOR COUNTS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "32212cbf-e2ba-44c9-930c-8b454ea88bee"
+    },
+    "sciencekeywords/36a2999b-2255-4d4e-a249-40df3b7b3aaf": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > SURFACE WATER > SURFACE WATER PROCESSES/MEASUREMENTS > DISCHARGE/FLOW",
+      "label": "DISCHARGE/FLOW",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "36a2999b-2255-4d4e-a249-40df3b7b3aaf"
+    },
+    "sciencekeywords/387a51ad-382f-4297-be72-fdd4bb0fe3f9": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > ROCKS/MINERALS/CRYSTALS > MINERALS",
+      "label": "MINERALS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "387a51ad-382f-4297-be72-fdd4bb0fe3f9"
+    },
+    "sciencekeywords/3896f032-388f-408e-b988-bf7e100704ba": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > SNOW/ICE > ICE VELOCITY",
+      "label": "ICE VELOCITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "3896f032-388f-408e-b988-bf7e100704ba"
+    },
+    "sciencekeywords/395372ad-2883-4b6a-a481-6383a310ca47": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > TOPOGRAPHY > TERRAIN ELEVATION > DIGITAL ELEVATION/TERRAIN MODEL (DEM)",
+      "label": "DIGITAL ELEVATION/TERRAIN MODEL (DEM)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "395372ad-2883-4b6a-a481-6383a310ca47"
+    },
+    "sciencekeywords/39f3bca5-0abf-4af7-9385-865b99c06b8f": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA SEARCH",
+      "label": "DATA SEARCH",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "39f3bca5-0abf-4af7-9385-865b99c06b8f"
+    },
+    "sciencekeywords/3c6d5e60-c312-4589-9918-b0f44b2ae8cd": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > SUBSETTING/SUPERSETTING > SPATIAL SUBSETTING",
+      "label": "SPATIAL SUBSETTING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "3c6d5e60-c312-4589-9918-b0f44b2ae8cd"
+    },
+    "sciencekeywords/3d64f625-fb84-4178-ad08-4be2dd15979b": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > SURFACE WATER > SURFACE WATER FEATURES > LAKES/RESERVOIRS",
+      "label": "LAKES/RESERVOIRS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "3d64f625-fb84-4178-ad08-4be2dd15979b"
+    },
+    "sciencekeywords/3e934184-42bd-45ff-b9c1-5c5321fd066f": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEOCHEMISTRY > GEOCHEMICAL PROCESSES > BIODEGRATION",
+      "label": "BIODEGRATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "3e934184-42bd-45ff-b9c1-5c5321fd066f"
+    },
+    "sciencekeywords/3f45aadf-ec7c-43a1-a008-b24ca139837a": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > PLANT PHENOLOGY",
+      "label": "PLANT PHENOLOGY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "3f45aadf-ec7c-43a1-a008-b24ca139837a"
+    },
+    "sciencekeywords/40d4ba89-0e3d-4c6c-adef-87e08737d4db": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA CUSTOMIZATION > REPROJECTION",
+      "label": "REPROJECTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "40d4ba89-0e3d-4c6c-adef-87e08737d4db"
+    },
+    "sciencekeywords/42bc61ce-8fe1-4eda-a127-6d431b21e66a": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > MACHINE LEARNING MODELS > SELF-SUPERVISED",
+      "label": "SELF-SUPERVISED",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "42bc61ce-8fe1-4eda-a127-6d431b21e66a"
+    },
+    "sciencekeywords/42eb8baf-edbd-4791-8114-ca898ce5890f": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > CANOPY CHARACTERISTICS > VEGETATION HEIGHT",
+      "label": "VEGETATION HEIGHT",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "42eb8baf-edbd-4791-8114-ca898ce5890f"
+    },
+    "sciencekeywords/431eca76-9d34-4f86-b1d3-a0b40221e905": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > DATA PROCESSING SERVICES",
+      "label": "DATA PROCESSING SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "431eca76-9d34-4f86-b1d3-a0b40221e905"
+    },
+    "sciencekeywords/434d40e2-4e0b-408a-9811-ff878f4f0fb0": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > CATALOGING",
+      "label": "CATALOGING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "434d40e2-4e0b-408a-9811-ff878f4f0fb0"
+    },
+    "sciencekeywords/436b098d-e4d9-4fbd-9ede-05675e111eee": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS > WILDFIRES > BURNED AREA",
+      "label": "BURNED AREA",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "436b098d-e4d9-4fbd-9ede-05675e111eee"
+    },
+    "sciencekeywords/4698858b-bf39-4a2c-9713-e41757739eff": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > IMAGE PROCESSING",
+      "label": "IMAGE PROCESSING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4698858b-bf39-4a2c-9713-e41757739eff"
+    },
+    "sciencekeywords/46c929ad-8729-4484-8dc5-0a58a4e696a6": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > INFORMATION MANAGEMENT SERVICES",
+      "label": "INFORMATION MANAGEMENT SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "46c929ad-8729-4484-8dc5-0a58a4e696a6"
+    },
+    "sciencekeywords/46e4aaa4-349c-4049-a910-035391360010": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOSYSTEMS > TERRESTRIAL ECOSYSTEMS > FORESTS",
+      "label": "FORESTS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "46e4aaa4-349c-4049-a910-035391360010"
+    },
+    "sciencekeywords/46ecf46f-a710-4589-82b2-34aebf35c3c0": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOSYSTEMS > TERRESTRIAL ECOSYSTEMS > ALPINE/TUNDRA > ARCTIC TUNDRA",
+      "label": "ARCTIC TUNDRA",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "46ecf46f-a710-4589-82b2-34aebf35c3c0"
+    },
+    "sciencekeywords/4809f1e1-1b36-46a7-a7ae-ce55523424e6": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > ORBITAL CHARACTERISTICS",
+      "label": "ORBITAL CHARACTERISTICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4809f1e1-1b36-46a7-a7ae-ce55523424e6"
+    },
+    "sciencekeywords/4b5c0805-13ec-4d32-81ae-430265d15f49": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > DATA PROCESSING SERVICES > CHANGE DETECTION SERVICES",
+      "label": "CHANGE DETECTION SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4b5c0805-13ec-4d32-81ae-430265d15f49"
+    },
+    "sciencekeywords/4dad174d-9419-4634-84f0-7eeb1d517241": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ENVIRONMENTAL GOVERNANCE/MANAGEMENT > TREATY AGREEMENTS/RESULTS",
+      "label": "TREATY AGREEMENTS/RESULTS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4dad174d-9419-4634-84f0-7eeb1d517241"
+    },
+    "sciencekeywords/4e5cf935-cf17-4947-bd1f-6816a855953a": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > GEOMORPHIC LANDFORMS/PROCESSES > COASTAL LANDFORMS > SHORELINES",
+      "label": "SHORELINES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4e5cf935-cf17-4947-bd1f-6816a855953a"
+    },
+    "sciencekeywords/4ee9d0c5-2e0c-486c-b89b-7b002d18c5f7": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE RADIATIVE PROPERTIES > EMISSIVITY",
+      "label": "EMISSIVITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4ee9d0c5-2e0c-486c-b89b-7b002d18c5f7"
+    },
+    "sciencekeywords/4f45247d-69e5-47fe-9dd4-2a28d42462cd": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > HYPERSPECTRAL IMAGERY",
+      "label": "HYPERSPECTRAL IMAGERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4f45247d-69e5-47fe-9dd4-2a28d42462cd"
+    },
+    "sciencekeywords/4f938731-d686-4d89-b72b-ff60474bb1f0": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > CALIBRATION/VALIDATION",
+      "label": "CALIBRATION/VALIDATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "4f938731-d686-4d89-b72b-ff60474bb1f0"
+    },
+    "sciencekeywords/507860e1-7494-438a-8537-b21da89efddf": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > SOCIAL BEHAVIOR > DISASTER RESPONSE",
+      "label": "DISASTER RESPONSE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "507860e1-7494-438a-8537-b21da89efddf"
+    },
+    "sciencekeywords/50ee8910-449b-46c8-a59b-1cd76d632b44": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > NET RADIATION",
+      "label": "NET RADIATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "50ee8910-449b-46c8-a59b-1cd76d632b44"
+    },
+    "sciencekeywords/51273f3b-9024-46eb-a0dd-4981e1ad268f": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > DATA ANALYSIS",
+      "label": "DATA ANALYSIS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "51273f3b-9024-46eb-a0dd-4981e1ad268f"
+    },
+    "sciencekeywords/53ab7819-1837-4919-b4a8-85bcc8b7731c": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > LINE OF SIGHT VELOCITY",
+      "label": "LINE OF SIGHT VELOCITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "53ab7819-1837-4919-b4a8-85bcc8b7731c"
+    },
+    "sciencekeywords/53f69037-ff05-4b09-a95d-e65ff42da595": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > RADAR > RADAR IMAGERY",
+      "label": "RADAR IMAGERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "53f69037-ff05-4b09-a95d-e65ff42da595"
+    },
+    "sciencekeywords/5498572c-aaed-4c08-8aad-8b297057e9c9": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEODETICS",
+      "label": "GEODETICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "5498572c-aaed-4c08-8aad-8b297057e9c9"
+    },
+    "sciencekeywords/565cb301-44de-446c-8fe3-4b5cce428315": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > GEOGRAPHIC INFORMATION SYSTEMS > DESKTOP GEOGRAPHIC INFORMATION SYSTEMS",
+      "label": "DESKTOP GEOGRAPHIC INFORMATION SYSTEMS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "565cb301-44de-446c-8fe3-4b5cce428315"
+    },
+    "sciencekeywords/570397b4-3b45-4e12-85c3-ef26779a2c96": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > MICROWAVE > ANTENNA TEMPERATURE",
+      "label": "ANTENNA TEMPERATURE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "570397b4-3b45-4e12-85c3-ef26779a2c96"
+    },
+    "sciencekeywords/57df059e-578a-4371-9484-7a34d63edfa5": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ENVIRONMENTAL GOVERNANCE/MANAGEMENT > ENVIRONMENTAL REGULATIONS",
+      "label": "ENVIRONMENTAL REGULATIONS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "57df059e-578a-4371-9484-7a34d63edfa5"
+    },
+    "sciencekeywords/587e4d68-36f0-45b5-9978-4b3edd58a1c0": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > SNOW/ICE > SNOW WATER EQUIVALENT",
+      "label": "SNOW WATER EQUIVALENT",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "587e4d68-36f0-45b5-9978-4b3edd58a1c0"
+    },
+    "sciencekeywords/5ce8b673-cdb9-4000-ad00-774d1c67c1b1": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > PUBLIC HEALTH > ENVIRONMENTAL HEALTH FACTORS > Urban Heat Island",
+      "label": "Urban Heat Island",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "5ce8b673-cdb9-4000-ad00-774d1c67c1b1"
+    },
+    "sciencekeywords/5debb283-51e4-435e-b2a2-e8e2a977220d": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > SURFACE WATER",
+      "label": "SURFACE WATER",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "5debb283-51e4-435e-b2a2-e8e2a977220d"
+    },
+    "sciencekeywords/5e3c573f-a787-4afa-80a4-047c2c5d83f2": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > SURFACE WATER > SURFACE WATER FEATURES > RIVERS/STREAMS",
+      "label": "RIVERS/STREAMS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "5e3c573f-a787-4afa-80a4-047c2c5d83f2"
+    },
+    "sciencekeywords/6182be8b-d006-4327-994d-6f27c7e4d9a9": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > LIDAR",
+      "label": "LIDAR",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "6182be8b-d006-4327-994d-6f27c7e4d9a9"
+    },
+    "sciencekeywords/61c3b720-abc8-4430-866c-f1da35d2cd0b": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > AEROSOLS > AEROSOL OPTICAL DEPTH/THICKNESS",
+      "label": "AEROSOL OPTICAL DEPTH/THICKNESS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "61c3b720-abc8-4430-866c-f1da35d2cd0b"
+    },
+    "sciencekeywords/66700628-2b62-4466-999e-faeb15ca4da5": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > MICROWAVE",
+      "label": "MICROWAVE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "66700628-2b62-4466-999e-faeb15ca4da5"
+    },
+    "sciencekeywords/67239b1c-db58-4f67-a47a-c6f3ba95a16b": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA CUSTOMIZATION > RESAMPLING",
+      "label": "RESAMPLING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "67239b1c-db58-4f67-a47a-c6f3ba95a16b"
+    },
+    "sciencekeywords/68323795-3614-462f-8259-bd5293620799": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > LONGWAVE RADIATION",
+      "label": "LONGWAVE RADIATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "68323795-3614-462f-8259-bd5293620799"
+    },
+    "sciencekeywords/68447296-6019-453b-9684-3cd3ff1530c9": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > PUBLIC HEALTH > DISEASES/EPIDEMICS > WATERBORNE DISEASES",
+      "label": "WATERBORNE DISEASES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "68447296-6019-453b-9684-3cd3ff1530c9"
+    },
+    "sciencekeywords/68c2baba-b9b9-41d4-89bf-07488728bc4f": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > THERMAL INFRARED",
+      "label": "THERMAL INFRARED",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "68c2baba-b9b9-41d4-89bf-07488728bc4f"
+    },
+    "sciencekeywords/68eed887-8008-4352-b420-949457ab59ab": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > GLACIERS/ICE SHEETS > GLACIERS",
+      "label": "GLACIERS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "68eed887-8008-4352-b420-949457ab59ab"
+    },
+    "sciencekeywords/69f475b6-42af-4822-ae57-6c8fd8ebad4a": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > INFRARED RADIANCE",
+      "label": "INFRARED RADIANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "69f475b6-42af-4822-ae57-6c8fd8ebad4a"
+    },
+    "sciencekeywords/6b68bae6-e5cb-44ff-ad40-a8100a88e5b1": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > FLIGHT DATA LOGS",
+      "label": "FLIGHT DATA LOGS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "6b68bae6-e5cb-44ff-ad40-a8100a88e5b1"
+    },
+    "sciencekeywords/6bbbf7b0-434b-4dbc-9fe8-e5e31fe99614": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEODETICS > GEOID CHARACTERISTICS",
+      "label": "GEOID CHARACTERISTICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "6bbbf7b0-434b-4dbc-9fe8-e5e31fe99614"
+    },
+    "sciencekeywords/6d77e9d1-d2d1-4b57-a313-0e01e22f799d": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > DATA APPLICATION SERVICES > WEB PORTAL SERVICES",
+      "label": "WEB PORTAL SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "6d77e9d1-d2d1-4b57-a313-0e01e22f799d"
+    },
+    "sciencekeywords/71278ba7-9a13-43ba-9ec3-62ae2b39de88": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GRAVITY/GRAVITATIONAL FIELD > SATELLITE ORBITS/REVOLUTION",
+      "label": "SATELLITE ORBITS/REVOLUTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "71278ba7-9a13-43ba-9ec3-62ae2b39de88"
+    },
+    "sciencekeywords/714be1d7-2012-4a98-bdd5-02bbcadf69d8": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > TRANSMITTANCE",
+      "label": "TRANSMITTANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "714be1d7-2012-4a98-bdd5-02bbcadf69d8"
+    },
+    "sciencekeywords/73629546-592e-41ed-bfde-feb4c94415fb": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > BRIGHTNESS TEMPERATURE",
+      "label": "BRIGHTNESS TEMPERATURE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "73629546-592e-41ed-bfde-feb4c94415fb"
+    },
+    "sciencekeywords/73f3c797-2eed-4f0d-accf-7e8a36a3fa93": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > GLACIERS/ICE SHEETS > GLACIER MOTION/ICE SHEET MOTION",
+      "label": "GLACIER MOTION/ICE SHEET MOTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "73f3c797-2eed-4f0d-accf-7e8a36a3fa93"
+    },
+    "sciencekeywords/74ed1690-968e-444c-8a31-7b8344a2aad3": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > TOPOGRAPHY > TERRAIN ELEVATION",
+      "label": "TERRAIN ELEVATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "74ed1690-968e-444c-8a31-7b8344a2aad3"
+    },
+    "sciencekeywords/75c312bc-79f9-4d74-a7c0-3c67c019196c": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > LAND USE/LAND COVER > LAND USE/LAND COVER CLASSIFICATION",
+      "label": "LAND USE/LAND COVER CLASSIFICATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "75c312bc-79f9-4d74-a7c0-3c67c019196c"
+    },
+    "sciencekeywords/762f9d7f-5f2d-423d-81c4-288350f64b9d": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > DATA SYNCHRONIZATION TIME",
+      "label": "DATA SYNCHRONIZATION TIME",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "762f9d7f-5f2d-423d-81c4-288350f64b9d"
+    },
+    "sciencekeywords/794e3c3b-791f-44de-9ff3-358d8ed74733": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > GEOGRAPHIC INFORMATION SYSTEMS",
+      "label": "GEOGRAPHIC INFORMATION SYSTEMS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "794e3c3b-791f-44de-9ff3-358d8ed74733"
+    },
+    "sciencekeywords/7995f479-ea09-43f2-b48f-a3ea7e9a8bcd": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > CALIBRATION",
+      "label": "CALIBRATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "7995f479-ea09-43f2-b48f-a3ea7e9a8bcd"
+    },
+    "sciencekeywords/7a0ab5f9-2317-4217-a081-8d4a46eb5334": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > SENSOR CHARACTERISTICS > GEOLOCATION",
+      "label": "GEOLOCATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "7a0ab5f9-2317-4217-a081-8d4a46eb5334"
+    },
+    "sciencekeywords/7a73c724-b532-45eb-a9a5-c77330b61bab": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS",
+      "label": "INFRARED WAVELENGTHS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "7a73c724-b532-45eb-a9a5-c77330b61bab"
+    },
+    "sciencekeywords/7c666111-3297-474b-ba7b-c93db3a52cb0": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOSYSTEMS > MARINE ECOSYSTEMS > COASTAL > MANGROVE SWAMP",
+      "label": "MANGROVE SWAMP",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "7c666111-3297-474b-ba7b-c93db3a52cb0"
+    },
+    "sciencekeywords/7d3d6c15-b328-43a4-92eb-7d3c430647c4": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > SENSOR CHARACTERISTICS > THERMAL PROPERTIES",
+      "label": "THERMAL PROPERTIES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "7d3d6c15-b328-43a4-92eb-7d3c430647c4"
+    },
+    "sciencekeywords/80d79c7e-6c64-4ada-bfcc-4093969758a5": {
+      "full_path": "EARTH SCIENCE > OCEANS > BATHYMETRY/SEAFLOOR TOPOGRAPHY > BATHYMETRY",
+      "label": "BATHYMETRY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "80d79c7e-6c64-4ada-bfcc-4093969758a5"
+    },
+    "sciencekeywords/80e34388-3d24-4ff9-8d23-784fad52c432": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA NETWORKING/DATA TRANSFER TOOLS",
+      "label": "DATA NETWORKING/DATA TRANSFER TOOLS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "80e34388-3d24-4ff9-8d23-784fad52c432"
+    },
+    "sciencekeywords/82c3689a-6bbf-496f-b118-b6ab46a9d2c7": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ENVIRONMENTAL IMPACTS > OIL SPILLS",
+      "label": "OIL SPILLS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "82c3689a-6bbf-496f-b118-b6ab46a9d2c7"
+    },
+    "sciencekeywords/836f5d72-df17-4e38-bd45-35339a651838": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > SPECTRAL RADIANCE",
+      "label": "SPECTRAL RADIANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "836f5d72-df17-4e38-bd45-35339a651838"
+    },
+    "sciencekeywords/83cf8358-4fae-4f17-ba02-b8280f2b7209": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > TECTONICS > VOLCANIC ACTIVITY > ERUPTION DYNAMICS > PYROCLASTIC PARTICAL SIZE DISTRIBUTION",
+      "label": "PYROCLASTIC PARTICAL SIZE DISTRIBUTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "83cf8358-4fae-4f17-ba02-b8280f2b7209"
+    },
+    "sciencekeywords/85a73755-cb84-40cb-a23e-2ed3811138f8": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > PUBLIC HEALTH > FOOD SECURITY",
+      "label": "FOOD SECURITY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "85a73755-cb84-40cb-a23e-2ed3811138f8"
+    },
+    "sciencekeywords/8603db51-3484-4439-8b3b-a06f48e8c686": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > GLACIERS/ICE SHEETS",
+      "label": "GLACIERS/ICE SHEETS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "8603db51-3484-4439-8b3b-a06f48e8c686"
+    },
+    "sciencekeywords/868b87a1-d8c2-49b3-8bbd-9cbbed115271": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS > WILDFIRES",
+      "label": "WILDFIRES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "868b87a1-d8c2-49b3-8bbd-9cbbed115271"
+    },
+    "sciencekeywords/86cbb2d3-6783-4d9b-9dc1-b0aea78f98ea": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA ACCESS/RETRIEVAL",
+      "label": "DATA ACCESS/RETRIEVAL",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "86cbb2d3-6783-4d9b-9dc1-b0aea78f98ea"
+    },
+    "sciencekeywords/8799f524-e313-4d2d-9428-8d672d123513": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > SENSOR CHARACTERISTICS",
+      "label": "SENSOR CHARACTERISTICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "8799f524-e313-4d2d-9428-8d672d123513"
+    },
+    "sciencekeywords/8cea15de-b376-433f-9306-95e3169a0141": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > MULTISPECTRAL IMAGERY",
+      "label": "MULTISPECTRAL IMAGERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "8cea15de-b376-433f-9306-95e3169a0141"
+    },
+    "sciencekeywords/8fb5ea8a-96ba-47cf-91cd-c7b64fbcd54a": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > SPHERICAL HARMONIC MODELS",
+      "label": "SPHERICAL HARMONIC MODELS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "8fb5ea8a-96ba-47cf-91cd-c7b64fbcd54a"
+    },
+    "sciencekeywords/90c21a67-6703-4b59-96ee-c2c602652c80": {
+      "full_path": "EARTH SCIENCE SERVICES > METADATA HANDLING > DATA DISCOVERY",
+      "label": "DATA DISCOVERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "90c21a67-6703-4b59-96ee-c2c602652c80"
+    },
+    "sciencekeywords/90edcb0a-78cc-4622-8182-4c6fe9646df4": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS > LAND DEFORMATION",
+      "label": "LAND DEFORMATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "90edcb0a-78cc-4622-8182-4c6fe9646df4"
+    },
+    "sciencekeywords/914a7dba-82ae-4419-97cf-397007ad9c30": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > SENSOR CHARACTERISTICS > ELECTRICAL PROPERTIES",
+      "label": "ELECTRICAL PROPERTIES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "914a7dba-82ae-4419-97cf-397007ad9c30"
+    },
+    "sciencekeywords/933bf0ab-11af-40df-a9d9-1b4a809edd87": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > INFORMATION MANAGEMENT SERVICES > WEB PROCESSING SERVICES",
+      "label": "WEB PROCESSING SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "933bf0ab-11af-40df-a9d9-1b4a809edd87"
+    },
+    "sciencekeywords/9387a7bc-7356-41a5-9682-f5e71da5a858": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > TECTONICS > VOLCANIC ACTIVITY > ERUPTION DYNAMICS > LAVA SPEED/FLOW",
+      "label": "LAVA SPEED/FLOW",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "9387a7bc-7356-41a5-9682-f5e71da5a858"
+    },
+    "sciencekeywords/94febaa2-74d0-4f38-93d5-f91cf15f9037": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > MACHINE LEARNING MODELS > DEEP LEARNING > CONVOLUTIONAL NEURAL NETWORKS",
+      "label": "CONVOLUTIONAL NEURAL NETWORKS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "94febaa2-74d0-4f38-93d5-f91cf15f9037"
+    },
+    "sciencekeywords/9613f08d-da11-4ed0-989e-c0c830870044": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > RADAR > RADAR CROSS-SECTION",
+      "label": "RADAR CROSS-SECTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "9613f08d-da11-4ed0-989e-c0c830870044"
+    },
+    "sciencekeywords/96427b44-91a8-4ace-8276-0117948878ee": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GRAVITY/GRAVITATIONAL FIELD > SATELLITE ORBITS/REVOLUTION > ANGLE OF ELEVATION",
+      "label": "ANGLE OF ELEVATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "96427b44-91a8-4ace-8276-0117948878ee"
+    },
+    "sciencekeywords/9916f643-05b4-4f0e-91e0-59922c6e09fc": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA DELIVERY",
+      "label": "DATA DELIVERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "9916f643-05b4-4f0e-91e0-59922c6e09fc"
+    },
+    "sciencekeywords/9a4715a7-1847-4fef-8116-494b36420fb7": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > HABITAT CONVERSION/FRAGMENTATION > DEFORESTATION",
+      "label": "DEFORESTATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "9a4715a7-1847-4fef-8116-494b36420fb7"
+    },
+    "sciencekeywords/9d92320e-b9b9-4ae8-8394-252eeda7ceb1": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > PUBLIC HEALTH > DISEASES/EPIDEMICS > VECTOR-BORN DISEASES",
+      "label": "VECTOR-BORN DISEASES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "9d92320e-b9b9-4ae8-8394-252eeda7ceb1"
+    },
+    "sciencekeywords/9f8a6a52-df35-487d-9a74-74b76943e0c0": {
+      "full_path": "EARTH SCIENCE SERVICES > EDUCATION/OUTREACH > EXHIBIT MATERIALS",
+      "label": "EXHIBIT MATERIALS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "9f8a6a52-df35-487d-9a74-74b76943e0c0"
+    },
+    "sciencekeywords/a05e2b76-0d60-44f2-8fda-9ced8e21d60b": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > ELECTROMAGNETIC SPECTRUM (EMS)",
+      "label": "ELECTROMAGNETIC SPECTRUM (EMS)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a05e2b76-0d60-44f2-8fda-9ced8e21d60b"
+    },
+    "sciencekeywords/a0a32058-ccbf-4efa-865e-88df81a75041": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > TRANSFORMATION/CONVERSION > DERIVED QUANTITIES",
+      "label": "DERIVED QUANTITIES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a0a32058-ccbf-4efa-865e-88df81a75041"
+    },
+    "sciencekeywords/a0f3474e-9a54-4a82-97c4-43864b48df4c": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > SOLAR RADIATION",
+      "label": "SOLAR RADIATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a0f3474e-9a54-4a82-97c4-43864b48df4c"
+    },
+    "sciencekeywords/a1fedfa9-569f-4313-8ce1-db95513c5469": {
+      "full_path": "EARTH SCIENCE SERVICES > METADATA HANDLING",
+      "label": "METADATA HANDLING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a1fedfa9-569f-4313-8ce1-db95513c5469"
+    },
+    "sciencekeywords/a213e661-4a55-4cee-a889-738f7bd6097c": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE THERMAL PROPERTIES > HEAT FLUX > SENSIBLE HEAT FLUX",
+      "label": "SENSIBLE HEAT FLUX",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a213e661-4a55-4cee-a889-738f7bd6097c"
+    },
+    "sciencekeywords/a2443978-118d-4f7c-843d-dcd0059fe949": {
+      "full_path": "EARTH SCIENCE > SUN-EARTH INTERACTIONS > SOLAR ENERGETIC PARTICLE FLUX > PROTON FLUX",
+      "label": "PROTON FLUX",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a2443978-118d-4f7c-843d-dcd0059fe949"
+    },
+    "sciencekeywords/a313953e-083a-47f4-9acd-9ff63679aa97": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > CALIBRATED RADIANCES",
+      "label": "CALIBRATED RADIANCES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a313953e-083a-47f4-9acd-9ff63679aa97"
+    },
+    "sciencekeywords/a3792ab1-61af-48be-acf2-116c291a3765": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > VISIBLE WAVELENGTHS > SENSOR COUNTS",
+      "label": "SENSOR COUNTS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a3792ab1-61af-48be-acf2-116c291a3765"
+    },
+    "sciencekeywords/a3a5d0dd-0e8f-4649-8a55-25f9251e1008": {
+      "full_path": "EARTH SCIENCE SERVICES > REFERENCE AND INFORMATION SERVICES",
+      "label": "REFERENCE AND INFORMATION SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a3a5d0dd-0e8f-4649-8a55-25f9251e1008"
+    },
+    "sciencekeywords/a45abde1-4717-44d8-8c31-4db5b03d0758": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOLOGICAL DYNAMICS > FIRE ECOLOGY > FIRE DISTURBANCE",
+      "label": "FIRE DISTURBANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a45abde1-4717-44d8-8c31-4db5b03d0758"
+    },
+    "sciencekeywords/a68048f4-181c-4c6c-9bfa-9e4171e9f237": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > MACHINE LEARNING MODELS > ENSEMBLE MODELS > RANDOM FOREST",
+      "label": "RANDOM FOREST",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a68048f4-181c-4c6c-9bfa-9e4171e9f237"
+    },
+    "sciencekeywords/a71560e7-42c5-4cbe-96fc-368de3b05a5f": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > LAND USE/LAND COVER > DISTURBANCE",
+      "label": "DISTURBANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a71560e7-42c5-4cbe-96fc-368de3b05a5f"
+    },
+    "sciencekeywords/a756fd6b-6208-4af0-ac56-6ee914fc4597": {
+      "full_path": "EARTH SCIENCE > AGRICULTURE > AGRICULTURAL PLANT SCIENCE > IRRIGATION",
+      "label": "IRRIGATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a756fd6b-6208-4af0-ac56-6ee914fc4597"
+    },
+    "sciencekeywords/a8f5c969-34e9-4284-afb5-ff2113f5f881": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > SHORTWAVE RADIATION",
+      "label": "SHORTWAVE RADIATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a8f5c969-34e9-4284-afb5-ff2113f5f881"
+    },
+    "sciencekeywords/a96e6cd6-0f35-491d-8198-7551d03e1cbc": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > SOCIOECONOMICS",
+      "label": "SOCIOECONOMICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "a96e6cd6-0f35-491d-8198-7551d03e1cbc"
+    },
+    "sciencekeywords/ab804ba3-7551-4ca2-83a0-6af042c870e9": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > WATER QUALITY/WATER CHEMISTRY > HARMFUL ALGAL BLOOM (HABs)",
+      "label": "HARMFUL ALGAL BLOOM (HABs)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ab804ba3-7551-4ca2-83a0-6af042c870e9"
+    },
+    "sciencekeywords/ad497e7a-48fa-45e1-90a5-b052508bdb30": {
+      "full_path": "EARTH SCIENCE > OCEANS > COASTAL PROCESSES > CORAL REEFS",
+      "label": "CORAL REEFS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ad497e7a-48fa-45e1-90a5-b052508bdb30"
+    },
+    "sciencekeywords/aeda1c37-8b01-42b8-8c6b-1806d0d95708": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE RADIATIVE PROPERTIES > BI-DIRECTIONAL SURFACE REFLECTANCE",
+      "label": "BI-DIRECTIONAL SURFACE REFLECTANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "aeda1c37-8b01-42b8-8c6b-1806d0d95708"
+    },
+    "sciencekeywords/b283a59c-0e9a-469c-baf4-591b64cd4671": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > CALIBRATION/VALIDATION > VALIDATION",
+      "label": "VALIDATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "b283a59c-0e9a-469c-baf4-591b64cd4671"
+    },
+    "sciencekeywords/b296b688-0ff0-4212-9b30-30e9fe413709": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > CLOUDS > CLOUD PROPERTIES > CLOUD FRACTION",
+      "label": "CLOUD FRACTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "b296b688-0ff0-4212-9b30-30e9fe413709"
+    },
+    "sciencekeywords/b5c86a31-0c3b-4217-8530-0aa5234a5f89": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > SNOW/ICE > SNOW GRAIN SIZE",
+      "label": "SNOW GRAIN SIZE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "b5c86a31-0c3b-4217-8530-0aa5234a5f89"
+    },
+    "sciencekeywords/b7812c71-4b9e-4016-b4ba-dfcdb7e62365": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > VEGETATION INDEX",
+      "label": "VEGETATION INDEX",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "b7812c71-4b9e-4016-b4ba-dfcdb7e62365"
+    },
+    "sciencekeywords/b7a45c57-b652-469a-a3f2-8d38555bf478": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > SPECTRAL IRRADIANCE",
+      "label": "SPECTRAL IRRADIANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "b7a45c57-b652-469a-a3f2-8d38555bf478"
+    },
+    "sciencekeywords/b8a877b7-d867-4305-9053-3777e5dd330a": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > PUBLIC HEALTH > DISEASES/EPIDEMICS > EPIDEMIOLOGY",
+      "label": "EPIDEMIOLOGY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "b8a877b7-d867-4305-9053-3777e5dd330a"
+    },
+    "sciencekeywords/ba506291-2799-4877-a886-8e906704a060": {
+      "full_path": "EARTH SCIENCE > OCEANS > WATER QUALITY > ALGAL BLOOMS > HARMFUL ALGAL BLOOM (HABs)",
+      "label": "HARMFUL ALGAL BLOOM (HABs)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ba506291-2799-4877-a886-8e906704a060"
+    },
+    "sciencekeywords/bc640e63-70c1-4228-b2dc-6aa1ac6edfa6": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEODETICS > ELLIPSOID CHARACTERISTICS",
+      "label": "ELLIPSOID CHARACTERISTICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "bc640e63-70c1-4228-b2dc-6aa1ac6edfa6"
+    },
+    "sciencekeywords/bd24a9a9-7d52-4c29-b2a0-6cefd216ae78": {
+      "full_path": "EARTH SCIENCE > OCEANS > OCEAN TEMPERATURE > SEA SURFACE TEMPERATURE",
+      "label": "SEA SURFACE TEMPERATURE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "bd24a9a9-7d52-4c29-b2a0-6cefd216ae78"
+    },
+    "sciencekeywords/c1cb99a3-67a4-4ad8-855a-e98a1e0b23ac": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > REFLECTANCE > TOP OF ATMOSPHERE (TOA) REFLECTANCE",
+      "label": "TOP OF ATMOSPHERE (TOA) REFLECTANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c1cb99a3-67a4-4ad8-855a-e98a1e0b23ac"
+    },
+    "sciencekeywords/c3b81888-8a39-4b3f-8033-4c077797bcba": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC CHEMISTRY > CARBON AND HYDROCARBON COMPOUNDS > ATMOSPHERIC CARBON DIOXIDE",
+      "label": "ATMOSPHERIC CARBON DIOXIDE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c3b81888-8a39-4b3f-8033-4c077797bcba"
+    },
+    "sciencekeywords/c44b078d-ec95-47d5-9a43-ba8475e568d2": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GRAVITY/GRAVITATIONAL FIELD > POLAR MOTION",
+      "label": "POLAR MOTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c44b078d-ec95-47d5-9a43-ba8475e568d2"
+    },
+    "sciencekeywords/c5ff6f39-0c35-488a-96f2-f3498c678e45": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > VISIBLE WAVELENGTHS",
+      "label": "VISIBLE WAVELENGTHS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c5ff6f39-0c35-488a-96f2-f3498c678e45"
+    },
+    "sciencekeywords/c6847d01-cbf9-491b-be59-c283d9072d95": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SOILS > SOIL HEAT BUDGET",
+      "label": "SOIL HEAT BUDGET",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c6847d01-cbf9-491b-be59-c283d9072d95"
+    },
+    "sciencekeywords/c75db4f8-716c-47a8-a2f4-34e5a48296b0": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > ARCHIVING",
+      "label": "ARCHIVING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c75db4f8-716c-47a8-a2f4-34e5a48296b0"
+    },
+    "sciencekeywords/c82f3480-545f-4491-83f1-0477369ddcd8": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > FROZEN GROUND > PERMAFROST",
+      "label": "PERMAFROST",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c82f3480-545f-4491-83f1-0477369ddcd8"
+    },
+    "sciencekeywords/c8390ac2-4124-43e7-a83e-87cf5eb40f0e": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > DATA PROCESSING SERVICES > DATA ALIGNMENT SERVICES",
+      "label": "DATA ALIGNMENT SERVICES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c8390ac2-4124-43e7-a83e-87cf5eb40f0e"
+    },
+    "sciencekeywords/c8ff0035-4776-4eb9-8cc9-a63d380102c8": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > SNOW/ICE > SNOW COVER",
+      "label": "SNOW COVER",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c8ff0035-4776-4eb9-8cc9-a63d380102c8"
+    },
+    "sciencekeywords/c9e429cb-eff0-4dd3-9eca-527e0081f65c": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > CLOUDS > CLOUD PROPERTIES",
+      "label": "CLOUD PROPERTIES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "c9e429cb-eff0-4dd3-9eca-527e0081f65c"
+    },
+    "sciencekeywords/ca820557-401e-4e5e-ac32-29fdbc0628b3": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > WEATHER EVENTS > HEAT WAVE",
+      "label": "HEAT WAVE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ca820557-401e-4e5e-ac32-29fdbc0628b3"
+    },
+    "sciencekeywords/cabd97d6-aa6c-48b8-963b-79248634ce5d": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > INFORMATION MANAGEMENT SERVICES > CATALOG SERVICE FOR THE WEB",
+      "label": "CATALOG SERVICE FOR THE WEB",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "cabd97d6-aa6c-48b8-963b-79248634ce5d"
+    },
+    "sciencekeywords/cafa8131-4a2d-4c8b-811c-0d64adf5fc06": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOSYSTEMS > TERRESTRIAL ECOSYSTEMS > FORESTS > BOREAL FOREST/TIAGA",
+      "label": "BOREAL FOREST/TIAGA",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "cafa8131-4a2d-4c8b-811c-0d64adf5fc06"
+    },
+    "sciencekeywords/cc9e67fc-eafa-43cc-879f-0cb56b25bc39": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > SUBSETTING/SUPERSETTING",
+      "label": "SUBSETTING/SUPERSETTING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "cc9e67fc-eafa-43cc-879f-0cb56b25bc39"
+    },
+    "sciencekeywords/cda9b483-8711-42b8-82f9-e7d22ce9c62c": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS",
+      "label": "PLATFORM CHARACTERISTICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "cda9b483-8711-42b8-82f9-e7d22ce9c62c"
+    },
+    "sciencekeywords/cdb4a032-bb7d-455d-b3dc-e88fa465b7c7": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > INFORMATION MANAGEMENT SERVICES > WEB MAP SERVICE",
+      "label": "WEB MAP SERVICE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "cdb4a032-bb7d-455d-b3dc-e88fa465b7c7"
+    },
+    "sciencekeywords/cdbe5ef5-408d-489d-b6ff-4482ce4a99c7": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ECONOMIC RESOURCES",
+      "label": "ECONOMIC RESOURCES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "cdbe5ef5-408d-489d-b6ff-4482ce4a99c7"
+    },
+    "sciencekeywords/d138302a-03b3-4cf7-95db-ac98f863c04f": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > SURFACE WATER > SURFACE WATER FEATURES > WETLANDS",
+      "label": "WETLANDS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d138302a-03b3-4cf7-95db-ac98f863c04f"
+    },
+    "sciencekeywords/d1407646-e34a-4a43-ae1d-afc4c229d6de": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > INFRARED IMAGERY",
+      "label": "INFRARED IMAGERY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d1407646-e34a-4a43-ae1d-afc4c229d6de"
+    },
+    "sciencekeywords/d559b900-eca6-42a4-9311-0297b2ef98ab": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE THERMAL PROPERTIES > LAND SURFACE TEMPERATURE",
+      "label": "LAND SURFACE TEMPERATURE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d559b900-eca6-42a4-9311-0297b2ef98ab"
+    },
+    "sciencekeywords/d622004f-e155-4af3-87c5-61b3a4b87692": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > VIEWING GEOMETRY",
+      "label": "VIEWING GEOMETRY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d622004f-e155-4af3-87c5-61b3a4b87692"
+    },
+    "sciencekeywords/d6379bf5-88dd-4ec0-9b15-441db5b10b59": {
+      "full_path": "EARTH SCIENCE SERVICES > WEB SERVICES > INFORMATION MANAGEMENT SERVICES > WEB COVERAGE SERVICE",
+      "label": "WEB COVERAGE SERVICE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d6379bf5-88dd-4ec0-9b15-441db5b10b59"
+    },
+    "sciencekeywords/d6ba91a1-a5f4-47e3-9485-89348235acb9": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > CLOUDS > TROPOSPHERIC/HIGH-LEVEL CLOUDS (OBSERVED/ANALYZED) > CIRRUS/SYSTEMS > CIRRUS KELVIN-HELMHOLTZ COLOMBIAH",
+      "label": "CIRRUS KELVIN-HELMHOLTZ COLOMBIAH",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d6ba91a1-a5f4-47e3-9485-89348235acb9"
+    },
+    "sciencekeywords/d7aa220d-4012-4ab1-98c8-0cc4157a48f3": {
+      "full_path": "EARTH SCIENCE SERVICES > HAZARDS MANAGEMENT > DISASTER RESPONSE",
+      "label": "DISASTER RESPONSE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d7aa220d-4012-4ab1-98c8-0cc4157a48f3"
+    },
+    "sciencekeywords/d7ef7608-01f5-4e95-9fd9-7dc2aa36113d": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > RADIO WAVE",
+      "label": "RADIO WAVE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d7ef7608-01f5-4e95-9fd9-7dc2aa36113d"
+    },
+    "sciencekeywords/d80c015f-a383-4883-8309-6aab1c39f5b6": {
+      "full_path": "EARTH SCIENCE > OCEANS > BATHYMETRY/SEAFLOOR TOPOGRAPHY > BATHYMETRY > COASTAL BATHYMETRY",
+      "label": "COASTAL BATHYMETRY",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d80c015f-a383-4883-8309-6aab1c39f5b6"
+    },
+    "sciencekeywords/d81b77be-0177-4e26-942c-aa911239482d": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > ENVIRONMENTAL GOVERNANCE/MANAGEMENT",
+      "label": "ENVIRONMENTAL GOVERNANCE/MANAGEMENT",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "d81b77be-0177-4e26-942c-aa911239482d"
+    },
+    "sciencekeywords/db692676-a2f6-4fd9-91b6-92ae4f9c04fd": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > INFRASTRUCTURE > COMMUNICATIONS",
+      "label": "COMMUNICATIONS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "db692676-a2f6-4fd9-91b6-92ae4f9c04fd"
+    },
+    "sciencekeywords/dc2088f9-ffb7-41c3-b0a1-856ecfec89de": {
+      "full_path": "EARTH SCIENCE SERVICES > EDUCATION/OUTREACH",
+      "label": "EDUCATION/OUTREACH",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "dc2088f9-ffb7-41c3-b0a1-856ecfec89de"
+    },
+    "sciencekeywords/dd316647-9043-40c3-9329-f22f9215fefa": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC CHEMISTRY > OXYGEN COMPOUNDS > ATMOSPHERIC OZONE",
+      "label": "ATMOSPHERIC OZONE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "dd316647-9043-40c3-9329-f22f9215fefa"
+    },
+    "sciencekeywords/de21632f-b614-4375-8f09-d14ab00d852b": {
+      "full_path": "EARTH SCIENCE > TERRESTRIAL HYDROSPHERE > WATER QUALITY/WATER CHEMISTRY > WATER CHARACTERISTICS > CHLOROPHYLL CONCENTRATIONS",
+      "label": "CHLOROPHYLL CONCENTRATIONS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "de21632f-b614-4375-8f09-d14ab00d852b"
+    },
+    "sciencekeywords/de7647c9-b129-4cba-afe4-63fa9998206e": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > SOLAR IRRADIANCE",
+      "label": "SOLAR IRRADIANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "de7647c9-b129-4cba-afe4-63fa9998206e"
+    },
+    "sciencekeywords/e0a2edbb-8a94-4f47-918a-fe9f93aba5f4": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GEODETICS > COORDINATE REFERENCE SYSTEM > GLOBAL COORDINATE REFERENCE SYSTEM",
+      "label": "GLOBAL COORDINATE REFERENCE SYSTEM",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e0a2edbb-8a94-4f47-918a-fe9f93aba5f4"
+    },
+    "sciencekeywords/e0d7fb1f-5233-4664-8e83-3c65ca344f41": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA COMPRESSION",
+      "label": "DATA COMPRESSION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e0d7fb1f-5233-4664-8e83-3c65ca344f41"
+    },
+    "sciencekeywords/e210bb78-19b6-453c-8dcb-81e389601329": {
+      "full_path": "EARTH SCIENCE > AGRICULTURE > AGRICULTURAL PLANT SCIENCE > CROP TYPE",
+      "label": "CROP TYPE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e210bb78-19b6-453c-8dcb-81e389601329"
+    },
+    "sciencekeywords/e3e48b06-0678-4c41-9741-3752c9756bb8": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > MACHINE LEARNING MODELS > ENSEMBLE MODELS > BOOSTING",
+      "label": "BOOSTING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e3e48b06-0678-4c41-9741-3752c9756bb8"
+    },
+    "sciencekeywords/e4abd82b-b17a-4f16-be79-0093f2a09f7d": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > HUMAN SETTLEMENTS > URBAN AREAS",
+      "label": "URBAN AREAS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e4abd82b-b17a-4f16-be79-0093f2a09f7d"
+    },
+    "sciencekeywords/e4b6010e-e618-434e-9562-6376135b85ca": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > CLOUDS > CLOUD PROPERTIES > CIRRUS REFLECTANCE",
+      "label": "CIRRUS REFLECTANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e4b6010e-e618-434e-9562-6376135b85ca"
+    },
+    "sciencekeywords/e5815f58-8232-4c7f-b50d-ea71d73891a9": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > LAND USE/LAND COVER",
+      "label": "LAND USE/LAND COVER",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e5815f58-8232-4c7f-b50d-ea71d73891a9"
+    },
+    "sciencekeywords/e58872a8-6104-4ff8-bbca-4b00ba4b38e8": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOLOGICAL DYNAMICS > ECOSYSTEM FUNCTIONS > CARBON SEQUESTRATION",
+      "label": "CARBON SEQUESTRATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e58872a8-6104-4ff8-bbca-4b00ba4b38e8"
+    },
+    "sciencekeywords/e61ddb4c-c5ba-41a0-aadb-6cd912d640fd": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC CORRECTION",
+      "label": "ATMOSPHERIC CORRECTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e61ddb4c-c5ba-41a0-aadb-6cd912d640fd"
+    },
+    "sciencekeywords/e63844c1-015c-4776-b01c-e3e7d5dd3d0c": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > LAND USE/LAND COVER > LAND USE/LAND COVER CLASSIFICATION > VEGETATION INDEX",
+      "label": "VEGETATION INDEX",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e63844c1-015c-4776-b01c-e3e7d5dd3d0c"
+    },
+    "sciencekeywords/e709d2f9-c110-4e71-b4da-ff1a7c382d99": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GRAVITY/GRAVITATIONAL FIELD > SATELLITE ORBITS/REVOLUTION > ORBIT TYPE",
+      "label": "ORBIT TYPE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e709d2f9-c110-4e71-b4da-ff1a7c382d99"
+    },
+    "sciencekeywords/e72ba365-ea43-42ef-acd1-05ac5c46f29a": {
+      "full_path": "EARTH SCIENCE > SOLID EARTH > GRAVITY/GRAVITATIONAL FIELD > SATELLITE ORBITS/REVOLUTION > ORBITAL POSITION",
+      "label": "ORBITAL POSITION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e72ba365-ea43-42ef-acd1-05ac5c46f29a"
+    },
+    "sciencekeywords/e8e3ba6c-599e-4d7d-b498-93b15c32d820": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > DATA CUSTOMIZATION > INTERPOLATION",
+      "label": "INTERPOLATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "e8e3ba6c-599e-4d7d-b498-93b15c32d820"
+    },
+    "sciencekeywords/ec0e2762-f57a-4fdc-b395-c8d7d5590d18": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS",
+      "label": "NATURAL HAZARDS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ec0e2762-f57a-4fdc-b395-c8d7d5590d18"
+    },
+    "sciencekeywords/ec9e0b6a-1315-4569-93bc-0f1190bb8c08": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC RADIATION > SCATTERING",
+      "label": "SCATTERING",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ec9e0b6a-1315-4569-93bc-0f1190bb8c08"
+    },
+    "sciencekeywords/ecf29317-bd5e-447b-b911-f8bfb153c83b": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > CALIBRATION/VALIDATION > CALIBRATION",
+      "label": "CALIBRATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ecf29317-bd5e-447b-b911-f8bfb153c83b"
+    },
+    "sciencekeywords/edbca82e-9396-4842-ad91-18c0000b2741": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > PLATFORM CHARACTERISTICS > ATTITUDE CHARACTERISTICS",
+      "label": "ATTITUDE CHARACTERISTICS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "edbca82e-9396-4842-ad91-18c0000b2741"
+    },
+    "sciencekeywords/f043c0a8-9cee-4c51-bf64-a4aaa34ab75d": {
+      "full_path": "EARTH SCIENCE > LAND SURFACE > SURFACE RADIATIVE PROPERTIES > REFLECTANCE",
+      "label": "REFLECTANCE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f043c0a8-9cee-4c51-bf64-a4aaa34ab75d"
+    },
+    "sciencekeywords/f082ad51-4ce4-4ffe-be50-6753c4f997ae": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > GLOBAL POSITIONING SYSTEMS",
+      "label": "GLOBAL POSITIONING SYSTEMS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f082ad51-4ce4-4ffe-be50-6753c4f997ae"
+    },
+    "sciencekeywords/f12d8026-f24a-4413-91d0-4704c243c9e7": {
+      "full_path": "EARTH SCIENCE > AGRICULTURE > AGRICULTURAL PLANT SCIENCE > CROP/PLANT YIELDS",
+      "label": "CROP/PLANT YIELDS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f12d8026-f24a-4413-91d0-4704c243c9e7"
+    },
+    "sciencekeywords/f4c2557c-e958-4ea4-b7fb-249469f2c0db": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA ANALYSIS AND VISUALIZATION > DATA VISUALIZATION",
+      "label": "DATA VISUALIZATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f4c2557c-e958-4ea4-b7fb-249469f2c0db"
+    },
+    "sciencekeywords/f5717312-c3ca-4492-a166-9f17c6d9b273": {
+      "full_path": "EARTH SCIENCE > ATMOSPHERE > ATMOSPHERIC CHEMISTRY > SULFUR COMPOUNDS > SULFUR DIOXIDE",
+      "label": "SULFUR DIOXIDE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f5717312-c3ca-4492-a166-9f17c6d9b273"
+    },
+    "sciencekeywords/f81d3752-d97c-4caf-9a79-5709ee693158": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS > LANDSLIDES",
+      "label": "LANDSLIDES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f81d3752-d97c-4caf-9a79-5709ee693158"
+    },
+    "sciencekeywords/f829171e-8b22-4f93-8f71-7932dfd7a70b": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > LEAF CHARACTERISTICS > LEAF AREA INDEX (LAI)",
+      "label": "LEAF AREA INDEX (LAI)",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "f829171e-8b22-4f93-8f71-7932dfd7a70b"
+    },
+    "sciencekeywords/fa3bc02d-31a7-4456-b716-a8b8f8393c86": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > ECOSYSTEMS > MARINE ECOSYSTEMS > REEF > CORAL REEF",
+      "label": "CORAL REEF",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "fa3bc02d-31a7-4456-b716-a8b8f8393c86"
+    },
+    "sciencekeywords/fa9f54b2-a101-4faf-b1dc-b6dff141c08c": {
+      "full_path": "EARTH SCIENCE > SUN-EARTH INTERACTIONS > SOLAR ACTIVITY > SOLAR FLARES",
+      "label": "SOLAR FLARES",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "fa9f54b2-a101-4faf-b1dc-b6dff141c08c"
+    },
+    "sciencekeywords/fc757c55-83b4-400e-9d23-25bcad230603": {
+      "full_path": "EARTH SCIENCE SERVICES > DATA MANAGEMENT/DATA HANDLING > MEDIA TRANSFER/DATA RESCUE",
+      "label": "MEDIA TRANSFER/DATA RESCUE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "fc757c55-83b4-400e-9d23-25bcad230603"
+    },
+    "sciencekeywords/fd03d204-4391-4e98-8142-8b8efa235231": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > NATURAL HAZARDS > FLOODS",
+      "label": "FLOODS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "fd03d204-4391-4e98-8142-8b8efa235231"
+    },
+    "sciencekeywords/fe4392b0-13a9-43ff-bacc-f44a65aed4fa": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > MACHINE LEARNING MODELS",
+      "label": "MACHINE LEARNING MODELS",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "fe4392b0-13a9-43ff-bacc-f44a65aed4fa"
+    },
+    "sciencekeywords/ff985037-2f20-4b08-bb22-3ed701ed2f4d": {
+      "full_path": "EARTH SCIENCE > SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > REFLECTED INFRARED",
+      "label": "REFLECTED INFRARED",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "ff985037-2f20-4b08-bb22-3ed701ed2f4d"
+    },
+    "temporalresolutionrange/7b2a303c-3cb7-4961-9851-650548964674": {
+      "full_path": "Weekly - < Monthly",
+      "label": "Weekly - < Monthly",
+      "long_name": "",
+      "scheme": "temporalresolutionrange",
+      "uuid": "7b2a303c-3cb7-4961-9851-650548964674"
+    }
+  },
+  "fetched_utc": "2026-12-30T16:12:20Z",
+  "keyword_version": "25.5",
+  "revision": "2026-12-22T14:40:38.794Z",
+  "source": "NASA CMR KMS API (https://cmr.earthdata.nasa.gov/kms)",
+  "viewer_base": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme"
+}

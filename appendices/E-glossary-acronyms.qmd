@@ -229,6 +229,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | Term / Acronym | Full Name | Concise Definition | Primary Chapter(s) |
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **GAO** | Government Accountability Office | Nonpartisan U.S. legislative-branch audit agency reviewing Landsat cost overruns, procurement risk, and commercialization performance. | Ch. 2, 3, 19 |
+| **GCMD** | Global Change Master Directory | NASA Earthdata hierarchical controlled vocabulary describing Earth-science variables, platforms, instruments, projects, and providers. | Preface–App. D |
 | **GCP** | Ground Control Point / Google Cloud Platform | Overloaded: surveyed geodetic tie point for orthorectification (Ch. 12, 13), or Google Cloud Platform (Ch. 14, App. D). See Disambiguation Box. | Ch. 12–14, App. D |
 | **GCS** | Google Cloud Storage | Object-storage service hosting public-domain Landsat Collection 2 replicas interoperable with Google Earth Engine and Python cloud libraries. | Ch. 14 |
 | **GDAL** | Geospatial Data Abstraction Library | Foundational open-source C/C++ (with Python bindings) translation and processing library underlying rasterio, QGIS, and cloud COG streaming. | Ch. 14, 15, App. D |
@@ -244,6 +245,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **GeoTIFF** | Georeferenced Tagged Image File Format | Public-domain raster image specification embedding CRS and affine geotransform tags directly inside TIFF headers. | Ch. 12, 14, 15, 17 |
 | **GFW** | Global Forest Watch | Open web monitoring platform serving annual GLAD/University of Maryland Landsat-derived global forest-loss and alert datasets. | Ch. 16 |
 | **GIS** | Geographic Information System | Integrated software and database environment for storing, analyzing, querying, and visualizing spatially referenced raster and vector data. | Ch. 3, 14, 15 |
+| **GKV** | GCMD Keyword Viewer | NASA Earthdata web application (`gkv-keyword.earthdatacloud.nasa.gov`) browsing official GCMD KMS keywords by scheme and UUID. | Preface–App. D |
 | **GLAD** | Global Land Analysis and Discovery | University of Maryland research laboratory producing global Landsat-based tree-cover change, cropland, and ARD compositing products. | Ch. 16 |
 | **GLO-30** | Copernicus Global 30 m DEM | High-accuracy global 30 m digital surface model derived from TanDEM-X radar interferometry, succeeding SRTM/GMTED2010 in modern orthorectification. | Ch. 13 |
 | **GloVis** | Global Visualization Viewer | USGS web-based visual browsing interface for rapid previewing and downloading of historical and recent Landsat scenes. | Ch. 14 |
@@ -318,6 +320,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **Ka-band** | IEEE Ka-band Microwave Spectrum | Nominal `26.5–40 GHz` radio band (e.g., ~25.5–27.0 GHz EESS downlink allocation) evaluated for high-rate Landsat 10 downlinks (*preliminary May 2026 baseline*). | Ch. 11, 18 |
 | **Kerchunk** | Kerchunk Virtual Dataset Indexer | Open-source Python tool generating JSON/Parquet virtual Zarr reference manifests over archival binary formats (HDF5, NetCDF, TIFF) without data duplication. | Ch. 14 |
+| **KMS** | Keyword Management System | NASA Common Metadata Repository (CMR) API and database publishing versioned GCMD controlled vocabularies in CSV, JSON, XML, and RDF. | Preface–App. D |
 | **Ku-band** | IEEE Ku-band Microwave Spectrum | Nominal `12–18 GHz` radio band used by NASA's geostationary TDRSS satellites to relay Landsat 4–7 mission telemetry to White Sands. | Ch. 4–6, 11, 19 |
 
 ## L
@@ -528,8 +531,8 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **SSEBop** | Operational Simplified Surface Energy Balance | Operational thermal-based ET model estimating actual evapotranspiration by scaling reference ET with Landsat surface-temperature anomalies. | Ch. 15, 16 |
 | **SSM** | Scene Select Mechanism | Two-axis gimbaled mirror on TIRS/TIRS-2 directing the optical path between nadir Earth view, deep space, and an onboard blackbody calibrator. | Ch. 7, 10, 19 |
 | **SSO** | Sun-Synchronous Orbit | Near-polar orbit whose $J_2$-driven nodal precession matches Earth's solar orbital rate (~$0.9856^\circ\,\mathrm{d^{-1}}$), yielding consistent local solar illumination. | Ch. 1, 14, 17, 18, App. B |
-| **SST** | Sea-Surface Temperature | Temperature of the ocean surface skin layer (K or °C) retrieved from thermal infrared or microwave radiometers for reef and climate alerts. | Part 0 |
 | **SSR** | Solid State Recorder | Non-mechanical, radiation-tolerant semiconductor bulk-memory unit replacing legacy magnetic tape recorders (`WBVTR`) for onboard science storage. See Disambiguation Box. | Ch. 4, 6, 7, 9–12, 19 |
+| **SST** | Sea-Surface Temperature | Temperature of the ocean surface skin layer (K or °C) retrieved from thermal infrared or microwave radiometers for reef and climate alerts. | Part 0 |
 | **ST** | Surface Temperature | Collection 2 Level-2 thermal product delivering per-pixel kinetic land surface temperature (K) retrieved via single-channel inversion and emissivity priors. | Ch. 10, 12, 14, 15 |
 | **STAC** | SpatioTemporal Asset Catalog | Open JSON specification describing geospatial scenes, timestamps, bounding boxes, and cloud COG asset links for standardized API discovery. | Ch. 5, 12, 14, 15, 17, 19 |
 | **stackstac** | Stackstac Python Library | Open-source library converting lists of STAC Items directly into lazy, Dask-backed multi-band Xarray DataCubes on target CRS/resolution grids. | Ch. 14, 15 |

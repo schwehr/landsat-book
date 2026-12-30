@@ -211,3 +211,17 @@ def test_appB_orbit_propagator():
     raan_dot, _ = mod.j2_secular_rates(l9.semi_major_axis_km, l9.ecc, l9.inc_deg)
     assert 0.98 < raan_dot < 0.995
     assert (ROOT / "figures" / "figB_orbital_altitudes_history.png").exists()
+
+
+def test_gcmd_tools_and_snapshot():
+    mod = _load_module("scripts/gcmd_tools.py", "gcmd_tools")
+    snap_path = ROOT / "data" / "gcmd_used_concepts.json"
+    assert snap_path.exists()
+    orig_cwd = Path.cwd()
+    import os
+    try:
+        os.chdir(ROOT)
+        errs = mod.validate_repo(snap_path)
+    finally:
+        os.chdir(orig_cwd)
+    assert errs == [], f"GCMD validation errors: {errs}"

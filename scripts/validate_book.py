@@ -66,6 +66,7 @@ STAGE_DOC_MAP = {
         "chapters/00a-introduction-landsat-in-context.qmd",
         "chapters/00b-current-use-cases-and-sensor-synergy.qmd",
     ],
+    "10": [],
 }
 
 FORBIDDEN_URL_RE = re.compile(r"vertexaisearch\.cloud\.google\.com/grounding-api-redirect", re.I)
@@ -97,7 +98,7 @@ def normalize_stage(raw_stage: str) -> str:
 
 def docs_for_stage(stage: str) -> list[Path]:
     norm = normalize_stage(stage)
-    max_s = 9 if norm == "all" else int(norm)
+    max_s = 10 if norm == "all" else int(norm)
     seen: list[str] = []
     for s in range(0, max_s + 1):
         for p in STAGE_DOC_MAP.get(str(s), []):
@@ -230,7 +231,7 @@ def check_single_url(url: str) -> tuple[str, str, str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Landsat reference book repository")
-    parser.add_argument("--stage", default="0", help="Stage (0..9, stage-0a..stage-9, or 'all')")
+    parser.add_argument("--stage", default="0", help="Stage (0..10, stage-0a..stage-10, or 'all')")
     parser.add_argument("--check-urls", action="store_true", help="Verify Wikipedia, YouTube, and primary URLs")
     parser.add_argument("--refresh-urls", action="store_true", help="Ignore 24h .url_cache.json verified-OK cache")
     parser.add_argument("--min-words", type=int, default=1800, help="Min words for completed chapters")
@@ -265,6 +266,8 @@ def main() -> int:
     # 3. Scan repo files (including reviews/ and data/) for forbidden URLs & secret patterns
     scan_dirs = [Path("chapters"), Path("appendices"), Path("code"), Path("scripts"), Path("tests"), Path("reviews"), Path("data"), Path("bib")]
     text_files = [Path("index.qmd"), Path("README.md")]
+    if Path("BUGS.md").exists():
+        text_files.append(Path("BUGS.md"))
     for d in scan_dirs:
         if d.exists():
             text_files.extend(
@@ -375,6 +378,10 @@ def main() -> int:
                     errors.append(f"Broken URL {url}: {msg}")
             if updated:
                 cache_path.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    if args.stage.strip().lower() in {"all", "10", "stage-10"} and Path("data/gcmd_used_concepts.json").exists():
+        from gcmd_tools import validate_repo as validate_gcmd  # noqa: E402
+        errors.extend(validate_gcmd(Path("data/gcmd_used_concepts.json")))
 
     for w in warnings:
         print(f"[WARN] {w}")

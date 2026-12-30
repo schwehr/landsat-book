@@ -93,6 +93,8 @@ Five detector classes power Landsat's five-decade evolution:
 
 Because narrow-bandgap TIR detectors respond to $0.11\,\mathrm{eV}$ photons, room-temperature lattice vibrations ($k_B T \approx 0.0259\,\mathrm{eV}$ at $300\,\mathrm{K}$) flood them with thermally generated **dark current** unless cooled cryogenically—to $\sim 90\text{–}105\,\mathrm{K}$ passively for MCT or $\sim 43\,\mathrm{K}$ actively for QWIPs.
 
+**NASA GCMD Keywords:** *Science:* [SENSOR CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8799f524-e313-4d2d-9428-8d672d123513), [VIEWING GEOMETRY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/14edbe59-89a4-45ce-ac61-0143fb311da6), [VISIBLE WAVELENGTHS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/c5ff6f39-0c35-488a-96f2-f3498c678e45), [INFRARED WAVELENGTHS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/7a73c724-b532-45eb-a9a5-c77330b61bab), [THERMAL INFRARED](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/68c2baba-b9b9-41d4-89bf-07488728bc4f), [SENSOR COUNTS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a3792ab1-61af-48be-acf2-116c291a3765), [MULTISPECTRAL IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8cea15de-b376-433f-9306-95e3169a0141).
+
 ## The Return Beam Vidicon (RBV) Camera System {#sec-ch08-rbv}
 
 ### Electron-Beam Readout and Otto Schade's Vidicon Design
@@ -129,6 +131,8 @@ For **Landsat 3** (launched March 5, 1978), the **U.S. Geological Survey (USGS)*
 | **Video Link & Outcome** | Analog FM ($3.2\text{–}4.0\,\mathrm{MHz}$); L1 off Aug 5, 1972 | Analog FM ($3.2\text{–}4.0\,\mathrm{MHz}$); ops to Mar 1983 | @hayes1973wbvtr; @usgs_landsat3 |
 
 : Specifications of the Return Beam Vidicon (RBV) cameras across Landsats 1–3 (historical archive snapshot as of December 30, 2026). {#tbl-ch08-rbv-specs}
+
+**NASA GCMD Keywords:** *Science:* [VISIBLE IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/03f0c0a3-04a7-4ef8-8ec0-3c2266510815), [PANCHROMATIC IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/16ab0040-7763-44f6-b2e2-be41857bb32b), [SENSOR CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8799f524-e313-4d2d-9428-8d672d123513); *Platforms:* [LANDSAT-1](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/d41eb9c0-7683-428a-ac86-5643bbfa3985), [LANDSAT-2](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/dbaddf64-af69-4e82-a4a8-41f5c76ee496), [LANDSAT-3](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/8d323d5a-0332-4e58-80c5-8dd9f486f482); *Instruments:* [RBV](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/19b1f097-50a4-4a8b-9a2e-8b02fdc80855).
 
 ## The Multispectral Scanner (MSS) {#sec-ch08-mss}
 
@@ -204,6 +208,8 @@ During every **even mirror retrace**, an internal tungsten lamp shone through a 
 | **Operational Span** | Jul 1972 (L1) – Mar 1983 (L3) | Jul 1982 (L4) – Jan 2013 (L5; brief 2012 test) | @usgs_landsat1; @usgs_l5_mss_2012 |
 
 : System comparison of the Multispectral Scanner (MSS) across first- and second-generation Landsat missions (historical archive snapshot as of December 30, 2026). {#tbl-ch08-mss-specs}
+
+**NASA GCMD Keywords:** *Science:* [MULTISPECTRAL IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8cea15de-b376-433f-9306-95e3169a0141), [THERMAL INFRARED](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/68c2baba-b9b9-41d4-89bf-07488728bc4f), [CALIBRATED RADIANCES](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a313953e-083a-47f4-9acd-9ff63679aa97), [DATA COMPRESSION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e0d7fb1f-5233-4664-8e83-3c65ca344f41); *Platforms:* [LANDSAT-1](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/d41eb9c0-7683-428a-ac86-5643bbfa3985), [LANDSAT-3](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/8d323d5a-0332-4e58-80c5-8dd9f486f482), [LANDSAT-5](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/fe920fff-7852-42cf-b1dc-b2223b24cf2e); *Instruments:* [MSS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/0c5b0ed1-205b-497d-84b5-9ea87b5ad7b1).
 
 ## Further Reading, Wikipedia, and Video Resources
 

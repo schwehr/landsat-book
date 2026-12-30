@@ -15,6 +15,8 @@ Compared with Landsats 1–3's MSS, TM overcame two coupled physical constraints
 
 That mechanical solution—elegant while healthy—became Landsat 7's defining vulnerability when the SLC halted permanently in 2003.
 
+**NASA GCMD Keywords:** *Science:* [MULTISPECTRAL IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8cea15de-b376-433f-9306-95e3169a0141), [VIEWING GEOMETRY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/14edbe59-89a4-45ce-ac61-0143fb311da6), [SENSOR CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8799f524-e313-4d2d-9428-8d672d123513); *Instruments:* [MSS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/0c5b0ed1-205b-497d-84b5-9ea87b5ad7b1), [TM](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/bfc07fb2-ca22-48e6-8171-84527b0faae7), [ETM+](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/4dbe7764-a2ea-4a19-b754-696c35ac3205).
+
 ## The Thematic Mapper (Landsats 4 and 5) {#sec-ch09-tm}
 
 ### Ritchey–Chrétien Optics and Bidirectional Scanning Geometry
@@ -126,6 +128,8 @@ Archive characterization also isolated three **reflective-band electronic artifa
 2. **Scan-Correlated Shift (SCS):** Discrete bias jumps ($\lesssim 1\,\mathrm{DN}$) occurring during turnaround across all detectors simultaneously with detector-specific amplitudes, creating subtle 16-line striping [@helder2004artifacts].
 3. **Coherent Noise (CN):** Narrow-band sinusoidal interference from power and clock electronics, visible over uniform dark water as faint diagonal ripples [@helder2004artifacts].
 
+**NASA GCMD Keywords:** *Science:* [MULTISPECTRAL IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8cea15de-b376-433f-9306-95e3169a0141), [THERMAL INFRARED](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/68c2baba-b9b9-41d4-89bf-07488728bc4f), [BRIGHTNESS TEMPERATURE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/73629546-592e-41ed-bfde-feb4c94415fb), [CALIBRATED RADIANCES](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a313953e-083a-47f4-9acd-9ff63679aa97), [CALIBRATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/7995f479-ea09-43f2-b48f-a3ea7e9a8bcd); *Platforms:* [LANDSAT-4](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/0db82778-12de-4cac-9a86-8f2b97feb7f1), [LANDSAT-5](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/fe920fff-7852-42cf-b1dc-b2223b24cf2e); *Instruments:* [TM](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/bfc07fb2-ca22-48e6-8171-84527b0faae7).
+
 ## Evolution to ETM (Landsat 6) and ETM+ (Landsat 7) {#sec-ch09-etm-etmplus}
 
 ### Landsat 6 ETM: Innovations Lost at Launch
@@ -162,6 +166,8 @@ Following the Land Remote Sensing Policy Act of 1992 (**P.L. 102-555**, Chapter 
 
 : Comparison of TM, ETM, and ETM+ (R–C = Ritchey–Chrétien; BB = blackbody; snapshot December 30, 2026). [Archival gap: exact ETM flight-unit mass and minor IC lamp-wattage details for lost Landsat 6 are not reported in public primary documentation.] {#tbl-ch09-comparison}
 
+**NASA GCMD Keywords:** *Science:* [PANCHROMATIC IMAGERY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/16ab0040-7763-44f6-b2e2-be41857bb32b), [THERMAL INFRARED](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/68c2baba-b9b9-41d4-89bf-07488728bc4f), [CALIBRATED RADIANCES](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a313953e-083a-47f4-9acd-9ff63679aa97), [CALIBRATION/VALIDATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4f938731-d686-4d89-b72b-ff60474bb1f0); *Platforms:* [LANDSAT-6](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/b912164c-36a5-4d93-9638-1afb3e4c4354), [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4); *Instruments:* [ETM+](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/4dbe7764-a2ea-4a19-b754-696c35ac3205); *Projects:* [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/3e2cc17e-c2c4-4451-905b-e44381447f71).
+
 ## The May 31, 2003 SLC Failure, Bumper Mode, and Gap Filling {#sec-ch09-slc-failure}
 
 ### Failure Investigation and Inconclusive Root Cause
@@ -194,6 +200,8 @@ Four generations of **gap-filling algorithms** reconstructed missing SLC-off str
 4. **Geostatistical NSPI (GNSPI, 2012):** Zhu et al. [-@zhu2012gnspi] combined NSPI with **ordinary kriging** of spatial residual semivariograms, suppressing striping inside wide 14-pixel edge gaps and providing per-pixel uncertainty estimates.
 
 Together with mask-aware cloud time-series workflows (Chapters 14–15), these methods preserved ETM+'s calibrated $30\,\mathrm{m}$ and $60\,\mathrm{m}$ thermal record until final imaging ended in May 2024 [@usgs2024l7handbook; @markham2012forty].
+
+**NASA GCMD Keywords:** *Science:* [INTERPOLATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e8e3ba6c-599e-4d7d-b498-93b15c32d820), [IMAGE PROCESSING](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4698858b-bf39-4a2c-9713-e41757739eff), [SENSOR CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8799f524-e313-4d2d-9428-8d672d123513), [RESAMPLING](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/67239b1c-db58-4f67-a47a-c6f3ba95a16b); *Platforms:* [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4); *Instruments:* [ETM+](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/4dbe7764-a2ea-4a19-b754-696c35ac3205); *Providers:* [DOI/USGS/EROS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/7f108a54-e4e4-4630-a0fc-e3c1311623ef).
 
 ## Further Reading, Wikipedia, and Video Resources
 

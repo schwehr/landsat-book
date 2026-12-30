@@ -67,6 +67,8 @@ Ground contact spans **Acquisition of Signal (AOS)** (rising above the horizon m
 3. **TM Synchronization and Channel Coding** (`CCSDS 131.0-B`): Defines frame sync markers and convolutional, RS, or LDPC coding [@ccsds131_2023].
 4. **Lossless Data Compression** (`CCSDS 121.0-B`) and **CCSDS File Delivery Protocol (CFDP)** (`CCSDS 727.0-B`): Standardize onboard Rice compression and reliable file transfer across intermittent passes [@ccsds121_2020; @ccsds727_2020].
 
+**NASA GCMD Keywords:** *Science:* [RADIO WAVE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/d7ef7608-01f5-4e95-9fd9-7dc2aa36113d), [ELECTROMAGNETIC SPECTRUM (EMS)](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a05e2b76-0d60-44f2-8fda-9ced8e21d60b), [COMMUNICATIONS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/db692676-a2f6-4fd9-91b6-92ae4f9c04fd), [DATA COMPRESSION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e0d7fb1f-5233-4664-8e83-3c65ca344f41), [DATA SYNCHRONIZATION TIME](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/762f9d7f-5f2d-423d-81c4-288350f64b9d); *Data Formats:* [CCSDS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/2da9aa88-c3d4-4307-a86f-e048b6297899).
+
 ## Satellite-by-Satellite Communications & Protocols Matrix {#sec-ch11-protocols}
 
 @tbl-ch11-rf-matrix compiles publicly documented RF parameters, modulation, coding, framing, and security posture across all Landsat generations. Unreleased or classified details are marked plainly as [Archival gap: ...]. Note that **TM** refers to *Thematic Mapper* for payload instruments and *Telemetry* in CCSDS protocol titles.
@@ -92,6 +94,8 @@ In-orbit failures reshaped 1980s operations:
 - **Landsat 4 X-band losses (1982–1983):** Omitting onboard tape recorders left Landsat 4 wholly exposed when both X-band transmitters failed (September 1982 and February 1983) [@eoportal_landsat45]. Before TDRS-1 entered service, **no Thematic Mapper imagery could be downlinked from February 15 through June 29, 1983** [@nasa1984landsat4_summary; @eoportal_landsat45].
 - **Landsat 5 Ku-band failure (1987):** When Landsat 5 lost its Ku-band TDRSS link, direct X-band survived for 25+ more years to serve line-of-sight stations, while operators kept aging Landsat 4's surviving Ku-band relay active through 1993 to capture global scenes via TDRSS [@eoportal_landsat45; @usgs_l5_decomm_2013].
 - **Fixed ECA on Landsats 8 and 9:** Replacing Landsat 7's three gimbaled dishes with a single fixed **$120^\circ$ ECA**, **$62\,\mathrm{W}$ TWTA**, and DSN filter eliminated mechanical wear and allowed simultaneous reception by International Cooperators (ICs) while mirroring every pass onto the $3.14\,\mathrm{Tbit}$ SSR [@eoportal_landsat8; @usgs2019l8handbook].
+
+**NASA GCMD Keywords:** *Science:* [COMMUNICATIONS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/db692676-a2f6-4fd9-91b6-92ae4f9c04fd), [DATA COMPRESSION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e0d7fb1f-5233-4664-8e83-3c65ca344f41); *Platforms:* [LANDSAT-1](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/d41eb9c0-7683-428a-ac86-5643bbfa3985), [LANDSAT-4](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/0db82778-12de-4cac-9a86-8f2b97feb7f1), [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4), [LANDSAT-8](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8), [LANDSAT-9](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/5d3ce672-39fb-4dd5-be5e-55f81fb7f40f); *Data Formats:* [CCSDS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/2da9aa88-c3d4-4307-a86f-e048b6297899).
 
 ## Global Ground Station Networks {#sec-ch11-ground-stations}
 
@@ -120,6 +124,8 @@ Under formal **Memoranda of Understanding (MoUs)**, foreign **International Grou
 
 Before 2008, many foreign scenes remained solely on local magnetic tapes. Initiated in 2010, **LGAC** partnered with ICs to repatriate, digitize, and ingest millions of unique historical scenes—adding **over 4.1 million scenes by 2016**—while shifting Landsat 8/9 IC downlinks to mirror-only backup because onboard SSRs now capture 100% of global science acquisitions [@wulder2016lgac; @wulder2022fifty].
 
+**NASA GCMD Keywords:** *Science:* [ARCHIVING](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/c75db4f8-716c-47a8-a2f4-34e5a48296b0), [MEDIA TRANSFER/DATA RESCUE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/fc757c55-83b4-400e-9d23-25bcad230603), [DATA NETWORKING/DATA TRANSFER TOOLS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/80e34388-3d24-4ff9-8d23-784fad52c432); *Providers:* [DOI/USGS/EROS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/7f108a54-e4e4-4630-a0fc-e3c1311623ef), [KSAT](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/e7528cb7-9b1c-473d-8664-d9903194896e), [AU/GA](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/a2a32c05-1e5c-4198-99b6-37bd14573532), [DE/DLR/DFD](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/60a2a918-d6ff-4a39-8038-92e55abfa5c2), [DOC/NOAA/NESDIS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/71a5b7b8-b944-4d42-8338-80811fdf335e).
+
 ## Key Agencies and Contractors {#sec-ch11-orgs}
 
 - **NASA GSFC Communications & Ground Systems:** Architected STDN, NASCOM, TDRSS, and the CCSDS/X-band systems for Landsats 1–9 and Landsat 10 planning [@nasa1971erts_handbook; @nelson2012ldcm].
@@ -127,6 +133,8 @@ Before 2008, many foreign scenes remained solely on local magnetic tapes. Initia
 - **General Dynamics Mission Systems:** Built and operates the **Landsat Multi-Satellite Operations Center (LMOC)** at GSFC (plus EROS backup) for Landsats 8–9 and modernized TDRSS ground terminals [@nelson2012ldcm; @masek2020landsat9].
 - **Honeywell (Honeywell Technology Solutions Inc.):** Delivered historical satellite ground-control and backup mission operations engineering across the Landsat 7 era [@usgs2024l7handbook; @williams1999overview].
 - **KSAT, Geoscience Australia, DLR, ESA, and NOAA National Environmental Satellite, Data, and Information Service (NESDIS):** Operate SvalSat, Alice Springs, Neustrelitz, Kiruna, and Gilmore Creek/FCDAS [@usgs2019l8handbook; @usgs_igs_network].
+
+**NASA GCMD Keywords:** *Providers:* [NASA/GSFC](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/8fae8701-a78b-426e-8b7a-c10efcb3d8c3), [DOI/USGS/EROS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/7f108a54-e4e4-4630-a0fc-e3c1311623ef), [GDAIS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/6c2cfb98-2ea8-4a4e-b3be-badc637587f0), [KSAT](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/e7528cb7-9b1c-473d-8664-d9903194896e), [AU/GA](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/a2a32c05-1e5c-4198-99b6-37bd14573532), [ESA/EO](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/2e91a3a8-bd80-4d68-bcae-74bc513b09e9), [DOC/NOAA/NESDIS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/71a5b7b8-b944-4d42-8338-80811fdf335e).
 
 ## FCC/ITU Spectrum Allocations, Interference, and Security {#sec-ch11-spectrum}
 
@@ -185,6 +193,8 @@ With the `62 W` TWTA ($17.92\,\mathrm{dBW}$), illustrative edge-of-coverage $G_t
 
 Against rate-7/8 `LDPC (8160, 7136)` over OQPSK (~$4.0\,\mathrm{dB}$ required + $2.0\,\mathrm{dB}$ implementation loss), clear-sky margin is **~$11.5\,\mathrm{dB}$** at $\varepsilon = 5^\circ$ (pedagogical estimate; certified flight margins remain [Archival gap: exact flight-certified Landsat 8/9 link margin tables are unreleased in public handbooks]).
 :::
+
+**NASA GCMD Keywords:** *Science:* [RADIO WAVE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/d7ef7608-01f5-4e95-9fd9-7dc2aa36113d), [ELECTROMAGNETIC SPECTRUM (EMS)](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a05e2b76-0d60-44f2-8fda-9ced8e21d60b), [COMMUNICATIONS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/db692676-a2f6-4fd9-91b6-92ae4f9c04fd); *Platforms:* [LANDSAT-7](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/c7a09e9f-3c99-4b31-a521-313c379ba2b4), [LANDSAT-8](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8).
 
 ## Further Reading, Wikipedia, and Video Resources {#sec-ch11-resources}
 

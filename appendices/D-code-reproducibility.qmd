@@ -45,6 +45,8 @@ pytest==9.1.1
 
 None of the ten Python scripts verified on disk in `code/` (`ch01`–`ch15`, `appA`, and `appB`) imports `requests`, `urllib`, or any cloud Software Development Kit (SDK); they rely strictly on the Python standard library, NumPy, SciPy, and Matplotlib. Optional live-cloud workflows are documented separately in prose and in the Google Earth Engine (GEE) JavaScript template described in @sec-appD-inventory.
 
+**NASA GCMD Keywords:** *Data Formats:* [HTML](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/d896a8cc-4fce-4a8d-86bc-185b324fab2b), [PDF](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/ac392872-1571-4bfd-94dd-81f93d9f1fd0), [PNG](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/131c1f06-d827-4b0f-b2cf-d0585f221be1), [YAML](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/de132e9b-fc00-4c79-8a65-57f774d9a673), [JSON](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/6a602f95-1d4d-483f-90e6-674dec7bc01b).
+
 ## Master Repository Inventory {#sec-appD-inventory}
 
 The repository organizes reproducible code, governance scripts, verification tests, orbital data snapshots, and rendered figures into dedicated top-level directories:
@@ -99,6 +101,8 @@ Appendix B's historical catalog tables and orbital altitude comparisons derive f
 | `data/tle_landsat.txt` | CelesTrak General Perturbations (GP) / Two-Line Element (TLE) (`celestrak.org/NORAD/elements/gp.php`) | `2026-12-30T06:22:18Z` | 1,410 bytes / 25 lines | 7 GP/TLE element sets for cataloged in-orbit Landsat spacecraft (Landsat 1, 2, 3, 5, 7, 8, and 9; Landsat 4 decayed `2025-10-08`, Landsat 6 failed to orbit). | `85d49dd9a650e1a1f85d316de47910254611cd1263b18bde1f61b50c2a6ecb67` |
 
 : Authoritative orbital catalog snapshots under `data/` with SHA-256 integrity hashes computed from disk (snapshot date `2026-12-30T06:22:18Z`). {#tbl-appD-data}
+
+**NASA GCMD Keywords:** *Science:* [ARCHIVING](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/c75db4f8-716c-47a8-a2f4-34e5a48296b0); *Data Formats:* [GeoTIFF](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/668db73b-2a1c-4e92-8e0e-fda3131b4aac), [COG](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/23a0f833-fc2b-4922-8998-371a4a18bd17), [TLE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33), [CCSDS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/2da9aa88-c3d4-4307-a86f-e048b6297899), [JSON](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/6a602f95-1d4d-483f-90e6-674dec7bc01b), [PNG](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/131c1f06-d827-4b0f-b2cf-d0585f221be1).
 
 ## Step-by-Step Offline Build and Verification Commands {#sec-appD-commands}
 
@@ -189,6 +193,8 @@ quarto render
 
 Quarto reads `_quarto.yml`, resolves cross-references and `citeproc` citations from `references.bib`, builds the static HTML website into `_book/`, and invokes Pandoc and LuaLaTeX to compile the full PDF monograph into `_book/`. Output artifacts under `_book/` and `.quarto/` are ignored by `.gitignore` and can be cleanly regenerated from source.
 
+**NASA GCMD Keywords:** *Science:* [DATA ANALYSIS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/51273f3b-9024-46eb-a0dd-4981e1ad268f), [DATA VISUALIZATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/f4c2557c-e958-4ea4-b7fb-249469f2c0db), [METADATA HANDLING](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/a1fedfa9-569f-4313-8ce1-db95513c5469); *Data Formats:* [HTML](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/d896a8cc-4fce-4a8d-86bc-185b324fab2b), [PDF](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/ac392872-1571-4bfd-94dd-81f93d9f1fd0), [TLE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33).
+
 ## Credential Safety and `git-secrets` Hygiene {#sec-appD-security}
 
 This repository enforces global `git-secrets` pre-commit hooks [@git_secrets_repo] alongside automated regular-expression scanning in `scripts/validate_book.py`. Contributors must obey three strict credential-hygiene rules:
@@ -196,6 +202,8 @@ This repository enforces global `git-secrets` pre-commit hooks [@git_secrets_rep
 1. **Zero literal secrets or look-alike tokens**: Never commit live credentials, mock keys, or synthetic examples matching standard cloud credential formats—specifically Amazon Web Services (AWS) access key identifiers, Google Application Programming Interface (API) key prefixes, or OAuth bearer tokens—even inside documentation, test fixtures, or adversarial review logs.
 2. **Anonymous or user-supplied cloud identifiers**: In command-line examples and Python notebooks targeting public Landsat Collection 2 archives, always use anonymous access flags (`--no-sign-request`), explicit requester-pays configuration (`requester_pays=True`), or descriptive angle-bracket placeholders such as `<YOUR_GCP_PROJECT>`.
 3. **Pre-commit audit coverage**: `scripts/validate_book.py` scans `index.qmd`, `README.md`, and files under `chapters/`, `appendices/`, `code/`, `scripts/`, `tests/`, `reviews/`, `data/`, and `bib/` for both credential-pattern matches and forbidden grounding-redirect URLs before every stage commit.
+
+**NASA GCMD Keywords:** *Science:* [DATA MANAGEMENT/DATA HANDLING](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/02d92216-70c6-437c-8c15-2b76f2132921), [DATA ACCESS/RETRIEVAL](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/86cbb2d3-6783-4d9b-9dc1-b0aea78f98ea), [INFORMATION MANAGEMENT SERVICES](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/46c929ad-8729-4484-8dc5-0a58a4e696a6); *Providers:* [DOI/USGS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/b84e7c7b-588b-4df7-8d6a-2010371dcf90).
 
 ## Further Reading, Wikipedia, and Video Resources {#sec-appD-resources}
 

@@ -54,6 +54,8 @@ The canonical signal flow runs:
 
 Notice the **ADC dynamic-range and sample-rate trap**: a `15 Mbit/s` OQPSK signal carries `7.5 Msym/s` and occupies roughly `10–15 MHz` of occupied bandwidth (depending on pulse-shaping roll-off), fitting comfortably inside a **bladeRF 2.0 micro** or **USRP B210** running at `20–30 MSPS`. By contrast, Landsat 8/9's `440.825 Mbit/s` coded OQPSK stream runs at **`220.4125 Msym/s`**; capturing both sidebands cleanly requires **at least `350–500 MSPS` complex sampling** (several gigabytes per second of raw `I/Q` throughput)—the domain of rack-mounted RF data converters, PCIe digitizers, and custom FPGA demodulators, not USB SDRs. Similarly, a `1 ppm` (part-per-million) crystal error translates to `±8.2 kHz` frequency offset at `8,200.5 MHz`; without a GPSDO locking both the downconverter LO and the SDR clock, automatic signal acquisition can miss narrow beacons or force wide, noise-sensitive carrier-search loops.
 
+**NASA GCMD Keywords:** *Science:* [RADIO WAVE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/d7ef7608-01f5-4e95-9fd9-7dc2aa36113d), [MICROWAVE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/66700628-2b62-4466-999e-faeb15ca4da5), [GLOBAL POSITIONING SYSTEMS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/f082ad51-4ce4-4ffe-be50-6753c4f997ae), [COMMUNICATIONS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/db692676-a2f6-4fd9-91b6-92ae4f9c04fd); *Platforms:* [Aqua](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/ea7fd15d-190d-43f3-bdd3-75f5d88dc3f8), [NOAA-20](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/586db0b3-5f94-466e-b7c1-a2dbedc0c1fc).
+
 ## Pass Tracking, Pointing, and Doppler Shift {#sec-appA-tracking}
 
 ### Orbital Propagation and Pointing Accuracy
@@ -93,6 +95,8 @@ $$f_d(t) = -\frac{v_r(t)}{c}\,f_0, \qquad v_r(t) = \frac{d\rho}{dt}$$ {#eq-appA-
 A subtle pitfall trips up many beginners: at AOS ($\varepsilon = 5^\circ$), the radial velocity is **not** the full orbital velocity $v_{\mathrm{orb}} \approx 7.50\,\mathrm{km\,s^{-1}}$, because the satellite moves tangentially above a curved Earth. For a circular non-rotating spherical-Earth zenith pass ($R_E = 6{,}378.137\,\mathrm{km}$, $h = 705.0\,\mathrm{km}$, $T_{\mathrm{orb}} = 98.88\,\mathrm{min}$), the peak range rate at $\varepsilon = 5^\circ$ is $|v_r| = R_E \omega \cos 5^\circ \approx 6.73\,\mathrm{km\,s^{-1}}$—yielding a maximum X-band Doppler shift of **`±184.07 kHz`** at `8,200.5 MHz` (and **`±51.34 kHz`** at S-band `2,287.5 MHz`), crossing zero steeply at TCA with a peak Doppler rate of **`-1,965.9 Hz/s`**. The total pass duration above $5^\circ$ elevation reaches **`11.66 min`**, matching Chapter 11 (@fig-appA-link-doppler a).
 
 ![Two-panel analytical simulation from `code/appA_link_budget_and_ccsds.py`: (a) circular non-rotating spherical-Earth zenith pass Doppler shift and elevation angle for a `705 km` orbit at X-band (`8,200.5 MHz`) and S-band (`2,287.5 MHz`); (b) clear-sky $E_b/N_0$ link margin versus parabolic dish diameter (`1.2–11.3 m`) at worst-case `5°` elevation, aperture efficiency $\eta = 0.60$.](../figures/figA_link_budget_doppler.png){#fig-appA-link-doppler width=100%}
+
+**NASA GCMD Keywords:** *Science:* [ORBITAL CHARACTERISTICS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4809f1e1-1b36-46a7-a7ae-ce55523424e6), [SATELLITE ORBITS/REVOLUTION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/71278ba7-9a13-43ba-9ec3-62ae2b39de88), [ANGLE OF ELEVATION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/96427b44-91a8-4ace-8276-0117948878ee), [LINE OF SIGHT VELOCITY](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/53ab7819-1837-4919-b4a8-85bcc8b7731c); *Data Formats:* [TLE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33).
 
 ## Link Budget and Dish-Size Tradeoff {#sec-appA-link-budget}
 
@@ -136,6 +140,8 @@ $$\left(\frac{G}{T}\right)_{\mathrm{dB\,K^{-1}}} = 10\log_{10}\!\left[\eta \left
 : Dish-diameter sweep at worst-case $\varepsilon = 5^\circ$ elevation ($\rho = 2{,}574.5\,\mathrm{km}$, $\eta = 0.60$; snapshot: December 30, 2026). Asterisks (`*`) denote illustrative pedagogical EIRP assumptions (see text and `code/appA_link_budget_and_ccsds.py`). {#tbl-appA-link-sweep}
 
 The physics explains the engineering divide at a glance (@fig-appA-link-doppler b). Doubling dish diameter adds `6.0 dB` of gain (quadrupling collecting area). At `15 Mbit/s`, a well-tuned `2.4 m` dish crosses `+2.7 dB` margin (improving further above `10°–90°` elevation where path loss drops by `1.5–11.3 dB` relative to the `5°` horizon—already `4.2 dB` lower by `20°`), and a `3.0 m` dish exceeds CGMS BP.09 recommendations (`+4.65 dB`) [@cgms_bp09]. By contrast, Landsat 8/9 pushes **`25.6×` more bits per second**, costing **`+14.1 dB`** of extra required carrier-to-noise density—why professional LGN stations deploy `5.4–11.3 m` dishes yielding **`+4.4` to `+11.5 dB`** of clear-sky margin even on the horizon.
+
+**NASA GCMD Keywords:** *Science:* [ANTENNA TEMPERATURE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/570397b4-3b45-4e12-85c3-ef26779a2c96), [RADIO WAVE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/d7ef7608-01f5-4e95-9fd9-7dc2aa36113d), [MICROWAVE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/66700628-2b62-4466-999e-faeb15ca4da5), [COMMUNICATIONS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/db692676-a2f6-4fd9-91b6-92ae4f9c04fd); *Platforms:* [LANDSAT-8](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/13e3a08a-0d28-4e3f-a306-a20d9fb4fff8), [LANDSAT-9](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/5d3ce672-39fb-4dd5-be5e-55f81fb7f40f).
 
 ## CCSDS Telemetry Framing and Decoding Walkthrough {#sec-appA-ccsds}
 
@@ -212,6 +218,8 @@ assert parsed.apid == 0x042 and parsed.seq_count == 1234 and parsed.data_field_b
 ```
 
 Running `python3 code/appA_link_budget_and_ccsds.py` reproduces every Doppler metric, beamwidth, link margin, and `figA_link_budget_doppler.png` shown in this appendix.
+
+**NASA GCMD Keywords:** *Science:* [DATA COMPRESSION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e0d7fb1f-5233-4664-8e83-3c65ca344f41), [DATA NETWORKING/DATA TRANSFER TOOLS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/80e34388-3d24-4ff9-8d23-784fad52c432); *Platforms:* [Aqua](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/ea7fd15d-190d-43f3-bdd3-75f5d88dc3f8), [Suomi-NPP](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/85a52725-e6a1-430a-8506-c08c59ef31c7); *Data Formats:* [CCSDS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/2da9aa88-c3d4-4307-a86f-e048b6297899), [Binary](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/3a3d2a90-5cf6-4ddd-a3c4-c88fa0c6941d).
 
 ## Further Reading, Wikipedia, and Video Resources {#sec-appA-resources}
 
