@@ -279,7 +279,7 @@ def main() -> int:
     # 4. Validate active stage documents
     target_docs = docs_for_stage(args.stage)
     urls_to_check: set[str] = set(bib_urls)
-    non_bib_prefixes = ("tbl-", "fig-", "sec-", "eq-", "lst-", "app-")
+    non_bib_prefixes = ("tbl-", "fig-", "sec-", "eq-", "lst-", "app-", "wrn-", "nte-", "tip-", "imp-", "cau-")
 
     for doc in target_docs:
         if not doc.exists():

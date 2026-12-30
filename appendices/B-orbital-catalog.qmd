@@ -1,5 +1,253 @@
-# Complete Historical Orbital Catalog (ERTS-1 through Landsat 9)
+# Complete Historical Orbital Catalog (ERTS-1 through Landsat 9) {#sec-appB-intro}
 
-<!-- STUB:stage-7 -->
+This appendix compiles the authoritative, machine-verified orbital catalog for the Landsat fleet from Earth Resources Technology Satellite 1 (ERTS-1, later renamed Landsat 1) through Landsat 9, anchored to live CelesTrak snapshots archived in the repository as of **December 30, 2026** (`2026-12-30T06:22:18Z`). Rather than reproducing rounded textbook figures, every catalog identifier, operational status code, altitude, inclination, orbital period, and Two-Line Element (TLE) record in this appendix is drawn verbatim from `data/satcat_landsat.json` and `data/tle_landsat.txt` and cross-checked with the offline propagation script `code/appB_orbit_propagator.py`.
 
-Section pending completion in stage-7.
+For the first-principles derivation of sun-synchronous orbits (SSOs) and Worldwide Reference System (WRS) ground-track repeat cycles, consult @sec-ch01-orbits. For the mission formulation context behind the preliminary Landsat 10 architecture referenced here, see @sec-ch18-restructuring.
+
+---
+
+## Authoritative Satellite Catalog (SATCAT) Snapshot {#sec-appB-satcat}
+
+The global Satellite Catalog (SATCAT) maintained by the U.S. Space Force 18th Space Defense Squadron (18 SDS) via Space-Track.org and mirrored publicly by CelesTrak assigns two permanent identifiers to every object confirmed in Earth orbit [@spacetrack_docs; @celestrak_satcat_docs]:
+
+- **North American Aerospace Defense Command (NORAD) Catalog Number (`NORAD_CAT_ID`)**: A sequential integer assigned upon catalog confirmation (e.g., `6126` for Landsat 1; `49260` for Landsat 9). Legacy 5-digit TLE lines cap decimal IDs at `99999`, motivating the Alpha-5 extension and modern Consultative Committee for Space Data Systems (CCSDS) Orbit Mean-Elements Message (OMM) formats described in @sec-appB-tle.
+- **Committee on Space Research (COSPAR) International Designator (`OBJECT_ID`)**: A structured string of the form `YYYY-NNNP`, encoding the four-digit launch year (`YYYY`), three-digit sequential launch number within that year (`NNN`), and piece letter (`P`, where `A` conventionally designates the primary payload).
+
+@tbl-appB-satcat reproduces all eight cataloged Landsat spacecraft records verbatim from `data/satcat_landsat.json` (fetched `2026-12-30T06:22:18Z`), supplemented by explicit non-cataloged entries for **Landsat 6** (launch failure) and **Landsat 10** (*preliminary May 2026 baseline*).
+
+| Mission | NORAD ID | COSPAR ID (`OBJECT_ID`) | Launch Date | Decay / Decomm. Date | Ops Code | Perigee × Apogee (km) | Incl. (°) | Period (min) | Orbit Type / RCS ($\mathrm{m}^2$) |
+| :--- | ---: | :--- | :--- | :--- | :---: | :---: | ---: | ---: | :---: |
+| **Landsat 1 (ERTS 1)** | `6126` | `1972-058A` | `1972-07-23` | Decomm. `1978-01-06` *(on orbit)* | `-` | `895 × 908` | `99.32` | `103.02` | `ORB` / `2.6723` |
+| **Landsat 2** | `7615` | `1975-004A` | `1975-01-22` | Ops end `1982-02-25`; decomm. `1983-07-27` *(on orbit)* | `-` | `898 × 911` | `99.07` | `103.08` | `ORB` / `2.797` |
+| **Landsat 3** | `10702` | `1978-026A` | `1978-03-05` | Standby `1983-03-31`; decomm. `1983-09-07` *(on orbit)* | `-` | `894 × 915` | `99.10` | `103.08` | `ORB` / `2.7612` |
+| **Landsat 4** | `13367` | `1982-072A` | `1982-07-16` | Decomm. `2001-06-15`; **decayed `2025-10-08`** | `D` | `146 × 160` *(final)* | `98.16` | `87.54` | `IMP` / `6.432` |
+| **Landsat 5** | `14780` | `1984-021A` | `1984-03-01` | Decomm. `2013-06-05` *(on orbit)* | `-` | `504 × 597` | `98.08` | `95.67` | `ORB` / `8.406` |
+| **Landsat 6** | *None* | *None* | `1993-10-05` | **Failed to orbit** (`1993-10-05`) | N/A | N/A | N/A | N/A | Launch failure |
+| **Landsat 7** | `25682` | `1999-020A` | `1999-04-15` | **Decomm. `2025-06-04`** *(on orbit)* | `-` | `679 × 681` | `97.87` | `98.36` | `ORB` / `4.5153` |
+| **Landsat 8** | `39084` | `2013-008A` | `2013-02-11` | Active | `+` | `702 × 703` | `98.21` | `98.83` | `ORB` / `7.1149` |
+| **Landsat 9** | `49260` | `2021-088A` | `2021-09-27` | Active | `+` | `702 × 703` | `98.21` | `98.83` | `ORB` / *[Archival gap]* |
+| **Landsat 10** *(prelim.)* | *Unassigned* | *Unassigned* | Dec 2031 *(target)* | Pre-launch | *Pre-launch* | ~`653` *(target)* | ~`98.0` *(target)* | ~`97.8` *(est.)* | WRS-3 baseline |
+
+: Authoritative Landsat SATCAT snapshot (`data/satcat_landsat.json`, fetched `2026-12-30T06:22:18Z`), with non-cataloged rows for Landsat 6 and preliminary Landsat 10. All eight cataloged payloads share `OBJECT_TYPE = PAY`, `OWNER = US`, `LAUNCH_SITE = AFWTR` (Air Force Western Test Range, now Vandenberg Space Force Base), `DATA_STATUS_CODE = ""`, and `ORBIT_CENTER = EA` (Earth). Sources: @celestrak_satcat_docs; @celestrak_status_codes; @celestrak_satcat_l4; @celestrak_satcat_l5; @usgs_l5_decomm_2013; @usgs_l7_decomm_2025; @mcgunigal1995landsat6; @usgs_landsat10_baseline. {#tbl-appB-satcat}
+
+Several archival and operational subtleties in @tbl-appB-satcat warrant explicit notes:
+
+1. **Operational Status Codes (`OPS_STATUS_CODE`)**: Following CelesTrak conventions [@celestrak_status_codes], `+` denotes an active operational payload fulfilling its primary mission (Landsats 8 and 9); `-` denotes a non-operational or retired object still in Earth orbit (Landsats 1–3, 5, and 7); and `D` denotes a decayed object that has reentered Earth's atmosphere (Landsat 4). Similarly, `ORBIT_TYPE = ORB` marks an active Earth-orbiting object, whereas `IMP` marks the final impact/reentry catalog record.
+2. **Radar Cross Section (`RCS`)**: Values in square meters reflect the mean radar signature cataloged by 18 SDS sensors. For Landsat 9 (`49260`), the `RCS` field is `null` in the December 30, 2026 snapshot: [Archival gap: not reported in public primary CelesTrak SATCAT snapshot as of December 30, 2026].
+3. **Landsat 6 Launch Failure and the `22830` Misattribution Warning**: Landsat 6 launched on October 5, 1993 aboard a Titan II 23G-5 rocket from Vandenberg Air Force Base, but a ruptured hydrazine manifold prevented its Star 37XFP apogee kick motor from delivering sufficient thrust, leaving the spacecraft suborbital [@mcgunigal1995landsat6]. Because Landsat 6 never completed an orbit, it received **no** NORAD catalog number and **no** COSPAR international designator. Readers encountering legacy web lists or historical tracking anecdotes associating Landsat 6 with NORAD `22830` (`1993-061H`) should note that `22830` is actually an **unrelated French `ARIANE 40 R/B` upper stage** launched on September 26, 1993 from Guiana Space Centre (`FRGUI`, `773 × 790 km`, `98.46°`, `100.49 min`, `RCS = 9.264 m^2`) on the Satellite Pour l'Observation de la Terre 3 (SPOT 3) flight [@celestrak_ariane40_22830].
+4. **Landsat 4 Natural Decay (`2025-10-08`) and Landsat 7 Decommissioning (`2025-06-04`)**: After ceasing active imaging decades earlier and drifting gradually under upper-atmospheric drag, Landsat 4 (`13367`) decayed naturally on October 8, 2025—over 43 years after its July 16, 1982 launch [@celestrak_satcat_l4]. Landsat 7 (`25682`) was formally decommissioned by the U.S. Geological Survey (USGS) on June 4, 2025 after operating in a lowered, drifting orbit; it remains on orbit at `679 × 681 km` with `OPS_STATUS_CODE = -` [@usgs_l7_decomm_2025].
+5. **Landsat 10 Preliminary Baseline**: All Landsat 10 figures reflect the *preliminary restructured single-observatory baseline as of May 2026* [@usgs_landsat10_baseline], targeting a near-circular `653 km` sun-synchronous orbit (~`98.0°` inclination) on the 18-day, 265-path Worldwide Reference System 3 (WRS-3) grid, with a Launch Readiness Date (LRD) target of no later than December 2031. Final catalog identifiers will be assigned only after orbital insertion.
+
+---
+
+## Fleet Orbital Altitude Evolution {#sec-appB-altitudes}
+
+@fig-appB-altitudes compares the nominal operational altitude of each Landsat generation—`917 km` for WRS-1 (Landsats 1–3), `705 km` for WRS-2 (Landsats 4–5 and 7–9), and `653 km` preliminary target for WRS-3 (Landsat 10)—against the actual perigee–apogee altitude bands recorded in the December 30, 2026 CelesTrak SATCAT snapshot.
+
+![Comparison of nominal operational mission altitudes (open circles; dotted vertical lines for WRS-1 at 917 km and WRS-2 at 705 km; dashed vertical line for preliminary May 2026 WRS-3 baseline at 653 km) against December 30, 2026 CelesTrak SATCAT perigee–apogee altitude bands (`data/satcat_landsat.json`). Landsat 4 shows its final pre-reentry SATCAT entry prior to decay on October 8, 2025; Landsat 6 failed to achieve orbit on October 5, 1993. Generated by `code/appB_orbit_propagator.py`.](../figures/figB_orbital_altitudes_history.png){#fig-appB-altitudes width=100%}
+
+Four distinct physical regimes emerge from the fleet snapshot:
+
+- **High-LEO Longevity (Landsats 1–3)**: Operating in the WRS-1 regime near `917 km`, neutral thermospheric density is roughly an order of magnitude lower than at `705 km`. Nearly five decades after launch, Landsats 1, 2, and 3 have drifted down by only ~10–23 km into the `894–915 km` band, meaning they will remain in orbit for centuries absent active removal.
+- **Natural Decay and End-of-Life Disposal (Landsats 4 and 5)**: Both WRS-2 pioneers exited the `705 km` operational band. Landsat 4 completed natural atmospheric decay on October 8, 2025 (`146 × 160 km` final catalog entry), whereas Landsat 5 executed end-of-life perigee-lowering burns prior to its June 2013 decommissioning [@usgs_l5_decomm_2013], leaving it in an eccentric disposal orbit (`504 × 597 km`, a `93 km` radial span) designed to accelerate passive decay relative to a circular `705 km` orbit.
+- **Lowered Decommissioned Orbit (Landsat 7)**: Prior to decommissioning on June 4, 2025 [@usgs_l7_decomm_2025], Landsat 7 stepped down to ~`680 km` (`679 × 681 km`), well clear of the active `702–703 km` WRS-2 constellation plane.
+- **Active Phased Constellation (Landsats 8 and 9)**: Both active observatories occupy virtually identical mean orbits (`702 × 703 km`, `98.21°`, `98.83 min`), phased 180° apart in orbital longitude (8 days apart in WRS-2 ground-track repeat) to deliver an effective 8-day combined revisit cadence.
+
+---
+
+## Two-Line Element (TLE) Format Anatomy {#sec-appB-tle}
+
+A Two-Line Element (TLE) set—often distributed as a Three-Line Element (3LE) set with a 24-character common-name header line (Line 0)—encodes *mean* orbital elements specifically fitted for the Simplified General Perturbations 4 (SGP4) analytical propagator (and its deep-space counterpart, SDP4, for periods ≥ 225 min) [@hoots1980spacetrack3; @vallado2006revisiting]. Each data line occupies exactly **69 ASCII characters**, reflecting its 1960s 80-column punch-card heritage [@celestrak_gp_docs].
+
+@tbl-appB-tle-fields documents the exact 1-indexed column positions, data types, and units for both lines, illustrated using the December 29, 2026 epoch element set for Landsat 9 (`49260`).
+
+| Line | Columns (1-idx) | Field Name | Format / Implied Point | Landsat 9 Example | Physical Meaning / Units |
+| :---: | :---: | :--- | :--- | :--- | :--- |
+| 1 | `01` | Line Number | Constant `1` | `1` | Identifies Line 1 |
+| 1 | `03–07` | NORAD Catalog ID | 5-char integer (or Alpha-5) | `49260` | Unique 18 SDS object identifier |
+| 1 | `08` | Classification | Single char (`U`, `C`, `S`) | `U` | `U` = Unclassified |
+| 1 | `10–17` | International Designator | `YYNNNP` (no hyphen) | `21088A` | Launch year `2021`, launch `088`, piece `A` |
+| 1 | `19–32` | Epoch Time | `YYDDD.DDDDDDDD` | `26363.90524661` | Year `2026`, day `363` (`2026-12-29 21:43:33 UTC`) |
+| 1 | `34–43` | $\dot{n}/2$ (1st deriv. of $n$) | Signed decimal | `.00000191` | Ballistic term ($\mathrm{rev\,day}^{-2}$) |
+| 1 | `45–52` | $\ddot{n}/6$ (2nd deriv. of $n$) | Implied `.XXXXX±E` | `00000+0` | Second mean-motion derivative ($\mathrm{rev\,day}^{-3}$) |
+| 1 | `54–61` | $B^*$ Drag Term | Implied `.XXXXX±E` | `52502-4` | SGP4 pseudo-drag $= 0.52502 \times 10^{-4}\ R_E^{-1}$ |
+| 1 | `63` | Ephemeris Type | Single digit (`0` = SGP4) | `0` | Internal propagation model code |
+| 1 | `65–68` | Element Set Number | Integer | `999` | Sequential bulletin counter (wraps at `999`) |
+| 1 | `69` | Checksum | Modulo-10 digit | `1` | Data integrity check over cols `01–68` |
+| 2 | `01` | Line Number | Constant `2` | `2` | Identifies Line 2 |
+| 2 | `03–07` | NORAD Catalog ID | 5-char integer (matches L1) | `49260` | Must match Line 1 catalog ID |
+| 2 | `09–16` | Inclination ($i$) | Decimal degrees | `98.2074` | Angle between orbital & equatorial planes (°) |
+| 2 | `18–25` | RAAN ($\Omega$) | Decimal degrees | `71.4774` | Right Ascension of the Ascending Node (°) |
+| 2 | `27–33` | Eccentricity ($e$) | Implied leading `0.` | `0001260` | Orbital eccentricity ($e = 0.0001260$) |
+| 2 | `35–42` | Argument of Perigee ($\omega$) | Decimal degrees | `103.3350` | Angle from ascending node to perigee (°) |
+| 2 | `44–51` | Mean Anomaly ($M$) | Decimal degrees | `256.7990` | Phase angle from perigee at epoch (°) |
+| 2 | `53–63` | Mean Motion ($n$) | Decimal $\mathrm{rev\,day}^{-1}$ | `14.57117823` | Kozai mean motion ($\mathrm{rev\,day}^{-1}$) |
+| 2 | `64–68` | Revolution Number | Integer | `27950` | Completed orbits at epoch |
+| 2 | `69` | Checksum | Modulo-10 digit | `7` | Data integrity check over cols `01–68` |
+
+: Fixed-width column specification of NORAD/CelesTrak Two-Line Element (TLE) records, illustrated with Landsat 9 (`49260`, epoch `2026-12-29 21:43:33 UTC`). Sources: @vallado2013fundamentals; @celestrak_gp_docs; @spacetrack_docs. {#tbl-appB-tle-fields}
+
+### Modulo-10 Checksum Algorithm
+
+Column 69 on both Line 1 and Line 2 verifies transmission integrity against single-digit transcription errors. Starting from zero, scan columns 1 through 68: add the numeric value of every ASCII digit (`0`–`9`), add `1` for every hyphen/minus sign (`-`), and ignore all letters, spaces, decimal points, and plus signs (`+`). The checksum is the final sum modulo `10`. Applying this rule to Landsat 9's record in @tbl-appB-tle-fields:
+
+- **Line 1**: digit sum $= 150$, minus signs $= 1$ (from `52502-4`) $\Rightarrow 151 \bmod 10 = \mathbf{1}$ (matches column 69: `1`).
+- **Line 2**: digit sum $= 207$, minus signs $= 0 \Rightarrow 207 \bmod 10 = \mathbf{7}$ (matches column 69: `7`).
+
+### Beyond Legacy 5-Digit TLEs: Alpha-5 and CCSDS OMM
+
+Because active mega-constellations and debris cataloging have driven 18 SDS catalog numbers past `99999`, CelesTrak and Space-Track.org recommend transitioning modern software pipelines from fixed-column TLEs to **General Perturbations (GP)** messages structured according to the CCSDS **Orbit Mean-Elements Message (OMM)** standard (`CCSDS 502.0-B-3`) in JSON, XML, CSV, or KVN encodings [@ccsds502_omm; @celestrak_gp_docs]. All seven active Landsat spacecraft still possess legacy 5-digit identifiers (`06126`–`49260`), so standard TLE format remains lossless and fully compatible across all archival tools.
+
+---
+
+## Verbatim Active TLE Snapshot and Derived Keplerian Elements {#sec-appB-tle-snapshot}
+
+The fenced block below reproduces all seven active Landsat 3LE sets verbatim from `data/tle_landsat.txt` (fetched `2026-12-30T06:22:18Z`; Landsat 4 `13367` decayed `2025-10-08` and therefore has no active GP/TLE record). All 14 checksum digits pass validation via `tle_checksum()`.
+
+```text
+# CelesTrak GP/TLE Snapshot for Landsat Fleet (8 cataloged spacecraft; Landsat 4 decayed 2025-10-08; Landsat 6 failed to orbit)
+# Fetched UTC: 2026-12-30T06:22:18Z
+# Source: https://celestrak.org/NORAD/elements/gp.php?CATNR=<id>&FORMAT=TLE
+
+LANDSAT 1 (ERTS 1)      
+1 06126U 72058A   26363.94016376 -.00000005  00000+0  29326-4 0  9994
+2 06126  99.3161  36.7640 0008920  84.0834 276.1345 13.97847044775305
+LANDSAT 2               
+1 07615U 75004A   26363.83128383 -.00000210  00000+0 -11933-3 0  9995
+2 07615  99.0702 315.9863 0009223 130.0796 230.1176 13.96992186646443
+LANDSAT 3               
+1 10702U 78026A   26363.89536936  .00000208  00000+0  18105-3 0  9999
+2 10702  99.0983 316.6785 0014256 332.4094  92.7595 13.97015043488807
+LANDSAT 5               
+1 14780U 84021A   26363.24967745  .00000381  00000+0  30331-4 0  9994
+2 14780  98.0775 291.1665 0067400 180.2133 179.9075 15.05232228820720
+LANDSAT 7               
+1 25682U 99020A   26363.98343703  .00000211  00000+0  48644-4 0  9993
+2 25682  97.8666 358.7477 0001354 102.4152 276.5918 14.64051021474496
+LANDSAT 8               
+1 39084U 13008A   26363.93955335  .00000175  00000+0  48843-4 0  9991
+2 39084  98.2093  71.5123 0001184  96.3601 263.7732 14.57115604726408
+LANDSAT 9               
+1 49260U 21088A   26363.90524661  .00000191  00000+0  52502-4 0  9991
+2 49260  98.2074  71.4774 0001260 103.3350 256.7990 14.57117823279507
+```
+
+@tbl-appB-tle-summary lists the exact Keplerian elements extracted from each TLE together with derived semi-major axis $a$, perigee/apogee altitudes above the World Geodetic System 1984 (WGS 84) equatorial radius ($R_E = 6{,}378.137\text{ km}$), and first-order secular $J_2$ nodal and apsidal precession rates computed by `code/appB_orbit_propagator.py`.
+
+| Spacecraft (NORAD) | Epoch (2026-12-29 UTC) | $a$ (km) | $e$ | $i$ (°) | $\Omega$ (°) | $\omega$ (°) | $M$ (°) | $n$ ($\mathrm{rev\,d}^{-1}$) | Peri / Apo (km) | $\dot{\Omega}$ ($^\circ\,\mathrm{d}^{-1}$) | $\dot{\omega}$ ($^\circ\,\mathrm{d}^{-1}$) |
+| :--- | :---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| **Landsat 1** (`06126`) | `22:33:50` | `7279.397` | `0.0008920` | `99.3161` | `36.7640` | `84.0834` | `276.1345` | `13.97847044` | `894.8 / 907.8` | `+1.0156` | `−2.7259` |
+| **Landsat 2** (`07615`) | `19:57:02` | `7282.366` | `0.0009223` | `99.0702` | `315.9863` | `130.0796` | `230.1176` | `13.96992186` | `897.5 / 910.9` | `+0.9876` | `−2.7432` |
+| **Landsat 3** (`10702`) | `21:29:19` | `7282.287` | `0.0014256` | `99.0983` | `316.6785` | `332.4094` | `92.7595` | `13.97015043` | `893.8 / 914.5` | `+0.9907` | `−2.7409` |
+| **Landsat 5** (`14780`) | `05:59:32` | `6928.930` | `0.0067400` | `98.0775` | `291.1665` | `180.2133` | `179.9075` | `15.05232228` | `504.1 / 597.5` | `+1.0478` | `−3.3605` |
+| **Landsat 7** (`25682`) | `23:36:08` | `7058.261` | `0.0001354` | `97.8666` | `358.7477` | `102.4152` | `276.5918` | `14.64051021` | `679.2 / 681.1` | `+0.9566` | `−3.1672` |
+| **Landsat 8** (`39084`) | `22:32:57` | `7080.640` | `0.0001184` | `98.2093` | `71.5123` | `96.3601` | `263.7732` | `14.57115604` | `701.7 / 703.3` | `+0.9870` | `−3.1037` |
+| **Landsat 9** (`49260`) | `21:43:33` | `7080.633` | `0.0001260` | `98.2074` | `71.4774` | `103.3350` | `256.7990` | `14.57117823` | `701.6 / 703.4` | `+0.9868` | `−3.1039` |
+
+: Derived Keplerian elements and first-order secular $J_2$ precession rates from `data/tle_landsat.txt` (snapshot fetched `2026-12-30T06:22:18Z`; WGS 84 constants $\mu = 398{,}600.4418\ \mathrm{km}^3\,\mathrm{s}^{-2}$, $R_E = 6{,}378.137\ \mathrm{km}$, $J_2 = 1.08262668 \times 10^{-3}$). Ideal sun-synchronous nodal precession rate is $+360^\circ / 365.2422\ \mathrm{d} = +0.9856^\circ\,\mathrm{d}^{-1}$. Note that CelesTrak SATCAT integer altitudes round against the SGP4 WGS 72 radius ($6{,}378.135\ \mathrm{km}$), producing $\le 0.5\ \mathrm{km}$ rounding agreement across all seven satellites. {#tbl-appB-tle-summary}
+
+Notice two revealing operational details directly visible in the raw TLE snapshot:
+
+1. **Precision Twin Phasing**: On December 29, 2026, Landsat 8 (`39084`) and Landsat 9 (`49260`) share nearly identical ascending-node right ascensions ($\Omega = 71.5123^\circ$ vs. $71.4774^\circ$, matching within $0.035^\circ$, reflecting co-planar sun-synchronous geometry) and mean motions (`14.57115604` vs. `14.57117823` $\mathrm{rev\,d}^{-1}$), yielding nearly identical nodal precession rates ($\dot{\Omega} = +0.9870$ vs. $+0.9868^\circ\,\mathrm{d}^{-1}$). Their *arguments of latitude* ($u = \omega + M$) are both $0.13^\circ$ modulo $360^\circ$ at their respective epochs—which lie `49.40 min` apart. Propagating Landsat 9 forward by `49.40 min` to Landsat 8's `22:32:57 UTC` epoch advances its argument of latitude to $180.09^\circ$, confirming their **179.96°** (nominally 180°) out-of-phase operational separation.
+2. **Negative $B^*$ Drag Term on Landsat 2**: Landsat 2 exhibits a negative pseudo-drag coefficient (`-11933-3`, i.e., $B^* = -0.11933 \times 10^{-3}\ R_E^{-1}$). Near `900 km` altitude, neutral atmospheric drag is tiny, so unmodeled forces—principally solar radiation pressure (SRP) and tracking residuals—can yield a small negative empirical fit to $B^*$ inside SGP4 without implying physical atmospheric thrust [@vallado2006revisiting].
+
+---
+
+## Secular $J_2$ Precession and SGP4 Propagation {#sec-appB-j2}
+
+Earth's equatorial bulge—parameterized primarily by the second zonal gravitational harmonic $J_2$—exerts a continuous torque on every inclined satellite orbit. To first order in $J_2$, averaging over one orbital revolution leaves the mean semi-major axis $a$, eccentricity $e$, and inclination $i$ secularly unchanged, while driving steady linear drifts in the Right Ascension of the Ascending Node ($\Omega$) and the argument of perigee ($\omega$) [@vallado2013fundamentals]:
+
+$$
+\dot{\Omega} = -\frac{3}{2}\,J_2\left(\frac{R_E}{p}\right)^2 n \cos i,
+\qquad
+\dot{\omega} = \frac{3}{4}\,J_2\left(\frac{R_E}{p}\right)^2 n \left(5\cos^2 i - 1\right),
+\qquad
+p = a\left(1 - e^2\right),
+\qquad
+n = \sqrt{\frac{\mu}{a^3}}.
+$$ {#eq-appB-j2-rates}
+
+| Symbol | Physical Meaning | Value / SI Unit |
+| :---: | :--- | :--- |
+| $\dot{\Omega}$ | Secular nodal precession rate | $\mathrm{rad\,s}^{-1}$ (converted to $^\circ\,\mathrm{d}^{-1}$ in @tbl-appB-tle-summary) |
+| $\dot{\omega}$ | Secular apsidal precession rate (perigee drift) | $\mathrm{rad\,s}^{-1}$ (converted to $^\circ\,\mathrm{d}^{-1}$ in @tbl-appB-tle-summary) |
+| $J_2$ | Earth's second zonal gravitational harmonic | $1.08262668 \times 10^{-3}$ (dimensionless) |
+| $R_E$ | WGS 84 Earth equatorial radius | $6{,}378{,}137\ \mathrm{m}$ ($6{,}378.137\ \mathrm{km}$) |
+| $\mu$ | Earth standard gravitational parameter ($GM_\oplus$) | $3.986004418 \times 10^{14}\ \mathrm{m}^3\,\mathrm{s}^{-2}$ |
+| $a$ | Orbital semi-major axis | $\mathrm{m}$ (tabulated in $\mathrm{km}$) |
+| $e$ | Orbital eccentricity | dimensionless ($0 \le e < 1$) |
+| $p$ | Semi-latus rectum, $a(1 - e^2)$ | $\mathrm{m}$ |
+| $i$ | Orbital inclination relative to equator | $\mathrm{rad}$ (tabulated in $^\circ$) |
+| $n$ | Keplerian mean motion | $\mathrm{rad\,s}^{-1}$ |
+
+: Symbols and SI units for the first-order secular $J_2$ precession equations (@eq-appB-j2-rates). {#tbl-appB-j2-symbols}
+
+For retrograde inclinations ($i > 90^\circ$), $\cos i < 0$, making $\dot{\Omega} > 0$ (eastward nodal precession). Active Landsats 8 and 9 hold $i \approx 98.21^\circ$ so that $\dot{\Omega}$ matches Earth's mean orbital angular rate around the Sun ($+360^\circ / 365.2422\ \mathrm{d} = +0.9856^\circ\,\mathrm{d}^{-1}$), keeping local solar overpass time nearly constant. Meanwhile, because every Landsat orbit lies poleward of the critical inclination ($i_c = \arccos(1/\sqrt{5}) \approx 63.43^\circ$), $5\cos^2 i - 1 < 0$, causing $\dot{\omega}$ to regress westward at $-2.73$ to $-3.36^\circ\,\mathrm{d}^{-1}$.
+
+::: {.callout-note title="Keplerian + $J_2$ Approximation vs. Operational SGP4"}
+The `+0.9870 °/d` rate computed for Landsat 8 in @tbl-appB-tle-summary sits roughly `+0.0014 °/d` above the exact solar rate (`+0.9856 °/d`). That tiny offset illustrates an important astrodynamics boundary: TLE mean motion $n$ is encoded as a **Kozai** mean element, whereas @eq-appB-j2-rates takes a two-body osculating/Brouwer semi-major axis and omits $J_4$, atmospheric drag ($B^*$), and lunar/solar third-body gravity. Operational pass prediction, antenna pointing, and conjunction screening **must** pair TLEs exclusively with a compliant SGP4 implementation (e.g., Brandon Rhodes's `sgp4` library or CelesTrak reference code), using the exact gravitational constants specified in @vallado2006revisiting. For teaching, sanity checks, and single-orbit ground-track geometry, the compact Keplerian + secular $J_2$ propagator in `code/appB_orbit_propagator.py` typically agrees within tens of kilometers over one revolution.
+:::
+
+The divergence in @tbl-appB-tle-summary among retired missions vividly illustrates how passive inclination drift ends sun-synchronism:
+
+- **Landsat 1** (`99.3161°`) precesses *faster* than the Sun ($\dot{\Omega} = +1.0156^\circ\,\mathrm{d}^{-1}$, drifting roughly $+11^\circ\,\mathrm{yr}^{-1}$ in solar local time).
+- **Landsat 5** (`504 × 597 km`, `98.0775°`) precesses even faster ($\dot{\Omega} = +1.0478^\circ\,\mathrm{d}^{-1}$) because lowering $a$ increases $(R_E/p)^2 n$ sharply despite a lower inclination.
+- **Landsat 7** (`97.8666°`) precesses *slower* than the Sun ($\dot{\Omega} = +0.9566^\circ\,\mathrm{d}^{-1}$), reflecting its deliberate late-mission equatorial crossing time drift as station-keeping maneuvers ended [@usgs_l7_decomm_2025].
+
+---
+
+## Reproducible Offline Verification Walkthrough {#sec-appB-repro}
+
+The standalone script `code/appB_orbit_propagator.py` depends only on the Python standard library, NumPy, and Matplotlib, and requires **zero** network access or cloud credentials. Run it from the repository root to verify all 14 TLE checksums, print @tbl-appB-tle-summary values, test one-orbit ground-track propagation on Landsat 9 (`199` samples over `99.00 min`, spanning latitude `[-81.78°, +81.77°]`), and regenerate @fig-appB-altitudes at 300 DPI:
+
+```bash
+python3 code/appB_orbit_propagator.py
+```
+
+The module can also be imported directly in interactive notebooks or unit tests:
+
+```python
+from code.appB_orbit_propagator import (
+    j2_secular_rates,
+    parse_tle_file,
+    propagate_ground_track,
+    tle_checksum,
+)
+
+tles = parse_tle_file("data/tle_landsat.txt")
+l9 = next(t for t in tles if t.norad_id == 49260)
+assert l9.checksum_ok and int(l9.line2[68]) == tle_checksum(l9.line2)
+
+d_raan, d_argp = j2_secular_rates(l9.semi_major_axis_km, l9.ecc, l9.inc_deg)
+times_s, lat_deg, lon_deg = propagate_ground_track(l9, dt_s=30.0)
+print(f"L9 dOmega/dt = {d_raan:+.4f} deg/day, domega/dt = {d_argp:+.4f} deg/day")
+```
+
+To refresh the repository snapshots in a networked environment, retrieve the latest JSON SATCAT records from `https://celestrak.org/satcat/records.php?CATNR=<id>` and current GP/TLE sets from `https://celestrak.org/NORAD/elements/gp.php?CATNR=<id>&FORMAT=TLE`, record the new UTC fetch timestamp in `data/satcat_landsat.json` and the header of `data/tle_landsat.txt`, and re-run `code/appB_orbit_propagator.py`.
+
+---
+
+## Further Reading, Wikipedia, and Video Resources {#sec-appB-resources}
+
+### Primary Scholarly Literature
+
+- @vallado2013fundamentals — Authoritative astrodynamics textbook covering Keplerian orbital elements, zonal harmonic perturbations ($J_2$–$J_4$), coordinate transformations, TLE interpretation, and practical orbit determination.
+- @hoots1980spacetrack3 — Original Aerospace Defense Command (ADCOM) *Spacetrack Report No. 3* defining the SGP, SGP4, SDP4, SGP8, and SDP8 analytical propagation models used with NORAD element sets.
+- @vallado2006revisiting — Landmark AIAA 2006-6753 update resolving decades of SGP4 implementation discrepancies and establishing standardized reference source code and verification test vectors.
+- @ccsds502_omm — CCSDS 502.0-B-3 Blue Book specifying modern Orbit Mean-Elements Message (OMM) formats replacing fixed-column 5-digit TLE records.
+- @celestrak_gp_docs — CelesTrak reference guide documenting GP/OMM data encodings, legacy TLE field rules, and transition past 5-digit catalog IDs.
+
+### Wikipedia Background Articles
+
+- [Two-line element set](https://en.wikipedia.org/wiki/Two-line_element_set) — Field-by-field overview of TLE encoding, epoch notation, and checksum rules.
+- [Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) — Background on the SGP4 and SDP4 analytical propagation family.
+- [Sun-synchronous orbit](https://en.wikipedia.org/wiki/Sun-synchronous_orbit) — Geometric and physical overview of altitude–inclination coupling for constant local solar time.
+- [Nodal precession](https://en.wikipedia.org/wiki/Nodal_precession) — Concise explanation of oblateness-driven regression and progression of the orbital line of nodes.
+- [Satellite Catalog Number](https://en.wikipedia.org/wiki/Satellite_Catalog_Number) — History of NORAD/18 SDS sequential catalog numbering and Alpha-5 extension.
+- [International Designator](https://en.wikipedia.org/wiki/International_Designator) — Structure of COSPAR `YYYY-NNNP` launch and piece identifiers.
+- [Landsat 6](https://en.wikipedia.org/wiki/Landsat_6) — Mission background on the October 5, 1993 Titan II launch failure that left Landsat 6 without a NORAD/COSPAR entry.
+
+### Verified Video Resources
+
+- [Two Line Element Sets (TLEs) | Orbital Mechanics with Python 7](https://www.youtube.com/watch?v=NQTtFrhSNDk) — *Alfonso Gonzalez - Astrodynamics & SE Podcast* (2019). Hands-on Python walkthrough decoding TLE columns and propagating orbits from element sets, highlighting why real orbits require perturbation modeling beyond pure two-body Keplerian motion.
+- [Where Will the Satellite Be? Orbital Elements, TLEs and SGP4 Explained | EP 05](https://www.youtube.com/watch?v=R7O7178eq2w) — *Next Pass* (2026). Accessible visual explanation linking classical Keplerian elements, mean TLE parameters, SGP4 propagation, epoch drift, and common post-launch object-identification mistakes.

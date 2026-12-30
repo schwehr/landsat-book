@@ -1,5 +1,239 @@
-# Building a DIY Satellite Ground Station and Decoding Telemetry
+# Building a DIY Satellite Ground Station and Decoding Telemetry {#sec-appA-root}
 
-<!-- STUB:stage-7 -->
+Every Landsat scene archived since 1972 has crossed hundreds to thousands of kilometers of space as a faint radio-frequency (RF) wave before arriving at a parabolic dish antenna (see Chapter 11). For students, university engineering clubs, and radio amateurs, building a **receive-only satellite ground station** demystifies the physical layer of Earth observation (EO): orbital geometry, Doppler shift, antenna gain, low-noise amplification, software-defined radio (SDR), forward error correction (FEC), and Consultative Committee for Space Data Systems (CCSDS) packet framing.
 
-Section pending completion in stage-7.
+This appendix bridges theory and practical bench engineering. It establishes strict legal and physical feasibility boundaries (@wrn-appA-feasibility), documents an end-to-end RF receive chain and indicative bill of materials (BOM) (@sec-appA-bom), quantifies pass tracking, antenna beamwidth, and Doppler dynamics (@sec-appA-tracking), evaluates dish-diameter link budgets matched to Chapter 11 (@sec-appA-link-budget), and walks through CCSDS telemetry framing and open-source decoding tools (@sec-appA-ccsds). All quantitative calculations and figures are reproduced offline by [`code/appA_link_budget_and_ccsds.py`](../code/appA_link_budget_and_ccsds.py) (data cutoff: December 30, 2026).
+
+::: {.callout-warning title="Legal, Regulatory, and Physical Feasibility Boundaries" #wrn-appA-feasibility}
+
+**1. Passive Receive-Only Operation vs. Unauthorized Transmission:**
+In the United States, listening to unencrypted, publicly broadcast space-to-Earth transmissions—such as weather and environmental direct-broadcast downlinks or amateur radio beacons—is generally permitted under federal radio law. Section 705 of the Communications Act of 1934, codified at **47 U.S.C. § 605**, bars the unauthorized *divulgence, publication, or decryption* of protected or encrypted communications, while explicitly exempting transmissions intended for the general public, distress traffic, and amateur radio transmissions [@us_47usc605]. Table of Frequency Allocations rules reside in **47 CFR § 2.106** [@ecfr_47_2_106], harmonized internationally through the International Telecommunication Union Radiocommunication Sector (ITU-R) [@itu_space_services]. **By contrast, unauthorized radio transmission to any satellite is strictly illegal** and constitutes harmful interference capable of disrupting spacecraft operations. Transmitting on S-band, X-band, or amateur allocations requires appropriate licensing (e.g., Federal Communications Commission [FCC] **47 CFR Part 97** for amateur radio, or experimental/federal authorization) and spacecraft operator permission [@ecfr_47_part97]. Hobbyist stations described here are **strictly receive-only**. Command uplinks for Landsat and other federal missions are authenticated and encrypted and remain completely off-limits; decryption or spoofing attempts violate federal law [@ccsds350_2019]. Outside the United States, always verify national telecommunications rules before erecting antennas or recording spectrum.
+
+**2. Candid Physical Reality for Landsat 8 and 9:**
+Do **not** expect a backyard `1.2–2.4 m` dish and a hobbyist SDR to decode live **Landsat 8** or **Landsat 9** X-band science imagery. As documented in @tbl-ch11-rf-matrix, Landsats 8 and 9 downlink at **`8,200.5 MHz`** using **filtered Offset Quadrature Phase-Shift Keying (OQPSK)** at **`384 Mbit/s` user data rate** (**`440.825 Mbit/s` coded** including Low-Density Parity-Check [LDPC] parity and frame markers), occupying roughly **`300+ MHz` of RF bandwidth** inside the `8,025–8,400 MHz` Earth Exploration-Satellite Service (EESS) allocation [@nelson2012ldcm; @usgs2019l8handbook; @usgs2022l9handbook; @eoportal_landsat8]. Capturing that entire waveform simultaneously exceeds the instantaneous bandwidth of common USB SDRs by factors of `5×` to `30×` (@tbl-appA-bom), requires specialized wideband high-speed digitizers and dedicated demodulator hardware (or multi-hundred-megasample-per-second field-programmable gate array [FPGA] pipelines), and demands a **multi-meter tracking dish** (`≥ 3.0 m` just to reach marginal clear-sky threshold, and `5–11.3 m` for robust operational margin at low elevation angles; @fig-appA-link-doppler).
+
+**3. Realistic Hobbyist and University Targets:**
+Where small receive-only stations **consistently succeed** is on lower-rate, open direct-broadcast EO missions and telemetry beacons:
+
+- **X-band Direct Broadcast (`7.8–8.2 GHz`, `15–25 Mbit/s`):** NASA's **Aqua** (`8,160.0 MHz`, `15 Mbit/s` OQPSK, `7.5 Msym/s`) [@eoportal_aqua] and NOAA's **Suomi NPP** / **NOAA-20** High-Rate Data (HRD) (`7,812 MHz`, `15 Mbit/s` QPSK; **NOAA-21** upgraded to `25 Mbit/s`) [@noaa_jpss_portal; @eoportal_jpss] can be received by dedicated amateurs and university labs using `1.8–2.4 m` dishes (or the Coordination Group for Meteorological Satellites [CGMS] Best Practice 09 baseline of `3.0 m`, $G/T \ge 22.7\,\mathrm{dB\,K^{-1}}$ at $5^\circ$ elevation) [@cgms_bp09] and wideband SDRs with open-source decoders. *(Note: NASA's **Terra** satellite formerly transmitted X-band direct broadcast at `8,212.5 MHz`, `13.125 Mbit/s`, but Terra direct broadcast was permanently discontinued before end-of-observations [@eoportal_terra].)*
+- **L-band (`1.7 GHz`) and Very High Frequency (VHF, `137 MHz`):** Meteorological polar orbiters (**MetOp**, **Meteor-M**, legacy **NOAA** Polar Operational Environmental Satellites [POES] High-Resolution Picture Transmission [HRPT]) provide forgiving multi-decade learning platforms on `0.6–1.2 m` dishes or simple dipoles.
+- **S-band (`2,200–2,290 MHz`):** Narrowband housekeeping beacons and CubeSat/university science downlinks can often be detected on `1.2–1.8 m` dishes using modest SDRs. *(Exact public link parameters for legacy Landsat S-band housekeeping remain sparse; [Archival gap: current Landsat 8/9 operational S-band housekeeping EIRP and frame schemas are not fully published in public user handbooks].)*
+:::
+
+## RF Receive Chain and Hardware Bill of Materials {#sec-appA-bom}
+
+A satellite receive chain converts picowatts ($10^{-12}\,\mathrm{W}$) of electromagnetic radiation collected by a reflector into digitized complex in-phase and quadrature (`I/Q`) samples stored on a computer. Because thermal noise added by the *first* active stage dominates overall sensitivity (per the Friis noise-cascade equation), every decibel of loss between the antenna feed and the first **low-noise amplifier (LNA)** permanently degrades link margin.
+
+The canonical signal flow runs:
+
+1. **Parabolic Reflector & Feed** $\rightarrow$ collects and concentrates incoming circularly polarized microwaves.
+2. **Bandpass Filter (BPF) & LNA** (mounted *directly* at the feed horn to minimize coax loss) $\rightarrow$ rejects strong out-of-band terrestrial microwave/radar interference while boosting weak satellite signals by `20–40 dB` with a noise figure near `0.5–1.5 dB`.
+3. **Low-Noise Block Downconverter (LNB) or Mixer** $\rightarrow$ shifts X-band (`7.8–8.4 GHz`) down to L-band intermediate frequency (IF, typically `0.9–2.1 GHz`) so standard coaxial cable can carry the signal down the mast without catastrophic attenuation.
+4. **Software-Defined Radio (SDR)** $\rightarrow$ filters, amplifies, and digitizes the `I/Q` baseband stream via analog-to-digital converters (ADCs) over USB 3.0 or Ethernet.
+5. **Azimuth–Elevation (Az–El) Rotator & Controller** $\rightarrow$ steers the narrow antenna beam along the satellite's predicted track.
+6. **Global Positioning System Disciplined Oscillator (GPSDO)** $\rightarrow$ supplies an ultra-stable `10 MHz` reference clock and `1 pulse-per-second (PPS)` trigger so local oscillators (LOs) do not drift off the satellite carrier at `8 GHz`.
+
+@tbl-appA-bom summarizes hardware categories, representative engineering specifications, and indicative 2026 hobbyist-to-university budgets (escaped currency values in U.S. dollars). Costs exclude concrete foundations, roof engineering, shipping, and institutional labor.
+
+| Subsystem | Role & Key Spec | Representative Options | Bandwidth / Limit vs. Landsat 8/9 | Est. Cost (USD, 2026) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Reflector Dish** | Concentrates RF energy; offset or prime-focus parabolic reflector | `1.2–1.8 m` surplus mesh/solid offset; `2.4–3.0 m` university prime-focus | `1.2–2.4 m` suits Aqua/JPSS; Landsat 8/9 needs `3.0–11.3 m` (@fig-appA-link-doppler) | \$150–\$4,500+ |
+| **Circular Feed** | Matches spacecraft polarization (typically right-hand circular polarization [RHCP]) | Helical, patch-over-the-dish ("POTY"), or septum-polarizer conical horn | Narrow feed bandwidth (`50–400 MHz`); machined X-band horn required for `8.2 GHz` | \$40–\$600 |
+| **Bandpass Filter (BPF)** | Rejects out-of-band terrestrial Fixed Service & radar | Cavity or microstrip BPF (`7.7–8.4 GHz` X-band; `2.2–2.3 GHz` S-band) | Prevents LNA compression; critical near urban airports/towers | \$60–\$450 |
+| **LNA (Feed-Mounted)** | Sets receiver noise floor ($T_{\mathrm{sys}}$) | GaAs/pHEMT MMIC LNA; `NF = 0.6–1.5 dB`, gain `25–35 dB` | Must stay within `50–100 K` noise temp. for weak `8 GHz` LEO links | \$80–\$800 |
+| **Downconverter / LNB** | Shifts X-band (`8 GHz`) to IF (`1.0–2.1 GHz`) | Modified commercial X-band LNB or custom mixer + external LO | Standard Ku TV LNBs do **not** cover `7.8–8.4 GHz`; require X-band LO | \$120–\$900 |
+| **SDR: HackRF One** | Entry wideband receiver (half-duplex transceiver) | `1 MHz–6 GHz`, **20 MSPS**, **8-bit ADC**, `20 MHz` max BW [@greatscott_hackrf] | Too narrow (`20 MHz` vs. `~300+ MHz` L8/9); ok for `15 Mbit/s` DB testing | \$300–\$350 |
+| **SDR: Airspy R2** | Low-noise VHF/UHF/IF receiver | `24–1,800 MHz`, **10 MHz** panoramic (`9 MHz` alias-free), **12-bit ADC** [@airspy_r2] | Excellent for L-band HRPT/beacons; too narrow for `15+ Mbit/s` X-band | \$170–\$220 |
+| **SDR: bladeRF 2.0 micro** | Wideband USB 3.0 SDR | `47 MHz–6 GHz`, **61.44 MSPS** std. (**56 MHz** BW), **12-bit** (`122.88 MSPS` 8-bit OC) [@nuand_bladerf2] | Captures Aqua/JPSS (`15–25 Mbit/s`) cleanly; still `~5×` too narrow for L8/9 | \$550–\$750 |
+| **SDR: Ettus USRP B210** | Research-grade dual-channel USB 3.0 SDR | `70 MHz–6 GHz`, **61.44 MSPS**, **56 MHz** BW (1×1), **12-bit ADC** [@ettus_uhd] | University workhorse for Aqua/JPSS & S-band; insufficient for full L8/9 stream | \$1,200–\$2,000 |
+| **Az–El Rotator** | Tracks fast low Earth orbit (LEO) passes | Yaesu G-5500 / SPID Big-RAS / custom stepper harmonic drive | X-band `11.3 m` dish (`0.23°` beam) needs `<0.05°` closed-loop pointing | \$600–\$6,000+ |
+| **GPSDO Clock** | Locks LO & SDR frequency (`10 MHz` + `1 PPS`) | Leo Bodnar / Trimble / u-blox disciplined OCXO | Essential at `8 GHz` (a `1 ppm` LO error equals `8.2 kHz` carrier offset) | \$150–\$450 |
+| **Host PC & Storage** | Real-time I/Q capture & DSP decoding | Multi-core CPU, USB 3.0 host controller, NVMe solid-state drive (SSD) | `61.44 MSPS` `sc16` writes `~246 MB/s` (`~170 GB` per `11.6 min` pass) | \$800–\$2,500 |
+
+: Indicative bill of materials and hardware tradeoffs for a receive-only LEO satellite ground station (snapshot: December 30, 2026; prices illustrative in U.S. dollars). Note that `384 Mbit/s` Landsat 8/9 X-band exceeds *every* consumer SDR listed above. {#tbl-appA-bom}
+
+Notice the **ADC dynamic-range and sample-rate trap**: a `15 Mbit/s` OQPSK signal carries `7.5 Msym/s` and occupies roughly `10–15 MHz` of occupied bandwidth (depending on pulse-shaping roll-off), fitting comfortably inside a **bladeRF 2.0 micro** or **USRP B210** running at `20–30 MSPS`. By contrast, Landsat 8/9's `440.825 Mbit/s` coded OQPSK stream runs at **`220.4125 Msym/s`**; capturing both sidebands cleanly requires **at least `350–500 MSPS` complex sampling** (several gigabytes per second of raw `I/Q` throughput)—the domain of rack-mounted RF data converters, PCIe digitizers, and custom FPGA demodulators, not USB SDRs. Similarly, a `1 ppm` (part-per-million) crystal error translates to `±8.2 kHz` frequency offset at `8,200.5 MHz`; without a GPSDO locking both the downconverter LO and the SDR clock, automatic signal acquisition can miss narrow beacons or force wide, noise-sensitive carrier-search loops.
+
+## Pass Tracking, Pointing, and Doppler Shift {#sec-appA-tracking}
+
+### Orbital Propagation and Pointing Accuracy
+
+Unlike geostationary weather satellites hovering fixed over the equator, Landsat-class Sun-synchronous satellites orbit at altitude $h \approx 705\,\mathrm{km}$ with orbital period $T_{\mathrm{orb}} \approx 98.88\,\mathrm{min}$ and speed $v_{\mathrm{orb}} \approx 7.50\,\mathrm{km\,s^{-1}}$ (see Appendix B for authoritative Two-Line Element [TLE] and satellite catalog snapshots). Tracking software such as **Gpredict** [@gpredict_web] propagates TLEs via the Simplified General Perturbations 4 (SGP4) model to predict each pass's **Acquisition of Signal (AOS)**, **Time of Closest Approach (TCA)**, **Loss of Signal (LOS)**, azimuth ($\mathrm{Az}$), and elevation ($\varepsilon$).
+
+How tightly must the rotator steer? A parabolic reflector's approximate **half-power ($-3\,\mathrm{dB}$) beamwidth** scales linearly with wavelength $\lambda$ and inversely with dish diameter $D$:
+
+$$\theta_{3\mathrm{dB}} \approx \frac{70\,\lambda}{D} = \frac{70\,c}{f\,D}$$ {#eq-appA-beamwidth}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $\theta_{3\mathrm{dB}}$ | Half-power (`-3 dB`) antenna beamwidth | $\mathrm{deg}$ |
+| $\lambda = c/f$ | Carrier wavelength ($c = 299{,}792{,}458\,\mathrm{m\,s^{-1}}$, $f$ carrier frequency) | $\mathrm{m}$ |
+| $D$ | Parabolic dish aperture diameter | $\mathrm{m}$ |
+
+: Symbols and units for @eq-appA-beamwidth. {#tbl-appA-beamwidth-symbols}
+
+As dish size grows at X-band (`8,200.5 MHz`, $\lambda = 0.03656\,\mathrm{m}$), beamwidth shrinks sharply: a `1.2 m` dish spans `2.13°`, a `2.4 m` dish spans `1.07°`, a `3.0 m` dish spans `0.85°`, and an `11.3 m` Landsat Ground Network (LGN) dish narrows to **`0.23°`** (@tbl-appA-link-sweep). Pointing off-axis by only half a beamwidth immediately throws away `3 dB`—half of the collected signal power. Consequently, large X-band stations cannot rely solely on open-loop TLE steering; they add **monopulse autotracking** or conical-scan feedback to hold pointing errors below `0.05°`. *(A practical mechanical caveat for Az–El mounts: a near-zenith overhead pass produces a rapid $180^\circ$ azimuth slew right at TCA—known as the **"keyhole"** problem—which momentarily outruns slow rotators.)*
+
+### Doppler Shift and Doppler Rate
+
+Because the spacecraft approaches rapidly from AOS to TCA and recedes from TCA to LOS, the observed carrier frequency shifts continuously according to the classical (non-relativistic) **Doppler equation**:
+
+$$f_d(t) = -\frac{v_r(t)}{c}\,f_0, \qquad v_r(t) = \frac{d\rho}{dt}$$ {#eq-appA-doppler}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $f_d(t)$ | Instantaneous Doppler frequency shift (positive approaching, negative receding) | $\mathrm{Hz}$ |
+| $v_r(t)$ | Radial velocity / range rate ($\mathrm{d}\rho/\mathrm{d}t > 0$ receding) | $\mathrm{m\,s^{-1}}$ |
+| $\rho(t)$ | Spacecraft-to-ground slant range | $\mathrm{m}$ |
+| $c$ | Speed of light in vacuum ($299{,}792{,}458$) | $\mathrm{m\,s^{-1}}$ |
+| $f_0$ | Nominal spacecraft transmit carrier frequency | $\mathrm{Hz}$ |
+
+: Symbols and SI units for @eq-appA-doppler. {#tbl-appA-doppler-symbols}
+
+A subtle pitfall trips up many beginners: at AOS ($\varepsilon = 5^\circ$), the radial velocity is **not** the full orbital velocity $v_{\mathrm{orb}} \approx 7.50\,\mathrm{km\,s^{-1}}$, because the satellite moves tangentially above a curved Earth. For a circular non-rotating spherical-Earth zenith pass ($R_E = 6{,}378.137\,\mathrm{km}$, $h = 705.0\,\mathrm{km}$, $T_{\mathrm{orb}} = 98.88\,\mathrm{min}$), the peak range rate at $\varepsilon = 5^\circ$ is $|v_r| = R_E \omega \cos 5^\circ \approx 6.73\,\mathrm{km\,s^{-1}}$—yielding a maximum X-band Doppler shift of **`±184.07 kHz`** at `8,200.5 MHz` (and **`±51.34 kHz`** at S-band `2,287.5 MHz`), crossing zero steeply at TCA with a peak Doppler rate of **`-1,965.9 Hz/s`**. The total pass duration above $5^\circ$ elevation reaches **`11.66 min`**, matching Chapter 11 (@fig-appA-link-doppler a).
+
+![Two-panel analytical simulation from `code/appA_link_budget_and_ccsds.py`: (a) circular non-rotating spherical-Earth zenith pass Doppler shift and elevation angle for a `705 km` orbit at X-band (`8,200.5 MHz`) and S-band (`2,287.5 MHz`); (b) clear-sky $E_b/N_0$ link margin versus parabolic dish diameter (`1.2–11.3 m`) at worst-case `5°` elevation, aperture efficiency $\eta = 0.60$.](../figures/figA_link_budget_doppler.png){#fig-appA-link-doppler width=100%}
+
+## Link Budget and Dish-Size Tradeoff {#sec-appA-link-budget}
+
+To determine whether a given dish can close a downlink without losing packets to thermal noise, engineers evaluate the logarithmic **link budget** combining spacecraft Equivalent Isotropically Radiated Power ($\mathrm{EIRP}$), free-space path loss ($\mathrm{FSPL}$), propagation losses, ground-station figure of merit ($G/T$), and information bit rate $R_b$ (consistent with @eq-ch11-cn0 and @eq-ch11-ebn0):
+
+$$\left(\frac{E_b}{N_0}\right)_{\mathrm{dB}} = \mathrm{EIRP}_{\mathrm{dBW}} - \mathrm{FSPL}_{\mathrm{dB}} - L_{\mathrm{atm+pol,dB}} + \left(\frac{G}{T}\right)_{\mathrm{dB\,K^{-1}}} - 10\log_{10}(k_B) - 10\log_{10}(R_b)$$ {#eq-appA-link-budget}
+
+$$\left(\frac{G}{T}\right)_{\mathrm{dB\,K^{-1}}} = 10\log_{10}\!\left[\eta \left(\frac{\pi D}{\lambda}\right)^2\right] - 10\log_{10}(T_{\mathrm{sys}}), \qquad M_{\mathrm{dB}} = \left(\frac{E_b}{N_0}\right)_{\mathrm{dB}} - \left(\frac{E_b}{N_0}\right)_{\mathrm{req,dB}}$$ {#eq-appA-gt-margin}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $E_b/N_0$ | Achieved energy per information bit to noise power spectral density | $\mathrm{dB}$ |
+| $\mathrm{EIRP}_{\mathrm{dBW}}$ | Spacecraft transmit power plus antenna gain minus RF feed loss | $\mathrm{dBW}$ |
+| $\mathrm{FSPL}_{\mathrm{dB}}$ | Free-space path loss, $20\log_{10}(4\pi \rho / \lambda)$ (`178.94 dB` at `8,200.5 MHz`, `5°` el.) | $\mathrm{dB}$ |
+| $L_{\mathrm{atm+pol,dB}}$ | Atmospheric gas, clear-sky rain, pointing, and polarization mismatch losses | $\mathrm{dB}$ |
+| $G/T$ | Ground-station antenna gain-to-system-noise-temperature figure of merit | $\mathrm{dB\,K^{-1}}$ |
+| $\eta$ | Parabolic dish aperture efficiency (`0.60` nominal) | dimensionless |
+| $T_{\mathrm{sys}}$ | Total system noise temperature (sky + ground spillover + feed + LNA) | $\mathrm{K}$ |
+| $k_B$ | Boltzmann constant ($1.380649\times 10^{-23}$, $10\log_{10} k_B = -228.60\,\mathrm{dB}$) | $\mathrm{J\,K^{-1}}$ |
+| $R_b$ | Information bit rate | $\mathrm{bit\,s^{-1}}$ |
+| $(E_b/N_0)_{\mathrm{req,dB}}$ | Demodulator/FEC threshold for target bit error rate (BER) plus impl. loss | $\mathrm{dB}$ |
+| $M_{\mathrm{dB}}$ | Clear-sky link margin (target $\ge 3\text{–}6\,\mathrm{dB}$ to absorb rain fade) | $\mathrm{dB}$ |
+
+: Symbols and SI units for @eq-appA-link-budget and @eq-appA-gt-margin. {#tbl-appA-link-symbols}
+
+@tbl-appA-link-sweep reports the exact output of `code/appA_link_budget_and_ccsds.py` at worst-case $\varepsilon = 5^\circ$ elevation ($\rho = 2{,}574.5\,\mathrm{km}$, $\eta = 0.60$) across three representative links:
+
+1. **Landsat 8/9 X-band (`8,200.5 MHz`, `384 Mbit/s`):** Uses Chapter 11's baseline—`62 W` Traveling Wave Tube Amplifier (TWTA) (`17.92 dBW`), illustrative edge-of-coverage `120°` Earth Coverage Antenna (ECA) gain `+3.0 dBi`, transmit RF loss `1.5 dB` ($\mathrm{EIRP} = 19.42\,\mathrm{dBW}$), $L_{\mathrm{atm+pol}} = 1.50\,\mathrm{dB}$, $T_{\mathrm{sys}} = 150\,\mathrm{K}$, and required $E_b/N_0 = 6.0\,\mathrm{dB}$ (`~4.0 dB` for rate-7/8 `LDPC (8160, 7136)` over OQPSK plus `2.0 dB` implementation loss). *(Certified flight link-margin tables remain [Archival gap: exact flight-certified Landsat 8/9 link margins are not published in public handbooks].)*
+2. **Illustrative EO Direct Broadcast X-band (`8,160.0 MHz`, `15 Mbit/s`):** Modeled conceptually on Aqua-class regional broadcast, assuming *illustrative* $\mathrm{EIRP} = 12.0\,\mathrm{dBW}$, $L_{\mathrm{atm+pol}} = 1.50\,\mathrm{dB}$, $T_{\mathrm{sys}} = 150\,\mathrm{K}$, and required $E_b/N_0 = 8.0\,\mathrm{dB}$ (concatenated Viterbi/Reed–Solomon plus implementation loss).
+3. **Illustrative S-band TT&C (`2,287.5 MHz`, `2 kbit/s`):** Low-rate housekeeping benchmark assuming *illustrative* $\mathrm{EIRP} = 5.0\,\mathrm{dBW}$, $L_{\mathrm{atm+pol}} = 1.00\,\mathrm{dB}$, $T_{\mathrm{sys}} = 200\,\mathrm{K}$, and required $E_b/N_0 = 10.0\,\mathrm{dB}$.
+
+| Dish $D$ (m) | X-band $G/T$ ($\mathrm{dB\,K^{-1}}$) | $\theta_{3\mathrm{dB}}$ (`8,200.5 MHz`) | L8/9 X-band Margin (`384 Mbit/s`) | EO DB X-band Margin* (`15 Mbit/s`) | S-band TT&C Margin* (`2 kbit/s`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `1.2` | `16.29` | `2.13°` | **`-7.97 dB`** (fails) | `-3.31 dB` (fails) | `+25.69 dB` |
+| `1.8` | `19.81` | `1.42°` | **`-4.45 dB`** (fails) | `+0.21 dB` (marginal) | `+29.21 dB` |
+| `2.4` | `22.31` | `1.07°` | **`-1.95 dB`** (fails) | `+2.71 dB` (clear-sky OK) | `+31.71 dB` |
+| `3.0` | `24.25` | `0.85°` | **`-0.02 dB`** (threshold) | `+4.65 dB` (robust) | `+33.65 dB` |
+| `5.0` | `28.68` | `0.51°` | **`+4.42 dB`** (closes) | `+9.08 dB` (high margin) | `+38.08 dB` |
+| `11.3` | `35.77` | `0.23°` | **`+11.50 dB`** (matches Ch. 11) | `+16.17 dB` | `+45.17 dB` |
+
+: Dish-diameter sweep at worst-case $\varepsilon = 5^\circ$ elevation ($\rho = 2{,}574.5\,\mathrm{km}$, $\eta = 0.60$; snapshot: December 30, 2026). Asterisks (`*`) denote illustrative pedagogical EIRP assumptions (see text and `code/appA_link_budget_and_ccsds.py`). {#tbl-appA-link-sweep}
+
+The physics explains the engineering divide at a glance (@fig-appA-link-doppler b). Doubling dish diameter adds `6.0 dB` of gain (quadrupling collecting area). At `15 Mbit/s`, a well-tuned `2.4 m` dish crosses `+2.7 dB` margin (improving further above `10°–90°` elevation where path loss drops by `1.5–11.3 dB` relative to the `5°` horizon—already `4.2 dB` lower by `20°`), and a `3.0 m` dish exceeds CGMS BP.09 recommendations (`+4.65 dB`) [@cgms_bp09]. By contrast, Landsat 8/9 pushes **`25.6×` more bits per second**, costing **`+14.1 dB`** of extra required carrier-to-noise density—why professional LGN stations deploy `5.4–11.3 m` dishes yielding **`+4.4` to `+11.5 dB`** of clear-sky margin even on the horizon.
+
+## CCSDS Telemetry Framing and Decoding Walkthrough {#sec-appA-ccsds}
+
+Once a receiver locks onto a modulated carrier and recovers raw soft-decision symbols, transforming a noisy stream of bits into usable instrument imagery or housekeeping data follows the layered **CCSDS** protocol stack [@ccsds131_2023; @ccsds132_2021; @ccsds133_2020; @ccsds732_2021].
+
+### Step 1: Frame Synchronization (`0x1ACFFC1D`) and De-randomization
+
+A continuous bitstream contains no natural byte boundaries. Per **CCSDS 131.0-B-5** (*TM Synchronization and Channel Coding*), the transmitter precedes every Channel Access Data Unit (CADU) with a fixed **32-bit Attached Sync Marker (ASM)**:
+
+```text
+Hexadecimal:  0x1ACFFC1D
+Binary:       00011010 11001111 11111100 00011101
+```
+
+That specific pattern has sharp autocorrelation: shifting it by even one bit yields low similarity, preventing false lock inside random data. Real-world decoders slide a 32-bit correlator across the demodulated stream, allowing a small **Hamming-distance tolerance** (typically `2–4` flipped bits) during noisy low-elevation fades so frames remain synchronized. Immediately after frame alignment, most missions apply a known **pseudo-randomizer** (XOR with a repeating 255-bit linear-feedback shift register sequence) to prevent long runs of identical `0`s or `1`s from breaking symbol timing recovery.
+
+### Step 2: Forward Error Correction (FEC) Decoding
+
+Depending on mission era and link class, the decoder reverses one of four standardized CCSDS channel codes [@ccsds131_2023]:
+
+- **Bose–Chaudhuri–Hocquenghem (BCH):** Short algebraic block codes protecting telecommand link units (CLTUs) and headers.
+- **Convolutional Coding (rate `1/2`, constraint length `k = 7`):** Decoded via the **Viterbi algorithm** using soft symbol likelihoods (`3–8`-bit quantized voltage values rather than hard `0/1` decisions, recovering `~2 dB` of coding gain).
+- **Reed–Solomon (RS) `(255, 223)`:** Byte-oriented block code correcting up to `16` corrupted bytes per codeword—commonly interleaved (`I = 4` or `5`) behind Viterbi decoding on **Aqua** and **JPSS** direct broadcast streams to heal burst errors.
+- **Low-Density Parity-Check (LDPC):** Iterative belief-propagation graph decoding approaching the Shannon limit. Landsats 8 and 9 deploy rate-7/8 **`LDPC (8160, 7136)`**, framing each `8,160`-bit codeword behind the 32-bit ASM (`8,192` bits total per CADU) [@ccsds131_2023; @eoportal_landsat8].
+
+### Step 3: Space Data Link Frames and Space Packet Primary Header
+
+Decoded frames enter either the **Telemetry (TM)** (`CCSDS 132.0-B-3`) or **Advanced Orbiting Systems (AOS)** (`CCSDS 732.0-B-4`) data-link layer, where **Virtual Channel Identifiers (VCIDs)** separate high-rate instrument data, spacecraft housekeeping, and idle fill frames [@ccsds132_2021; @ccsds732_2021]. Inside those virtual channels travel variable-length **Space Packets** governed by **CCSDS 133.0-B-2** [@ccsds133_2020]. Every Space Packet begins with an identical **6-octet (48-bit), big-endian Primary Header** (@tbl-appA-ccsds-header).
+
+| Octet(s) | Bit Range | Field Name | Width (bits) | Values & Operational Meaning |
+| :--- | :--- | :--- | :--- | :--- |
+| `0` | `0–2` | Packet Version Number | `3` | `000` (Version 1, standard CCSDS Space Packet) |
+| `0` | `3` | Packet Type | `1` | `0` = Telemetry (`TM`); `1` = Telecommand (`TC`) |
+| `0` | `4` | Secondary Header Flag | `1` | `0` = absent; `1` = present (typically carries fine spacecraft timestamp) |
+| `0–1` | `5–15` | Application Process ID (`APID`) | `11` | `0–2,047` identifies instrument/subsystem (`0x7FF` = `2,047` reserved Idle Packet) |
+| `2` | `16–17` | Sequence Flags | `2` | `00` = continuation; `01` = first segment; `10` = last segment; `11` = unsegmented |
+| `2–3` | `18–31` | Packet Sequence Count | `14` | Rolling counter `0–16,383` (modulo `16,384`); reveals dropped packets |
+| `4–5` | `32–47` | Packet Data Length | `16` | `(octets in Packet Data Field) - 1`; total packet length = `7` to `65,542` octets |
+
+: Bit layout of the 6-octet (48-bit) CCSDS 133.0-B-2 Space Packet Primary Header (big-endian network byte order) [@ccsds133_2020]. {#tbl-appA-ccsds-header}
+
+Note the classic **off-by-one rule** in octets `4–5`: the stored `Packet Data Length` equals *one less* than the number of bytes in the Packet Data Field (excluding the 6-byte Primary Header), so a value of `0` represents a 1-byte payload (`7` bytes total) and `65,535` represents a `65,536`-byte payload (`65,542` bytes total).
+
+### Open-Source Software Toolchain and Offline Python Verification
+
+Four open-source tools anchor the modern university and amateur receive-only ecosystem:
+
+- **Gpredict:** Cross-platform SGP4 orbit predictor displaying live sky tracks, pass schedules, Doppler curves, and `rigctld`/`rotctld` network control for radios and rotators [@gpredict_web].
+- **GNU Radio:** Modular digital signal processing (DSP) graph environment implementing carrier-recovery Costas loops, root-raised-cosine matched filters, clock synchronizers, and custom flowgraphs [@gnuradio_org].
+- **`gr-satellites`:** Daniel Estévez's GNU Radio out-of-tree suite providing ready-made demodulators, de-randomizers, Reed–Solomon/Viterbi deframers, and CCSDS Space Packet/TM/TC blocks for dozens of amateur and university satellites [@gr_satellites_repo].
+- **SatDump:** All-in-one C++ satellite ingest suite supporting SDR recording, live demodulation, CCSDS deframing, instrument calibration, and map projection for over 90 weather and EO missions—including **Aqua**, **Suomi NPP/NOAA-20/21**, **MetOp**, and **Meteor-M** [@satdump_docs; @satdump_github]. Research institutions operating full-resolution `2.4–3.0 m` X-band stations often feed decoded CCSDS streams into the University of Wisconsin–Madison's **Community Satellite Processing Package (CSPP)** for operational Level-1/Level-2 geophysical retrievals [@cspp_cimss].
+
+To test CCSDS header parsing and ASM frame detection without any RF hardware, `code/appA_link_budget_and_ccsds.py` implements an offline round-trip encoder, Hamming-tolerant ASM correlator, and big-endian parser:
+
+```python
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path("code").resolve()))
+from appA_link_budget_and_ccsds import (
+    encode_space_packet_header,
+    decode_space_packet_header,
+    wrap_cadu_with_asm,
+    find_asm_offsets,
+)
+
+# Build a synthetic unsegmented TM packet (APID=0x042, seq=1234, 16-byte payload)
+hdr = encode_space_packet_header(apid=0x042, seq_count=1234, data_field_bytes=16, sec_hdr_flag=1)
+stream = b"\x00\xff\xaa" + wrap_cadu_with_asm(hdr + b"\x01\x02\x03\x04" * 4)
+
+offsets = find_asm_offsets(stream, max_bit_errors=1)  # finds [3]
+parsed = decode_space_packet_header(stream[offsets[0] + 4 : offsets[0] + 10])
+assert parsed.apid == 0x042 and parsed.seq_count == 1234 and parsed.data_field_bytes == 16
+```
+
+Running `python3 code/appA_link_budget_and_ccsds.py` reproduces every Doppler metric, beamwidth, link margin, and `figA_link_budget_doppler.png` shown in this appendix.
+
+## Further Reading, Wikipedia, and Video Resources {#sec-appA-resources}
+
+### Primary Scholarly Literature
+
+- @ccsds131_2023 — Authoritative CCSDS Blue Book defining the `0x1ACFFC1D` Attached Sync Marker, pseudo-randomizer, convolutional, Reed–Solomon, and `LDPC (8160, 7136)` channel codes.
+- @ccsds133_2020 — CCSDS Space Packet Protocol specification establishing the 6-octet Primary Header, `APID` routing, and packet segmentation rules.
+- @nelson2012ldcm — Primary engineering paper detailing the Landsat 8 (LDCM) `8,200.5 MHz`, `384 Mbit/s` OQPSK/LDPC space-to-ground architecture.
+- @us_47usc605 — Statutory text of Section 705 of the Communications Act of 1934 governing authorized reception, non-divulgence, and encrypted satellite signals.
+- @cgms_bp09 — International meteorological coordination portal specifying the `22.7 dB/K` baseline X-band direct-broadcast ground-station $G/T$ target.
+
+### Wikipedia Background Articles
+
+- [Software-defined radio](https://en.wikipedia.org/wiki/Software-defined_radio) — Overview of SDR receiver architectures, direct sampling, and digital downconversion.
+- [Parabolic antenna](https://en.wikipedia.org/wiki/Parabolic_antenna) — Dish gain, aperture efficiency, offset vs. prime-focus geometry, and half-power beamwidth.
+- [Low-noise amplifier](https://en.wikipedia.org/wiki/Low-noise_amplifier) — Noise figure, system noise temperature, and the Friis cascade principle.
+- [Doppler effect](https://en.wikipedia.org/wiki/Doppler_effect) — Physical basis of carrier frequency shift for approaching and receding LEO spacecraft.
+- [Ground station](https://en.wikipedia.org/wiki/Ground_station) — Architecture of Earth-station antennas, tracking controllers, and RF front-ends.
+- [Link budget](https://en.wikipedia.org/wiki/Link_budget) — Accounting of EIRP, path loss, $G/T$, and $E_b/N_0$ margin in satellite communications.
+
+### Verified Video Resources
+
+- [GRCon19 - gr-satellites: a collection of decoders for Amateur satellites by Daniel Estévez](https://www.youtube.com/watch?v=pAjqWP97OF4) — *GNU Radio* (2019). Developer talk explaining GNU Radio SDR demodulation, CCSDS synchronization, and open-source satellite telemetry decoding in `gr-satellites`.
+- [Advanced Satdump Setup Techniques](https://www.youtube.com/watch?v=CrMdsfKu5Ys) — *TekMakerUK* (2024). Practical walkthrough configuring SatDump for automated satellite tracking, SDR capture, and live decoding.
+- [Decode Satellites with NO License?! | SatDump Demo at German Hamfest](https://www.youtube.com/watch?v=1YQf5RZrY_0) — *Ham Radio Prep* (2025). Live demonstration of receive-only satellite reception and open-source decoding concepts with SatDump.

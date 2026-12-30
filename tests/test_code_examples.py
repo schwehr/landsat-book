@@ -176,3 +176,38 @@ def test_ch15_indices_and_ccdc():
     res = mod.detect_change_break(t, y)
     assert abs(res["break_year"] - true_break) < 0.25
     assert (ROOT / "figures" / "fig15_ccdc_change_detection.png").exists()
+
+
+def test_appA_link_budget_and_ccsds():
+    import numpy as np
+    mod = _load_module("code/appA_link_budget_and_ccsds.py", "appA_link_budget_and_ccsds")
+    g_over_t = mod.g_over_t_db_k(11.3, 8.2005e9, t_sys_k=150.0, aperture_eff=0.60)
+    assert 35.5 < g_over_t < 36.0
+    sweep = mod.compute_link_budget_sweep(
+        np.array([11.3]),
+        freq_hz=8.2005e9,
+        eirp_dbw=19.42,
+        bit_rate_bps=384e6,
+        required_ebn0_db=6.0,
+        t_sys_k=150.0,
+    )
+    assert 11.0 < sweep["margin_db"][0] < 12.0
+    hdr = mod.encode_space_packet_header(apid=42, seq_count=7, data_field_bytes=100)
+    dec = mod.decode_space_packet_header(hdr)
+    assert dec.apid == 42 and dec.seq_count == 7 and dec.data_length_minus_1 == 99
+    cadu = mod.wrap_cadu_with_asm(b"\xAA" * 16)
+    offsets = mod.find_asm_offsets(b"\x00\x01\x02" + cadu, max_bit_errors=0)
+    assert offsets == [3]
+    assert (ROOT / "figures" / "figA_link_budget_doppler.png").exists()
+
+
+def test_appB_orbit_propagator():
+    mod = _load_module("code/appB_orbit_propagator.py", "appB_orbit_propagator")
+    satcat = mod.load_satcat()
+    assert len(satcat["records"]) == 8
+    tles = mod.parse_tle_file()
+    assert len(tles) == 7
+    l9 = [r for r in tles if r.norad_id == 49260][0]
+    raan_dot, _ = mod.j2_secular_rates(l9.semi_major_axis_km, l9.ecc, l9.inc_deg)
+    assert 0.98 < raan_dot < 0.995
+    assert (ROOT / "figures" / "figB_orbital_altitudes_history.png").exists()

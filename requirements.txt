@@ -1,0 +1,15 @@
+# Python package requirements for reproducible code, figures, tests, and validation scripts.
+# Verified on 2026-12-30 with /usr/bin/python3 (Python 3.13.18, Debian GNU/Linux rodete x86_64).
+# Core code/, scripts/, and tests/ modules run offline using the Python standard library
+# plus numpy, scipy, matplotlib, and pytest; requests, beautifulsoup4, and pyyaml support
+# optional live retrieval, metadata parsing, and YAML inspection workflows.
+# Note: Debian packages report matplotlib as 3.10.9+dfsg1 via importlib.metadata;
+# standard PyPI installs use the upstream version string 3.10.9 below.
+
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.10.9
+requests==2.34.2
+beautifulsoup4==4.15.0
+pyyaml==6.0.3
+pytest==9.1.1

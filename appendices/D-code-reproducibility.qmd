@@ -1,5 +1,220 @@
-# Reproducible Code Index and Environment Guide
+# Reproducible Code Index and Environment Guide {#sec-appD-reproducibility}
 
-<!-- STUB:stage-7 -->
+Computational reproducibility turns a reference book from a static narrative into an auditable engineering artifact. Following established practices for reproducible computational research [@sandve2013ten; @wilson2017good], every quantitative calculation, orbital catalog table, figure, bibliography entry, and audit record in this book is produced by version-controlled scripts inside this repository. All core Python simulations, figure generators, governance validators, and automated tests execute **offline** without cloud credentials or live network access.
 
-Section pending completion in stage-7.
+This appendix inventories the verified software toolchain, repository modules, orbital catalog snapshots, checksums, step-by-step build commands, and credential-safety controls as of the book data cutoff date of **December 30, 2026**.
+
+## Software and Toolchain Environment {#sec-appD-env}
+
+All builds, figure generations, validation checks, and dual-format renders—producing Hypertext Markup Language (HTML) and Portable Document Format (PDF) outputs under `_book/`—were verified on Debian GNU/Linux (`rodete`, Linux `7.3.3-1rodete1-amd64`, `x86_64`). The scientific Python stack builds on NumPy [@harris2020array], SciPy [@virtanen2020scipy], Matplotlib [@hunter2007matplotlib], and pytest [@pytest_docs], while document compilation uses Quarto [@quarto_docs_books], Pandoc [@pandoc_manual] with `citeproc` author-date citations, and LuaLaTeX (`LuaHBTeX`).
+
+@tbl-appD-toolchain records the exact tool and runtime versions verified directly on disk as of December 30, 2026.
+
+| Component | Verified Version | Primary Role in Repository | Reference / Source |
+| :--- | :--- | :--- | :--- |
+| Python (`/usr/bin/python3`) | `3.13.18` | Executes modeling, figure, governance, and test scripts | @python3_docs |
+| NumPy | `2.4.6` | Vectorized array math, quaternion rotation, harmonic regression | @harris2020array |
+| SciPy | `1.17.1` | Root finding and numerical integration in `ch01_physics_and_orbits.py` | @virtanen2020scipy |
+| Matplotlib | `3.10.9` (`3.10.9+dfsg1` Debian pkg) | Publication-grade Portable Network Graphics (PNG) figure export | @hunter2007matplotlib |
+| Requests | `2.34.2` | Optional live Hypertext Transfer Protocol (HTTP) retrieval workflows | `requirements.txt` |
+| Beautiful Soup 4 (`beautifulsoup4`) | `4.15.0` | Optional HTML/metadata parsing for external reference checks | `requirements.txt` |
+| PyYAML (`pyyaml`) | `6.0.3` | Optional YAML Ain't Markup Language (YAML) inspection (`_quarto.yml`) | `requirements.txt` |
+| pytest | `9.1.1` | Offline smoke and unit verification suite (`tests/`) | @pytest_docs |
+| Quarto | `1.11.9` | Book orchestration, cross-references, HTML and PDF build | @quarto_docs_books |
+| Pandoc | `3.10.2` (Lua 5.4, `-server +lua`) | Markdown parsing, `citeproc` bibliography rendering, LaTeX bridge | @pandoc_manual |
+| LuaLaTeX (`LuaHBTeX`) | `1.24.0` (TeX Live 2026/Debian) | PDF typesetting (`scrbook` class, `styles/preamble.tex`) | `_quarto.yml` |
+| `jq` | `1.8.2` | Strict JavaScript Object Notation Lines (JSONL) check for `LEDGER.md` | `AGENTS.md` |
+| `curl` | `8.23.0` (`x86_64-pc-linux-gnu`) | HTTP status and YouTube oEmbed checks in `validate_book.py` | `scripts/validate_book.py` |
+| Node.js | `v24.22.3` | JavaScript runtime supporting auxiliary tooling checks | Local environment |
+
+: Verified build, runtime, and scientific software toolchain recorded on December 30, 2026. Debian GNU/Linux packages report Matplotlib with the Debian Free Software Guidelines (DFSG) suffix `3.10.9+dfsg1` via `importlib.metadata`; `requirements.txt` pins the upstream Python Package Index (PyPI) release `matplotlib==3.10.9`. {#tbl-appD-toolchain}
+
+### Pinned Python Dependencies
+
+The root `requirements.txt` file pins the seven Python packages verified against `/usr/bin/python3` on December 30, 2026:
+
+```text
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.10.9
+requests==2.34.2
+beautifulsoup4==4.15.0
+pyyaml==6.0.3
+pytest==9.1.1
+```
+
+None of the ten Python scripts verified on disk in `code/` (`ch01`–`ch15`, `appA`, and `appB`) imports `requests`, `urllib`, or any cloud Software Development Kit (SDK); they rely strictly on the Python standard library, NumPy, SciPy, and Matplotlib. Optional live-cloud workflows are documented separately in prose and in the Google Earth Engine (GEE) JavaScript template described in @sec-appD-inventory.
+
+## Master Repository Inventory {#sec-appD-inventory}
+
+The repository organizes reproducible code, governance scripts, verification tests, orbital data snapshots, and rendered figures into dedicated top-level directories:
+
+- `code/` and `code/gee/`: Chapter- and appendix-aligned scientific Python modules and the GEE JavaScript composite template.
+- `scripts/` and `tests/`: Repository governance utilities (ledger logging, BibTeX merging, validation) and offline pytest verification.
+- `data/`: Authoritative orbital catalog snapshots fetched from CelesTrak with embedded Coordinated Universal Time (UTC) timestamps.
+- `figures/`: Pre-generated PNG figures referenced directly by Quarto Markdown chapters and appendices.
+- `bib/` and `references.bib`: Per-chapter/per-appendix BibTeX fragments compiled into the single root `references.bib`.
+- `styles/`: Custom Cascading Style Sheets (`custom.css`) for HTML and LaTeX preamble (`preamble.tex`) for PDF.
+
+### Reproducible Code Modules and Generated Figures
+
+@tbl-appD-code catalogs every script under `code/` and `code/gee/`, its associated chapter or appendix, its key public classes and functions, the generated figure path(s), and its offline execution status. All Python scripts use zero required command-line arguments and execute deterministically when invoked with `python3 <script>`.
+
+| Script Path | Chapter / Appendix | Key Public Functions / Classes | Generated Figure(s) | Offline Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `code/ch01_physics_and_orbits.py` | Ch. 1 (Physics & Orbits) | `WRSBaseline`, `planck_spectral_radiance_um`, `wien_peak_um`, `stefan_boltzmann_exitance`, `rayleigh_optical_depth_approx`, `keplerian_mean_motion`, `sun_synchronous_inclination_deg`, `nodal_precession_deg_per_day`, `solve_repeating_altitude_km`, `schematic_atmospheric_transmittance`, `generate_blackbody_windows_figure`, `generate_sso_figure`, `run_verification` | `figures/fig01_blackbody_windows.png`, `figures/fig01_sso_inclination.png` | Full offline (NumPy, SciPy, Matplotlib) |
+| `code/ch03_policy_downloads.py` | Ch. 3 (Policy & Open Data) | `PriceRegime`, `AnnualAnchor`, `CumulativeMilestone`, `get_policy_price_eras`, `get_verified_annual_anchors`, `get_verified_cumulative_milestones`, `generate_policy_figure` | `figures/fig03_scene_downloads_policy.png` | Full offline (stdlib, Matplotlib) |
+| `code/ch07_power_propulsion_budget.py` | Ch. 7 (L8/L9 Spacecraft) | `LandsatMissionHardware`, `solar_array_bol_power`, `solar_array_eol_power`, `required_solar_array_area_m2`, `orbital_period_s`, `max_eclipse_duration_s`, `battery_dod_fraction`, `tsiolkovsky_delta_v`, `propellant_for_delta_v`, `hohmann_transfer_delta_v`, `deorbit_perigee_lower_dv`, `generate_evolution_figure` | `figures/fig07_spacecraft_evolution.png` | Full offline (NumPy, Matplotlib) |
+| `code/ch10_radiometric_calibration.py` | Ch. 10 (OLI/TIRS & Calibration) | `ThermalCalibrationConstants`, `SpectralBandSpec`, `mss_decompression_lut`, `decompress_mss_dn`, `dn_to_toa_radiance`, `dn_to_toa_reflectance_mtl`, `radiance_to_toa_reflectance`, `c2_l2_surface_reflectance`, `c2_l2_surface_temperature_k`, `toa_radiance_to_brightness_temp_k`, `brightness_temp_to_radiance`, `single_channel_rte_sensor_radiance`, `single_channel_lst_invert`, `apply_sbaf_linear`, `invert_sbaf_linear`, `build_sensor_band_catalog`, `generate_spectral_bands_figure` | `figures/fig10_spectral_bands_all_gens.png` | Full offline (NumPy, Matplotlib) |
+| `code/ch12_qa_pixel_and_wrs2.py` | Ch. 12 (Operations & QA) | `ParsedLandsatId`, `decode_qa_pixel`, `is_clear_pixel`, `encode_qa_pixel`, `decode_qa_radsat`, `wrs2_path_for_orbit`, `wrs2_orbit_in_cycle`, `wrs2_elapsed_time_from_path1`, `wrs2_days_between_paths`, `wrs2_descending_node_lon`, `wrs2_ascending_node_lon`, `wrs2_pass_direction`, `wrs2_row_center_lat_approx`, `parse_landsat_id` | None (console verification) | Full offline (stdlib only) |
+| `code/ch13_geolocation_raycast.py` | Ch. 13 (Geolocation) | `quat_normalize`, `quat_conjugate`, `quat_multiply`, `quat_from_axis_angle`, `quat_rotate_vector`, `quat_slerp`, `fit_legendre_ephemeris`, `eval_legendre_ephemeris`, `intersect_ray_wgs84`, `ecef_to_geodetic_spherical_approx`, `view_zenith_from_cross_track`, `relief_displacement`, `leo_geometric_perturbations`, `plot_relief_displacement_figure` | `figures/fig13_geolocation_relief_displacement.png` | Full offline (NumPy, Matplotlib) |
+| `code/ch14_cloud_access_examples.py` | Ch. 14 (Cloud Access) | `ParsedC2Product`, `StacAsset`, `StacItemSummary`, `parse_c2_product_id`, `resolve_usgs_s3_prefix`, `resolve_cog_urls`, `landsatlook_http_to_s3`, `s3_to_landsatlook_http`, `parse_stac_item`, `scale_surface_reflectance`, `scale_surface_temperature_k`, `scale_surface_temperature_c`, `qa_pixel_is_clear_l89`, `estimate_cog_transfer_ratio` | None (console verification) | Full offline (stdlib only; URI & STAC helpers) |
+| `code/ch15_indices_and_ccdc.py` | Ch. 15 (Algorithms & CCDC) | `ndvi`, `evi`, `savi`, `ndwi`, `mndwi`, `nbr`, `ndsi`, `tasseled_cap_tm`, `tasseled_cap_oli`, `fit_harmonic_model`, `predict_harmonic_model`, `detect_change_break`, `make_synthetic_forest_ndvi`, `generate_ccdc_figure` | `figures/fig15_ccdc_change_detection.png` | Full offline (NumPy, Matplotlib) |
+| `code/gee/landsat_c2_composite.js` | Ch. 14 (Cloud Access) | `maskAndScaleLandsatC2L2` (GEE JavaScript Code Editor script; Collection 2 L8/L9 median composite) | None (interactive GEE map layers) | Online GEE Code Editor only (presence checked offline) |
+| `code/appA_link_budget_and_ccsds.py` | App. A (DIY Ground Station) | `SpacePacketHeader`, `db10`, `orbital_period_s`, `pass_slant_range_km`, `pass_central_angle_rad`, `fspl_db`, `beamwidth_3db_deg`, `dish_gain_dbi`, `g_over_t_db_k`, `simulate_zenith_pass`, `compute_link_budget_sweep`, `encode_space_packet_header`, `decode_space_packet_header`, `wrap_cadu_with_asm`, `find_asm_offsets`, `make_figure` | `figures/figA_link_budget_doppler.png` | Full offline (NumPy, Matplotlib) |
+| `code/appB_orbit_propagator.py` | App. B (Orbital Catalog) | `TLERecord`, `tle_checksum`, `parse_tle_file`, `j2_secular_rates`, `propagate_ground_track`, `load_satcat`, `plot_orbital_altitudes_history` | `figures/figB_orbital_altitudes_history.png` | Full offline (NumPy, Matplotlib) |
+
+: Master inventory of reproducible scripts under `code/` and `code/gee/` as of December 30, 2026. Acronyms: Continuous Change Detection and Classification (CCDC), Cloud-Optimized GeoTIFF (COG), Do-It-Yourself (DIY), Operational Land Imager (OLI), Quality Assessment (QA), Spectral Band Adjustment Factor (SBAF), SpatioTemporal Asset Catalog (STAC), Thermal Infrared Sensor (TIRS), Uniform Resource Identifier (URI), World Geodetic System 1984 (WGS-84), Worldwide Reference System 2 (WRS-2). {#tbl-appD-code}
+
+### Governance Scripts and Test Suite
+
+Repository integrity is enforced by three Python utilities in `scripts/` and the automated test module in `tests/`, summarized in @tbl-appD-governance.
+
+| File Path | Key Functions / Tests | Command-Line Flags | Offline Status & Role |
+| :--- | :--- | :--- | :--- |
+| `scripts/append_ledger.py` | `load_ledger`, `append_entry`, `main` | `--ledger`, `--stage`, `--type`, `--actor`, `--model`, `--summary`, `--details`, `--timestamp`, `--validate-only` | Full offline. Single-writer locked appender and strict schema validator for `LEDGER.md` JSONL audit log. |
+| `scripts/merge_bib.py` | `strip_comment_lines`, `parse_bib_entries`, `merge_bib`, `main` | `--bib-dir`, `--out`, `--check` | Full offline. Merges `bib/*.bib` into `references.bib`, rejecting unbalanced braces or conflicting duplicate keys. |
+| `scripts/validate_book.py` | `normalize_stage`, `docs_for_stage`, `strip_trailing_punct`, `extract_urls`, `check_single_url`, `main` | `--stage`, `--check-urls`, `--refresh-urls`, `--min-words` | Offline by default (`--check-urls` performs live HTTP and YouTube oEmbed checks using a 24 h `.url_cache.json` cache). Verifies ledger, bibliography sync, citations, secret-regex hygiene, forbidden redirects, and required media blocks. |
+| `tests/test_code_examples.py` | `test_python_code_files_compile`, `test_ch01_physics_and_orbits`, `test_ch03_policy_figures`, `test_ch07_power_propulsion_budget`, `test_ch10_radiometric_calibration`, `test_ch12_qa_pixel_and_wrs2`, `test_ch13_geolocation_raycast`, `test_ch14_cloud_access_examples`, `test_ch15_indices_and_ccdc`, `test_appA_link_budget_and_ccsds`, `test_appB_orbit_propagator` | Invoked via `pytest -v` | Full offline. Compiles all `code/**/*.py` files, verifies numerical invariants across physics, power, radiometry, QA/WRS-2, geolocation, cloud URI helpers, CCDC, link-budget/CCSDS, and orbital propagation modules, and asserts generated figure files exist. |
+
+: Governance utilities under `scripts/` and offline verification tests under `tests/` as of December 30, 2026. {#tbl-appD-governance}
+
+### Authoritative Orbital Data Snapshots
+
+Appendix B's historical catalog tables and orbital altitude comparisons derive from two immutable CelesTrak snapshots stored under `data/` rather than live queries during book rendering. Both files were fetched at **`2026-12-30T06:22:18Z`**. @tbl-appD-data records their exact byte sizes, line counts, record coverage, and Secure Hash Algorithm 256-bit (SHA-256) checksums computed from disk.
+
+| Snapshot File | Source | Fetch Timestamp (UTC) | Size / Lines | Contents | SHA-256 Checksum |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `data/satcat_landsat.json` | CelesTrak Satellite Catalog (SATCAT) | `2026-12-30T06:22:18Z` | 4,158 bytes / 169 lines | 8 cataloged spacecraft (North American Aerospace Defense Command [NORAD] IDs `6126`, `7615`, `10702`, `13367`, `14780`, `25682`, `39084`, `49260`). Notes Landsat 4 decay (`2025-10-08`) and Landsat 6 launch failure (no catalog ID). | `a659fd304f5ce74f0a36e1b3937382b1a443d190c03298e35bba0c32dce69da6` |
+| `data/tle_landsat.txt` | CelesTrak General Perturbations (GP) / Two-Line Element (TLE) (`celestrak.org/NORAD/elements/gp.php`) | `2026-12-30T06:22:18Z` | 1,410 bytes / 25 lines | 7 GP/TLE element sets for cataloged in-orbit Landsat spacecraft (Landsat 1, 2, 3, 5, 7, 8, and 9; Landsat 4 decayed `2025-10-08`, Landsat 6 failed to orbit). | `85d49dd9a650e1a1f85d316de47910254611cd1263b18bde1f61b50c2a6ecb67` |
+
+: Authoritative orbital catalog snapshots under `data/` with SHA-256 integrity hashes computed from disk (snapshot date `2026-12-30T06:22:18Z`). {#tbl-appD-data}
+
+## Step-by-Step Offline Build and Verification Commands {#sec-appD-commands}
+
+From the repository root directory, the entire build, verification, and rendering pipeline executes offline in the sequence below (except for optional live link verification with `--check-urls` / `--refresh-urls`).
+
+### 1. Create a Python Environment and Install Pinned Packages
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+On Debian/Ubuntu systems using system-packaged libraries matching @tbl-appD-toolchain, `/usr/bin/python3` already provides the verified versions directly.
+
+### 2. Verify Orbital Snapshot Checksums
+
+Confirm that the local CelesTrak snapshots match the SHA-256 digests published in @tbl-appD-data:
+
+```bash
+sha256sum data/satcat_landsat.json data/tle_landsat.txt
+```
+
+### 3. Regenerate All Offline Figures and Module Outputs
+
+Each Python module runs standalone from the repository root and writes its PNG figure(s) directly to `figures/`:
+
+```bash
+python3 code/ch01_physics_and_orbits.py
+python3 code/ch03_policy_downloads.py
+python3 code/ch07_power_propulsion_budget.py
+python3 code/ch10_radiometric_calibration.py
+python3 code/ch12_qa_pixel_and_wrs2.py
+python3 code/ch13_geolocation_raycast.py
+python3 code/ch14_cloud_access_examples.py
+python3 code/ch15_indices_and_ccdc.py
+# Appendix figure generators:
+python3 code/appA_link_budget_and_ccsds.py
+python3 code/appB_orbit_propagator.py
+```
+
+Note that `code/gee/landsat_c2_composite.js` is not executed locally; copy its contents into the Google Earth Engine Code Editor and initialize with your own Google Cloud project ID (`<YOUR_GCP_PROJECT>`).
+
+### 4. Run the Offline Verification Suite
+
+```bash
+pytest -v
+```
+
+This compiles all Python source files under `code/`, validates numerical invariants and round-trip identities (e.g., Planck integration, Sun-Synchronous Orbit [SSO] inclination roots, radiometric and land surface temperature scaling, WRS-2 phase arithmetic, quaternion rotation and World Geodetic System 1984 [WGS-84] ray intersection, STAC URI translation, and harmonic change-break detection), and verifies that expected figures exist under `figures/`.
+
+### 5. Merge Per-Chapter Bibliographies
+
+Never edit `references.bib` manually. Instead, edit the relevant fragment inside `bib/` and run:
+
+```bash
+python3 scripts/merge_bib.py
+# Non-mutating continuous integration (CI) / pre-commit sync check:
+python3 scripts/merge_bib.py --check
+```
+
+### 6. Validate `LEDGER.md` and Book Integrity
+
+Run strict JSONL validation on `LEDGER.md`, followed by offline structural, citation, and secret-pattern checks across all documents:
+
+```bash
+jq -e . LEDGER.md > /dev/null
+python3 scripts/append_ledger.py --validate-only
+python3 scripts/validate_book.py --stage all
+```
+
+When live network access is available, verify every Wikipedia link, YouTube video (via oEmbed), and primary documentation Uniform Resource Locator (URL):
+
+```bash
+# Uses 24-hour .url_cache.json cache for recently confirmed HTTP 200 URLs:
+python3 scripts/validate_book.py --stage all --check-urls
+
+# Force full live re-verification ignoring .url_cache.json:
+python3 scripts/validate_book.py --stage all --check-urls --refresh-urls
+```
+
+### 7. Render the Complete Book (HTML and PDF)
+
+```bash
+quarto render
+```
+
+Quarto reads `_quarto.yml`, resolves cross-references and `citeproc` citations from `references.bib`, builds the static HTML website into `_book/`, and invokes Pandoc and LuaLaTeX to compile the full PDF monograph into `_book/`. Output artifacts under `_book/` and `.quarto/` are ignored by `.gitignore` and can be cleanly regenerated from source.
+
+## Credential Safety and `git-secrets` Hygiene {#sec-appD-security}
+
+This repository enforces global `git-secrets` pre-commit hooks [@git_secrets_repo] alongside automated regular-expression scanning in `scripts/validate_book.py`. Contributors must obey three strict credential-hygiene rules:
+
+1. **Zero literal secrets or look-alike tokens**: Never commit live credentials, mock keys, or synthetic examples matching standard cloud credential formats—specifically Amazon Web Services (AWS) access key identifiers, Google Application Programming Interface (API) key prefixes, or OAuth bearer tokens—even inside documentation, test fixtures, or adversarial review logs.
+2. **Anonymous or user-supplied cloud identifiers**: In command-line examples and Python notebooks targeting public Landsat Collection 2 archives, always use anonymous access flags (`--no-sign-request`), explicit requester-pays configuration (`requester_pays=True`), or descriptive angle-bracket placeholders such as `<YOUR_GCP_PROJECT>`.
+3. **Pre-commit audit coverage**: `scripts/validate_book.py` scans `index.qmd`, `README.md`, and files under `chapters/`, `appendices/`, `code/`, `scripts/`, `tests/`, `reviews/`, `data/`, and `bib/` for both credential-pattern matches and forbidden grounding-redirect URLs before every stage commit.
+
+## Further Reading, Wikipedia, and Video Resources {#sec-appD-resources}
+
+### Primary Scholarly Literature
+
+- @sandve2013ten — Ten concrete rules for making computational analyses auditable, deterministic, and reproducible from raw data through published figures.
+- @wilson2017good — Pragmatic community standard covering project directory layout, version control, testing, data management, and software hygiene for scientific teams.
+- @harris2020array — Authoritative architectural paper for NumPy, the core array-programming library underlying the book's orbital, radiometric, and geometric scripts.
+- @virtanen2020scipy — Primary reference for SciPy's root-finding and numerical integration routines used in Chapter 1 (`code/ch01_physics_and_orbits.py`).
+- @hunter2007matplotlib — Original publication describing Matplotlib's architecture for reproducible, publication-quality scientific figures.
+
+### Wikipedia Background Articles
+
+- [Reproducibility](https://en.wikipedia.org/wiki/Reproducibility) — Overview of computational reproducibility, replicability, and open-science verification standards.
+- [Literate programming](https://en.wikipedia.org/wiki/Literate_programming) — Background on weaving narrative prose and executable code in the tradition of Quarto and Markdown notebooks.
+- [Pandoc](https://en.wikipedia.org/wiki/Pandoc) — Architecture of the universal document converter bridging Markdown, `citeproc`, HTML, and LaTeX.
+- [SHA-2](https://en.wikipedia.org/wiki/SHA-2) — Cryptographic hash family underlying the SHA-256 snapshot checksums recorded in @tbl-appD-data.
+
+### Verified Video Resources
+
+- [Tracy Teal - Scientific and technical publishing with Python and Quarto | SciPy 2023](https://www.youtube.com/watch?v=7nkUcwBgoME) — *SciPy* (2023). Conference talk introducing reproducible scientific books, citations, and multi-format HTML/PDF publishing using Python and Quarto.
+- [[84] Reproducible Publications with Python and Quarto (Thomas Mock)](https://www.youtube.com/watch?v=TnVgHE9LAiw) — *Data Umbrella* (2023). Detailed walkthrough of building reproducible technical manuscripts and books with Python, Pandoc, and LaTeX templates in Quarto.
