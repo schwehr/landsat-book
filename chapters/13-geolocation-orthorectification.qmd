@@ -1,5 +1,243 @@
 # Precision Geolocation, Geometric Calibration, and Orthorectification
 
-<!-- STUB:stage-4 -->
+A radiometrically pristine satellite measurement is scientifically useless if analysts cannot tell *which* $30\,\mathrm{m}$ patch of Earth it depicts. Detecting deforestation along a parcel boundary, tracking glacier calving rates across five decades, or fusing morning Landsat overpasses with European Space Agency (ESA) Copernicus Sentinel-2 imagery requires aligning every pixel from every mission onto a single, stable planetary grid to a fraction of a pixel. Achieving sub-pixel geolocation across a $185\,\mathrm{km}$ swath from a spacecraft orbiting $705\,\mathrm{km}$ above a rotating, flattened, mountain-covered Earth demands fusing geodesy, celestial mechanics, rigid-body attitude kinematics, optical ray tracing, digital elevation models (DEMs), and automated photogrammetry.
 
-Section pending completion in stage-4.
+This chapter builds that pipeline from first principles. It opens with a jargon-free primer on reference frames, ellipsoids, geoids, and map projections (@sec-ch13-primer), then derives the rigorous line-of-sight (LOS) sensor viewing model uniting whiskbroom and pushbroom instruments (@sec-ch13-los-model). Subsequent sections cover image resampling kernels (@sec-ch13-resampling), the historical evolution of ground control networks and global DEMs through Landsat Collection 2 (@sec-ch13-orthorect), and the tiled Analysis Ready Data (ARD) and Harmonized Landsat Sentinel-2 (HLS) grids that enable continental time-series science (@sec-ch13-ard). All orbital ray-casting and relief-displacement calculations are reproduced offline in `code/ch13_geolocation_raycast.py`.
+
+## Geodesy and Reference Frames: A First-Principles Primer {#sec-ch13-primer}
+
+Before writing a single satellite projection equation, it helps to separate four concepts that newcomers routinely conflate: *what shape Earth actually has*, *which smooth math surface we approximate it with*, *how we tie a spinning planet to the stars*, and *how we flatten a curved patch onto a rectangular image grid*.
+
+### Datum, Ellipsoid, and Geoid
+
+Earth is neither a perfect sphere nor a smooth billiard ball. Centrifugal force from its daily rotation flattens the poles by roughly $21.4\,\mathrm{km}$ relative to the equator, producing an oblate spheroid best approximated by a **reference ellipsoid**—an exact mathematical surface defined by an equatorial semi-major axis $a$ and flattening $f = (a - b)/a$, where $b$ is the polar semi-minor axis. Landsat Collection 2 uses the **World Geodetic System 1984 (WGS-84)** ellipsoid, defined by the National Geospatial-Intelligence Agency (NGA) as $a = 6{,}378{,}137.0\,\mathrm{m}$ and reciprocal flattening $1/f = 298.257223563$, yielding $b \approx 6{,}356{,}752.314\,\mathrm{m}$ and first eccentricity squared $e^2 = 2f - f^2 \approx 6.69438 \times 10^{-3}$ [@nga2014wgs84].
+
+A **geodetic datum** anchors that mathematical ellipsoid to the physical Earth by fixing its center of mass, spin axis, zero-longitude meridian, and realization epoch (realized through Global Navigation Satellite System [GNSS] stations, satellite laser ranging [SLR], and very long baseline interferometry [VLBI]). WGS-84 is aligned at the centimeter level to modern realizations of the **International Terrestrial Reference Frame (ITRF)** [@nga2014wgs84; @petit2010iers].
+
+Yet water does not flow along a mathematical ellipsoid; it follows gravity. Because continents, mountain roots, ocean trenches, and mantle plumes distribute mass unevenly, the **geoid**—the gravitational equipotential surface that best matches global mean sea level—undulates by roughly $-106\,\mathrm{m}$ (south of India) to $+85\,\mathrm{m}$ (near Iceland and New Guinea) relative to the WGS-84 ellipsoid. Global gravitational models such as the **Earth Gravitational Model 1996 (EGM96)** and **Earth Gravitational Model 2008 (EGM2008)** express that separation $N$ (the *geoid undulation*) using spherical-harmonic expansions; EGM2008 reaches degree and order 2,159, resolving gravity anomalies down to $\sim 9\,\mathrm{km}$ spatial scale [@pavlis2012egm2008]. Because spacecraft orbits and Global Positioning System (GPS) receivers operate in **ellipsoidal height** $h$, whereas most legacy topographic maps and DEMs report **orthometric height** $H_{\mathrm{ortho}}$ above mean sea level, precision orthorectification must convert elevations consistently via $h \approx H_{\mathrm{ortho}} + N$ before intersecting any satellite ray with terrain [@usgs_c2_dem; @pavlis2012egm2008].
+
+### Inertial vs. Earth-Fixed Reference Frames
+
+A spacecraft moving freely in orbit obeys Newton's laws in an **Earth-Centered Inertial (ECI)** frame that does not rotate with the solid Earth—conventionally the **J2000** equatorial frame or the nearly identical **International Celestial Reference Frame (ICRF)** tied to distant quasars [@petit2010iers; @vallado2013fundamentals]. Star trackers mounted on Landsat 8 and Landsat 9 measure attitude directly against cataloged star positions in ECI. By contrast, Ground Control Points (GCPs), DEMs, and map pixels live in an **Earth-Centered, Earth-Fixed (ECEF)** frame—specifically ITRF/WGS-84—that spins rigidly with Earth's continents.
+
+Transforming an inertial pointing vector $\mathbf{r}_{\mathrm{ECI}}$ into Earth-fixed coordinates $\mathbf{r}_{\mathrm{ECEF}}$ requires four chained rotations standardized by the **International Earth Rotation and Reference Systems Service (IERS)** [@petit2010iers]:
+
+1. **Precession and Nutation ($PN$):** Slow gravitational torques from the Moon and Sun wobble Earth's spin axis over $25{,}772$-year (precession) and $18.6$-year and shorter (nutation) cycles relative to distant stars.
+2. **Sidereal Rotation ($R_3(\theta_{\mathrm{ERA}})$):** Daily rotation about the instantaneous spin axis, governed by the Earth Rotation Angle driven by **Universal Time 1 (UT1)**. Because Earth's rotation rate fluctuates slightly with winds, ocean currents, and core-mantle coupling, ground systems must apply the daily **UT1−UTC** offset relative to Coordinated Universal Time (UTC); an error of just $1\,\mathrm{ms}$ in UT1−UTC shifts an equatorial ground point by $\approx 0.465\,\mathrm{m}$.
+3. **Polar Motion ($W$):** Earth's crust shifts by several meters relative to its spin axis via the Chandler wobble and annual cycles, tracked continuously by IERS Earth Orientation Parameters (EOPs).
+
+### Map Projections: UTM, Polar Stereographic, and Albers Equal Area
+
+Once a sensor ray intersects Earth's surface in three-dimensional ECEF latitude, longitude, and height $(\phi, \lambda, h)$, the image must be resampled onto a flat two-dimensional pixel grid. Every map projection trades away one geometric property (shape, area, distance, or direction) to preserve another:
+
+- **Universal Transverse Mercator (UTM):** A **conformal** (angle- and local-shape-preserving) cylindrical projection dividing latitudes $80^\circ\mathrm{S}$ to $84^\circ\mathrm{N}$ into sixty $6^\circ$-wide longitude zones. Standard Landsat Collection 2 Level-1 scene products—**Level-1 Precision and Terrain Corrected (L1TP)**, **Level-1 Systematic Terrain Corrected (L1GT)**, and **Level-1 Systematic Corrected (L1GS)**—use UTM with the WGS-84 datum, yielding uniform square $30\,\mathrm{m}$ pixels with minimal directional distortion inside each zone [@usgs_c2_l1].
+- **Polar Stereographic (PS):** A conformal azimuthal projection used for Landsat Level-1 scenes at extreme polar latitudes (primarily Antarctica, south of $\sim 60^\circ\text{–}63^\circ\mathrm{S}$), where UTM meridian convergence and zone proliferation become impractical [@usgs_c2_l1].
+- **Albers Equal Area Conic (AEA):** An **equal-area** projection with two standard parallels chosen to minimize scale distortion across a broad east–west region. Unlike UTM—which breaks continents into incompatible zone grids—a single AEA projection tiles an entire continent without seams and guarantees that every $30\,\mathrm{m} \times 30\,\mathrm{m}$ pixel represents exactly $900\,\mathrm{m}^2$ of ground area. That property makes AEA the foundation of U.S. Landsat Analysis Ready Data (ARD) (@sec-ch13-ard) [@dwyer2018ard; @usgs_c2_ard].
+
+### Why Unprojected Mountain Pixels Land Hundreds of Meters Off
+
+Consider viewing a tall skyscraper from a window seat off to one side of an airliner. The roof appears leaned *outward* away from the point directly beneath the plane, masking the street behind it and projecting onto a spot farther from nadir than its true foundation. Satellites see mountains the exact same way. Even though Landsat operates near nadir across a modest $15^\circ$ total field of view (FOV), a ray aimed at the edge of its $185\,\mathrm{km}$ swath strikes the ground at an oblique incidence angle of roughly $8.3^\circ$ from the local vertical. If a ground processor stops after intersecting that ray with the smooth WGS-84 ellipsoid (omitting terrain height), a $3{,}000\,\mathrm{m}$ mountain ridge is assigned to the apparent ellipsoid intersection point **hundreds of meters farther from nadir**—nearly fifteen $30\,\mathrm{m}$ pixels out of place! Removing that perspective shift using a DEM is the essence of **orthorectification**.
+
+## The Line-of-Sight Sensor Viewing Model {#sec-ch13-los-model}
+
+Modern Landsat geometric processing does not warp raw imagery to maps using arbitrary rubber-sheet polynomials. Instead, the U.S. Geological Survey (USGS) **Image Assessment System (IAS)** and Landsat Product Generation System (LPGS) construct a **rigorous physical sensor model** that traces every detector's instantaneous optical line of sight from the focal plane, through telescope alignment matrices and spacecraft attitude, from the satellite's orbital position down to the exact WGS-84 terrain surface [@lee2004landsat7; @storey2014oli_geom; @choate2023l9geom].
+
+### Whiskbroom vs. Pushbroom Focal-Plane Geometry
+
+The geometry inside that model evolved fundamentally when Landsat transitioned from scanning mirrors to linear focal-plane arrays:
+
+- **Whiskbroom scanners — Multispectral Scanner (MSS), Thematic Mapper (TM), and Enhanced Thematic Mapper Plus (ETM+):** A relatively small bank of detectors sweeps cross-track via an oscillating flat mirror (west-to-east and east-to-west, bidirectional on TM/ETM+; unidirectional west-to-east on MSS) while spacecraft orbital motion supplies along-track advance [@bernstein1976digital; @lee2004landsat7; @usgs2024l7handbook]. A **Scan Line Corrector (SLC)** mirror on TM/ETM+ compensates for forward orbital motion during each $71.45\,\mathrm{ms}$ single-sweep half-cycle ($60.74\,\mathrm{ms}$ active imaging plus $10.71\,\mathrm{ms}$ turnaround; Chapter 9) so adjacent scan swaths stay parallel (Landsat 7's SLC failed in May 2003, producing characteristic wedge-shaped data gaps). Geometric modeling must therefore track instantaneous **mirror scan angle versus time**, nonlinear acceleration near scan turnarounds, scan-to-scan jitter, and detector odd/even along-track offsets. On Landsat 5 TM, when primary Scan Angle Monitor (SAM) bumper wear forced transition to **Bumper Mode** in May 2002, the loss of nominal scan-start/stop telemetry required a specialized **Bumper-Mode geometric correction model** estimating time-varying mirror profiles directly from scene timing and control points [@storey2004bumper].
+- **Pushbroom imagers — Operational Land Imager (OLI/OLI-2) and Thermal Infrared Sensor (TIRS/TIRS-2):** Stationary linear arrays span the entire $15^\circ$ cross-track FOV simultaneously—**14 staggered Focal Plane Modules (FPMs)** / Sensor Chip Assemblies (SCAs) with $6{,}916$ cross-track active detectors per $30\,\mathrm{m}$ multispectral band ($13{,}832$ at $15\,\mathrm{m}$ panchromatic) on OLI/OLI-2 [@knight2014oli; @storey2014oli_geom], and **3 staggered Quantum Well Infrared Photodetector (QWIP) SCAs** ($\sim 1{,}850$ active cross-track pixels at $100\,\mathrm{m}$ native ground sample distance [GSD]) on TIRS/TIRS-2 [@reuter2015tirs; @choate2023l9geom]. Eliminating the scan mirror removes high-frequency scan-angle nonlinearity and increases dwell time by orders of magnitude, but creates a different geometric challenge: every individual detector carries its own pre-launch and on-orbit calibrated **Legendre-polynomial or lookup-table view vector**, and adjacent staggered modules are displaced slightly *along-track*, imaging the same ground line at slightly different instants as the spacecraft moves and rotates over the intervening milliseconds [@storey2014oli_geom].
+
+### Ephemeris Representation and Spacecraft Attitude Quaternions
+
+Inside the rigorous viewing model, spacecraft state is sampled continuously from onboard GPS receivers (Landsat 8/9), S-band/Tracking and Data Relay Satellite System (TDRSS) ranging (Landsat 4–7), or ground-tracked ephemeris (Landsat 1–3) and fitted smoothly over each imaging interval using **Legendre polynomials** on a normalized time variable $\tau \in [-1, 1]$ (avoiding the numerical ill-conditioning of high-degree monomial fits while allowing fast evaluation and exact analytical velocity derivatives) [@storey2014oli_geom; @lee2004landsat7]. On Landsat 8 and 9, star trackers and gyroscopes deliver high-rate attitude solutions whose internal consistency drives pointing stability to well below a single pixel even without ground control [@storey2014oli_geom; @choate2023l9geom].
+
+To represent three-dimensional attitude without the coordinate singularity of **gimbal lock** inherent to Euler angles (roll, pitch, yaw), aerospace flight software and USGS geometric libraries parameterize spacecraft orientation using **unit quaternions** $q = (w, x, y, z) = (w, \mathbf{u}) \in \mathbb{H}$ satisfying $\|q\|^2 = w^2 + x^2 + y^2 + z^2 = 1$, where $w = \cos(\alpha/2)$ and $\mathbf{u} = \hat{\mathbf{n}}\sin(\alpha/2)$ encode a rotation by angle $\alpha$ about unit axis $\hat{\mathbf{n}}$. Transforming a calibrated detector line-of-sight vector $\mathbf{v}_{\mathrm{det}}$ from the instrument/sensor-chip frame through the spacecraft body frame into ECI (or ECEF) uses the **quaternion sandwich product**:
+
+$$
+\left(0,\, \mathbf{v}'\right) = q \otimes \left(0,\, \mathbf{v}\right) \otimes q^*
+$$ {#eq-ch13-quaternion}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $q$ | Unit attitude quaternion $(w, x, y, z)$ with $\|q\| = 1$ | $\mathrm{dimensionless}$ |
+| $q^*$ | Quaternion conjugate $(w, -x, -y, -z)$ (equals $q^{-1}$ for unit $q$) | $\mathrm{dimensionless}$ |
+| $\mathbf{v}$ | Source 3D unit line-of-sight vector in instrument or body frame | $\mathrm{dimensionless}$ |
+| $\mathbf{v}'$ | Rotated 3D unit line-of-sight vector in target reference frame | $\mathrm{dimensionless}$ |
+| $\otimes$ | Non-commutative Hamilton quaternion product | $\mathrm{operator}$ |
+
+Between discrete attitude telemetry epochs $q_0$ and $q_1$, attitude is interpolated along the constant-angular-velocity geodesic on the unit 3-sphere $S^3$ via **Spherical Linear Interpolation (SLERP)**, guaranteeing shortest-arc smooth rotation without distorting vector norms (implemented directly in `quat_slerp` within `code/ch13_geolocation_raycast.py`). The composite chain maps each detector vector through:
+
+1. **Interior Orientation (Detector-to-SCA/FPM):** Optical focal-plane distortions and individual detector spacing mapped via polynomial models and refined during on-orbit commissioning using star fields, lunar scans, or dense cross-band imagery over desert and urban supersites [@storey2014oli_geom; @choate2023l9geom].
+2. **Instrument-to-Spacecraft Alignment:** Rigid $3 \times 3$ boresight mounting matrices (adjusted on orbit to absorb launch-vibration shifts and zero-$g$ structural release; on Landsat 9, TIRS-2 Band 10 at $10.9\,\mu\mathrm{m}$ is aligned directly against OLI-2 Shortwave Infrared-1 [SWIR-1] at $1.6\,\mu\mathrm{m}$ to lock cross-instrument registration) [@choate2023l9geom].
+3. **Spacecraft Attitude & Frame Transform:** Body-to-ECI quaternion rotation followed by IERS ECI-to-ECEF transformation ($W \cdot R_3(\theta_{\mathrm{ERA}}) \cdot PN$).
+
+### Physical Perturbations: Velocity Aberration, Light-Travel Time, and Refraction
+
+Even with an exact orbital ephemeris and star-tracker attitude, three subtle physical effects displace a $705\,\mathrm{km}$ line of sight at the meter to tens-of-meters scale and must be evaluated rigorously:
+
+- **Velocity Aberration ($\approx 17.6\,\mathrm{m}$):** Moving at orbital speed $v_{\mathrm{orb}} \approx 7.50\,\mathrm{km\,s^{-1}}$ relative to the target, the incoming photon direction appears tilted forward in the spacecraft frame by $\Delta\alpha_{\mathrm{ab}} \approx v_{\mathrm{orb}}/c \approx 2.50 \times 10^{-5}\,\mathrm{rad}$ ($5.16''$), where $c = 299{,}792{,}458\,\mathrm{m\,s^{-1}}$ is the speed of light. Across a $705\,\mathrm{km}$ slant range, omitting relativistic velocity aberration shifts every pixel by roughly $17.6\,\mathrm{m}$ along-track—more than half an OLI multispectral pixel and larger than the Collection 2 Tier 1 registration budget! (In `code/ch13_geolocation_raycast.py`, `leo_geometric_perturbations` computes $17.65\,\mathrm{m}$.)
+- **Light-Travel Time ($\approx 1.1\,\mathrm{m}$):** Light reflecting off Earth's surface takes $\tau = \rho/c \approx 2.35\text{–}2.38\,\mathrm{ms}$ to reach the focal plane. During those milliseconds, the equator rotates eastward by $\omega_E a \tau \approx 1.11\,\mathrm{m}$ (decreasing with $\cos\phi$ toward the poles). Rigorous ground models therefore evaluate Earth rotation at the ground-emission epoch $t_{\mathrm{obs}} - \rho/c$, not the detector-readout epoch $t_{\mathrm{obs}}$.
+- **Atmospheric Refraction ($\approx 0.36\,\mathrm{m}$):** Tropospheric air density bends grazing rays downward toward the local vertical. At the edge of Landsat's swath ($\theta_{\mathrm{view}} \approx 8.3^\circ$), sea-level dry-air refractivity $(n_0 - 1) \approx 2.9 \times 10^{-4}$ bends an incoming ray from space by roughly $(n_0 - 1)\tan\theta_{\mathrm{view}} \approx 8.7''$. Crucially, however, because the ray enters from vacuum at the top of the atmosphere rather than bending at spacecraft altitude, the lever arm is only the atmospheric scale height ($H_{\mathrm{atm}} \approx 8.5\,\mathrm{km}$), producing a sub-meter horizontal ground shift of only $\sim 0.36\,\mathrm{m}$—negligible for $30\,\mathrm{m}$ multispectral mapping, though modeled in sub-meter high-resolution commercial sensors and precision geodetic analyses.
+
+### Ray–WGS-84 Ellipsoid Intersection and Relief Displacement
+
+Given the spacecraft position $\mathbf{r}_0 = (x_0, y_0, z_0)^\top$ and Earth-fixed unit LOS direction $\hat{\mathbf{u}} = (u_x, u_y, u_z)^\top$ at imaging epoch $t$, the ray $\mathbf{p}(\rho) = \mathbf{r}_0 + \rho\hat{\mathbf{u}}$ intersects the WGS-84 ellipsoid offset by constant height $h$—with semi-axes $a_h = a + h$ and $b_h = b + h$—at the smaller positive root $\rho$ of the quadratic equation:
+
+$$
+A\rho^2 + B\rho + C = 0, \qquad
+\begin{aligned}
+A &= \frac{u_x^2 + u_y^2}{a_h^2} + \frac{u_z^2}{b_h^2}, \\
+B &= 2\!\left(\frac{x_0 u_x + y_0 u_y}{a_h^2} + \frac{z_0 u_z}{b_h^2}\right), \\
+C &= \frac{x_0^2 + y_0^2}{a_h^2} + \frac{z_0^2}{b_h^2} - 1
+\end{aligned}
+$$ {#eq-ch13-ellipsoid}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\rho$ | Slant range from spacecraft optical center to surface intercept | $\mathrm{m}$ |
+| $\mathbf{r}_0 = (x_0, y_0, z_0)^\top$ | Spacecraft ECEF position vector | $\mathrm{m}$ |
+| $\hat{\mathbf{u}} = (u_x, u_y, u_z)^\top$ | Unit line-of-sight vector in ECEF frame | $\mathrm{dimensionless}$ |
+| $a_h = a + h$ | Ellipsoidal equatorial semi-major axis plus height offset $h$ | $\mathrm{m}$ |
+| $b_h = b + h$ | Ellipsoidal polar semi-minor axis plus height offset $h$ | $\mathrm{m}$ |
+| $A,\, B,\, C$ | Quadratic ray-ellipsoid intersection coefficients | $\mathrm{m^{-2},\, m^{-1},\, 1}$ |
+
+In real terrain, $h(\phi, \lambda)$ varies pixel by pixel according to a DEM, so LPGS iterates (secant/Newton ray-marching) between the geodetic surface intercept and queried DEM height until convergence within sub-centimeter tolerance. If terrain height is neglected (setting $h = 0$), a surface point at ellipsoidal height $h$ viewed at local zenith angle $\theta_{\mathrm{view}}$ is shifted radially away from nadir along the local tangent plane by the **topographic relief displacement**:
+
+$$
+\Delta r = h \tan\theta_{\mathrm{view}}
+$$ {#eq-ch13-relief}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\Delta r$ | Horizontal topographic relief displacement away from nadir | $\mathrm{m}$ |
+| $h$ | Surface elevation above the reference ellipsoid (or local datum plane) | $\mathrm{m}$ |
+| $\theta_{\mathrm{view}}$ | Local view zenith (incidence) angle from ellipsoidal normal | $\mathrm{rad}$ (or $\mathrm{deg}$) |
+
+![Three-panel illustration of Landsat WGS-84 line-of-sight ray casting and topographic relief displacement computed by `code/ch13_geolocation_raycast.py` (nominal WRS-2 $H = 705\,\mathrm{km}$). (A) Exaggerated cross-track ray-ellipsoid geometry separating true ridge position, ellipsoidal height $h$, geoid undulation, and apparent ellipsoid pixel intercept. (B) Relief displacement across the $92.5\,\mathrm{km}$ half-swath for five elevations ($500\text{–}4{,}000\,\mathrm{m}$), with secondary axis in $30\,\mathrm{m}$ pixels. (C) Swath-edge displacement versus terrain height compared against one $30\,\mathrm{m}$ pixel, Collection 2 Tier 1 ($12\,\mathrm{m}$), and post-Global Reference Image (GRI) ($<8\,\mathrm{m}$ circular error at 90% confidence [CE90]) benchmarks.](../figures/fig13_geolocation_relief_displacement.png){#fig-ch13-relief fig-alt="Three-panel diagram showing WGS-84 ray casting over a mountain ridge and Landsat relief displacement curves across the 185 km swath."}
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Worked Relief Displacement at the Edge of a 185 km Swath"}
+A common beginner mistake is computing the edge-of-swath incidence angle using flat-Earth trigonometry, $\arctan(92.5 / 705) = 7.475^\circ$. Earth's curvature tilts the local normal outward away from the spacecraft, increasing the true ground incidence angle by nearly a full degree!
+
+On a spherical Earth of mean radius $R_E = 6{,}371\,\mathrm{km}$ (cf. equatorial radius $6{,}378.137\,\mathrm{km}$ in Chapter 11) observed from nominal **Worldwide Reference System-2 (WRS-2)** altitude $H = 705\,\mathrm{km}$, the swath edge lies at cross-track ground arc $s = 185 / 2 = 92.5\,\mathrm{km}$:
+
+1. **Geocentric half-angle:**
+   $$\psi = \frac{s}{R_E} = \frac{92.5}{6{,}371} = 0.014519\,\mathrm{rad} = 0.8319^\circ$$
+2. **Spacecraft off-nadir angle** (exact spherical triangle):
+   $$\theta_{\mathrm{off}} = \arctan\!\left(\frac{R_E \sin\psi}{R_E + H - R_E \cos\psi}\right) = 7.468^\circ$$
+3. **Local view zenith (incidence) angle** (exterior angle theorem):
+   $$\theta_{\mathrm{view}} = \theta_{\mathrm{off}} + \psi = 7.468^\circ + 0.832^\circ = 8.299^\circ$$
+4. **Relief displacement for a $h = 3{,}000\,\mathrm{m}$ mountain ridge:**
+   $$\Delta r = h \tan\theta_{\mathrm{view}} = 3{,}000\,\mathrm{m} \times \tan(8.299^\circ) = 437.6\,\mathrm{m} \approx 14.6\;\text{OLI pixels (at }30\,\mathrm{m}\text{)}$$
+
+Cross-checking directly with the exact **WGS-84 oblate ellipsoid quadratic** (@eq-ch13-ellipsoid) at the equator in `code/ch13_geolocation_raycast.py` yields slant range $\rho_0 = 711.707\,\mathrm{km}$ ($h = 0$), $\rho_{3000} = 708.675\,\mathrm{km}$ ($h = 3{,}000\,\mathrm{m}$), and an ellipsoidal arc shift of **$437.4\,\mathrm{m}$ ($14.58\,\mathrm{pixels}$)**—confirming that the planar tangent formula agrees to $0.26\,\mathrm{m}$ ($<0.01\,\mathrm{pixel}$) once Earth curvature is included in $\theta_{\mathrm{view}}$. Note how flat-Earth $\tan(7.475^\circ)$ would underestimate the shift by $44\,\mathrm{m}$ ($\sim 1.5$ pixels)!
+:::
+
+## Resampling Kernels and Image Rectification {#sec-ch13-resampling}
+
+Because the physical sensor model projects raw focal-plane samples onto irregular coordinates across a curved terrain surface, generating a standard map-projected raster (e.g., UTM $30\,\mathrm{m}$) requires **inverse mapping**: for each output map pixel center $(E, N)$, LPGS queries the DEM elevation $h(E, N)$, projects $(E, N, h)$ backward through the viewing model into continuous fractional sensor coordinates $(l, s)$, and interpolates the surrounding raw digital numbers (DNs) using a separable resampling kernel $K(x)$:
+
+- **Nearest-Neighbor (NN):** Assigns the value of the single closest input detector sample ($|x| \le 0.5$). NN preserves original radiometric values untouched and never invents intermediate categories, making it mandatory for **categorical bit-packed masks** such as Quality Assessment (QA) bands (`QA_PIXEL`, `QA_RADSAT`), cloud/shadow classes, and land-cover classifications. Its drawback on continuous imagery is geometric stair-stepping and positional jitter up to $\pm 0.5$ pixel ($\pm 15\,\mathrm{m}$ for multispectral bands) [@bernstein1976digital].
+- **Bilinear Interpolation:** Linearly weights the $2 \times 2$ neighborhood of input pixels. Bilinear interpolation eliminates stair-stepping and produces smooth images with zero overshoot, but acts as a strong low-pass filter that noticeably blurs sharp road edges, coastlines, and high-frequency textures.
+- **Cubic Convolution (CC):** Fits a smooth piecewise-cubic kernel over the surrounding $4 \times 4$ neighborhood. In his landmark 1981 derivation, Robert G. Keys proved that choosing the free slope parameter **$a = -0.5$** achieves **third-order ($O(\Delta x^3)$) asymptotic convergence** to the underlying continuous signal—better balancing geometric sharpness and radiometric fidelity than either $a = -1$ (sharper, stronger overshoot) or $a = -0.75$ [@keys1981cubic]:
+
+$$
+W(x) = \begin{cases}
+(a + 2)|x|^3 - (a + 3)|x|^2 + 1, & |x| \le 1, \\
+a|x|^3 - 5a|x|^2 + 8a|x| - 4a, & 1 < |x| < 2, \\
+0, & |x| \ge 2
+\end{cases}
+$$ {#eq-ch13-keys}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $W(x)$ | One-dimensional cubic convolution kernel weight | $\mathrm{dimensionless}$ |
+| $x$ | Distance from output sample to input pixel center in pixel units | $\mathrm{pixels}$ |
+| $a$ | Free kernel slope parameter ($a = -0.5$ for Keys optimal third-order fit) | $\mathrm{dimensionless}$ |
+
+Because $W(x)$ takes small **negative weights** in the outer ring ($1 < |x| < 2$), cubic convolution introduces modest **radiometric ringing (overshoot/undershoot)** right at razor-sharp high-contrast boundaries such as snowfields bordering dark alpine lakes or sunlit roofs next to deep shadow—occasionally pushing resampled DNs slightly below zero or above saturation before clamping [@keys1981cubic]. Despite that localized trade-off, USGS adopts **Keys cubic convolution ($a = -0.5$)** as the default resampler for Landsat Collection 2 Level-1 continuous spectral bands because it preserves sub-pixel edge geometry and modulation transfer function (MTF) sharpness far better than bilinear interpolation, while applying **nearest-neighbor** strictly to categorical QA products [@usgs_c2_l1].
+
+## Ground Control, DEMs, and Orthorectification Evolution {#sec-ch13-orthorect}
+
+Even the best onboard star tracker leaves tiny residual biases in spacecraft attitude and ephemeris (typically meters to tens of meters on Landsat 8/9, and hundreds to thousands of meters on legacy MSS). **Precision terrain correction (L1TP)** removes those systematic pointing offsets by matching hundreds of **Ground Control Points (GCPs)**—small, invariant image chips extracted from a global reference database—against each incoming Landsat scene, solving a least-squares adjustment to the sensor model's attitude and ephemeris biases, and then ray-casting every pixel against a global DEM [@storey2014oli_geom; @rengarajan2020gri]. Scenes lacking adequate cloud-free GCPs fall back to **L1GT** (systematic terrain correction using onboard telemetry plus DEM) or **L1GS** (systematic correction onto a smooth ellipsoid/constant-elevation plane).
+
+### From GLS2000 to Collection 2 Phase 4 (Sentinel-2 GRI Harmonization)
+
+The history of Landsat geolocation accuracy is ultimately the history of its global ground-control reference network:
+
+1. **Global Land Survey (GLS2000 / GLS2005 / GLS2010):** Building on the National Aeronautics and Space Administration's (NASA's) orthorectified **GeoCover** mosaic centered near 2000, the joint NASA–USGS GLS effort assembled cloud-free global Landsat 5 TM, Landsat 7 ETM+, and Earth Observing-1 (EO-1) Advanced Land Imager (ALI) reference epochs [@gutman2013gls]. While revolutionary for global forest and land-cover mapping, GLS carried regional absolute geodetic biases of $25\text{–}50\,\mathrm{m}$ or more in parts of South America, Africa, high latitudes, and remote islands.
+2. **Collection 1 GCPs (2016–2017):** USGS reorganized the archive into tiered collections (**Tier 1**: L1TP scenes with radial root mean square error [RMSE] $\le 12\,\mathrm{m}$ against the reference database, suitable for pixel-level time-series stacking; **Tier 2**: scenes failing the threshold; see Chapter 12) and upgraded GCP chips using Landsat 8 OLI imagery (Phases 1–3). Yet when ESA launched Sentinel-2A in 2015, @storey2016misreg documented systematic local misregistration exceeding $15\text{–}38\,\mathrm{m}$ between Landsat 8 Collection 1 and Sentinel-2 MultiSpectral Instrument (MSI) imagery—directly traced to legacy GLS biases inside the Landsat GCP library.
+3. **Collection 2 Phase 4 GCPs Harmonized to the Sentinel-2 GRI (2020):** To eliminate that multi-mission barrier, USGS executed the massive **Phase 4 GCP re-baselining** for Landsat Collection 2 [@rengarajan2020gri]. Using continent-scale **space-based triangulation (bundle block adjustment)** anchored by more than $300{,}000$ control points extracted from ESA's Copernicus **Sentinel-2 Global Reference Image (GRI)**, USGS updated roughly **$5.1\,\mathrm{million}$ existing GCPs** and added roughly **$2.5\,\mathrm{million}$ new Landsat 8 OLI GCPs** [@rengarajan2020gri]. Independent global validation demonstrated that post-harmonization absolute misregistration plummeted from roughly **$25\,\mathrm{m}$ to $<8\,\mathrm{m}$ circular error at 90% confidence (CE90)**—enabling direct pixel-for-pixel stacking of Landsat 8, Landsat 9, and Sentinel-2 time series worldwide [@rengarajan2020gri].
+
+### Collection 2 Digital Elevation Model (DEM) Composite
+
+Recognizing that horizontal relief displacement scales directly with vertical DEM error ($\delta(\Delta r) = \delta h \tan\theta_{\mathrm{view}}$), USGS replaced the older single-framework GLS-2000 DEM with a **regionally optimized Landsat Collection 2 DEM** standardized to a 3-arcsecond grid (with geoid-to-ellipsoid EGM96/WGS-84 conversion) [@usgs_c2_dem]:
+
+- **Mid-latitudes ($60^\circ\mathrm{S}\text{–}60^\circ\mathrm{N}$):** Reprocessed **NASADEM** / **Shuttle Radar Topography Mission (SRTM)** providing primary void-filled elevation coverage.
+- **United States:** USGS **3D Elevation Program (3DEP)** / legacy **National Elevation Dataset (NED)**.
+- **Canada:** **Canadian Digital Elevation Model (CDEM)**.
+- **High-latitude Arctic (above $60^\circ\mathrm{N}$):** Polar Geospatial Center **ArcticDEM** (stereo optical imagery cutting vertical errors by up to $\sim 35\,\mathrm{m}$ relative to older polar elevation sources [@usgs_c2_dem]), supplemented by national Scandinavian datasets (**Sweden, Norway, Finland [SNF]**) and **Norwegian Polar Institute (NPI)** products.
+- **Antarctica:** **Radarsat Antarctic Mapping Project (RAMP)** composite.
+- **Global fallback / void filling:** **Global Multi-resolution Terrain Elevation Data 2010 (GMTED2010)** and legacy **Advanced Spaceborne Thermal Emission and Reflection Radiometer (ASTER) Global DEM (GDEM)** composites where regional radar or stereo gaps remained [@usgs_c2_dem].
+
+### Geometric Accuracy Evolution Across Generations
+
+@tbl-ch13-accuracy summarizes historical geodetic, product-level, band-to-band, and multi-temporal geometric accuracy benchmarks from Landsat 1 through Landsat 9 (reported in **CE90**, **linear error at 90% confidence [LE90]**, and **RMSE**, distinguishing telemetry with and without **Payload Correction Data [PCD]**; see Chapter 10 for the L8–L9 tandem underfly calibration).
+
+| Sensor / Mission | Systematic Geodetic (No GCP) | Precision / L1TP Accuracy | Band-to-Band Registration | Multi-Temporal Registration | Primary Source |
+|:---|:---|:---|:---|:---|:---|
+| **Landsat 1–3 MSS** (1972–1983) | $\sim 10^2\text{–}10^3\,\mathrm{m}$ class (early orbit tracking) | Tier 1 ($\le 12\,\mathrm{m}$ RMSE) achieved on $<1\%$ of archive; majority Tier 2 | [Archival gap: uniform global LE90 not compiled in modern C2 papers] | Limited by legacy orbit/GCP availability | @bernstein1976digital; @usgs_c2_l1 |
+| **Landsat 4–5 TM** (1982–2013) | Tens to hundreds of $\mathrm{m}$ (PCD vs. no-PCD dependent) | Sub-pixel ($\sim 0.3\text{–}0.5\,\mathrm{px}$ local; Tier 1 $\le 12\,\mathrm{m}$ RMSE) | Maintained post-2002 Bumper Mode via modeled scan profile | C2 Tier 1 stackable ($\le 12\,\mathrm{m}$ radial RMSE) | @welch1985tm_geom; @storey2004bumper; @usgs_c2_l1 |
+| **Landsat 7 ETM+** (1999–2025) | $\sim 54\,\mathrm{m}$ RMSE (1$\sigma$) | Sub-pixel L1TP (Tier 1 $\le 12\,\mathrm{m}$ radial RMSE) | $<0.2\,\mathrm{px}$ ($<6\,\mathrm{m}$) typical | High intra-sensor stability within Tier 1 | @lee2004landsat7; @usgs2024l7handbook |
+| **Landsat 8 OLI** (pre-GRI / C1) | **$18\,\mathrm{m}$ CE90** (req.: $65\,\mathrm{m}$) | **$7\text{–}13\,\mathrm{m}$ CE90** (bounded by GLS; req.: $12\,\mathrm{m}$) | **$3.4\,\mathrm{m}$ LE90** ($4.1\,\mathrm{m}$ w/ cirrus; req.: $4.5\,\mathrm{m}$) | **$6.6\,\mathrm{m}$ LE90** (worst scene; req.: $12\,\mathrm{m}$) | @storey2014oli_geom |
+| **Landsat 8 OLI** (C2 Post-GRI) | **$18\,\mathrm{m}$ CE90** (unchanged sensor) | **$<8\,\mathrm{m}$ CE90** global (from $\sim 25\,\mathrm{m}$ pre-GRI) | **$3.4\text{–}4.1\,\mathrm{m}$ LE90** | Tightly harmonized w/ Sentinel-2 | @rengarajan2020gri |
+| **Landsat 9 OLI-2** (C2, 2021–) | Met $65\,\mathrm{m}$ req. w/ **$\sim 79\%$ margin** | Met $12\,\mathrm{m}$ CE90 req. (C2 Tier 1 GRI-anchored) | $\sim 3.18\,\mathrm{m}$ LE90 line-dir. pre-update (sample-dir. $2.99\,\mathrm{m}$, excl. cirrus; req.: $4.5\,\mathrm{m}$) | Tandem underfly aligned w/ L8 OLI | @choate2022underfly; @choate2023l9geom |
+| **Landsat 9 TIRS-2** (C2, 2021–) | Met req. w/ **$\sim 65\%$ margin** | Aligned directly to OLI-2 SWIR-1 ($1.6\,\mu\mathrm{m}$) | $10.9\,\mu\mathrm{m}$ to $12.0\,\mu\mathrm{m}$ calibrated post-launch | Co-registered to OLI-2 frame | @choate2023l9geom |
+
+: Historical evolution of Landsat geometric accuracy across sensor generations (CE90 = circular error at 90% confidence; LE90 = linear error at 90% confidence; RMSE = root mean square error; PCD = Payload Correction Data; GRI = Sentinel-2 Global Reference Image). Data cutoff: December 30, 2026. {#tbl-ch13-accuracy}
+
+Notice the striking contrast between the **legacy orbital-tracking era** and the **modern pushbroom era**: Landsat 8 OLI's *uncontrolled* pointing knowledge ($18\,\mathrm{m}$ CE90) exceeds Landsat 7's systematic accuracy ($\sim 54\,\mathrm{m}$ RMSE) by more than a factor of three, and Collection 2's GRI-harmonized GCP library drove global L1TP error below one-quarter of a $30\,\mathrm{m}$ pixel!
+
+## Analysis Ready Data (ARD) and Global Tiling Grids {#sec-ch13-ard}
+
+While **WRS-2 path/row scenes** ($185\,\mathrm{km} \times 180\,\mathrm{km}$ swaths projected into local UTM zones) served archive cataloging brilliantly for forty years, they are notoriously awkward for continental-scale time-series analysis: adjacent paths overlap progressively toward the poles, UTM zone boundaries split states and watersheds across incompatible projections, and scene edges shift slightly from orbit to orbit.
+
+To remove that preprocessing burden from end users, USGS introduced **U.S. Landsat Analysis Ready Data (ARD)** built on fixed, non-overlapping **Albers Equal Area Conic (AEA)** tile grids covering the Conterminous United States (CONUS), Alaska, and Hawaii [@dwyer2018ard; @usgs_c2_ard]. Every ARD tile covers exactly **$5{,}000 \times 5{,}000$ pixels at $30\,\mathrm{m}$ resolution ($150\,\mathrm{km} \times 150\,\mathrm{km}$)** indexed by integer horizontal (`h`) and vertical (`v`) tile coordinates, guaranteeing that pixel `(i, j)` in a 1984 Landsat 5 tile sits on the exact same $900\,\mathrm{m}^2$ ground patch as pixel `(i, j)` in a 2026 Landsat 9 tile [@dwyer2018ard; @usgs_c2_ard]. @tbl-ch13-ard summarizes the three regional projections.
+
+| ARD Region | Projection (Datum) | Standard Parallels | Central Meridian | Latitude of Origin | Tile Dimensions | Source |
+|:---|:---|:---|:---|:---|:---|:---|
+| **CONUS** | Albers Equal Area (WGS-84) | $29.5^\circ\mathrm{N},\, 45.5^\circ\mathrm{N}$ | $96.0^\circ\mathrm{W}$ ($-96^\circ$) | $23.0^\circ\mathrm{N}$ | $5{,}000 \times 5{,}000$ px ($150\,\mathrm{km}$) | @dwyer2018ard; @usgs_c2_ard |
+| **Alaska** | Albers Equal Area (WGS-84) | $55.0^\circ\mathrm{N},\, 65.0^\circ\mathrm{N}$ | $154.0^\circ\mathrm{W}$ ($-154^\circ$) | $50.0^\circ\mathrm{N}$ | $5{,}000 \times 5{,}000$ px ($150\,\mathrm{km}$) | @usgs_c2_ard |
+| **Hawaii** | Albers Equal Area (WGS-84) | $8.0^\circ\mathrm{N},\, 18.0^\circ\mathrm{N}$ | $157.0^\circ\mathrm{W}$ ($-157^\circ$) | $13.0^\circ\mathrm{N}$ | $5{,}000 \times 5{,}000$ px ($150\,\mathrm{km}$) | @usgs_c2_ard |
+
+: U.S. Landsat Collection 2 Analysis Ready Data (ARD) Albers Equal Area Conic projection parameters (false easting and northing = $0\,\mathrm{m}$; $30\,\mathrm{m}$ pixel posting). Note: earlier regional documentation also references **North American Datum of 1983 (NAD-83)** contexts closely aligned to WGS-84 at sub-meter to meter scales. Data cutoff: December 30, 2026. {#tbl-ch13-ard}
+
+For **global** multi-mission fusion with Europe's Copernicus fleet, NASA's **Harmonized Landsat and Sentinel-2 (HLS)** project adopts a second tiling standard: the **Military Grid Reference System (MGRS)** tile grid already used by ESA's Sentinel-2 archive [@claverie2018hls]. Every HLS tile spans **$109.8\,\mathrm{km} \times 109.8\,\mathrm{km}$** in its local **UTM/WGS-84** projection—resampled to a common **$30\,\mathrm{m}$ posting** for both Landsat 8/9 (`HLSL30`, $3{,}660 \times 3{,}660$ pixels) and Sentinel-2A/B/C (`HLSS30`)—with atmospheric correction, cloud masking, bandpass adjustment, and **Nadir Bidirectional Reflectance Distribution Function (BRDF)-Adjusted Reflectance (NBAR)** normalization [@claverie2018hls]. Because Collection 2 Landsat GCPs are now anchored directly to the Sentinel-2 GRI (@sec-ch13-orthorect), HLS achieves seamless 2–3 day global revisit cadence without per-scene manual co-registration—turning two independent space agencies' fleets into a single virtual Earth observatory (cloud access workflows for Collection 2 and HLS appear in Chapter 14).
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch13-resources}
+
+### Primary Scholarly Literature
+
+- @storey2014oli_geom — Definitive technical account of Landsat 8 OLI on-orbit geometric calibration, interior orientation, focal-plane modeling, and performance budgets.
+- @rengarajan2020gri — Primary peer-reviewed documentation of the Landsat Collection 2 Phase 4 space-based bundle adjustment harmonizing over 5 million GCPs to the Sentinel-2 Global Reference Image.
+- @choate2023l9geom — Landsat 9 OLI-2 and TIRS-2 commissioning geometric updates, alignment sequence, and absolute/relative accuracy verification.
+- @lee2004landsat7 — Classic four-year benchmark of Landsat 7 ETM+ whiskbroom geometric calibration and Image Assessment System methodology.
+- @keys1981cubic — Foundational mathematical derivation of the $a = -0.5$ third-order cubic convolution resampling kernel used in operational satellite rectification.
+- @dwyer2018ard — Authoritative specification of the U.S. Landsat Analysis Ready Data Albers tile grid and scientific motivation.
+- @claverie2018hls — Core architecture of NASA's Harmonized Landsat and Sentinel-2 (HLS) MGRS 30 m surface reflectance product.
+
+### Wikipedia Background Articles
+
+- [Orthophoto](https://en.wikipedia.org/wiki/Orthophoto) — Accessible overview of orthorectification, relief displacement, and converting perspective imagery into planimetric maps.
+- [World Geodetic System](https://en.wikipedia.org/wiki/World_Geodetic_System) — Background on the WGS-84 ellipsoid, defining constants, and relationship to GPS and ITRF.
+- [Geoid](https://en.wikipedia.org/wiki/Geoid) — Intuitive explanation of gravitational equipotential surfaces, mean sea level, and geoid undulation relative to reference ellipsoids.
+- [Quaternions and spatial rotation](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation) — Mathematical background on unit quaternions, sandwich products, gimbal-lock avoidance, and SLERP.
+- [Albers projection](https://en.wikipedia.org/wiki/Albers_projection) — Equal-area conic projection properties underlying U.S. Landsat ARD continental grids.
+- [Military Grid Reference System](https://en.wikipedia.org/wiki/Military_Grid_Reference_System) — Tiling scheme connecting Sentinel-2 and NASA HLS $109.8\,\mathrm{km}$ UTM tiles.
+
+### Verified Video Resources
+
+- [Introduction to Geodetic Datums](https://www.youtube.com/watch?v=Bx4RLXRWpgA) — *Jeremy Maurer* (2024). Clear beginner-friendly walkthrough distinguishing geoids, reference ellipsoids, and geodetic datums for remote sensing and mapping.
+- [Orthorectification](https://www.youtube.com/watch?v=b2QDmiZQAJo) — *Noel Fie* (2024). Lecture illustrating terrain relief displacement and practical satellite image orthorectification workflows.
+- [Landsat Earth observation satellites - A brief history](https://www.youtube.com/watch?v=M_263U_ovkQ) — *VideoFromSpace* (2021). Overview of the Landsat constellation from early missions through Landsat 9 and multi-mission synergy with Sentinel-2.

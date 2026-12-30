@@ -76,3 +76,57 @@ def test_ch10_radiometric_calibration():
     rho_oli = mod.apply_sbaf_linear(0.35, 1.028, -0.0032)
     assert abs(mod.invert_sbaf_linear(rho_oli, 1.028, -0.0032) - 0.35) < 1e-12
     assert (ROOT / "figures" / "fig10_spectral_bands_all_gens.png").exists()
+
+
+def test_ch12_qa_pixel_and_wrs2():
+    mod = _load_module("code/ch12_qa_pixel_and_wrs2.py", "ch12_qa_pixel_and_wrs2")
+    qa = mod.decode_qa_pixel(21824, sensor="L8-9")
+    assert qa["clear"] is True
+    assert mod.is_clear_pixel(21824, sensor="L8-9") is True
+    encoded = mod.encode_qa_pixel(
+        clear=True,
+        water=False,
+        cloud_conf=1,
+        shadow_conf=1,
+        snow_conf=1,
+        cirrus_conf=1,
+    )
+    assert encoded == 21824
+    assert mod.decode_qa_pixel(encoded, sensor="L8-9")["clear"] is True
+    rs_l8 = mod.decode_qa_radsat(0b00000010, sensor="L8-9")
+    assert rs_l8["any_flag_set"] is True and len(rs_l8["active_flags"]) == 1
+    assert any("b2" in f.lower() or "band_2" in f.lower() for f in rs_l8["active_flags"])
+    rs_l5 = mod.decode_qa_radsat(0b00000011, sensor="L4-7")
+    assert len(rs_l5["active_flags"]) == 2
+    for p in range(1, 234):
+        assert mod.wrs2_path_for_orbit(mod.wrs2_orbit_in_cycle(p)) == p
+    assert abs(mod.wrs2_days_between_paths(1, 2) - (102 * 16 / 233)) < 1e-9
+    assert abs(mod.wrs2_days_between_paths(2, 1) - (131 * 16 / 233)) < 1e-9
+    pid = mod.parse_landsat_id("LC08_L2SP_044034_20210815_20210824_02_T1")
+    eid = mod.parse_landsat_id("LC80440342021227LGN00")
+    assert pid.wrs_path == eid.wrs_path == 44
+    assert pid.wrs_row == eid.wrs_row == 34
+    assert pid.acquisition_date == eid.acquisition_date
+
+
+def test_ch13_geolocation_raycast():
+    import math
+    import numpy as np
+    mod = _load_module("code/ch13_geolocation_raycast.py", "ch13_geolocation_raycast")
+    q = mod.quat_from_axis_angle(np.array([0.0, 0.0, 1.0]), math.pi / 2.0)
+    v_rot = mod.quat_rotate_vector(q, np.array([1.0, 0.0, 0.0]))
+    assert np.allclose(v_rot, [0.0, 1.0, 0.0], atol=1e-12)
+    q_mid = mod.quat_slerp(np.array([1.0, 0.0, 0.0, 0.0]), q, 0.5)
+    assert np.allclose(mod.quat_rotate_vector(q_mid, np.array([1.0, 0.0, 0.0])),
+                       [math.sqrt(0.5), math.sqrt(0.5), 0.0], atol=1e-12)
+    t_s = np.linspace(0.0, 10.0, 11)
+    pos = np.column_stack([t_s**2, 2.0 * t_s, np.full_like(t_s, 705000.0)])
+    coeffs, t_min, t_max = mod.fit_legendre_ephemeris(t_s, pos, degree=3)
+    assert np.allclose(mod.eval_legendre_ephemeris(5.0, coeffs, t_min, t_max), [25.0, 10.0, 705000.0], atol=1e-9)
+    hit, rho = mod.intersect_ray_wgs84(np.array([7083137.0, 0.0, 0.0]), np.array([-1.0, 0.0, 0.0]))
+    assert np.allclose(hit, [6378137.0, 0.0, 0.0], atol=1e-6)
+    assert abs(rho - 705000.0) < 1e-6
+    _, theta_view = mod.view_zenith_from_cross_track(92500.0, 705000.0)
+    dr = mod.relief_displacement(3000.0, theta_view)
+    assert 435.0 < dr < 440.0
+    assert (ROOT / "figures" / "fig13_geolocation_relief_displacement.png").exists()

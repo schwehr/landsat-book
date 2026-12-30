@@ -1,5 +1,270 @@
-# Mission Operations, Acquisition Planning, Processing Pipelines, and User Software
+# Mission Operations, Acquisition Planning, Processing Pipelines, and Quality Assessment
 
-<!-- STUB:stage-4 -->
+A satellite sensor orbiting 705 km above Earth produces nothing useful on its own. Between the moment a photon strikes a detector inside an Operational Land Imager (OLI) or Multispectral Scanner (MSS) and the moment a hydrologist opens a cloud-masked surface reflectance image on a laptop lies a tightly orchestrated chain of human governance, orbital dynamics, scheduling optimization, radio-frequency command loads, magnetic tape preservation, radiometric calibration, geometric orthorectification, and bit-packed metadata engineering. This chapter traces that entire ground-segment lifecycle across more than fifty years of Landsat operations, from the pioneering Earth Resources Technology Satellite (ERTS) control room of 1972 to the cloud-native SpatioTemporal Asset Catalog (STAC) ecosystem of Collection 2.
 
-Section pending completion in stage-4.
+## Operations and Mission Control: From Target Request to User Download {#sec-ch12-moc}
+
+To appreciate how complex mission operations become at global scale, begin with a jargon-free **day-in-the-life walkthrough** of a single modern Landsat 8 or Landsat 9 scene. Consider an agronomist studying irrigated crops in California's Central Valley, located inside Worldwide Reference System-2 (WRS-2) Path 044, Row 034:
+
+1. **Long-range target scheduling:** Days to weeks before the overpass, automated scheduling software at the U.S. Geological Survey (USGS) Earth Resources Observation and Science (EROS) Center in Sioux Falls, South Dakota, consults a global database of priority targets, historical seasonal cloud climatology, solar elevation constraints, and spacecraft power/storage budgets. Because the Central Valley sits in a mid-latitude agricultural belt during peak summer growing season with low expected cloudiness, the scheduler assigns Path 044, Row 034 a high acquisition priority [@arvidson2001ltap; @arvidson2006ltap].
+2. **Command-load assembly and safety checking:** The target list travels electronically to the Landsat Multi-Satellite Operations Center (LMOC) at the National Aeronautics and Space Administration (NASA) Goddard Space Flight Center (GSFC) in Greenbelt, Maryland. Flight controllers and automated mission-planning tools translate requested imaging windows into time-tagged spacecraft commands, verify that no instrument turn-on violates thermal, battery, reaction-wheel, or solid-state recorder (SSR) limits, and coordinate any orbital station-keeping maneuvers predicted by the Flight Dynamics System (FDS) [@good2012fds].
+3. **Pass scheduling and uplink:** During a scheduled S-band ground-station contact—typically ten minutes long over an antenna in Svalbard, Norway; Gilmore Creek / Fairbanks Command and Data Acquisition Station (FCDAS) or North Pole, Alaska; Alice Springs, Australia; or Sioux Falls—the operations center transmits the encrypted command load to the spacecraft's onboard flight computer and receives engineering health-and-safety telemetry.
+4. **Imaging execution:** Roughly 40 minutes before crossing the San Francisco Bay region on its southbound (descending) daylight pass around 10:15 local mean solar time, the spacecraft ensures attitude stability along its nadir-pointing frame. The instrument electronics power up calibration lamps if scheduled, open the shutter or activate pushbroom readout across the 185 km swath, packetize detector digital numbers (DNs) alongside precision star-tracker quaternions and Global Positioning System (GPS) timing words, and write the stream to the SSR.
+5. **X-band science downlink:** On the next visibility pass over a Landsat Ground Network (LGN) station (or an authorized International Cooperator [IC] station), the spacecraft points its X-band antenna and replays stored mission data to Earth, where raw frames are ingested, checked for frame-sync integrity, and relayed over terrestrial fiber to EROS.
+6. **Archive ingest and product generation:** Automated pipelines at EROS separate ancillary attitude/ephemeris telemetry from image packets, apply Calibration Parameter Files (CPFs), run geometric tie-point matching against global reference imagery, estimate cloud masks, compute Level-1 and Level-2 products, package metadata, and write Cloud-Optimized GeoTIFF (COG) files to both the permanent archive and cloud distribution buckets [@crawford2023c2; @dwyer2018ard].
+7. **User discovery and download:** Within hours of acquisition, a Real-Time (`RT`) scene appears in USGS EarthExplorer and STAC catalogs. Weeks later—once definitive post-processed ephemeris and refined calibration updates arrive—the scene is reprocessed automatically into its final Tier 1 (`T1`) or Tier 2 (`T2`) science product for open global download.
+
+### Historical Evolution of Landsat Control Centers and Flight Software
+
+The institutional home and software architecture of Landsat mission control evolved through three distinct eras mirroring the program's political governance (Chapters 2–3):
+
+- **NASA Experimental Era (ERTS-1 / Landsat 1–3, 1972–1983):** Flight operations resided in the Operations Control Center (OCC) at NASA GSFC in Greenbelt, Maryland, supported by mainframe batch orbit-determination software and dedicated hardwired telemetry consoles [@goward2017landsat; @nasa1971erts_handbook]. Mission planning was constrained by severe tape-recorder wear and limited ground-station contact time, forcing operators to ration acquisitions manually over North America and selected international sites.
+- **Commercialization Era (Landsat 4–5, 1985–1999):** Under the Land Remote Sensing Commercialization Act of 1984 (P.L. 98-365), operational control and marketing transferred to the Earth Observation Satellite Company (EOSAT), a joint venture of Hughes Aircraft and Radio Corporation of America (RCA) headquartered in Lanham, Maryland. Spacecraft commanding remained physically linked to Greenbelt/Lanham facilities working alongside NOAA oversight and tracking networks [@goward2017landsat]. Detailed internal build versions and proprietary scheduling modules used by EOSAT during the late 1980s are sparsely preserved in public archives [Archival gap: not reported in public primary documentation].
+- **Modern Operational Era (Landsat 7–9, 1999–present):** Following the Land Remote Sensing Policy Act of 1992 (P.L. 102-555), Landsat 7 returned operations to a joint NASA–USGS partnership anchored at the Landsat 7 Mission Operations Center (MOC) at GSFC, later consolidated with Landsat 8 and Landsat 9 into the **LMOC** [@goward2017landsat; @usgs2022l9handbook; @usgs2024l7handbook]. Under USGS operational management, the LMOC runs modern multi-mission flight-control and flight-dynamics software suites:
+  - **Flight Dynamics System (FDS):** Integrates commercial-off-the-shelf (COTS) **FreeFlyer** astrodynamics software (developed by a.i. solutions) for orbit propagation, WRS-2 ground-track drift monitoring, station-keeping maneuver design, and conjunction screening [@good2012fds].
+  - **Attitude Determination and Calibration:** Leverages GSFC's institutional **Multi-Mission Three-Axis Stabilized Spacecraft (MTASS)** software heritage for ground-based attitude determination, gyroscope drift estimation, and alignment calibration [@good2012fds].
+  - **Telemetry, Tracking, and Command (TT&C):** NASA GSFC missions in this lineage rely on established real-time telemetry and command frameworks—specifically the **Integrated Test and Operations System (ITOS)** and **Advanced Spacecraft Integration and System Test (ASIST)**—as well as commercial mission-control environments such as **Raytheon Eclipse** across civil/joint satellite programs. For specific proprietary plug-in versions, command-database schemas, and internal security-hardened patch levels deployed inside the operational LMOC Mission Operations Element (MOE), public technical literature omits low-level configuration details [Archival gap: not reported in public primary documentation].
+
+| Era & Missions | Primary Control Facility | Operating Entity | Documented Core Planning / Flight-Ops Software | Acquisition Model |
+| :--- | :--- | :--- | :--- | :--- |
+| **Gen 1 (L1–3, 1972–1983)** | GSFC Operations Control Center (OCC), Greenbelt, MD | NASA | Mainframe orbit determination & batch command generation [Archival gap: not reported in public primary documentation] | Ad-hoc investigator & tape-recorder rationed requests |
+| **Gen 2 (L4–5, 1984–2013)** | GSFC / EOSAT Lanham, MD facilities | NOAA, EOSAT, then USGS | Commercial/legacy TT&C control suites [Archival gap: not reported in public primary documentation] | Commercial customer-paid tasking (1985–1999); USGS transition |
+| **Gen 3 (L7, 1999–2025)** | Landsat 7 MOC → LMOC, GSFC | NASA (commissioning) / USGS | Automated Long-Term Acquisition Plan (LTAP) scheduler; FreeFlyer FDS heritage; GSFC TT&C systems | Systematic global seasonal archive (LTAP) |
+| **Gen 4 (L8–9, 2013–present)** | LMOC, GSFC (operated under USGS contract) | NASA (dev) / USGS | Collection Activity Planning Element (CAPE; LTAP-8/9); FreeFlyer-based FDS [@good2012fds]; MTASS attitude tools; MOE TT&C | Systematic global cloud-aware continental archive + off-nadir priority tasking |
+
+: Evolution of Landsat mission control centers, governance, and flight-operations software (data cutoff: December 30, 2026; sources: @goward2017landsat; @good2012fds; @usgs2022l9handbook; @usgs2024l7handbook). {#tbl-ch12-moc-evolution}
+
+## Acquisition Planning and the Long-Term Acquisition Plan (LTAP) {#sec-ch12-ltap}
+
+For the first twenty-seven years of the Landsat program, global land imagery accumulated unevenly. Early NASA missions prioritized domestic experimental test sites and foreign ground-station footprints; during the EOSAT era, commercial pricing meant that wealthy nations, resource-extraction firms, and funded agencies dominated scene orders while vast swaths of tropical forest, boreal tundra, and developing regions went unimaged for years [@wulder2016lgac; @goward2017landsat].
+
+### Landsat 7 and the Original LTAP
+
+The launch of Landsat 7 in April 1999 introduced a paradigm shift: the **Long-Term Acquisition Plan (LTAP)**, conceived and validated by Terry Arvidson, John Gasch, Samuel Goward, and Darrel Williams [@arvidson2001ltap; @arvidson2006ltap]. Rather than waiting passively for customer orders, LTAP treated the global continental land surface (including coastal zones, shallow reefs, and polar ice sheets) as a standing scientific requirement to be refreshed seasonally in a globally balanced archive.
+
+At its core, LTAP evaluates every sunlit WRS-2 land scene opportunity (roughly 1,400–1,600 opportunities per day across the 233-path orbit, constrained originally by Landsat 7's 378-Gbit SSR and ~250–300 scenes/day baseline downlink budget) using a quantitative priority score combining:
+
+- **Seasonality and phenology:** Higher priority during active vegetative growth (leaf-out, peak greenness, senescence) and lower priority during dormant snow-covered intervals unless targeting cryosphere studies.
+- **Solar elevation angle:** Avoiding extreme low-sun geometry where terrain shadowing and atmospheric path lengths degrade reflectance retrievals, typically applying a minimum sun-elevation threshold (e.g., $\ge 5^\circ$ for operational acquisition screening, with tighter thresholds for radiometric calibration).
+- **Historical cloud climatology and real-time weather forecasts:** In the original LTAP, cloud-avoidance scheduling ingested daily global cloud-cover forecasts from the National Centers for Environmental Prediction (NCEP) Aviation Model to suppress acquisitions over densely overcast scenes and reallocate SSR capacity toward clearer targets [@arvidson2001ltap; @arvidson2006ltap].
+- **Recency (age since last cloud-free acquisition):** A scene whose last low-cloud observation is months old accumulates escalating priority until successfully refreshed.
+- **Resource budgets and duty cycles:** Enforcing instrument thermal duty limits, SSR fill levels, battery depth-of-discharge margins, and ground-station replay schedules across the 16-day repeat cycle.
+
+Empirical validation over Landsat 7's early operational years demonstrated that automated cloud avoidance substantially reduced mean archive cloud cover compared with blind scheduling—saving scarce recorder cycles and dramatically increasing the effective scientific yield per downlink pass [@arvidson2006ltap].
+
+### LTAP-8 and the Collection Activity Planning Element (CAPE)
+
+For Landsat 8 (launched 2013) and Landsat 9 (launched 2021), greatly expanded SSR capacity ($3.14\,\text{Tbit}$ End-of-Life [EOL] / operational; $4.0\,\text{Tbit}$ Beginning-of-Life [BOL] on Landsat 8; Chapter 7), higher X-band downlink throughput, and pushbroom focal planes enabled a much more aggressive acquisition strategy: **LTAP-8** (extended operationally to Landsat 9). Instead of rationing roughly 250 scenes per day, Landsat 8 and 9 routinely collect ~700–750 scenes per day *each*, capturing virtually every sunlit continental land and coastal WRS-2 scene opportunity on every 16-day repeat cycle—which combines into an **8-day global revisit** when the two satellites operate $180^\circ$ out of phase in the WRS-2 constellation [@usgs2019l8handbook; @usgs2022l9handbook; @masek2020landsat9].
+
+Inside the USGS ground segment, LTAP-8 rules execute inside the **Collection Activity Planning Element (CAPE)** [@irons2012next; @usgs2019l8handbook]. CAPE serves as the automated high-level mission planner:
+
+- It ingests the LTAP-8 baseline scene matrix, cloud-avoidance updates, calibration campaign requests, International Charter emergency requests, and validated off-nadir requests.
+- It resolves conflicts between competing activities (for example, a requested side-slither flat-field maneuver versus routine continental land imaging over the same orbit segment) while respecting spacecraft power, thermal, SSR, and slew-rate envelopes.
+- It transmits finalized **imaging mission requests** to the **Mission Operations Element (MOE)** inside the LMOC, which converts them into time-ordered spacecraft command loads.
+
+### Scheduled Calibration Maneuvers
+
+Systematic global imaging shares the spacecraft schedule with specialized attitude maneuvers essential to long-term radiometric stability (Chapter 10):
+
+- **Solar diffuser calibration:** Periodic shutter openings illuminate onboard Spectralon reflectance panels (weekly on OLI/OLI-2) during terminator crossings over the dark Antarctic/polar limb so Earth-imaging duty cycles remain undisturbed [@markham2014oli_cal].
+- **Lunar calibration:** Approximately once per lunar cycle (near a $\pm 7^\circ$ phase angle around full/gibbous Moon), the spacecraft pitches off-nadir on the night side of its orbit to scan the Moon as an ultra-stable celestial reflectance standard anchored to the Robotic Lunar Observatory (ROLO) model [@kieffer2005rolo].
+- **Side-slither calibration:** Turning the spacecraft $90^\circ$ in yaw aligns the linear pushbroom focal plane parallel to the velocity vector so every detector observes the identical ground track over uniform bright deserts (e.g., Libya 4 or Antarctica), quantifying relative detector-to-detector striping and flat-field drift [@gerace2014sideslither].
+
+## Disaster and Emergency Tasking {#sec-ch12-emergency}
+
+Although Landsat's primary mission is long-term continental monitoring rather than tactical reconnaissance, its calibrated multispectral and thermal record is invaluable during major floods, wildfires, earthquakes, volcanic eruptions, landslides, and coastal oil spills. Two mechanisms govern emergency operations:
+
+1. **International Charter "Space and Major Disasters":** Established by the European Space Agency (ESA) and the French space agency Centre National d'Études Spatiales (CNES) in 1999 (operational November 2000), the Charter coordinates free, rapid satellite imagery from member space agencies whenever an authorized disaster-management authority triggers an activation [@disasters_charter]. The **USGS officially joined the Charter in 2005** following its rapid data-provision role during the December 2004 Indian Ocean tsunami [@usgs_hdds_charter]. When activated, USGS acts either as a data provider (injecting emergency Landsat tasking and historical pre-event baseline scenes) or as Project Manager coordinating multi-agency radar and optical tasking.
+2. **USGS Hazards Data Distribution System (HDDS):** Operated at EROS, HDDS provides a unified emergency geospatial portal that ingests, stages, and distributes pre- and post-event Landsat scenes alongside partner commercial and airborne imagery to first responders and federal/state emergency agencies with minimal friction [@usgs_hdds_charter].
+
+Because early Landsats (1–7) were strictly **nadir-viewing**, emergency tasking meant ensuring that the next scheduled WRS-2 overpass—potentially up to 16 days away—received top priority for imaging, immediate SSR replay, and priority ground processing. By contrast, **Landsat 8 and Landsat 9** introduced a bus **off-nadir roll-pointing capability of up to $\pm 15^\circ$** [@irons2012next; @usgs2019l8handbook]. Rolling $15^\circ$ cross-track reaches approximately one adjacent WRS-2 path east or west of nadir, cutting potential emergency revisit latency significantly during urgent Charter activations while preserving nominal sun-synchronous orbital phasing. Off-nadir scenes are geometrically flagged, processed using updated viewing-angle metadata, and distributed via HDDS and the standard archive; because extreme cross-track viewing alters atmospheric path length and bidirectional reflectance geometry, analysts routinely combine emergency off-nadir scenes with pre-event nadir baselines cautiously.
+
+Priority downlink overrides accompany emergency tasking: LMOC operators can re-prioritize SSR playback queues so disaster swaths download at the very first available LGN ground-station contact rather than waiting behind routine archival fills.
+
+## Ground Data Processing Pipelines and Archive Evolution {#sec-ch12-processing}
+
+Turning raw binary telemetry frames into scientifically interoperable Earth-observation records required five decades of continuous software and hardware reinvention at NASA GSFC and USGS EROS [@goward2017landsat; @wulder2016lgac; @crawford2023c2].
+
+### From NDPF to Cloud-Native Collection 2
+
+- **NDPF (NASA Data Processing Facility, 1972–1978):** Originally built at GSFC for ERTS-1, the NDPF ingested analog-recorded and digital telemetry tapes to generate photographic film products (70 mm and 9.5 in transparencies) and Computer Compatible Tapes (CCTs) [@nasa1971erts_handbook]. Early throughput struggled with backlogs, driving heavy reliance on photographic film reproduction at the newly opened EROS Data Center (EDC) in Sioux Falls, South Dakota.
+- **IPF, MDP, and EDIPS (1978–1983):** Ahead of Landsat 3, GSFC upgraded and renamed the NDPF into the **Image Processing Facility (IPF)**, adding the IBM-built **Master Data Processor (MDP)** (delivered January 1979) and the Control Point Library Building System (CPLBS) for digital radiometric and geometric correction [@goward2017landsat]. Processed High-Density Digital Tapes (HDDTs) were shipped to Sioux Falls, where the **EROS Digital Image Processing System (EDIPS)** formatted archival masters and customer film/CCT orders.
+- **TIPS (Thematic Mapper Image Processing System, 1983–1990s):** Landsat 4's Thematic Mapper (TM) jumped from 15 Mbit/s (MSS) to 85 Mbit/s, overwhelming legacy systems. After an interim "Scrounge" pipeline handled early engineering scenes, the dedicated **TIPS** entered production in July 1983 to sustain high-volume radiometric and geometric TM processing [@goward2017landsat].
+- **LPGS, IAS, and DPAS (1999–present):** Modern EROS production separates core responsibilities into modular software subsystems:
+  - **Data Processing and Archive System (DPAS):** Manages ingest, cataloging, long-term storage, inventory tracking, and order fulfillment across the National Satellite Land Remote Sensing Data Archive (NSLRSDA).
+  - **Image Assessment System (IAS):** Continuously monitors detector noise, striping, gain drift, and geometric residuals across calibration sites and tie points, publishing updated CPFs and Ground Control Point (GCP) libraries [@usgs2019l8handbook; @crawford2023c2].
+  - **Landsat Product Generation System (LPGS):** Applies CPFs, geometric models, Digital Elevation Models (DEMs), and cloud masks to generate standardized Level-1 products—precision terrain corrected (`L1TP`), systematic terrain corrected (`L1GT`), and systematic corrected (`L1GS`).
+- **ESPA (EROS Science Processing Architecture):** Built atop LPGS outputs, ESPA generates on-demand and systematic higher-level **Level-2 Science Products**—Surface Reflectance (via Landsat Ecosystem Disturbance Adaptive Processing System [LEDAPS] for Landsat 4–7 and Land Surface Reflectance Code [LaSRC] for Landsat 8–9) and Surface Temperature (single-channel radiative transfer inversion)—alongside Analysis Ready Data (ARD) tiles [@dwyer2018ard; @crawford2023c2; @usgs2021lsds1618; @usgs2023c2l2guide].
+- **LGAC (Landsat Global Archive Consolidation, 2010–present):** Launched after the 2008 free-and-open data policy, LGAC systematically repatriated millions of unique historical scenes stored at International Ground Stations (IGS) around the globe—scenes never recorded onboard U.S. tape decks—more than doubling the usable pre-1999 Landsat record [@wulder2016lgac].
+
+### Magnetic Tape Bake-Out and Archival Rescue
+
+One of the least glamorous yet most consequential engineering triumphs of Landsat history occurred inside ordinary-looking laboratory ovens at EROS. Between 1972 and the early 1990s, vast quantities of raw MSS and TM imagery were archived on open-reel **High-Density Digital Tapes (HDDTs / HDTs)** and CCTs. These magnetic tapes bound microscopic iron-oxide particles onto polyester backing films using **polyurethane binders**. Over 10–25 years of storage—even in climate-controlled vaults—ambient moisture slowly reacts with ester linkages in the polyurethane binder via **hydrolysis**, softening the coating into a tacky, gummy film colloquially known as **"sticky-shed syndrome"** (or sticky oxide shed). When a technician attempts to play an afflicted tape at high speed, the degraded binder sheds gummy residue onto capstans, guides, and read heads, causing audible squealing, read dropouts, transport jams, and potentially irreversible stripping of the magnetic recording layer.
+
+When EROS deployed the **Thematic Mapper and Multispectral Scanner Archive Conversion System (TMACS)** in July 1992 to migrate hundreds of thousands of aging open-reel HDTs onto newer, higher-density digital cassettes, binder hydrolysis threatened permanent loss of irreplaceable 1970s–1980s Earth observations [@werner1993tmacs; @usgs_tmacs_history]. EROS engineers countered by constructing a custom, thermostatically controlled **HDT baking oven**. Heating degraded reels gently at controlled low temperatures drove out absorbed moisture and temporarily re-hardened the hydrolyzed binder, creating a brief playability window of days to weeks during which the tape could be spooled safely and copied bit-for-bit onto modern storage. In her 1993 Pecora 12 Symposium status report, Darla Werner documented that tape baking inside the EROS oven achieved **100 percent recovery success** on treated HDTs—even improving recoverable image quality on some vintage reels relative to earlier noisy reads [@werner1993tmacs]. Comparable conditioning protocols later supported LGAC rescues of legacy international station tapes worldwide [@wulder2016lgac].
+
+### Collection 1 to Collection 2 Architecture, Tiers, and Formats
+
+Prior to 2016, reprocessing updates sporadically rewrote individual Landsat scenes with inconsistent calibration versions, forcing scientists to manually audit metadata before stacking time series. USGS addressed this with **Landsat Collection 1** (2016–2017) and its comprehensive successor, **Landsat Collection 2** (released December 2020), which reprocessed the entire global 1972–present archive to unified radiometric, geometric, and cloud-native standards [@crawford2023c2; @wulder2022fifty]:
+
+- **Geometric Re-baselining with Sentinel-2 GRI:** Collection 2 replaced the older Global Land Survey (GLS) GCP baseline with tie points anchored to the European Space Agency's Copernicus **Sentinel-2 Global Reference Image (GRI)**, significantly improving both absolute geolocation accuracy and sub-pixel interoperability between Landsat and Sentinel-2 time series [@crawford2023c2].
+- **Processing Levels:**
+  - `L1TP` (*Precision and Terrain Corrected*): Radiometrically calibrated and orthorectified using GCPs and a DEM.
+  - `L1GT` (*Systematic Terrain Corrected*): Orthorectified using a DEM and spacecraft ephemeris when cloud cover or water/ice prevents sufficient GCP matches.
+  - `L1GS` (*Systematic Corrected*): Corrected solely from spacecraft ephemeris/attitude without GCPs or DEM terrain relief adjustment.
+  - `L2SP` (*Level-2 Science Product*): Includes both atmospherically corrected Surface Reflectance (`SR`) and Surface Temperature (`ST`) derived from eligible Level-1 inputs (solar zenith angle $< 76^\circ$).
+  - `L2SR` (*Level-2 Surface Reflectance*): Generated when auxiliary thermal inputs are unavailable to produce valid `ST`.
+- **Collection Tiers:**
+  - **Tier 1 (`T1`):** Highest radiometric and geometric quality—`L1TP` scenes achieving radial root-mean-square error (**RMSE**) $\le 12\text{ m}$, suitable for multi-decadal pixel-level time-series analysis [@crawford2023c2; @usgs_c2_naming].
+  - **Tier 2 (`T2`):** Scenes that do not meet Tier 1 criteria (e.g., RMSE $> 12\text{ m}$, `L1GT`, or `L1GS`), commonly due to heavy cloud cover, polar geometry, or insufficient land tie points.
+  - **Real-Time (`RT`):** Newly acquired scenes processed rapidly using predicted ephemeris so urgent users (such as disaster responders) gain access within hours; once definitive ephemeris becomes available (typically 14–26 days), `RT` scenes are reprocessed into `T1` or `T2` and retired.
+- **Cloud-Native File Formats and Metadata:** Every Collection 2 band is distributed as a **Cloud-Optimized GeoTIFF (COG)**—an internally tiled, overview-pyramided GeoTIFF organized so HTTP byte-range requests can stream individual spatial windows or zoom levels directly from object storage without downloading multi-hundred-megabyte scenes [@dwyer2018ard; @crawford2023c2]. Machine-readable discovery uses **SpatioTemporal Asset Catalog (STAC)** JSON items pointing directly to COGs and thumbnails, accompanied by authoritative scene metadata in both legacy Keyword-Value Format Metadata File (`_MTL.txt`) and structured XML (`_MTL.xml`).
+
+### Collection 2 Product ID and Legacy Entity ID Anatomy
+
+USGS assigns every Collection 2 scene a self-describing 40-character **Product Identifier** while retaining the legacy 21-character **Entity ID** for backward compatibility in database queries [@usgs_c2_naming]. @tbl-ch12-naming decomposes both identifiers token by token using a concrete Landsat 8 Central Valley scene acquired on August 15, 2021.
+
+| Component | Collection 2 Product ID Token (`LC08_L2SP_044034_20210815_20210824_02_T1`) | Legacy Entity ID Token (`LC80440342021227LGN00`) | Meaning |
+| :--- | :--- | :--- | :--- |
+| Mission | `L` | `L` | Landsat program identifier |
+| Sensor | `C` | `C` | `C` = OLI/Thermal Infrared Sensor (TIRS) combined, `O` = OLI-only, `T` = TIRS-only (L8–9) or TM (L4–5), `E` = Enhanced Thematic Mapper Plus (ETM+), `M` = MSS |
+| Satellite | `08` | `8` | Two-digit (`01`–`09`) vs. single-digit (`1`–`9`) spacecraft number |
+| Processing Level | `L2SP` | *(absent)* | `L1TP`, `L1GT`, `L1GS`, `L2SP`, or `L2SR` |
+| WRS Path | `044` | `044` | Three-digit WRS-1 (L1–3) or WRS-2 (L4–9) path |
+| WRS Row | `034` | `034` | Three-digit WRS row |
+| Acquisition Date | `20210815` (`YYYYMMDD`) | `2021227` (`YYYYDDD`) | Calendar date vs. year + day-of-year (DOY 227 = Aug 15, 2021) |
+| Processing Date | `20210824` (`yyyymmdd`) | *(absent)* | Date this specific product version was generated |
+| Collection Number | `02` | *(absent)* | `01` = Collection 1; `02` = Collection 2 |
+| Collection Tier | `T1` | *(absent)* | `T1` (Tier 1), `T2` (Tier 2), or `RT` (Real-Time) |
+| Ground Station ID | *(in MTL metadata)* | `LGN` | Receiving/processing station code (e.g., `LGN` = Landsat Ground Network) |
+| Archive Version | *(superseded by proc date)* | `00` | Two-digit legacy processing/archive version counter |
+
+: Token-by-token comparison of the Landsat Collection 2 Product Identifier and legacy Entity Identifier (source: @usgs_c2_naming; data cutoff: December 30, 2026). {#tbl-ch12-naming}
+
+## Quality Assessment Bitmasks: `QA_PIXEL` and `QA_RADSAT` {#sec-ch12-qa}
+
+Operational cloud, shadow, snow, water, and saturation screening in Collection 2 uses two 16-bit unsigned integer bit-packed raster bands derived primarily from the **C Function of Mask (CFMask)** algorithm [@foga2017cfmask; @usgs_c2_qa_bands; @usgs2021lsds1328]. Packing up to sixteen independent flags into a single `uint16` image saves roughly an order of magnitude in storage and network bandwidth compared with writing separate Boolean GeoTIFFs per flag.
+
+| Bit Position(s) | Flag / Field Name | Bit Value Definitions (`0` / `1` or 2-bit code) | Sensor Notes |
+| :---: | :--- | :--- | :--- |
+| **0** | Fill | `0` = Image data; `1` = Fill data | All Collection 2 (C2) missions |
+| **1** | Dilated Cloud | `0` = Not dilated / no cloud; `1` = Cloud dilation | Buffered margin around detected clouds |
+| **2** | Cirrus | `0` = No/low confidence; `1` = High confidence cirrus | L8–9 only (Band 9, 1.37 µm); reserved on L4–7 |
+| **3** | Cloud | `0` = Cloud confidence not high; `1` = High confidence cloud | All C2 missions |
+| **4** | Cloud Shadow | `0` = Shadow confidence not high; `1` = High confidence shadow | All C2 missions |
+| **5** | Snow | `0` = Snow confidence not high; `1` = High confidence snow | All C2 missions |
+| **6** | Clear | `0` = Cloud or dilated cloud bits set; `1` = Neither set (clear) | All C2 missions |
+| **7** | Water | `0` = Land or cloud; `1` = Water | All C2 missions |
+| **8–9** | Cloud Confidence | `00` = None, `01` = Low, `10` = Medium, `11` = High | All C2 missions |
+| **10–11** | Cloud Shadow Confidence | `00` = None, `01` = Low, `10` = Reserved, `11` = High | All C2 missions |
+| **12–13** | Snow/Ice Confidence | `00` = None, `01` = Low, `10` = Reserved, `11` = High | All C2 missions |
+| **14–15** | Cirrus Confidence | `00` = None, `01` = Low, `10` = Reserved, `11` = High | L8–9 only; reserved on L4–7 |
+
+: Official USGS Landsat Collection 2 `QA_PIXEL` 16-bit unsigned integer bit index (sources: @usgs_c2_qa_bands; @usgs2021lsds1618; @usgs2023c2l2guide; data cutoff: December 30, 2026). {#tbl-ch12-qa-pixel}
+
+@tbl-ch12-qa-radsat summarizes the companion `QA_RADSAT` band, which records per-band radiometric saturation, terrain occlusion (on Landsat 8–9), or dropped pixels (on Landsat 4–7). A `QA_RADSAT` value of `0` guarantees no saturation or geometric occlusion flag is set.
+
+| Bit Position | Landsat 8–9 (OLI / TIRS) Flag | Landsat 4–7 (TM / ETM+) Flag | Notes |
+| :---: | :--- | :--- | :--- |
+| **0** | Band 1 (Coastal/Aerosol) saturated | Band 1 (Blue) saturated | `0` = Not saturated, `1` = Saturated |
+| **1** | Band 2 (Blue) saturated | Band 2 (Green) saturated | `0` = Not saturated, `1` = Saturated |
+| **2** | Band 3 (Green) saturated | Band 3 (Red) saturated | `0` = Not saturated, `1` = Saturated |
+| **3** | Band 4 (Red) saturated | Band 4 (NIR) saturated | `0` = Not saturated, `1` = Saturated |
+| **4** | Band 5 (NIR) saturated | Band 5 (SWIR 1) saturated | `0` = Not saturated, `1` = Saturated |
+| **5** | Band 6 (SWIR 1) saturated | Band 6L (Thermal Low Gain) saturated | `0` = Not saturated, `1` = Saturated |
+| **6** | Band 7 (SWIR 2) saturated | Band 7 (SWIR 2) saturated | `0` = Not saturated, `1` = Saturated |
+| **7** | Unused | Unused | Always `0` |
+| **8** | Band 9 (Cirrus) saturated | Band 6H (Thermal High Gain) saturated | L7 ETM+ uses B6H; unused on L4–5 TM |
+| **9** | Unused | Dropped Pixel | L1–7 only (`1` = detector dropped / no data) |
+| **10** | Unused | Unused | TIRS Bands 10–11 have no dedicated saturation bits in `QA_RADSAT` (Level-2 retrieval uncertainty is separately reported in `ST_QA`) |
+| **11** | Terrain Occlusion | Unused | L8–9 only (`1` = target hidden by intervening topography) |
+| **12–15** | Unused | Unused | Always `0` |
+
+: Official USGS Landsat Collection 2 `QA_RADSAT` 16-bit unsigned integer bit index comparing Landsat 8–9 and Landsat 4–7 (sources: @usgs_c2_qa_bands; @usgs2021lsds1618; @usgs2023c2l2guide; data cutoff: December 30, 2026). {#tbl-ch12-qa-radsat}
+
+::: {.callout-note title="Mathematical Deep Dive: Bit-Shifting, Confidence Fields, and Reproducible Python Decoding"}
+Consider a single 16-bit unsigned integer pixel value $q \in \{0, 1, \dots, 65535\}$, expanded in binary as:
+
+$$q = \sum_{b=0}^{15} f_b \, 2^b, \qquad f_b \in \{0, 1\}.$$ {#eq-ch12-bitpack}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $q$ | Decimal `QA_PIXEL` or `QA_RADSAT` pixel value (`uint16`) | Dimensionless |
+| $b$ | Zero-based bit index ($b = 0$ least significant bit) | Dimensionless |
+| $f_b$ | Boolean flag state at bit $b$ ($0$ or $1$) | Dimensionless |
+
+To extract a single-bit flag at position $b$, perform a logical right-shift by $b$ bits followed by a bitwise AND with $1$:
+
+$$f_b = (q \gg b) \ \& \ 1.$$ {#eq-ch12-extract-bit}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $f_b$ | Extracted single-bit Boolean state | Dimensionless |
+| $\gg,\, \&$ | Logical right-shift (integer division by $2^b$) and bitwise AND | Operator |
+
+Similarly, to extract a 2-bit confidence field whose least significant bit resides at position $b_0 \in \{8, 10, 12, 14\}$:
+
+$$c = (q \gg b_0) \ \& \ (11)_2 = (q \gg b_0) \ \& \ 3, \qquad c \in \{0, 1, 2, 3\}.$$ {#eq-ch12-extract-conf}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $c$ | Extracted 2-bit confidence level (`0`=None, `1`=Low, `2`=Medium/Reserved, `3`=High) | Dimensionless |
+| $b_0$ | Least-significant bit index of confidence pair ($8, 10, 12, 14$) | Dimensionless |
+
+**Worked example:** The widely encountered Landsat 8–9 clear-land pixel value $q = 21824$ equals $2^{14} + 2^{12} + 2^{10} + 2^{8} + 2^{6} = 16384 + 4096 + 1024 + 256 + 64$, or `0101010101000000` in 16-bit binary. Checking each position reveals bit 6 (`Clear`) $= 1$, all cloud/shadow/snow/cirrus/fill/water single-bit flags $= 0$, and all four 2-bit confidence fields (bits 8–9, 10–11, 12–13, 14–15) $= (01)_2 = 1$ (*Low* confidence—meaning the pixel was confidently evaluated as clear rather than omitted).
+
+The companion offline-runnable script `code/ch12_qa_pixel_and_wrs2.py` implements these exact decoders alongside WRS-2 orbital phase helpers and a Product ID / Entity ID parser (see Chapter 15 for broader user-created software ecosystems and analysis libraries):
+
+```python
+# Run with: PYTHONPATH=code python3
+from ch12_qa_pixel_and_wrs2 import (
+    decode_qa_pixel, decode_qa_radsat, is_clear_pixel,
+    wrs2_path_for_orbit, parse_landsat_id,
+)
+
+qa = decode_qa_pixel(21824, sensor="L8-9")
+# qa["clear"] == True, qa["cloud_confidence_label"] == "Low"
+ok = is_clear_pixel(21824, max_cloud_conf=1)  # True
+
+sat = decode_qa_radsat((1 << 1) | (1 << 11), sensor="L8-9")
+# sat["active_flags"] == ["band_2_saturated", "terrain_occlusion"]
+
+parsed = parse_landsat_id("LC08_L2SP_044034_20210815_20210824_02_T1")
+# parsed.wrs_path == 44, parsed.wrs_row == 34, parsed.tier == "T1"
+```
+
+For WRS-2 orbit phasing over the 16-day, 233-path repeat cycle ($\Delta \lambda = 360^\circ / 233 \approx 1.545^\circ$ westward per path, orbital period $T = 16 \times 1440 / 233 \approx 98.884\text{ min}$), each successive orbit shifts the descending equatorial node 16 paths westward:
+
+$$P_k = \bigl((16 k) \bmod 233\bigr) + 1, \qquad k \in \{0, 1, \dots, 232\},$$ {#eq-ch12-wrs2-path}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $P_k$ | WRS-2 path number anchored at Path 001 ($64.60^\circ\text{ W}$ desc. node) | Dimensionless ($1\text{–}233$) |
+| $k$ | Zero-based orbit index inside the 16-day repeat cycle | Dimensionless ($0\text{–}232$) | Note that `wrs2_row_center_lat_approx()` in the companion script uses a nominal spherical-Earth circular orbit ($i = 98.22^\circ$); operational orthorectification relies on exact ellipsoidal WGS-84 scene polygons and ephemeris files.
+:::
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch12-resources}
+
+### Primary Scholarly Literature
+
+- @arvidson2001ltap — Introduces the design and automated cloud-avoidance philosophy of Landsat 7's Long-Term Acquisition Plan (LTAP), marking the historic shift from ad-hoc tasking to systematic global monitoring.
+- @arvidson2006ltap — Evaluates and validates LTAP's multi-year operational performance, cloud-avoidance gains, and seasonal prioritization updates.
+- @werner1993tmacs — Primary EROS Pecora 12 Symposium report documenting TMACS magnetic-tape migration and the 100% successful thermal baking of hydrolyzed open-reel HDDTs.
+- @wulder2016lgac — Reviews the status, science value, and international repatriation of historical imagery through the Landsat Global Archive Consolidation (LGAC) initiative.
+- @crawford2023c2 — Comprehensive synthesis of the 50-year Landsat Collection 2 archive, Sentinel-2 GRI geometric re-baselining, Tier 1 RMSE specifications, and cloud-native modernization.
+- @foga2017cfmask — Operational comparison and validation establishing CFMask as the foundation for Landsat pixel-level cloud and cloud-shadow quality assessment bands.
+
+### Wikipedia Background Articles
+
+- [Landsat program](https://en.wikipedia.org/wiki/Landsat_program) — Overview of program history, spacecraft generations, and joint NASA–USGS operations.
+- [Center for Earth Resources Observation and Science](https://en.wikipedia.org/wiki/Center_for_Earth_Resources_Observation_and_Science) — Background on the USGS EROS facility housing the national Landsat archive in Sioux Falls, South Dakota.
+- [Sticky-shed syndrome](https://en.wikipedia.org/wiki/Sticky-shed_syndrome) — Chemistry of polyurethane binder hydrolysis and thermal baking recovery for aging magnetic tape archives.
+- [International Charter Space and Major Disasters](https://en.wikipedia.org/wiki/International_Charter_Space_and_Major_Disasters) — Governance and activation workflow of the global satellite disaster-response framework joined by USGS in 2005.
+- [Cloud Optimized GeoTIFF](https://en.wikipedia.org/wiki/Cloud_Optimized_GeoTIFF) — Technical explanation of internal tiling, overviews, and HTTP byte-range streaming used across Landsat Collection 2.
+- [Bit field](https://en.wikipedia.org/wiki/Bit_field) — Primer on bit-packed integer flags and bitwise masking arithmetic underpinning `QA_PIXEL` and `QA_RADSAT`.
+
+### Verified Video Resources
+
+- [USGS | Every Pixel - Recording Data](https://www.youtube.com/watch?v=Z1A6YP5KPKk) — *USGS* (2017). Explains how Landsat sensors packetize observations, record data onboard, downlink telemetry, and transfer scenes into ground archives.
+- [USGS | Landsat Collections](https://www.youtube.com/watch?v=zsA3uj7r8XM) — *USGS* (2017). Visual overview of the Collection architecture, Product Identifiers, geometric Tier classification, and time-series consistency.
+- [USGS Trainings | An Introduction to Landsat Data Access and Processing in the Cloud](https://www.youtube.com/watch?v=7GcaVXxfMXw) — *USGS Trainings* (2025). Practical walkthrough demonstrating Collection 2 cloud access, STAC discovery, COG streaming, and quality-mask filtering.

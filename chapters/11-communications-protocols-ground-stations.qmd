@@ -1,5 +1,211 @@
 # Communications Protocols, Link Architecture, and Global Ground Stations
 
-<!-- STUB:stage-4 -->
+Every pixel archived by Landsat since July 1972 has crossed 700 km to more than 2,500 km of vacuum and atmosphere as a modulated radio wave. Between the focal planes of Part III and the archives of Part V sits the **space-to-ground communications architecture**: transmitters, antennas, error-correcting codes, framing protocols, spectrum allocations, relay satellites, and global receiving stations. Over five decades, Landsat links evolved from Very High Frequency (VHF) and Unified S-Band (USB) channels with magnetic tape recorders, through geostationary relay over the National Aeronautics and Space Administration's (NASA's) Tracking and Data Relay Satellite System (TDRSS), to Consultative Committee for Space Data Systems (CCSDS) packetized telemetry protected by Low-Density Parity-Check (LDPC) coding over X-band—and toward a preliminary Ka-band target baseline for Landsat 10 (*as of May 2026*).
 
-Section pending completion in stage-4.
+This chapter begins with a jargon-free radio frequency (RF) and telemetry primer (@sec-ch11-primer), presents a complete satellite-by-satellite protocol matrix from Earth Resources Technology Satellite 1 (ERTS-1) through the preliminary May 2026 Landsat 10 baseline (@sec-ch11-protocols), surveys ground networks and international cooperation through Landsat Global Archive Consolidation (LGAC) (@sec-ch11-ground-stations), identifies key agencies and contractors (@sec-ch11-orgs), and examines International Telecommunication Union (ITU) and Federal Communications Commission (FCC) spectrum allocations alongside interference and cybersecurity history (@sec-ch11-spectrum).
+
+## Beginner-First RF & Telemetry Primer {#sec-ch11-primer}
+
+A satellite encodes binary data (`0`s and `1`s) onto an oscillating electromagnetic wave—a **carrier**—amplifies it to tens of watts, radiates it via an antenna, and relies on a large ground dish to recover the faint signal above thermal noise.
+
+### Radio Frequency Bands
+
+Spectrum is grouped into lettered bands. Higher frequencies allow wider bandwidths (higher data rates) and narrower dish beams, at the cost of stronger rain attenuation and tighter pointing tolerances:
+
+- **VHF (30–300 MHz):** Cloud-penetrating with simple omnidirectional antennas, but minimal bandwidth. ERTS-1/Landsat 1–3 used VHF only for backup commands (`154.2 MHz`) and low-rate beacons (`137.86 MHz`) [@nasa1971erts_handbook; @eoportal_landsat13].
+- **S-band (2–4 GHz; space allocations 2025–2110 MHz up, 2200–2290 MHz down):** NASA's standard band for **Telemetry, Tracking, and Command (TT&C)**—command uplinks, ranging, and housekeeping ("health-and-status") telemetry. Early Landsats also placed Multispectral Scanner (MSS) and Return Beam Vidicon (RBV) imagery inside 20 MHz S-band channels [@nasa1971erts_handbook; @ecfr_47_2_106].
+- **X-band (8–12 GHz; Earth Exploration-Satellite Service [EESS] downlink 8025–8400 MHz):** Supplies 375 MHz of harmonized bandwidth with modest rain fade, serving as Landsat's direct science downlink from Landsat 4 (1982) through Landsat 9 (2021) [@eoportal_landsat45; @eoportal_landsat8].
+- **Ku-band (12–18 GHz):** Enabled high-rate cross-link relay from Landsats 4 and 5 up to geostationary TDRSS satellites (`15,003.4 MHz`) above tropospheric weather [@eoportal_landsat45].
+- **Ka-band (26.5–40 GHz; EESS downlink 25.5–27.0 GHz):** Offers multi-gigabit bandwidth for Landsat 10's preliminary target baseline (*as of May 2026*), trading against steeper rain fade and stricter tracking [@eoportal_landsat_next].
+
+### Carrier Modulation and Forward Error Correction
+
+Constant-envelope **phase modulation** dominates satellite links because it avoids amplitude distortion in saturated high-power amplifiers:
+
+- **Phase Modulation (PM):** Shifts carrier phase continuously with an analog or subcarrier signal; standard for USB ranging and low-rate TT&C.
+- **Binary Phase-Shift Keying (BPSK):** Two phases ($0^\circ, 180^\circ$), 1 bit/symbol; noise-tolerant but bandwidth-heavy.
+- **Quadrature Phase-Shift Keying (QPSK):** Four phases ($90^\circ$ spacing), 2 bits/symbol via in-phase (`I`) and quadrature (`Q`) channels.
+- **Offset QPSK (OQPSK):** Delays `Q` by half a symbol, eliminating $180^\circ$ phase reversals that trigger amplitude spikes in a **Traveling Wave Tube Amplifier (TWTA)**. Filtered OQPSK keeps Landsat 8/9 spectrally tight beside NASA's Deep Space Network (DSN) band [@eoportal_landsat8; @nelson2012ldcm].
+- **8-Phase Shift Keying (8PSK):** Eight phases, 3 bits/symbol; raises spectral efficiency but demands higher signal-to-noise ratio (SNR).
+
+Because a satellite moving at $\sim 7.5\,\mathrm{km\,s^{-1}}$ in low Earth orbit (LEO) cannot easily retransmit lost bursts during a short pass, missions embed structured redundancy called **Forward Error Correction (FEC)**:
+
+- **Convolutional coding (Viterbi decoding):** Spreads each bit across short memory states to correct random isolated errors.
+- **Bose–Chaudhuri–Hocquenghem (BCH) codes:** Algebraic block codes protecting short **Communications Link Transmission Units (CLTUs)** and headers [@esa2024eoportal_l7].
+- **Reed–Solomon (RS) coding:** Byte-oriented block codes repairing long error bursts; historically paired with convolutional coding in CCSDS telemetry [@ccsds131_2023].
+- **Low-Density Parity-Check (LDPC) coding:** Iterative graph-based block codes approaching the Shannon limit. Landsats 8 and 9 implement CCSDS rate-7/8 `LDPC (8160, 7136)`, encoding 7,136 information bits into 8,160-bit codewords [@ccsds131_2023; @eoportal_landsat8].
+
+### The Friis Transmission Equation and Link Margin
+
+Link budgets start with the **Friis transmission equation** relating received power $P_r$ to transmitted power $P_t$, antenna gains, wavelength, and slant range $\rho$:
+
+$$P_r = P_t G_t G_r \left( \frac{\lambda}{4 \pi \rho} \right)^2 \frac{1}{L_{\mathrm{sys}}}$$ {#eq-ch11-friis}
+
+Inverting the spreading factor into decibels gives **free-space path loss (FSPL)**:
+
+$$\mathrm{FSPL}_{\mathrm{dB}} = 20 \log_{10}\!\left( \frac{4 \pi \rho}{\lambda} \right)$$ {#eq-ch11-fspl}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $P_r, P_t$ | Received / transmitted RF power | $\mathrm{W}$ ($\mathrm{dBW}$) |
+| $G_t, G_r$ | Transmit / receive antenna gain | dimensionless ($\mathrm{dBi}$) |
+| $\lambda = c/f$ | Carrier wavelength ($c$ speed of light, $f$ frequency) | $\mathrm{m}$ |
+| $\rho$ | Spacecraft-to-ground slant range | $\mathrm{m}$ |
+| $L_{\mathrm{sys}}$ | Feeder, pointing, polarization, and atmospheric losses ($\ge 1$) | dimensionless ($\mathrm{dB}$) |
+| $\mathrm{FSPL}_{\mathrm{dB}}$ | Free-space path loss | $\mathrm{dB}$ |
+
+: Symbols and SI units for @eq-ch11-friis and @eq-ch11-fspl. {#tbl-ch11-friis-symbols}
+
+In link budgets, engineers express ratios logarithmically in **decibels** ($\mathrm{dB} = 10\log_{10}(x)$), power relative to $1\,\mathrm{W}$ in **$\mathrm{dBW}$**, and antenna gain relative to an isotropic radiator in **$\mathrm{dBi}$**. Receiver sensitivity is anchored to thermal noise power spectral density $N_0 = k_B T_{\mathrm{sys}}$ (where $k_B$ is Boltzmann's constant and $T_{\mathrm{sys}}$ is the system noise temperature in kelvin), turning multiplicative gains and losses into simple addition and subtraction. Subtracting the required energy-per-bit-to-noise-density ratio ($E_b/N_0$) for the target bit error rate (BER, typically $10^{-6}$–$10^{-8}$) from the achieved $E_b/N_0$ yields the **link margin**—typically kept at $3\text{–}6\,\mathrm{dB}$ minimum to absorb rain fade and aging.
+
+### Acquisition/Loss of Signal Passes and Packetized CCSDS Telemetry {#sec-ch11-ccsds}
+
+Ground contact spans **Acquisition of Signal (AOS)** (rising above the horizon mask, usually $5^\circ$) to **Loss of Signal (LOS)**—at most $11.7\,\mathrm{min}$ for a zenith pass at $705\,\mathrm{km}$ altitude. Early missions like ERTS-1 sent sensor video and **Pulse-Code Modulation (PCM)** housekeeping as rigid, hard-wired serial streams requiring mission-specific ground hardware. Founded in 1982, CCSDS replaced those custom streams with layered, interoperable standards:
+
+1. **Space Packet Protocol** (`CCSDS 133.0-B`): Tags each message with an **Application Process Identifier (APID)** and sequence counter, decoupling software from RF links [@ccsds133_2020].
+2. **Telemetry (TM) and Advanced Orbiting Systems (AOS) Space Data Link Protocols** (`CCSDS 132.0-B`, `732.0-B`): Multiplex packets into fixed-length transfer frames identified by **Virtual Channel Identifiers (VCIDs)** [@ccsds132_2021; @ccsds732_2021]. *(Note the dual acronym: **AOS** denotes *Acquisition of Signal* for ground-pass timing and *Advanced Orbiting Systems* in CCSDS framing.)*
+3. **TM Synchronization and Channel Coding** (`CCSDS 131.0-B`): Defines frame sync markers and convolutional, RS, or LDPC coding [@ccsds131_2023].
+4. **Lossless Data Compression** (`CCSDS 121.0-B`) and **CCSDS File Delivery Protocol (CFDP)** (`CCSDS 727.0-B`): Standardize onboard Rice compression and reliable file transfer across intermittent passes [@ccsds121_2020; @ccsds727_2020].
+
+## Satellite-by-Satellite Communications & Protocols Matrix {#sec-ch11-protocols}
+
+@tbl-ch11-rf-matrix compiles publicly documented RF parameters, modulation, coding, framing, and security posture across all Landsat generations. Unreleased or classified details are marked plainly as [Archival gap: ...]. Note that **TM** refers to *Thematic Mapper* for payload instruments and *Telemetry* in CCSDS protocol titles.
+
+| Mission (Era) | Uplink / TT&C | Science Downlink (Freq., Power, Pol.) | Modulation & FEC | Data Rate | Framing / Protocol | Command Security |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Landsat 1–3** (ERTS-1/2/3, 1972–1983) [@nasa1971erts_handbook; @nasa1976landsat_handbook; @eoportal_landsat13] | VHF `154.2`/`137.86 MHz`; USB `2,106.4`/`2,287.5 MHz` | MSS `2,229.5 MHz` (20 MHz bandwidth); RBV `2,265.5 MHz` (live & Wideband Video Tape Recorder [WBVTR] dump) [Archival gap: antenna polarization not consistently tabulated] | Frequency modulation (FM)/PM analog video (RBV); PCM/PM & wideband FM (MSS); uncoded | MSS ~`15 Mbit/s` (6-bit); RBV `3.2 MHz` baseband | Spaceflight Tracking and Data Network (STDN)/USB analog + PCM; Data Collection System (DCS) on `2,287.5 MHz` | STDN tone/address command protection [Archival gap: decoder auth. unpublished] |
+| **Landsat 4–5** (1982–2013) [@ge1982landsatd_vol1; @usgs1984l4handbook; @eoportal_landsat45] | S-band STDN/TDRSS (`2,106.4`/`2,287.5 MHz` nominal) | TDRSS Ku `15,003.4 MHz` (right-hand circular polarization [RHCP]); X `8,215.5 MHz` (ITU; some summaries cite `8,213.5` or `8,212.5`), ~100 MHz bandwidth; MSS S `2,265.5 MHz` | QPSK (X & Ku Thematic Mapper); PM/BPSK (S-band); uncoded wideband | Thematic Mapper `84.903 Mbit/s`; MSS `15.06 Mbit/s` | STDN/USB + TDRSS relay (no tape recorder); legacy PCM | NASA command validation [Archival gap: Transmission Security (TRANSEC)/key specs unpublished] |
+| **Landsat 6** (lost Oct 1993) [@mowle1991landsat6; @eoportal_landsat6] | S-band TT&C (National Oceanic and Atmospheric Administration [NOAA]/STDN compatible) | X-band: `8,082.5`, `8,212.5`, `8,342.5 MHz`; three gimbaled dishes (up to 2 simultaneous streams) | QPSK (dual `I/Q`) [Archival gap: final flight FEC unverified post-failure] | `84.9 Mbit/s` per Enhanced Thematic Mapper stream (up to 2) | PCM/Enhanced Thematic Mapper; onboard tape recorders | NOAA/Earth Observation Satellite Company (EOSAT) baseline [Archival gap: crypto unpublished] |
+| **Landsat 7** (1999–2025) [@usgs2024l7handbook; @esa2024eoportal_l7] | S-band `2,106.4`/`2,287.5 MHz`; cmd ≤ `2 kbit/s` | X-band (3 steerable dishes): `8,082.5`, `8,212.5`, `8,342.5 MHz`; Solid State Recorder (SSR) `378 Gbit` | QPSK (`75 Mbit/s` per `I`/`Q`); BCH Error Detection and Correction (EDAC) on headers/cmd | `150 Mbit/s`/dish (up to `450 Mbit/s` across 3 dishes) | Early CCSDS Space Packet & Virtual Channel Data Unit (VCDU)/AOS (`APID`/`VCID`) | NASA/U.S. Geological Survey (USGS) S-band auth. [Archival gap: exact cipher/keys unreleased] |
+| **Landsat 8** (Landsat Data Continuity Mission [LDCM], 2013–) [@usgs2019l8handbook; @nelson2012ldcm; @eoportal_landsat8] | S-band `2,106.4`/`2,287.5 MHz` via Landsat Ground Network (LGN) | X-band `8,200.5 MHz`, RHCP, `62 W` TWTA, DSN filter, `120°` Earth Coverage Antenna (ECA); SSR `3.14 Tbit` EOL (`4.0 Tbit` BOL) | Filtered OQPSK (8PSK-capable); CCSDS `LDPC (8160, 7136)` rate 7/8 | `384 Mbit/s` user (`440.825 Mbit/s` coded, incl. 32-bit ASM) | CCSDS `133.0-B`, `732.0-B`, `121.0-B` Rice (12-bit Operational Land Imager [OLI]), CFDP `727.0-B` (ground) | Federal civil-space auth./encryption [Archival gap: Advanced Encryption Standard (AES) key size, mode, TRANSEC undisclosed] |
+| **Landsat 9** (2021–) [@usgs2022l9handbook; @masek2020landsat9; @eoportal_landsat9] | S-band `2,106.4`/`2,287.5 MHz` via LGN | X-band `8,200.5 MHz`, RHCP, `62 W` TWTA, DSN filter, `120°` ECA; SSR `3.14 Tbit` | Filtered OQPSK; CCSDS `LDPC (8160, 7136)` rate 7/8 | `384 Mbit/s` user (`440.825 Mbit/s` coded, incl. 32-bit ASM) | Same CCSDS stack; retains full 14-bit OLI-2; CFDP ground delivery | Same federal framework [Archival gap: crypto suite/keys unpublished] |
+| **Landsat 10** (*preliminary May 2026 baseline*, ~2031 launch) [@usgs_landsat10_baseline; @eoportal_landsat_next] | S-band TT&C (`2,025–2,110` / `2,200–2,290 MHz`) | Target Ka-band (`25.5–27.0 GHz` EESS); X-band direct broadcast under study | High-order Phase-Shift Keying / Amplitude and Phase-Shift Keying (PSK/APSK) with LDPC / Digital Video Broadcasting–Satellite–Second Generation Extensions (DVB-S2X) class (*not yet finalized*) | Target `2.2–2.6 Gbit/s` (~`3.3 TB/day` [terabytes/day], ~`900 scenes/day`, 26-band Landsat Instrument Suite [LandIS]) | Modernized CCSDS packet/AOS/CFDP baseline | National Institute of Standards and Technology (NIST)-aligned crypto planned [Archival gap: final RF/Equivalent Isotropically Radiated Power (EIRP)/crypto specs unfinalized as of May 2026] |
+
+: Evolution of Landsat RF communications, coding, protocols, and security (snapshot: December 30, 2026; Landsat 10 reflects preliminary May 2026 target baseline). {#tbl-ch11-rf-matrix}
+
+### Frequency Discrepancies and In-Orbit Failures
+
+Legacy Landsat 4/5 documents occasionally disagree by 2–3 MHz on the X-band downlink: ITU filings and European records cite **`8,215.5 MHz`**, whereas some later summaries cite **`8,213.5 MHz`** or round to Landsat 6/7's **`8,212.5 MHz`** channel [@eoportal_landsat45; @eoportal_landsat6; @itu_space_services]. *(Note: on Landsats 8 and 9, `384 Mbit/s × (8,160 + 32) / 7,136 = 440.825 Mbit/s` accounts for the 32-bit CCSDS Attached Sync Marker [ASM] framing each 8,160-bit codeword into an 8,192-bit Channel Access Data Unit.)* Because the $100\,\mathrm{MHz}$ QPSK emission spans both nominal centers, existing stations smoothly supported Landsat 7's three-channel (`8,082.5`, `8,212.5`, `8,342.5 MHz`) architecture [@esa2024eoportal_l7].
+
+In-orbit failures reshaped 1980s operations:
+
+- **Landsat 4 X-band losses (1982–1983):** Omitting onboard tape recorders left Landsat 4 wholly exposed when both X-band transmitters failed (September 1982 and February 1983) [@eoportal_landsat45]. Before TDRS-1 entered service, **no Thematic Mapper imagery could be downlinked from February 15 through June 29, 1983** [@nasa1984landsat4_summary; @eoportal_landsat45].
+- **Landsat 5 Ku-band failure (1987):** When Landsat 5 lost its Ku-band TDRSS link, direct X-band survived for 25+ more years to serve line-of-sight stations, while operators kept aging Landsat 4's surviving Ku-band relay active through 1993 to capture global scenes via TDRSS [@eoportal_landsat45; @usgs_l5_decomm_2013].
+- **Fixed ECA on Landsats 8 and 9:** Replacing Landsat 7's three gimbaled dishes with a single fixed **$120^\circ$ ECA**, **$62\,\mathrm{W}$ TWTA**, and DSN filter eliminated mechanical wear and allowed simultaneous reception by International Cooperators (ICs) while mirroring every pass onto the $3.14\,\mathrm{Tbit}$ SSR [@eoportal_landsat8; @usgs2019l8handbook].
+
+## Global Ground Station Networks {#sec-ch11-ground-stations}
+
+### STDN, NASCOM, and Tape Recorders (1972–1982)
+
+Landsats 1–3 used NASA's **Spaceflight Tracking and Data Network (STDN)**—merging the Satellite Tracking and Data Acquisition Network (STADAN) and Manned Space Flight Network (MSFN)—linked to Goddard Space Flight Center (GSFC) in Greenbelt, Maryland, via the **NASA Communications Network (NASCOM)** [@nasa1971erts_handbook; @ge1972erts1_activation]. Core U.S. stations were **Gilmore Creek (Fairbanks, Alaska)**, **Goldstone (California)**, **Rosman (North Carolina)**, **Corpus Christi (Texas)**, **Merritt Island (Florida)**, and **Greenbelt (Maryland)**. Out-of-view scenes waited on two mechanical WBVTRs (~30 min capacity each), whose bearing/lubricant wear tightly rationed imaging [@hayes1973wbvtr; @nasa1978krytox].
+
+### TDRSS Geostationary Relay (1982–1993)
+
+TDRSS placed geostationary relay satellites over ocean basins to keep LEO spacecraft in view for ~85% of each orbit. Commands moved through the **White Sands Ground Terminal (WSGT)** and **Second TDRSS Ground Terminal (STGT)** in New Mexico (White Sands Complex, WSC); `84.9 Mbit/s` return imagery flowed via Ku-band (`15,003.4 MHz`) to White Sands—and later via the Guam Remote Ground Terminal [@ge1982landsatd_vol1; @itu_rr_sa1155]. TDRSS removed tape recorders on Landsats 4–5 but created single-point relay dependence.
+
+### The Landsat Ground Network (LGN) (1999–Present)
+
+High-density SSRs restored robust store-and-forward for Landsat 7–9, supported by a compact LGN backbone [@usgs2024l7handbook; @usgs2019l8handbook]:
+
+- **USGS Earth Resources Observation and Science (EROS) Center (Sioux Falls, South Dakota):** Central archive and Landsat Ground Station (LGS).
+- **Gilmore Creek / Fairbanks Command and Data Acquisition Station (FCDAS, Alaska):** NOAA-operated Arctic TT&C and downlink anchor.
+- **Svalbard Satellite Station (SvalSat, Norway, $78^\circ\mathrm{N}$):** Operated by **Kongsberg Satellite Services (KSAT)**; uniquely views **every polar orbit** (14+ passes/day).
+- **Alice Springs (Australia):** Operated by **Geoscience Australia** continuously since 1979 for Southern Hemisphere coverage.
+- **Neustrelitz (Germany):** Operated by the **German Aerospace Center (DLR)** for European LGN reception.
+- **Historical/contingency sites:** **Kiruna (Sweden, European Space Agency [ESA])**, **Poker Flat (Alaska)**, and **Wallops Flight Facility (Virginia)** [@usgs2024l7handbook; @usgs_igs_network].
+
+### International Ground Stations (IGS) and Archive Consolidation (LGAC)
+
+Under formal **Memoranda of Understanding (MoUs)**, foreign **International Ground Stations (IGS)** capture real-time downlinks across a ~$2,360\,\mathrm{km}$ ground-range footprint (at $5^\circ$ elevation). Historic partners include **Prince Albert (Canada)**, **Fucino and Matera (Italy)**, **Maspalomas (Spain)**, **Kiruna (Sweden)**, **Cuiabá (Brazil)**, **Hatoyama (Japan)**, **Alice Springs (Australia)**, **Hartebeesthoek (South Africa)**, **Chengdu (China)**, **Bangkok (Thailand)**, **Shadnagar (India)**, and **Córdoba (Argentina)** [@usgs_igs_network; @wulder2016lgac].
+
+Before 2008, many foreign scenes remained solely on local magnetic tapes. Initiated in 2010, **LGAC** partnered with ICs to repatriate, digitize, and ingest millions of unique historical scenes—adding **over 4.1 million scenes by 2016**—while shifting Landsat 8/9 IC downlinks to mirror-only backup because onboard SSRs now capture 100% of global science acquisitions [@wulder2016lgac; @wulder2022fifty].
+
+## Key Agencies and Contractors {#sec-ch11-orgs}
+
+- **NASA GSFC Communications & Ground Systems:** Architected STDN, NASCOM, TDRSS, and the CCSDS/X-band systems for Landsats 1–9 and Landsat 10 planning [@nasa1971erts_handbook; @nelson2012ldcm].
+- **USGS EROS Center:** Operates the LGS, national archive, LGAC consolidation, and operational mission governance [@usgs_igs_network; @wulder2016lgac].
+- **General Dynamics Mission Systems:** Built and operates the **Landsat Multi-Satellite Operations Center (LMOC)** at GSFC (plus EROS backup) for Landsats 8–9 and modernized TDRSS ground terminals [@nelson2012ldcm; @masek2020landsat9].
+- **Honeywell (Honeywell Technology Solutions Inc.):** Delivered historical satellite ground-control and backup mission operations engineering across the Landsat 7 era [@usgs2024l7handbook; @williams1999overview].
+- **KSAT, Geoscience Australia, DLR, ESA, and NOAA National Environmental Satellite, Data, and Information Service (NESDIS):** Operate SvalSat, Alice Springs, Neustrelitz, Kiruna, and Gilmore Creek/FCDAS [@usgs2019l8handbook; @usgs_igs_network].
+
+## FCC/ITU Spectrum Allocations, Interference, and Security {#sec-ch11-spectrum}
+
+Spectrum is governed internationally by the **ITU Radiocommunication Sector (ITU-R)** Radio Regulations and domestically by the **FCC** (Title 47, Code of Federal Regulations [CFR], § 2.106) and National Telecommunications and Information Administration (NTIA) [@ecfr_47_2_106; @itu_space_services].
+
+- **S-band (`2025–2110` / `2200–2290 MHz`):** Shared Space Operation, Space Research, and EESS allocations coordinated with federal launch ranges and commercial spaceports; **ITU-R SA.1155-2** sets relay-satellite interference-to-noise ($I/N$) limits [@ecfr_47_2_106; @itu_rr_sa1155].
+- **X-band (`8025–8400 MHz`):** Primary `375 MHz` EESS downlink shared with terrestrial **Fixed Service (FS)** microwave links. ITU **Article 21** limits ground **power flux-density (PFD)**; footnote **5.462A** caps geostationary EESS emissions in Regions 1 and 3 (except Japan) from $-135\,\mathrm{dB(W\,m^{-2})}$ per $1\,\mathrm{MHz}$ ($0^\circ \le \theta < 5^\circ$) to $-125\,\mathrm{dB(W\,m^{-2})}$ ($25^\circ \le \theta \le 90^\circ$), while **ITU-R SA.1027-6** governs non-geostationary LEO sharing [@ecfr_47_2_106; @itu_rr_sa1027].
+- **DSN Adjacent Band (`8400–8450 MHz`):** Deep-space 70 m antennas listen for femtowatt planetary probes directly above `8400 MHz`. Landsat 8/9 pair filtered OQPSK with a dedicated **DSN bandpass filter** to suppress out-of-band spectral regrowth [@eoportal_landsat8; @nelson2012ldcm].
+
+Congestion in `8025–8400 MHz` continues rising alongside commercial constellations. Separately, the **2011 Report to Congress** by the **U.S.–China Economic and Security Review Commission (USCC)** documented two suspected interference events against **Landsat 7** lasting 12+ minutes each (**October 20, 2007** and **July 23, 2008**) associated with network exposure at Svalbard [@uscc2011report]. Although intruders never achieved full command control or altered imagery, those events—and parallel 2008 incidents on NASA's Terra—accelerated ground-segment segmentation and adoption of CCSDS security practices (`CCSDS 350.0-G-3`) [@uscc2011report; @ccsds350_2019].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: X-Band Link Budget, Shannon Limit, and Pass Geometry"}
+
+Consider a worst-case **Landsat 8/9** X-band pass at $f = 8{,}200.5\,\mathrm{MHz}$ ($\lambda = 0.03656\,\mathrm{m}$), $R_b = 384\,\mathrm{Mbit\,s^{-1}}$, altitude $h = 705\,\mathrm{km}$, spherical Earth equatorial radius $R_E = 6{,}378.137\,\mathrm{km}$, and minimum elevation $\varepsilon = 5^\circ$ to an $11.3\,\mathrm{m}$ dish.
+
+$$\rho(\varepsilon) = R_E \left[ \sqrt{\left(\frac{R_E + h}{R_E}\right)^2 - \cos^2 \varepsilon} - \sin \varepsilon \right], \quad \psi(\varepsilon) = \arccos\!\left(\frac{R_E}{R_E + h}\cos \varepsilon\right) - \varepsilon$$ {#eq-ch11-slant}
+
+$$t_{\mathrm{pass,max}} = T_{\mathrm{orb}} \frac{\psi(\varepsilon)}{\pi} \qquad (T_{\mathrm{orb}} \approx 98.9\,\mathrm{min})$$ {#eq-ch11-pass}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $R_E, h, \varepsilon, \psi$ | Earth radius, altitude, elevation, central half-angle | $\mathrm{km}$, $\mathrm{deg}$ |
+| $\rho$ | Spacecraft-to-ground slant range | $\mathrm{km}$ |
+| $T_{\mathrm{orb}}, t_{\mathrm{pass,max}}$ | Orbital period, max zenith pass duration | $\mathrm{min}$ |
+
+| Elevation $\varepsilon$ | Slant Range $\rho$ | Central Angle $\psi$ | Ground Range $R_E\psi$ | Max Zenith Pass | $\mathrm{FSPL}$ (@eq-ch11-fspl) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| $5^\circ$ | $2{,}574.5\,\mathrm{km}$ | $21.23^\circ$ | $2{,}363.1\,\mathrm{km}$ | $11.66\,\mathrm{min}$ | $178.94\,\mathrm{dB}$ |
+| $10^\circ$ | $2{,}166.1\,\mathrm{km}$ | $17.53^\circ$ | $1{,}951.2\,\mathrm{km}$ | $9.63\,\mathrm{min}$ | $177.44\,\mathrm{dB}$ |
+| $90^\circ$ | $705.0\,\mathrm{km}$ | $0.00^\circ$ | $0.0\,\mathrm{km}$ | — | $167.69\,\mathrm{dB}$ |
+
+: Pass geometry and free-space path loss for a circular $h = 705\,\mathrm{km}$ orbit ($R_E = 6{,}378.137\,\mathrm{km}$, $f = 8{,}200.5\,\mathrm{MHz}$, $T_{\mathrm{orb}} = 98.9\,\mathrm{min}$). {#tbl-ch11-pass-geometry}
+
+Using **Equivalent Isotropically Radiated Power (EIRP)** and ground-station figure of merit ($G/T$):
+
+$$\left(\frac{C}{N_0}\right)_{\mathrm{dB\text{-}Hz}} = \mathrm{EIRP}_{\mathrm{dBW}} - \mathrm{FSPL}_{\mathrm{dB}} - L_{\mathrm{atm+pol,dB}} + \left(\frac{G}{T}\right)_{\mathrm{dB\,K^{-1}}} - 10\log_{10}(k_B)$$ {#eq-ch11-cn0}
+
+$$\left(\frac{E_b}{N_0}\right)_{\mathrm{dB}} = \left(\frac{C}{N_0}\right)_{\mathrm{dB\text{-}Hz}} - 10\log_{10}(R_b), \qquad \left(\frac{E_b}{N_0}\right)_{\mathrm{Shannon}} = 10\log_{10}\!\left(\frac{2^{\eta_s} - 1}{\eta_s}\right)$$ {#eq-ch11-ebn0}
+
+| Symbol | Quantity | SI / Standard Units |
+| :--- | :--- | :--- |
+| $\mathrm{EIRP}_{\mathrm{dBW}}$ | Equivalent Isotropically Radiated Power ($P_t + G_t - L_t$) | $\mathrm{dBW}$ |
+| $L_t$ | Spacecraft RF transmit waveguide/filter loss | $\mathrm{dB}$ |
+| $L_{\mathrm{atm+pol,dB}}$ | Atmospheric, rain, pointing, and polarization losses | $\mathrm{dB}$ |
+| $G/T, T_{\mathrm{sys}}, \eta$ | Antenna figure of merit, noise temp., aperture eff. | $\mathrm{dB\,K^{-1}}$, $\mathrm{K}$, dimensionless |
+| $k_B$ | Boltzmann constant ($1.380649\times10^{-23}$) | $\mathrm{J\,K^{-1}}$ |
+| $C/N_0, E_b/N_0$ | Carrier-to-noise density, energy-per-bit-to-noise ratio | $\mathrm{dB\text{-}Hz}$, $\mathrm{dB}$ |
+| $R_b, \eta_s$ | Information bit rate, spectral efficiency | $\mathrm{bit\,s^{-1}}$, $\mathrm{bit\,s^{-1}\,Hz^{-1}}$ |
+
+: Symbols and SI units for @eq-ch11-cn0 and @eq-ch11-ebn0. {#tbl-ch11-link-symbols}
+
+With the `62 W` TWTA ($17.92\,\mathrm{dBW}$), illustrative edge-of-coverage $G_t = +3.0\,\mathrm{dBi}$, RF loss $L_t = 1.5\,\mathrm{dB}$ ($\mathrm{EIRP} = 19.42\,\mathrm{dBW}$), propagation/pointing loss $1.50\,\mathrm{dB}$, $11.3\,\mathrm{m}$ dish ($\eta = 0.60 \Rightarrow G_r = 57.53\,\mathrm{dBi}$), $T_{\mathrm{sys}} = 150\,\mathrm{K}$ ($G/T = 35.77\,\mathrm{dB\,K^{-1}}$), Boltzmann constant $10\log_{10} k_B = -228.60\,\mathrm{dB(W\,Hz^{-1}\,K^{-1})}$, and $10\log_{10}(384\times10^6) = 85.84\,\mathrm{dB\text{-}Hz}$:
+
+- $C/N_0 = 19.42 - 178.94 - 1.50 + 35.77 + 228.60 = \mathbf{103.35\,\mathrm{dB\text{-}Hz}}$
+- Received $E_b/N_0 = \mathbf{17.51\,\mathrm{dB}}$ versus **Shannon limit $\mathbf{0.04\,\mathrm{dB}}$** for $\eta_s = R_b / 375\,\mathrm{MHz} = 1.024\,\mathrm{bit\,s^{-1}\,Hz^{-1}}$.
+
+Against rate-7/8 `LDPC (8160, 7136)` over OQPSK (~$4.0\,\mathrm{dB}$ required + $2.0\,\mathrm{dB}$ implementation loss), clear-sky margin is **~$11.5\,\mathrm{dB}$** at $\varepsilon = 5^\circ$ (pedagogical estimate; certified flight margins remain [Archival gap: exact flight-certified Landsat 8/9 link margin tables are unreleased in public handbooks]).
+:::
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch11-resources}
+
+### Primary Scholarly Literature
+
+- @nelson2012ldcm — Authoritative LDCM/Landsat 8 space-to-ground X-band architecture, CCSDS stack, and mission data-flow paper.
+- @wulder2016lgac — Peer-reviewed synthesis of the IGS network and LGAC effort adding millions of foreign-archived scenes to EROS.
+- @ccsds131_2023 — CCSDS Blue Book specifying telemetry sync, Reed–Solomon, convolutional, and LDPC coding standards.
+- @itu_rr_sa1027 — Primary ITU-R Recommendation establishing `8025–8400 MHz` sharing criteria for LEO Earth-observation downlinks.
+
+### Wikipedia Background Articles
+
+- [Tracking and Data Relay Satellite System](https://en.wikipedia.org/wiki/Tracking_and_Data_Relay_Satellite_System) — NASA's geostationary relay fleet supporting Landsats 4 and 5.
+- [Spaceflight Tracking and Data Network](https://en.wikipedia.org/wiki/Spaceflight_Tracking_and_Data_Network) — Ground network serving ERTS-1 through the early Landsat era.
+- [Consultative Committee for Space Data Systems](https://en.wikipedia.org/wiki/Consultative_Committee_for_Space_Data_Systems) — Consortium standardizing space packet telemetry, AOS, LDPC, and CFDP.
+- [Svalbard Satellite Station](https://en.wikipedia.org/wiki/Svalbard_Satellite_Station) — High-Arctic KSAT station serving Landsats 8 and 9 on every orbit.
+- [Friis transmission equation](https://en.wikipedia.org/wiki/Friis_transmission_equation) — Fundamental free-space radio link equation.
+- [Low-density parity-check code](https://en.wikipedia.org/wiki/Low-density_parity-check_code) — Modern capacity-approaching error-correction coding.
+
+### Verified Video Resources
+
+- [NASA | TDRS: The Network That Enables Exploration](https://www.youtube.com/watch?v=XSf31neMTvA) — *NASA Goddard* (2014). Overview of TDRSS, White Sands Complex, and Guam Remote Ground Terminal supporting LEO Earth-observation missions.
+- [Tracking Data Relay Satellite Station (TDRSS) - Special Report](https://www.youtube.com/watch?v=4hj8HA2gmaU) — *White Sands Missile Range Museum* (2022). Archival briefing on the White Sands TDRSS ground terminal during the Landsat 4/5 era.
+- [How KSAT chose Inuvik, NWT for its new satellite ground station](https://www.youtube.com/watch?v=Cwxjp74vf0o) — *Invest In Canada | Investir au Canada* (2021). Explains why KSAT sites polar-orbiting ground stations at high Arctic latitudes.
