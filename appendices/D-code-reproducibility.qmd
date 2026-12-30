@@ -1,0 +1,5 @@
+# Reproducible Code Index and Environment Guide
+
+<!-- STUB:stage-7 -->
+
+Section pending completion in stage-7.

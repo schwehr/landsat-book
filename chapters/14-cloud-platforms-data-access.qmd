@@ -1,0 +1,5 @@
+# Cloud-Native Earth Observation: Google Earth Engine, Microsoft Planetary Computer, and AWS
+
+<!-- STUB:stage-5 -->
+
+Section pending completion in stage-5.

@@ -1,0 +1,5 @@
+# Communications Protocols, Link Architecture, and Global Ground Stations
+
+<!-- STUB:stage-4 -->
+
+Section pending completion in stage-4.

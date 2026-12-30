@@ -1,0 +1,5 @@
+# First-Generation Spacecraft: ERTS-1, Landsat 2, and Landsat 3
+
+<!-- STUB:stage-2 -->
+
+Section pending completion in stage-2.

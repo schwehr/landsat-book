@@ -1,0 +1,5 @@
+# Precision Geolocation, Geometric Calibration, and Orthorectification
+
+<!-- STUB:stage-4 -->
+
+Section pending completion in stage-4.

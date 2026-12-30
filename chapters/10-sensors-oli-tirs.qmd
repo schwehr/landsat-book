@@ -1,0 +1,5 @@
+# Pushbroom Architecture, Cryogenics, and Program-Wide Radiometric Calibration (OLI, TIRS, and Metrology)
+
+<!-- STUB:stage-3 -->
+
+Section pending completion in stage-3.

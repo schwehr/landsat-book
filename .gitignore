@@ -4,6 +4,10 @@ _book/
 *_cache/
 *_files/
 .DS_Store
+/index.html
+/site_libs/
+chapters/*.html
+appendices/*.html
 
 # Python
 __pycache__/
@@ -33,3 +37,6 @@ venv/
 # Temporary / scratch
 *.tmp
 *.bak
+
+/.quarto/
+**/*.quarto_ipynb

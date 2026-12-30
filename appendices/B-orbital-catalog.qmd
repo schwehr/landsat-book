@@ -1,0 +1,5 @@
+# Complete Historical Orbital Catalog (ERTS-1 through Landsat 9)
+
+<!-- STUB:stage-7 -->
+
+Section pending completion in stage-7.

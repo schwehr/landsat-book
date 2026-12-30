@@ -1,0 +1,5 @@
+# Preprocessing Pipelines, Community Algorithms, and User-Created Software
+
+<!-- STUB:stage-5 -->
+
+Section pending completion in stage-5.

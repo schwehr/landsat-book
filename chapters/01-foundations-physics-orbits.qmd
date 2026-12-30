@@ -1,0 +1,5 @@
+# Physics of Earth Observation and Sun-Synchronous Orbits
+
+<!-- STUB:stage-1 -->
+
+Section pending completion in stage-1.

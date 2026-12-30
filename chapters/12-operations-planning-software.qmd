@@ -1,0 +1,5 @@
+# Mission Operations, Acquisition Planning, Processing Pipelines, and User Software
+
+<!-- STUB:stage-4 -->
+
+Section pending completion in stage-4.

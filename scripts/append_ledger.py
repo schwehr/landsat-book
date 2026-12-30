@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import fcntl
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -23,6 +25,7 @@ ALLOWED_TYPES = {
 }
 
 REQUIRED_KEYS = {"seq", "timestamp", "stage", "type", "actor", "model", "summary", "details"}
+UTC_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 def load_ledger(path: Path) -> list[dict]:
@@ -46,6 +49,17 @@ def load_ledger(path: Path) -> list[dict]:
             raise ValueError(
                 f"{path}:{idx}: expected seq={len(entries) + 1}, got {obj['seq']}"
             )
+        if obj["type"] not in ALLOWED_TYPES:
+            raise ValueError(f"{path}:{idx}: invalid type {obj['type']!r}")
+        if not isinstance(obj["timestamp"], str) or not UTC_TS_RE.match(obj["timestamp"]):
+            raise ValueError(
+                f"{path}:{idx}: timestamp {obj['timestamp']!r} must match YYYY-MM-DDTHH:MM:SSZ"
+            )
+        for str_key in ("stage", "actor", "model", "summary"):
+            if not isinstance(obj[str_key], str) or not obj[str_key].strip():
+                raise ValueError(f"{path}:{idx}: {str_key} must be a non-empty string")
+        if not isinstance(obj["details"], dict):
+            raise ValueError(f"{path}:{idx}: details must be a JSON object")
         entries.append(obj)
     return entries
 
@@ -67,25 +81,34 @@ def append_entry(
     if not isinstance(details, dict):
         raise ValueError("details must be a JSON object")
 
-    entries = load_ledger(ledger_path)
-    next_seq = len(entries) + 1
     ts = timestamp or datetime.datetime.now(datetime.timezone.utc).replace(
         microsecond=0
     ).isoformat().replace("+00:00", "Z")
+    if not UTC_TS_RE.match(ts):
+        raise ValueError(f"timestamp {ts!r} must match YYYY-MM-DDTHH:MM:SSZ")
 
-    record = {
-        "seq": next_seq,
-        "timestamp": ts,
-        "stage": stage,
-        "type": entry_type,
-        "actor": actor,
-        "model": model,
-        "summary": summary,
-        "details": details,
-    }
-    line = json.dumps(record, ensure_ascii=False, separators=(",", ":"))
-    with ledger_path.open("a", encoding="utf-8") as fh:
-        fh.write(line + "\n")
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    with ledger_path.open("a+", encoding="utf-8") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            entries = load_ledger(ledger_path)
+            next_seq = len(entries) + 1
+            record = {
+                "seq": next_seq,
+                "timestamp": ts,
+                "stage": stage,
+                "type": entry_type,
+                "actor": actor,
+                "model": model,
+                "summary": summary,
+                "details": details,
+            }
+            line = json.dumps(record, ensure_ascii=False, separators=(",", ":"))
+            fh.seek(0, 2)
+            fh.write(line + "\n")
+            fh.flush()
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
     return record
 
 

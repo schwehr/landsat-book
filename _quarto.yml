@@ -1,0 +1,72 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "The Landsat Program: Politics, Engineering, Data Systems, and Global Earth Observation"
+  subtitle: "A Comprehensive Academic Reference from ERTS-1 (1972) to Landsat 10"
+  author: "Landsat Reference Book Working Group"
+  date: "2026-12-30"
+  chapters:
+    - index.qmd
+    - part: "Part I: Foundations, Politics, Funding, and Programmatic History"
+      chapters:
+        - chapters/01-foundations-physics-orbits.qmd
+        - chapters/02-origins-politics-erts.qmd
+        - chapters/03-commercialization-open-data-policy.qmd
+    - part: "Part II: Spacecraft Bus Hardware, Avionics, Propulsion, and Deployment"
+      chapters:
+        - chapters/04-spacecraft-generation1-l1-l3.qmd
+        - chapters/05-spacecraft-generation2-l4-l6.qmd
+        - chapters/06-spacecraft-generation3-l7.qmd
+        - chapters/07-spacecraft-generation4-l8-l9.qmd
+    - part: "Part III: Sensor Hardware, Optics, Detector Physics, and Radiometric Calibration"
+      chapters:
+        - chapters/08-sensors-rbv-mss.qmd
+        - chapters/09-sensors-tm-etm-etmplus.qmd
+        - chapters/10-sensors-oli-tirs.qmd
+    - part: "Part IV: Communications Protocols, Ground Segment, Operations, and Geolocation"
+      chapters:
+        - chapters/11-communications-protocols-ground-stations.qmd
+        - chapters/12-operations-planning-software.qmd
+        - chapters/13-geolocation-orthorectification.qmd
+    - part: "Part V: Cloud Platforms, Algorithms, User Software, and Community Science"
+      chapters:
+        - chapters/14-cloud-platforms-data-access.qmd
+        - chapters/15-algorithms-user-software.qmd
+        - chapters/16-science-domains-societal-impact.qmd
+    - part: "Part VI: Global Legacy, Spacecraft Comparisons, Future Plans, and Compendium"
+      chapters:
+        - chapters/17-global-influence-comparisons.qmd
+        - chapters/18-future-landsat10-sli.qmd
+        - chapters/19-people-organizations-chronology.qmd
+  appendices:
+    - appendices/A-diy-ground-station.qmd
+    - appendices/B-orbital-catalog.qmd
+    - appendices/C-spectral-sensor-reference.qmd
+    - appendices/D-code-reproducibility.qmd
+    - appendices/E-glossary-acronyms.qmd
+
+bibliography: references.bib
+cite-method: citeproc
+
+format:
+  html:
+    theme: cosmo
+    css: styles/custom.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: false
+    code-copy: true
+    html-math-method: mathjax
+  pdf:
+    documentclass: scrbook
+    pdf-engine: lualatex
+    include-in-header: styles/preamble.tex
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    colorlinks: true
+    geometry:
+      - margin=0.9in

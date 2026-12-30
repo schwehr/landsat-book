@@ -1,0 +1,5 @@
+# Building a DIY Satellite Ground Station and Decoding Telemetry
+
+<!-- STUB:stage-7 -->
+
+Section pending completion in stage-7.

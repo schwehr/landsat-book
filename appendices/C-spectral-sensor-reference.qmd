@@ -1,0 +1,5 @@
+# Master Spectral Band and Sensor Specification Reference
+
+<!-- STUB:stage-7 -->
+
+Section pending completion in stage-7.
