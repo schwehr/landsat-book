@@ -1,5 +1,178 @@
 # Fourth-Generation Spacecraft: Landsat 8 and Landsat 9
 
-<!-- STUB:stage-2 -->
+When Landsat 8 launched in February 2013 and Landsat 9 joined it in September 2021, the pair shifted civil land observation from ageing mechanical scanners into an operational two-satellite pushbroom constellation delivering global coverage every eight days [@roy2014landsat8; @masek2020landsat9]. Beneath the Operational Land Imager (OLI) and Thermal Infrared Sensor (TIRS) payloads sits the **spacecraft bus**—a self-contained utility chassis that generates electrical power, rejects waste heat to deep space, shields electronics from orbital debris, stabilizes the optical bench to sub-arcsecond precision, buffers terabits of imagery, and fires thrusters to hold the repeating Worldwide Reference System-2 (WRS-2) ground track at $705\,\mathrm{km}$ altitude [@usgs2019l8handbook; @eoportal_landsat8].
 
-Section pending completion in stage-2.
+Understanding fourth-generation Landsat engineering requires tracing two threads together: how the **LEOStar-3** (formerly **SA-200HP**) bus scaled power, storage, and agility far beyond Landsats 1–7; and how Landsat 9—often loosely called a "clone" of Landsat 8—introduced consequential upgrades in micrometeoroid shielding, 14-bit data retention, TIRS-2 Class B redundancy, and solid-state memory hardware [@markham2020landsat9; @pryzby2019mmod].
+
+## How a Modern Earth-Observing Spacecraft Bus Works {#sec-ch07-primer}
+
+Before examining subsystem schematics and equations, consider an Earth-observing satellite as an automated, solar-powered laboratory flying through vacuum at $7.5\,\mathrm{km\,s^{-1}}$ ($27,000\,\mathrm{km\,h^{-1}}$) and completing one polar orbit every $98.9\,\mathrm{min}$ [@usgs_l9_fs2019]. Five interlocking bus subsystems sustain the imaging payload:
+
+1. **Structure and thermal coat (Mechanical and Thermal Control Subsystems):** Orbiting between intense sunlight and $34\text{-min}$ Earth eclipses drives severe thermal swings. **Multi-Layer Insulation (MLI)** blankets, external radiators, and thermostatic heaters protect bus avionics while isolating the optical bench from structural distortion [@eoportal_landsat8; @otero2013tirs].
+2. **Power plant and nighttime battery (Electrical Power Subsystem):** An articulated **solar array** tracks the Sun during daylight and charges a **battery** that powers instruments and heaters through orbital night [@usgs2019l8handbook].
+3. **Thruster tank (Propulsion Subsystem):** Residual atmospheric drag slowly decays altitude while solar and lunar gravity perturb orbital inclination. Periodic **hydrazine** thruster burns restore the WRS-2 ground track and reserve fuel for end-of-life disposal [@mann2012ascent].
+4. **Compass, gyroscopes, and flywheels (Attitude Determination and Control Subsystem):** Because pushbroom sensors lack a scan mirror, the $2.7\text{-ton}$ observatory must hold nadir steady to millionths of a radian—yet slew smoothly to image off-nadir targets or scan the Moon for calibration [@good2012fds; @eoportal_landsat8].
+5. **Flight computer and recorder (Command and Data Handling Subsystem):** Radiation-hardened computers execute 72-hour stored command loads, compress imagery, buffer scenes in a **Solid State Recorder (SSR)** outside ground-station range, and transmit data over X-band [@nelson2012ldcm; @usgs2019l8handbook].
+
+## LEOStar-3 Bus Architecture, Corporate Lineage, and Thermal–MMOD Design {#sec-ch07-bus-thermal}
+
+### Corporate Lineage and Bus Geometry
+
+Both Landsat 8—originally the **Landsat Data Continuity Mission (LDCM)**—and Landsat 9 use the three-axis-stabilized, zero-momentum-biased **LEOStar-3** bus (historically **SA-200HP**, High Performance, with *Deep Space 1* and *Coriolis* heritage) [@irons2012next; @eoportal_landsat8]. Following the 2005 White House Office of Science and Technology Policy (OSTP) directive canceling commercial-purchase and National Polar-orbiting Operational Environmental Satellite System (NPOESS) accommodation plans in favor of a dedicated NASA free-flyer, NASA Goddard Space Flight Center (GSFC) awarded the LDCM bus contract in April 2008 to **General Dynamics Advanced Information Systems (GDAIS)** in Gilbert, Arizona (formerly Spectrum Astro) [@eoportal_landsat8]. GDAIS passed Critical Design Review (CDR) in December 2009 before **Orbital Sciences Corporation (OSC)** of Dulles, Virginia, acquired its spacecraft business in April 2010 and completed Landsat 8 integration and testing in Gilbert [@usgs2019l8handbook; @eoportal_landsat8].
+
+When NASA launched Landsat 9 development in 2015–2016 as the inaugural flight element of the NASA–U.S. Geological Survey (USGS) **Sustainable Land Imaging (SLI)** program, mitigating gap risk against an ageing Landsat 7 dictated a "rebuild-to-print" bus strategy [@markham2016landsat9; @masek2020landsat9]. NASA contracted **Orbital ATK** in October 2016 (formed by the 2015 Orbital Sciences–Alliant Techsystems merger), which **Northrop Grumman** acquired in June 2018—keeping both builds inside the same Gilbert, Arizona facility across three corporate names [@eoportal_landsat9].
+
+The LEOStar-3 primary structure uses an aluminum frame-and-panel chassis with externally mounted avionics, an internal propulsion module, and a forward optical bench carrying OLI/OLI-2 and TIRS/TIRS-2 along the velocity (ram) vector [@usgs2019l8handbook; @pryzby2019mmod]. Without instruments, the Landsat 8 bus spans $3.0\,\mathrm{m}$ tall by $2.4 \times 2.4\,\mathrm{m}$ across ($2,071\,\mathrm{kg}$ fueled) [@usgs2019l8handbook]. With payloads integrated, Landsat 8 has a $1,512\,\mathrm{kg}$ dry mass and a total launch mass reported between $2,623\,\mathrm{kg}$ and $2,780\,\mathrm{kg}$ (including $386\,\mathrm{kg}$ of hydrazine) [@eoportal_landsat8], while the integrated Landsat 9 observatory measures $4.6 \times 3.0 \times 3.0\,\mathrm{m}$ ($15 \times 10 \times 10\,\mathrm{ft}$) at $2,710\text{–}2,711\,\mathrm{kg}$ ($5,975\,\mathrm{lb}$) launch mass [@nasa_landsat9; @eoportal_landsat9].
+
+### Spacecraft Thermal Control vs. TIRS Cryocooling
+
+Landsat architecture cleanly separates the **spacecraft bus Thermal Control Subsystem (TCS)** from **TIRS/TIRS-2 internal cryocooling** [@otero2013tirs]:
+
+- **Spacecraft Bus TCS:** Both buses employ a **cold-biased passive thermal design** paired with custom **MLI blankets**, external radiators, and flight-software or thermostatically switched **Kapton etched-foil strip heaters** [@eoportal_landsat8]. Notably, TIRS/TIRS-2's **Main Electronics Box (MEB)** and **Cryocooler Electronics (CCE)** are **wet-mounted** (bolted through thermally conductive grease or gap filler) directly onto the spacecraft bus shear panel, placing their thermal rejection under OSC/Northrop Grumman bus TCS control [@otero2013tirs].
+- **TIRS Cryogenic Thermal Loop:** Conversely, the TIRS/TIRS-2 Sensor Unit regulates five internal zones ($<43\,\mathrm{K}$ to $330\,\mathrm{K}$), using a Ball Aerospace two-stage mechanical cryocooler (Stirling/pulse-tube heritage; Ball supplied the two-stage flight cryocooler with redundant CCEs for TIRS-2) to cool the **Quantum Well Infrared Photodetector (QWIP)** focal plane below $43\,\mathrm{K}$ and warm stage to $105\,\mathrm{K}$, rejecting heat via **ammonia heat pipes** to a dedicated deep-space cryocooler radiator while **ethane heat pipes** cool the optics to $180\text{–}190\,\mathrm{K}$ [@otero2013tirs; @reuter2015tirs; @eoportal_landsat9].
+
+### Key L8 vs. L9 Difference: Mission-Success MMOD Shielding
+
+At $705\,\mathrm{km}$ and $98.2^\circ$, NASA's Orbital Debris Engineering Model (ORDEM 3.0) shows $95.4\%$ of $1\,\mathrm{mm}$ debris flux strikes the forward ram face—where OLI and TIRS sit—at a mean impact speed of $14.69\,\mathrm{km\,s^{-1}}$ [@pryzby2019mmod]. Whereas Landsat 8 applied **NASA-STD-8719.14A** Micrometeoroid and Orbital Debris (**MMOD**) rules strictly to *disposal-critical and stored-energy components*, Landsat 9 implemented **Mission Success MMOD protection** across all ram-facing instruments, communications boxes, and data recorders [@pryzby2019mmod]. Engineers achieved $2\,\mathrm{mm}$ aluminum particle protection ($2.8\,\mathrm{g\,cm^{-3}}$ at $14.7\,\mathrm{km\,s^{-1}}$) via **dual-use enhanced MLI**—raising areal density (e.g., $0.115\,\mathrm{g\,cm^{-2}}$ at $2.5\,\mathrm{cm}$ standoff over a $0.25\,\mathrm{cm}$ Al 7075-T6 wall) and adding Nextel ceramic bumper and Kevlar catch layers [@pryzby2019mmod].
+
+| Subsystem / Parameter | Landsat 8 (LDCM) | Landsat 9 | Primary Verification |
+|:---|:---|:---|:---|
+| **Bus & Contractor** | LEOStar-3 / SA-200HP; GDAIS $\rightarrow$ Orbital Sciences (Gilbert, AZ; NASA project led by Delwyn L. Jenstrom & James R. Irons) | LEOStar-3; Orbital ATK $\rightarrow$ Northrop Grumman (Gilbert, AZ; project science led by Jeffrey G. Masek & Brian L. Markham) | @eoportal_landsat8; @eoportal_landsat9; @masek2020landsat9 |
+| **Launch & Vehicle** | Feb 11, 2013, 18:02 UTC; Atlas V 401 (AV-035), SLC-3E | Sep 27, 2021, 18:12 UTC; Atlas V 401 (AV-092), SLC-3E | @nasa_landsat8; @usgs_l9_fs2019 |
+| **Launch / Dry Mass** | $2,623\text{–}2,780\,\mathrm{kg}$ launch ($2,071\,\mathrm{kg}$ bus+fuel); $1,512\,\mathrm{kg}$ dry | $2,710\text{–}2,711\,\mathrm{kg}$ launch; [Archival gap: dry mass unpublished] | @usgs2019l8handbook; @eoportal_landsat8; @nasa_landsat9 |
+| **MMOD Shielding** | Disposal-critical & stored-energy only (NASA-STD-8719.14A) | All mission-success hardware via dual-use enhanced MLI ($2\,\mathrm{mm}$ Al) | @pryzby2019mmod |
+| **Solar Array** | Single articulated wing, triple-junction GaAs, $4,300\,\mathrm{W}$ EOL | Single articulated wing ($9.8\,\mathrm{m}$), triple-junction GaAs, $4,300\,\mathrm{W}$ EOL | @eoportal_landsat8; @nasa_landsat9 |
+| **Battery & Bus** | One $125\,\mathrm{Ah}$ $\mathrm{NiH_2}$; unregulated $22\text{–}36\,\mathrm{V}$ DC | One $125\,\mathrm{Ah}$ $\mathrm{NiH_2}$; unregulated $22\text{–}36\,\mathrm{V}$ DC | @usgs2019l8handbook; @eoportal_landsat8 |
+| **Propulsion** | $\mathrm{N_2H_4}$ blowdown, $386\,\mathrm{kg}$, $8 \times 22\,\mathrm{N}$, $\Delta v = 334\,\mathrm{m\,s^{-1}}$ | $\mathrm{N_2H_4}$ blowdown, $8 \times 22\,\mathrm{N}$, $\ge 10\text{–}15\,\mathrm{yr}$ consumables | @eoportal_landsat8; @usgs_l9_fs2019 |
+| **C&DH & Bit Depth** | CompactPCI (**cPCI**) BAE **RAD750**, Military Standard 1553B (**MIL-STD-1553B**); OLI truncated to **12 bits** in Payload Interface Electronics (**PIE**) | LEOStar-3 avionics; OLI-2 full **14 bits** retained in PIE | @eoportal_landsat8; @markham2020landsat9 |
+| **SSR Memory** | $4.0\,\mathrm{Tbit}$ BOL / $3.14\,\mathrm{Tbit}$ EOL; 14-board **SDRAM**, Reed–Solomon (**RS**) EDAC | $3.14\,\mathrm{Tbit}$ operational; **NAND** flash (bad-block Flight Software [**FSW**] fix) | @usgs2019l8handbook; @eoportal_landsat8; @eoportal_landsat9 |
+| **Payload Class** | OLI Class B ($5\,\mathrm{yr}$); TIRS **Class C** ($3\,\mathrm{yr}$, single-string) | OLI-2 Class B ($5\,\mathrm{yr}$); TIRS-2 **Class B** ($5\,\mathrm{yr}$, redundant MEB/CCE) | @markham2016landsat9; @markham2020landsat9 |
+
+: Comparative spacecraft engineering specifications for Landsat 8 and Landsat 9 (acronyms: Synchronous Dynamic Random-Access Memory [SDRAM], Error Detection and Correction [EDAC], Command and Data Handling [C&DH], Not-AND [NAND] flash memory; snapshot cutoff: December 30, 2026). {#tbl-l8-l9-comparison}
+
+## Electrical Power Subsystem (EPS) {#sec-ch07-eps}
+
+### Triple-Junction Solar Array Sizing and Handbook Geometry Check
+
+Both observatories draw power from a single deployable, Sun-tracking solar array wing articulated by a single-axis stepping gimbal and populated with **triple-junction gallium arsenide ($\mathrm{InGaP/GaAs/Ge}$)** cells delivering **$4,300\,\mathrm{W}$ ($4.3\,\mathrm{kW}$) at End-of-Life (EOL)**—nearly triple Landsat 7's $1,550\,\mathrm{W}$ silicon array [@eoportal_landsat8; @eoportal_landsat9]. Accounting for annual radiation degradation $d_{\mathrm{yr}}$ over mission lifetime $L$ determines required Beginning-of-Life (BOL) power $P_{\mathrm{BOL}}$ and active cell area $A_{\mathrm{cell}}$:
+
+$$
+P_{\mathrm{BOL}} = \frac{P_{\mathrm{EOL}}}{(1 - d_{\mathrm{yr}})^{L}}, \qquad A_{\mathrm{cell}} = \frac{P_{\mathrm{BOL}}}{E_0 \,\eta_{\mathrm{cell}}\, F_p\, F_{\mathrm{loss}} \cos\theta_{\odot}}
+$$ {#eq-eps-solar}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $P_{\mathrm{BOL}},\, P_{\mathrm{EOL}}$ | Beginning-of-Life and End-of-Life array power | $\mathrm{W}$ |
+| $d_{\mathrm{yr}},\, L$ | Annual fractional degradation ($\approx 0.0075\,\mathrm{yr}^{-1}$) and mission life | $\mathrm{yr^{-1}}$, $\mathrm{yr}$ |
+| $A_{\mathrm{cell}},\, E_0$ | Active solar-cell area and solar irradiance ($1,361$) | $\mathrm{m^2}$, $\mathrm{W\,m^{-2}}$ |
+| $\eta_{\mathrm{cell}},\, F_p,\, F_{\mathrm{loss}}$ | Cell efficiency ($0.285$), packing ($0.90$), and loss ($0.92$) factors | Dimensionless |
+| $\theta_{\odot}$ | Representative orbital solar beta/off-normal angle ($\theta_\odot = |\beta| \approx 23.5^\circ$; seasonally $\sim 12^\circ\text{–}37^\circ$ at $10{:}11\text{ a.m.}$ MLT) | $\mathrm{rad}$ or $^\circ$ |
+
+Evaluating @eq-eps-solar with $d_{\mathrm{yr}} = 0.0075\,\mathrm{yr}^{-1}$ yields $P_{\mathrm{BOL}} = 4,465\,\mathrm{W}$ ($5\,\mathrm{yr}$) and $4,636\,\mathrm{W}$ ($10\,\mathrm{yr}$), requiring $A_{\mathrm{cell}} \approx 15.2\text{–}15.7\,\mathrm{m^2}$. This physical bound flags a legacy typo in public USGS handbooks: both LSDS-1574 and the Landsat 9 handbook list a "$9 \times 0.4\,\mathrm{m}$" wing ($3.6\,\mathrm{m^2}$, yielding $<1,400\,\mathrm{W}$), whereas NASA's Landsat 9 overview specifies a **$9.8\,\mathrm{m}$ ($32\,\mathrm{ft}$)** deployed wing [@usgs2019l8handbook; @nasa_landsat9]—implying a multi-panel width near $1.8\text{–}2.4\,\mathrm{m}$ (`[Archival gap: exact sub-panel count and cell width are not uniformly tabulated in public NASA/USGS handbooks]`).
+
+### Energy Storage: Why Landsat 9 Kept the 125 Ah NiH2 Battery
+
+Although some secondary summaries claim Landsat 9 adopted lithium-ion cells, primary USGS handbooks confirm that **both Landsat 8 and Landsat 9 fly a single $125\,\mathrm{Ah}$ Nickel–Hydrogen ($\mathrm{NiH_2}$) battery** on an **unregulated $22\text{–}36\,\mathrm{V}$ DC power bus** (nominal $28\,\mathrm{V}$ class) via redundant Charge and Load Control Units (CCUs/LCUs) [@usgs2019l8handbook; @eoportal_landsat8]. Retaining flight-qualified $\mathrm{NiH_2}$ chemistry preserved Landsat 7/8 thermal and charge-control heritage during Landsat 9's compressed schedule [@masek2020landsat9]. At $705\,\mathrm{km}$ ($T_{\mathrm{orb}} = 98.88\,\mathrm{min}$), Earth's cylindrical shadow produces eclipse duration $T_{\mathrm{ecl}}$ and battery **Depth-of-Discharge (DoD)** as functions of solar **beta angle** $\beta$:
+
+$$
+T_{\mathrm{ecl}} = \frac{T_{\mathrm{orb}}}{\pi}\arccos\!\left(\frac{\sqrt{1 - (R_E / a)^2}}{\cos\beta}\right), \qquad \mathrm{DoD} = \frac{P_{\mathrm{ecl}}\,(T_{\mathrm{ecl}} / 3600)}{\eta_{\mathrm{dis}}\, C_{\mathrm{batt}}\, V_{\mathrm{nom}}}
+$$ {#eq-eps-eclipse}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $T_{\mathrm{ecl}},\, T_{\mathrm{orb}}$ | Eclipse duration and Keplerian orbital period | $\mathrm{s}$ |
+| $R_E,\, a,\, \beta$ | Earth radius ($6.378137 \times 10^6\,\mathrm{m}$), semi-major axis, beta angle | $\mathrm{m}$, $\mathrm{m}$, $\mathrm{rad}$ |
+| $\mathrm{DoD},\, P_{\mathrm{ecl}}$ | Battery Depth-of-Discharge and eclipse bus power load | Dimensionless, $\mathrm{W}$ |
+| $\eta_{\mathrm{dis}},\, C_{\mathrm{batt}},\, V_{\mathrm{nom}}$ | Discharge efficiency ($0.92$), capacity ($125\,\mathrm{Ah}$), nominal voltage ($28\,\mathrm{V}$) | Dimensionless, $\mathrm{Ah}$, $\mathrm{V}$ |
+
+For $\beta = 22^\circ$, $T_{\mathrm{ecl}} = 34.07\,\mathrm{min}$ ($35.28\,\mathrm{min}$ at $\beta = 0^\circ$). Against a $3,500\,\mathrm{Wh}$ nameplate battery, continuous $1,500\text{–}1,800\,\mathrm{W}$ eclipse loads produce $\mathrm{DoD} = 26.5\%\text{–}31.7\%$—safely below the $\sim 40\%$ limit needed for $>50,000$ LEO cycles over 10+ years.
+
+## Propulsion, Atlas V Launches, and End-of-Life Disposal {#sec-ch07-propulsion}
+
+Both satellites launched from **Space Launch Complex 3 East (SLC-3E)** at Vandenberg Space/Air Force Base aboard United Launch Alliance (ULA) **Atlas V 401** rockets [@mann2012ascent; @usgs_l9_fs2019]: **Landsat 8 (AV-035)** on **February 11, 2013** (18:02 UTC), and **Landsat 9 (AV-092)** on **September 27, 2021** (18:12 UTC, delayed one week when COVID-19 medical liquid-oxygen demand diverted commercial $\mathrm{LN_2}$ tankers) [@eoportal_landsat8; @eoportal_landsat9]. Using Centaur right ascension of the ascending node (RAAN) steering across a $50\text{-min}$ window, Atlas V injected each spacecraft $\sim 25\,\mathrm{km}$ below $705\,\mathrm{km}$ at a $10:11\text{ a.m.} \pm 1\,\mathrm{min}$ Mean Local Time of the Descending Node (MLTDN), followed by a 4-burn, 60-day ascent [@mann2012ascent].
+
+The LEOStar-3 **monopropellant hydrazine ($\mathrm{N_2H_4}$) blowdown module** uses **eight $22\,\mathrm{N}$ ($5\,\mathrm{lbf}$) thrusters**, avoiding mechanical pressure regulators as initial $\sim 350\,\mathrm{psia}$ ($2.41\,\mathrm{MPa}$) tank pressure decays over life [@mann2012ascent; @eoportal_landsat8]. Total impulse obeys the **Tsiolkovsky rocket equation**:
+
+$$
+\Delta v = I_{\mathrm{sp}}\, g_0 \ln\!\left(\frac{m_0}{m_0 - m_{\mathrm{prop}}}\right), \qquad m_{\mathrm{prop}}(\Delta v) = m_0 \left[1 - \exp\!\left(-\frac{\Delta v}{I_{\mathrm{sp}}\, g_0}\right)\right]
+$$ {#eq-ch07-tsiolkovsky}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\Delta v,\, I_{\mathrm{sp}},\, g_0$ | Velocity impulse, hydrazine specific impulse ($\approx 215\text{–}228\,\mathrm{s}$), standard gravity ($9.80665$) | $\mathrm{m\,s^{-1}}$, $\mathrm{s}$, $\mathrm{m\,s^{-2}}$ |
+| $m_0,\, m_{\mathrm{prop}}$ | Initial wet mass and consumed propellant mass | $\mathrm{kg}$ |
+
+With $m_0 = 2,780\,\mathrm{kg}$ and $m_{\mathrm{prop}} = 386\,\mathrm{kg}$ at $I_{\mathrm{sp}} = 228\,\mathrm{s}$, @eq-ch07-tsiolkovsky reproduces eoPortal's $\Delta v = 334.2\,\mathrm{m\,s^{-1}}$ budget [@eoportal_landsat8]. Raising orbit from $680 \rightarrow 705\,\mathrm{km}$ via two-burn Hohmann transfer takes only $13.27\,\mathrm{m\,s^{-1}}$ ($\approx 16.5\,\mathrm{kg}$ $\mathrm{N_2H_4}$), leaving $>300\,\mathrm{m\,s^{-1}}$ for 10–15 years of drag makeup (DMU), inclination/MLTDN control inside the $\pm 5\,\mathrm{km}$ ($\pm 2\,\mathrm{km}$ operational) WRS-2 box, and mandatory **NASA-STD-8719.14** end-of-life disposal: a $180^\circ$ pitch flip and retrograde apoapsis burn lowering perigee to $450\,\mathrm{km}$ ($\Delta v = 69.07\,\mathrm{m\,s^{-1}}$, $\approx 83.2\,\mathrm{kg}$ from an assumed $2{,}580\,\mathrm{kg}$ end-of-mission mass at $I_{\mathrm{sp}} = 215\,\mathrm{s}$) or $350\,\mathrm{km}$ ($97.04\,\mathrm{m\,s^{-1}}$) for 25-year decay [@good2012fds; @pryzby2019mmod]. Precision Atlas V injection left Landsat 9 with $\sim 15\,\mathrm{years}$ of projected fuel [@eoportal_landsat9].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Eclipse Geometry and Hohmann Transfer Energetics"}
+Modeling Earth's shadow as a cylinder of radius $R_E$ inclined at $\beta$ to the circular orbit ($a = R_E + h$), the antisolar dot product $\hat{r}(\phi_{\mathrm{ecl}})\cdot\hat{s} = -\cos\beta\cos\phi_{\mathrm{ecl}}$ gives shadow entry/exit at $a^2(1 - \cos^2\beta\cos^2\phi_{\mathrm{ecl}}) = R_E^2$, yielding $\cos\phi_{\mathrm{ecl}} = \sqrt{1 - (R_E/a)^2}/\cos\beta$ for $|\beta| < \arcsin(R_E/a) = 64.2^\circ$. For coplanar Hohmann transfers ($a_t = (r_1 + r_2)/2$), the vis-viva equation gives:
+$$
+\Delta v_{\mathrm{Hohmann}} = \left|\sqrt{\mu\!\left(\frac{2}{r_1} - \frac{1}{a_t}\right)} - \sqrt{\frac{\mu}{r_1}}\right| + \left|\sqrt{\frac{\mu}{r_2}} - \sqrt{\mu\!\left(\frac{2}{r_2} - \frac{1}{a_t}\right)}\right|
+$$ {#eq-ch07-hohmann}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $\Delta v_{\mathrm{Hohmann}}$ | Total two-burn coplanar Hohmann velocity increment | $\mathrm{m\,s^{-1}}$ |
+| $\mu$ | Earth gravitational parameter ($3.986004418 \times 10^{14}$) | $\mathrm{m^3\,s^{-2}}$ |
+| $r_1,\, r_2$ | Initial and target circular orbital radii ($R_E + h$) | $\mathrm{m}$ |
+| $a_t$ | Transfer-ellipse semi-major axis ($(r_1 + r_2)/2$) | $\mathrm{m}$ |
+| $\phi_{\mathrm{ecl}}$ | Orbital half-angle of shadow transition from antisolar point | $\mathrm{rad}$ |
+
+Single-burn perigee lowering for end-of-life disposal executes only the first term at apoapsis [@vallado2013fundamentals].
+:::
+
+## Attitude Determination, Control, and Slew Agility {#sec-ch07-adcs}
+
+Because OLI/OLI-2 ($\sim 75,000$ detectors) and TIRS/TIRS-2 QWIP arrays are rigidly bolted to the optical bench, bus pointing jitter directly blurs or misregisters imagery [@usgs2019l8handbook]. The **Attitude Determination and Control Subsystem (ADCS)** pairs **three precision star trackers** (2 active; LEOStar-3 heritage uses Ball Aerospace CT-series trackers such as CT-602/CT-633, though `[Archival gap: exact star tracker model designation is not reported in public NASA/USGS primary handbooks]`), a redundant Northrop Grumman **Scalable Inertial Reference Unit (SIRU)** with **hemispherical resonator gyros (HRGs)**, **12 coarse sun sensors**, **two three-axis magnetometers (TAMs)**, and **redundant Viceroy Global Positioning System (GPS) receivers** ($1\,\mathrm{Hz}$ navigation) with **six reaction wheels**, **three magnetic torque rods**, and eight $22\,\mathrm{N}$ thrusters [@eoportal_landsat8; @good2012fds].
+
+This hardware holds Landsat 8 to **$3\sigma$ attitude control $\le 30\,\mu\mathrm{rad}$** ($6.2\,\mathrm{arcsec}$), **knowledge $\le 29\,\mu\mathrm{rad}$** ($\le 46\,\mu\mathrm{rad}$ initial spec), **$2.5\,\mathrm{s}$ stability $\le 0.12\,\mu\mathrm{rad}$**, and **jitter $\le 0.28\,\mu\mathrm{rad}$ ($0.1\text{–}1.0\,\mathrm{Hz}$)** [@eoportal_landsat8]. Six wheels enable rapid slews—$15^\circ$ roll in $\le 4.5\,\mathrm{min}$ and $180^\circ$ flip in $\le 14\,\mathrm{min}$—supporting four special Flight Dynamics System (FDS; FreeFlyer + Multi-Mission Three-Axis Stabilized Satellite [MTASS]) maneuvers [@good2012fds; @eoportal_landsat8]:
+
+1. **Off-Nadir Imaging ($<15^\circ$ roll):** Collection Activity Planning Element (CAPE) tasking rolls up to one adjacent WRS-2 path for disasters and coastal targets.
+2. **Monthly Lunar Scans:** Slewing $+Z$ to the full Moon executes a slow raster scan for USGS Robotic Lunar Observatory (ROLO) calibration ($<1\%$ repeatability).
+3. **Weekly Solar Diffuser Views:** Slewing $-Y$ to the Sun monitors shortwave detector gain.
+4. **Quarterly $\pm 90^\circ$ Yaw "Side-Slither":** Sweeping all detectors along-track over uniform deserts/ice flattens relative detector gains.
+
+## Avionics, Computing, Storage, and Flight Software {#sec-ch07-avionics}
+
+A block-redundant **Integrated Electronics Module (IEM)** on a **CompactPCI (cPCI)** backplane hosts a radiation-hardened **BAE Systems RAD750** (radiation-hardened PowerPC 750) processor and dual **Oven-Controlled Crystal Oscillators (OCXOs)** ([Archival gap: exact RAD750 clock frequency in MHz and IEM SDRAM/EEPROM capacities are not reported in public primary NASA/USGS documentation]) [@eoportal_landsat8]. While NASA GSFC and Northrop Grumman platforms broadly leverage **VxWorks**, **core Flight System (cFS)** software, and **SpaceWire** links, published Landsat 8 specifications document a **MIL-STD-1553B** command/ADCS bus, an **RS-485** (EIA-485 differential serial) $10\,\mathrm{Hz}$ ancillary bus, and **High-Speed Serial Data Buses (HSSDB)** feeding the **PIE** [@eoportal_landsat8; @nelson2012ldcm]. Flight software maintains a 72-hour rolling command load (48-hour daily overwrite), Error Detection and Correction (EDAC) protection through the **South Atlantic Anomaly (SAA)**, and synchronized SSR directories [@usgs2019l8handbook].
+
+Three pivotal avionics and memory differences separate Landsat 8 and Landsat 9:
+
+1. **12-Bit Truncation vs. 14-Bit Retention:** Inside the PIE, Payload Interface Boards (`PIB-O`, `PIB-T`) ingest OLI ($\sim 265\,\mathrm{Mbps}$) and TIRS ($26.2\,\mathrm{Mbps}$) data; the **Universal Source Encoder for Space (USES)** Application-Specific Integrated Circuit (**ASIC**) applies **lossless Rice compression** (Consultative Committee for Space Data Systems [**CCSDS**] `121.0-B` heritage, $\sim 2:1$ ratio with uncompressed reference lines every $1,024$ lines and $1\,\mathrm{GB}$ file boundary) to OLI only [@usgs2019l8handbook; @eoportal_landsat8]. Although both OLI and OLI-2 digitize at **14 bits**, **Landsat 8 truncates Earth/solar data to 12 bits** in the PIE, whereas **Landsat 9 retains all 14 bits**, raising dark-target Signal-to-Noise Ratio (**SNR**) by $20\text{–}45\%$ (e.g., Band 2 Blue median SNR rises from $355$ to $441$) [@markham2016landsat9; @markham2020landsat9].
+2. **TIRS Class C vs. TIRS-2 Class B Redundancy:** Added late to LDCM as **Risk Class C** ($3\text{-yr}$ life), TIRS suffered a Scene Select Mirror (**SSM**) encoder current anomaly and $\sim 13^\circ$ stray light (up to $8\%$ in Band 11). **TIRS-2** upgraded to **Risk Class B** ($5\text{-yr}$ life) with redundant MEBs, CCEs, cross-strapped Focal Plane Electronics (FPE), stray-light baffles, and a revised SSM encoder [@markham2020landsat9; @reuter2015tirs].
+3. **SSR SDRAM vs. NAND Flash Bad Blocks:** Landsat 8's **$4.0\,\mathrm{Tbit}$ BOL ($3.14\,\mathrm{Tbit}$ EOL) SSR** uses 14 boards populated with up-screened commercial **$4\,\mathrm{Gb}$-class SDRAM** devices and Reed–Solomon EDAC [@eoportal_landsat8]. Landsat 9's **$3.14\,\mathrm{Tbit}$ SSR** uses **NAND flash**, where November 2021 commissioning uncovered radiation/defective **"bad blocks"** dropping frames (flagged as `"designated fill"`, degrading quality scores below 9; scenes $<2/3$ valid rejected) until FSW bad-block isolation mitigated losses [@eoportal_landsat9].
+
+Both satellites downlink over X-band ($8,200.5\,\mathrm{MHz}$, $62\,\mathrm{W}$ Traveling Wave Tube Amplifier [TWTA], $120^\circ$ Earth Coverage Antenna) at **$384\,\mathrm{Mbit\,s^{-1}}$** user rate ($440.825\,\mathrm{Mbit\,s^{-1}}$ with Low-Density Parity-Check [**LDPC**] 7/8 Forward Error Correction [**FEC**]) to the **Landsat Ground Network (LGN)** (Sioux Falls, Fairbanks, Svalbard) and International Cooperators (ICs)—while recording every IC real-time pass onto the SSR for complete U.S. archiving [@usgs2019l8handbook; @eoportal_landsat8].
+
+## Fleet Evolution, Tandem Operations, and Underflies {#sec-ch07-tandem}
+
+@fig-spacecraft-evolution compares all nine Landsat spacecraft across mass, power, storage, and longevity as of December 30, 2026, generated by `code/ch07_power_propulsion_budget.py`.
+
+![Comparison of spacecraft bus evolution from ERTS-1 (Landsat 1, 1972) through Landsat 9 (2021) as of December 30, 2026: (A) total launch mass, (B) solar array power, (C) onboard storage capacity (contrasting Wideband Video Tape Recorders [WBVTR], Multimission Modular Spacecraft [MMS] real-time Tracking and Data Relay Satellite System [TDRSS] links, Landsat 7's $378\,\mathrm{Gbit}$ SSR, and Landsat 8/9's $3.14\,\mathrm{Tbit}$ SSR), and (D) design life vs. launch-to-decommissioning lifetime (including Landsat 5's $29.3\text{-yr}$ record and Landsat 7's $26.1\text{-yr}$ mission ending June 2025). Generated by `code/ch07_power_propulsion_budget.py`.](../figures/fig07_spacecraft_evolution.png){#fig-spacecraft-evolution}
+
+During commissioning, both spacecraft executed **underfly** maneuvers beneath their on-orbit predecessors before ascending to $705\,\mathrm{km}$:
+
+1. **Landsat 7–Landsat 8 Underfly (March 29–30, 2013):** Paired scenes over Utah's Great Salt Lake and Arizona deserts bridged Enhanced Thematic Mapper Plus (**ETM+**) whiskbroom radiometry to OLI/TIRS pushbroom bands prior to $180^\circ$ phasing [@mann2012ascent; @eoportal_landsat8].
+2. **Landsat 8–Landsat 9 Underfly (November 11–17, 2021):** Reaching **100% swath overlap on November 14, 2021**, across $\pm 7.5^\circ$ viewing zenith angle differences (VZAD), linear Bidirectional Reflectance Distribution Function (**BRDF**) modeling across Extended Pseudo Invariant Calibration Site (EPICS) clusters achieved **$\sim 0.5\%$ Top-of-Atmosphere (TOA) reflectance** and **$\sim 1.0\%$ TOA radiance** cross-calibration precision [@gross2022underfly].
+
+Replacing Landsat 7 (decommissioned June 4, 2025) in coplanar **$180^\circ$ phase opposition**, Landsat 8 ($\sim 700\,\mathrm{scenes\,day^{-1}}$) and Landsat 9 ($\sim 750\,\mathrm{scenes\,day^{-1}}$) deliver **8-day WRS-2 global revisit** [@usgs_l9_fs2019; @masek2020landsat9].
+
+## Reproducible Power and Propulsion Sizing Script {#sec-ch07-code}
+
+Running `python3 code/ch07_power_propulsion_budget.py` evaluates @eq-eps-solar, @eq-eps-eclipse, and @eq-ch07-tsiolkovsky and exports @fig-spacecraft-evolution at $300\,\mathrm{DPI}$:
+
+```python
+bol_5yr = solar_array_bol_power(L89_POWER_EOL_W, years=5.0, annual_degradation=0.0075)
+t_ecl_min = max_eclipse_duration_s(705.0, beta_deg=22.0) / 60.0
+dod_pct = battery_dod_fraction(1_500.0, t_ecl_min * 60.0) * 100.0
+dv_total = tsiolkovsky_delta_v(2_780.0, 386.0, isp_s=228.0)
+dv_deorbit = deorbit_perigee_lower_dv(705.0, 450.0)
+```
+
+For the Landsat 8/9 baseline ($4,300\,\mathrm{W}$ EOL, $125\,\mathrm{Ah}$ at $28\,\mathrm{V}$), the script confirms $P_{\mathrm{BOL}} = 4,465\,\mathrm{W}$ ($5\,\mathrm{yr}$) and $4,636\,\mathrm{W}$ ($10\,\mathrm{yr}$), $T_{\mathrm{ecl}} = 34.07\,\mathrm{min}$ ($\beta = 22^\circ$), $\mathrm{DoD} = 26.5\%$ at $1,500\,\mathrm{W}$, $\Delta v_{\mathrm{total}} = 334.2\,\mathrm{m\,s^{-1}}$, $13.27\,\mathrm{m\,s^{-1}}$ for the $680 \rightarrow 705\,\mathrm{km}$ ascent ($\approx 16.5\,\mathrm{kg}$ $\mathrm{N_2H_4}$), and $69.07\,\mathrm{m\,s^{-1}}$ ($\approx 83.2\,\mathrm{kg}$) to lower perigee to $450\,\mathrm{km}$.
+
+## Further Reading, Wikipedia, and Video Resources
+
+- **Further Reading**: @masek2020landsat9 for the Landsat 9 continuity architecture; @nelson2012ldcm for LDCM PIE, SSR, and space-to-ground data flows; @markham2020landsat9 for 14-bit OLI-2 and Class B TIRS-2 upgrades; @gross2022underfly for the November 2021 underfly cross-calibration; and @pryzby2019mmod for Landsat 9 dual-use MLI debris protection.
+- **Wikipedia**: [Landsat 8](https://en.wikipedia.org/wiki/Landsat_8); [Landsat 9](https://en.wikipedia.org/wiki/Landsat_9); [RAD750](https://en.wikipedia.org/wiki/RAD750); [Nickel–hydrogen battery](https://en.wikipedia.org/wiki/Nickel%E2%80%93hydrogen_battery); [Atlas V](https://en.wikipedia.org/wiki/Atlas_V)
+- **YouTube**: [Landsat Launches on Atlas V Rocket](https://www.youtube.com/watch?v=Y6vePE1TKjU) — NASA Video coverage of the February 11, 2013 Atlas V 401 liftoff of LDCM/Landsat 8 (2013); [Atlas V Landsat 9 Launch Highlights](https://www.youtube.com/watch?v=EXACVjMA_NY) — United Launch Alliance highlights of the September 27, 2021 Landsat 9 liftoff from Vandenberg SLC-3E (2021); [Anatomy of Landsat 8, USGS satellite](https://www.youtube.com/watch?v=XiaXDomrooE) — MechDesignTV (USGS/NASA feature) hardware walkthrough of the Landsat 8 bus, solar array, and instruments (2017).

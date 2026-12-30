@@ -1,5 +1,190 @@
 # Third-Generation Spacecraft: Landsat 7 Architecture and 26-Year Mission
 
-<!-- STUB:stage-2 -->
+Following the October 5, 1993 launch failure of Landsat 6 [@mcgunigal1995landsat6] and the policy reset enacted by the Land Remote Sensing Policy Act of 1992 (**P.L. 102-555**, Chapter 3), **Landsat 7** inaugurated the third generation of Landsat spacecraft architecture. Designed for a five-year primary mission (with a seven-year spacecraft design baseline in several engineering specifications) under a renewed partnership between the National Aeronautics and Space Administration (**NASA**) and the U.S. Geological Survey (**USGS**), the observatory remained in orbit for **26 years**—collecting over 3.3 million images across more than 133,000 orbits and adding over 3 petabytes ($\mathrm{PB}$) of data to the USGS Earth Resources Observation and Science (**EROS**) archive prior to its formal decommissioning and passivation on **June 4, 2025** [@usgs2024l7handbook; @usgs_l7_farewell_2025; @usgs_l7_decomm_2025].
 
-Section pending completion in stage-2.
+Landsat 7 bridged two eras of Earth-observing engineering. Its bus structure, hydrazine propulsion, and attitude sensors drew conservatively on proven meteorological and Landsat 6 heritage, whereas its data systems replaced fragile magnetic tape recorders with a **378-gigabit ($\mathrm{Gbit}$) Solid State Recorder (SSR)**, added steerable X-band downlinks, and operated under an automated **Long-Term Acquisition Plan (LTAP)** sustaining 400–500 scenes per day [@williams1999overview; @goward2001landsat7; @usgs2024l7handbook]. Understanding how the observatory operated—and how engineers adapted its gyros, batteries, solar circuits, and scan mirror over a quarter-century—reveals the engineering foundations of long-duration Earth observation.
+
+## Architectural Lineage: Why a Third-Generation Bus? {#sec-ch06-primer}
+
+Before examining subsystem schematics, consider the engineering problem NASA faced in 1994 after Landsat 6 was lost at launch. Landsats 1–3 (Chapter 4) had adapted General Electric's **Nimbus** bus for $917\,\mathrm{km}$ orbits and relied on mechanical tape recorders whose early wear curtailed non-U.S. coverage. Landsats 4–5 (Chapter 5) introduced NASA's serviceable **Multi-Mission Modular Spacecraft (MMS)** at $705\,\mathrm{km}$, but suffered failures in solar-array drives, X-band traveling-wave tube amplifiers, and Tracking and Data Relay Satellite System (**TDRSS**) Ku-band links, forcing Landsat 5 onto real-time ground-station downlinks once tape recording ended.
+
+A third-generation Earth-observing bus therefore had to satisfy three coupled constraints simultaneously:
+
+1. **High-duty-cycle global storage without moving tape:** An orbiting imager spends most of each revolution over oceans and remote continents outside U.S. ground-station visibility. Capturing hundreds of gigabits daily without mechanical wear required radiation-tolerant solid-state dynamic random-access memory (**DRAM**) protected by error-correcting codes [@usgs2024l7handbook].
+2. **Precision three-axis pointing for geodetic registration:** At $705\,\mathrm{km}$ altitude, an attitude knowledge error of $1\,\mathrm{arcmin}$ shifts a pixel footprint on Earth's surface by roughly $205\,\mathrm{m}$. Achieving Landsat 7's $250\,\mathrm{m}$ ($1\sigma$) systematic Level-1G geodetic accuracy required fusing star-tracker fixes, gyro telemetry, and instrument-mirror jitter measurements [@sabelhaus2001acds].
+3. **Thermal and power margin across 15 eclipses per day:** Every $99\text{-min}$ sun-synchronous orbit carries the spacecraft from intense solar illumination into roughly $35\text{ min}$ of Earth shadow and back, subjecting solar wings to sudden **thermal snap** torques and batteries to tens of thousands of charge–discharge cycles [@helfrich2000solar; @sabelhaus2001acds].
+
+## Bus Heritage, Structure, Mass, and Thermal Control {#sec-ch06-bus-thermal}
+
+### Lockheed Martin Valley Forge Heritage and Structural Configuration
+
+Under NASA Goddard Space Flight Center (**GSFC**) contract **NAS5-32633** (mission development cost of **$\$666\text{ million}$** through its first operational year, excluding launch vehicle), the Landsat 7 bus was built by **Lockheed Martin Missiles and Space (LMMS)** in Valley Forge, Pennsylvania—the corporate successor to General Electric Astro Space and Martin Marietta Astro Space [@helfrich2000solar; @sabelhaus2001acds; @nasa_oig_osam1]. Rather than reusing the MMS architecture, LMMS adapted the three-axis-stabilized **Landsat 6 bus**, whose structural layout, reaction-control plumbing, and attitude-sensor heritage derived from the **Television Infrared Observation Satellite Next (TIROS-N)** and **Defense Meteorological Satellite Program (DMSP)** polar-orbiting weather satellites [@holmes1998sim; @esa2024eoportal_l7; @nasa_l7_overview]. While secondary summaries occasionally conflate this platform with Lockheed Martin's later commercial LM-700 low-Earth orbit (**LEO**) communications bus, primary NASA and USGS flight records identify Landsat 7 strictly as a modified Landsat 6 / TIROS–DMSP heritage observatory [@holmes1998sim; @usgs2024l7handbook].
+
+Structurally, the cylindrical-octagonal bus measured **$4.3\,\mathrm{m}$ ($14\,\mathrm{ft}$) in length** and **$2.8\,\mathrm{m}$ ($9\,\mathrm{ft}$) in diameter**, with the single nadir-viewing **Enhanced Thematic Mapper Plus (ETM+)** instrument—built by Raytheon (formerly Hughes) Santa Barbara Remote Sensing (**SBRS**)—occupying the forward ($-Y$) end [@helfrich2000solar; @usgs_l7_mission; @esa2024eoportal_l7]. Gross launch mass was approximately **$2,200\,\mathrm{kg}$ ($4,800\,\mathrm{lb}$, "5,000-pound class")**, including **$122.5\,\mathrm{kg}$ ($270\,\mathrm{lb}$)** of hydrazine ([Archival gap: an itemized subsystem-by-subsystem structural dry-mass breakdown—occasionally summarized externally near 1,973 kg / 4,350 lb—is not published in public primary NASA/USGS documentation]) [@usgs2024l7handbook; @usgs_l7_mission; @esa2024eoportal_l7].
+
+### Thermal Control Architecture
+
+In a $705\,\mathrm{km}$ near-polar orbit, external heat loads fluctuate sharply between sunlit and eclipsed passes while internal avionics dissipate roughly a kilowatt. Landsat 7's **Thermal Control Subsystem (TCS)** balanced these fluxes via passive and active hardware:
+
+- **Multi-Layer Insulation (MLI) and Coatings:** Aluminized-polyimide and Kapton **MLI** blankets wrapped the bus and optical housings. During integrated thermal-balance testing, higher-than-predicted temperatures on the ETM+ Full Aperture Calibrator (**FAC**) motor stack led engineers to replace its MIL-C-5541 surface coating with an MLI blanket [@choi1999thermal].
+- **Thermal Louvers and Radiators:** Bimetallic **thermal louvers** mounted over radiator panels modulated heat rejection to space. Pre-launch thermal-vacuum tests revealed high temperatures on the ETM+ Main Electronics Module (**MEM**) power-supply heat sink, prompting engineers to lower louver activation setpoints by $7^\circ\mathrm{C}$ across imaging and cooler-outgas modes. Separately, a two-stage passive **Radiative Cooler (RC)** maintained the ETM+ **Cold Focal Plane (CFP)** at **$91.4\,\mathrm{K}$** ($660\,\mathrm{cm}^2$ intermediate stage at $134\,\mathrm{K}$; $435\,\mathrm{cm}^2$ cold stage; $318\,\mathrm{K}$ outgas decontamination heaters) [@usgs2024l7handbook].
+- **Battery "Wine-Rack" Conduction and Heaters:** At Preliminary Design Review (**PDR**), coupled thermal–power modeling of Landsat 7's **nickel-hydrogen ($\mathrm{NiH_2}$)** batteries showed a baseline cell-to-cell temperature gradient of $6.6^\circ\mathrm{C}$ inside a heritage "wine-rack" sleeve frame [@choi1999battery]. Under GSFC engineer Michael K. Choi's Critical Design Review (**CDR**) redesign, metallic conductive filler between cell sleeves and the battery frame reduced predicted gradients to $1.30^\circ\mathrm{C}$ and achieved **$1.50^\circ\mathrm{C}$** in flight [@choi1999battery]. Thermostatic **heaters** protected hydrazine propellant lines, though on-orbit thermostat failures on fuel line #4 (January 7, 2004 and February 24, 2005) and fuel line #2 (April 25, 2013) later required disabling those hardware circuits in favor of ground-monitored contingency thermal control [@usgs2024l7handbook].
+
+## Electrical Power Subsystem (EPS) {#sec-ch06-eps}
+
+Landsat 7's **Electrical Power Subsystem (EPS)** generated, regulated, and stored energy on a nominal **$28\,\mathrm{V}$** power bus via a single sun-tracking solar wing and dual rechargeable batteries [@usgs2024l7handbook; @helfrich2000solar].
+
+### Single-Wing Four-Panel Silicon Solar Array
+
+A single four-panel rigid aluminum-honeycomb **silicon ($\mathrm{Si}$) solar array** was mounted on the sun-facing side and canted **$20^\circ$** from the $+Z$ axis [@helfrich2000solar; @usgs2024l7handbook]. Each $25\,\mathrm{mm}$ ($1\,\mathrm{in}$) thick panel weighed roughly $22\,\mathrm{kg}$ ($50\,\mathrm{lb}$) and measured **$2.27\,\mathrm{m} \times 1.88\,\mathrm{m}$** ($89.3\,\mathrm{in} \times 74\,\mathrm{in}$), giving **$17.1\,\mathrm{m}^2$ ($184\,\mathrm{ft}^2$)** of panel area and a deployed length (including aluminum yoke) of **$8.5\,\mathrm{m}$ ($335\,\mathrm{in}$)** [@helfrich2000solar; @usgs2024l7handbook].
+
+During launch, six $7/32\text{-in}$ stainless-steel cables clamped the stowed wing through a **Restraint/Release System (RRS)** fitted with dual-redundant Hi-Shear pyrotechnic cable cutters and friction-shaft energy absorbers to prevent shock cracking of silicon cells [@helfrich2000solar]. After two failed ground deployments in April and August 1998—caused by floor friction in the gravity-negation rig and premature redundant-cutter firing that trapped partially extracted cables—engineers revised the firing sequence and qualified the array in December 1998 [@helfrich2000solar]. On orbit, independent negator-spring hinges deployed the wing in $\sim 30\,\mathrm{s}$ [@helfrich2000solar].
+
+At CDR, the end-of-life (**EOL**) minimum output requirement (with one lost string at worst-case solar beta angle) was **$1,658\,\mathrm{W}$**; shortly after launch, on-orbit measurements recorded **$2,252\,\mathrm{W}$ at $32.9\,\mathrm{V_{DC}}$** (beginning-of-life, **BOL**), while mission summaries cite $\sim 1,550\,\mathrm{W}$ nominal capacity and $\sim 1,000\,\mathrm{W}$ orbital average load [@helfrich2000solar; @esa2024eoportal_l7]. Over 26 years, only minor string anomalies occurred: Circuit #14 failed on May 14, 2002 (later recovering on August 13, 2008) and Circuit #6 failed on May 16, 2005, leaving 14 active circuits supporting full science operations [@usgs2024l7handbook].
+
+### Battery Chemistry Verification: Two 50 Ah $\mathrm{NiH_2}$ Batteries
+
+Eclipse energy storage came from **two $50\text{ ampere-hour}$ ($\mathrm{Ah}$) nickel-hydrogen ($\mathrm{NiH_2}$) batteries** [@usgs2024l7handbook; @choi1999battery; @esa2024eoportal_l7].
+
+::: {.callout-note title="Archival Verification Note: NiH2 vs. NiCd Battery Records"}
+A USGS summary web page [@usgs_l7_mission] lists Landsat 7's batteries as $50\,\mathrm{Ah}$ nickel-cadmium ($\mathrm{NiCd}$), reflecting heritage text from Landsats 4–5 (Chapter 5). Two primary engineering authorities confirm **$\mathrm{NiH_2}$** chemistry: the USGS *Landsat 7 Data Users Handbook* (`LSDS-1927` v3.0, Section 2) specifies *"two 50 amp-hour nickel-hydrogen batteries"* [@usgs2024l7handbook], and GSFC thermal engineer Michael K. Choi's 1999 thermal-vacuum and flight validation paper documents the flight thermal telemetry of Landsat 7's **nickel-hydrogen** battery cells [@choi1999battery].
+:::
+
+$\mathrm{NiH_2}$ cells offered deeper cycle life and greater overcharge tolerance than legacy $\mathrm{NiCd}$ packs, sustaining over 133,000 orbital cycles until continuous-sunlight heating forced an imaging halt in January 2024 [@usgs2024l7handbook; @usgs_l7_final_images].
+
+## Propulsion, Delta II Launch, and Orbit Maintenance {#sec-ch06-propulsion}
+
+### Blowdown Monopropellant Hydrazine System
+
+Orbit insertion, drag make-up, inclination control, backup momentum dumping, and disposal used a **blowdown monopropellant hydrazine ($\mathrm{N_2H_4}$) Reaction Control System (RCS)**. A single tank held **$122.5\,\mathrm{kg}$ ($270\,\mathrm{lb}$)** of hydrazine pressurized by an inert gas ullage (tank pressure falling monotonically as fuel was consumed) feeding **twelve $4.45\,\mathrm{N}$ ($1\text{-lbf}$) Olin Rocket Engine Assemblies (REAs)** [@usgs_l7_mission; @sabelhaus2001acds; @esa2024eoportal_l7].
+
+### Launch and On-Orbit Initialization (April–June 1999)
+
+Landsat 7 launched on **April 15, 1999 at 18:32:00 UTC** ($11{:}32\text{ a.m. PDT}$) from **Vandenberg Air Force Base Space Launch Complex 2-West (SLC-2W)**, California, aboard a Boeing **Delta II 7920-10** rocket [@sabelhaus2001acds; @usgs2024l7handbook]. Following separation at `19:52:39 UTC` into an initial $7065.8\,\mathrm{km}$ semi-major axis orbit, the Attitude Control and Determination System (**ACDS**—Landsat 7's designation for what Chapters 4, 5, and 7 term ADCS) fired 17 thruster pulses during `RateNull` to damp tip-off rates [@sabelhaus2001acds].
+
+After propulsion checkout burns on April 22 ($11.7\,\mathrm{s}$ and $67.1\,\mathrm{s}$), operators executed **eight orbit-adjust maneuvers** between April 27 and June 28, 1999 [@sabelhaus2001acds]:
+
+- **Burns 1–2 (April 27 and 30; $\Delta v = 2.4$ and $2.2\,\mathrm{m\,s^{-1}}$):** Phased Landsat 7 to fly beneath Landsat 5 from **June 1 to June 3, 1999** for tandem cross-calibration of ETM+ against the Thematic Mapper (**TM**).
+- **Burns 3–8 (June 17–28):** Raised the semi-major axis to $7077.7\,\mathrm{km}$ ($705\,\mathrm{km}$ nominal equatorial altitude, $98.2^\circ$ inclination, $99\text{-min}$ period, $16\text{-day}$ **Worldwide Reference System-2 [WRS-2]** repeat cycle, descending equatorial crossing at **$10{:}00\text{ a.m.} \pm 15\text{ min}$** Mean Local Time [**MLT**]) [@sabelhaus2001acds; @usgs2024l7handbook].
+
+In 1999–2000, Landsat 7 anchored NASA's Earth Observing System (**EOS**) **Morning Constellation**, flying 15–30 minutes ahead of **Terra** ($10{:}30\text{ a.m.}$) and joined on November 21, 2000 by **Earth Observing-1 (EO-1)** and **SAC-C** [@usgs2024l7handbook; @esa2024eoportal_l7].
+
+### Station Keeping and Fuel Budget
+
+Routine orbit maintenance comprised three burn categories [@usgs2024l7handbook]:
+
+1. **In-plane drag make-up ($\Delta v$) maneuvers:** Performed every few weeks at solar maximum and every few months at solar minimum to hold the ground track within $\pm 5\,\mathrm{km}$ of WRS-2 [@usgs2024l7handbook; @esa2024eoportal_l7].
+2. **Out-of-plane inclination ($\Delta i$) maneuvers:** Executed via $\pm 90^\circ$ yaw slews to fire thrusters normal to the orbit plane, countering solar-gravity inclination drift and holding the descending node inside $09{:}45\text{–}10{:}15\text{ a.m.}$ Across its career, Landsat 7 executed **20 inclination burns**, ending with burn #20 on **February 7, 2017** [@usgs2024l7handbook].
+3. **Collision-avoidance maneuvers:** Triggered when Flight Dynamics Facility (**FDF**) conjunction screening flagged debris or constellation close approaches. By January 2022, roughly **$7\,\mathrm{kg}$** of hydrazine remained [@usgs2024l7handbook].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Blowdown Hydrazine Propulsion and $\Delta v$ Budget"}
+Total velocity increment $\Delta v$ available from propellant mass $m_p$ follows the Tsiolkovsky rocket equation:
+$$
+\Delta v = I_{\mathrm{sp}}\, g_0 \ln\!\left(\frac{m_0}{m_0 - m_p}\right)
+$$ {#eq-ch06-tsiolkovsky}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $\Delta v$ | Total impulsive velocity change | $\mathrm{m\,s^{-1}}$ |
+| $I_{\mathrm{sp}}$ | Effective specific impulse (monopropellant $\mathrm{N_2H_4} \approx 215\text{–}225\,\mathrm{s}$ across blowdown) | $\mathrm{s}$ |
+| $g_0$ | Standard gravitational acceleration ($9.80665$) | $\mathrm{m\,s^{-2}}$ |
+| $m_0$ | Initial wet spacecraft mass ($\approx 2200\,\mathrm{kg}$) | $\mathrm{kg}$ |
+| $m_p$ | Consumed hydrazine propellant mass ($\approx 122.5\,\mathrm{kg}$ loaded) | $\mathrm{kg}$ |
+| $v_{\mathrm{orb}}$ | Circular LEO orbital speed at $705\,\mathrm{km}$ ($\approx 7{,}502$) | $\mathrm{m\,s^{-1}}$ |
+| $\Delta i$ | Out-of-plane orbital inclination change angle | $\mathrm{rad}$ or $^\circ$ |
+
+With $m_0 = 2200\,\mathrm{kg}$, $m_p = 122.5\,\mathrm{kg}$, and $I_{\mathrm{sp}} = 220\,\mathrm{s}$, $\Delta v_{\mathrm{total}} \approx 123.6\,\mathrm{m\,s^{-1}}$. Because a $1^\circ$ plane change at LEO speed ($v_{\mathrm{orb}} \approx 7502\,\mathrm{m\,s^{-1}}$) costs $\Delta v_{\mathrm{inc}} = 2 v_{\mathrm{orb}} \sin(\Delta i / 2) \approx 130.9\,\mathrm{m\,s^{-1}}$, inclination maintenance dominated propellant usage and forced the 2017 end of $\Delta i$ burns [@usgs2024l7handbook; @sabelhaus2001acds].
+:::
+
+## Attitude Determination, Control, and Longevity Modes {#sec-ch06-adcs}
+
+### Hardware Suite and Precision Kalman Filtering
+
+Landsat 7's **ACDS** maintained continuous three-axis nadir pointing using a redundant suite of sensors and actuators [@sabelhaus2001acds; @holmes1998sim]:
+
+- **Sensors:** A **Honeywell Inertial Measurement Unit (IMU)** with three two-degrees-of-freedom (2-channel) gyros sampled every **$64\,\mathrm{ms}$**; a **Celestial Sensor Assembly (CSA)** comprising dual **Ball Aerospace CT-601** charge-coupled device (**CCD**) star trackers; a **Barnes static Earth Sensor Assembly (ESA)** infrared horizon sensor; **nine Adcole Coarse Sun Sensors (CSS)**; **two NASA Tri-Axial Magnetometers (TAM)**; and the ETM+ **Angular Displacement Assembly (ADA)** sampling mirror-induced jitter every **$2\,\mathrm{ms}$** (with CSA and ESA simulation templates inherited from DMSP/TIROS [@holmes1998sim; @sabelhaus2001acds]).
+- **Actuators:** **Four Honeywell Reaction Wheel Assemblies (RWAs)** arranged in a **pitch, yaw, roll, and skew** pyramid (with skew-wheel momentum bias enabled on April 17, 1999 to avoid **stiction**—static friction seizing or stepping smoothly near zero rotation speed); **two Ithaco Magnetic Torquer Rods (MTRs)** dumping wheel momentum via **bang-bang control** (discrete full-on/full-off switching) paired with feedforward RWA torque compensation; and the 12 Olin REAs [@sabelhaus2001acds].
+
+Onboard, the **Precision Attitude Determination System (PRADS)** ran an extended Kalman filter every **$4.096\,\mathrm{s}$**, fusing CSA star transits with IMU rates to estimate attitude **quaternions** (four-component rotation coordinates avoiding gimbal lock) and gyro drift [@sabelhaus2001acds]. In Primary `Precision` mode, ESA data served only for fault checks while RWAs met @tbl-l7-adcs specifications. Ground processing in the Landsat Product Generation System (**LPGS**) blended $4.096\,\mathrm{s}$ PRADS quaternions, $64\,\mathrm{ms}$ IMU rates, and $2\,\mathrm{ms}$ ADA jitter, achieving **$\sim 8.0\,\mathrm{arcsec}$ ($1\sigma$)** post-calibration attitude knowledge and improving Level-1G geodetic root-mean-square (**RMS**) error from a $231\,\mathrm{m}$ budget ($250\,\mathrm{m}$ spec) to **$<50\,\mathrm{m}$** [@sabelhaus2001acds].
+
+| ACDS Metric | Primary Mode Specification | Verified On-Orbit Performance | Source |
+|:---|:---|:---|:---|
+| **Attitude Knowledge** | $135.0\,\mathrm{arcsec}$ ($3\sigma$); $45.0\,\mathrm{arcsec}$ ($1\sigma$) | $\sim 8.0\,\mathrm{arcsec}$ ($1\sigma$, post-calibration) | @sabelhaus2001acds |
+| **Pointing Accuracy** | $40.0\,\mathrm{arcsec}$ ($1\sigma$); $180\,\mathrm{arcsec}$ ($3\sigma$) / $0.015^\circ\text{–}0.05^\circ$ | Exceeded spec; $<50\,\mathrm{m}$ Level-1G geodetic RMS | @sabelhaus2001acds; @usgs2024l7handbook |
+| **Rate Control** | $5.0\,\mathrm{arcsec\,s^{-1}}$ ($1\sigma$) | Nominal within spec | @sabelhaus2001acds |
+| **Low-Freq. Stability ($0.01\text{–}2.0\,\mathrm{Hz}$)** | $30\,\mathrm{arcsec}$ ($3\sigma$) | Nominal within spec | @sabelhaus2001acds |
+| **High-Freq. Jitter ($2.0\text{–}125\,\mathrm{Hz}$)** | $24\,\mathrm{arcsec}$ ($3\sigma$) | Measured via $2\,\mathrm{ms}$ ADA telemetry | @sabelhaus2001acds |
+
+: Landsat 7 Primary Mode ACDS requirements and on-orbit performance (specification baseline as of 2001) [@sabelhaus2001acds; @usgs2024l7handbook]. {#tbl-l7-adcs}
+
+### Early Anomalies, Gyro Degradations, and Virtual Gyro (V-Gyro) Mode
+
+Early checkout exposed subtle dynamic couplings [@sabelhaus2001acds]: within two hours of launch (`20:15 UTC`), closed-loop CSS slews of the solar array disrupted Yaw Gyrocompassing (**YGC**), prompting a permanent switch to open-loop Solar Array Drive (**SAD**) orbit-rate stepping ($3.64\,\mathrm{pulses\,s^{-1}}$). Two days later, a $+5^\circ$ roll slew caused solar intrusion into the ESA, followed by terminator-exit **thermal snap** spikes on the solar wing [@sabelhaus2001acds]. Across-track slews of the Gimbaled X-Band Antennas (**GXAs**) also occasionally disturbed the ETM+ scan mirror [@usgs2024l7handbook].
+
+For mission longevity, gyro health proved critical. Landsat 7 carried three 2-axis gyros and nominally required at least two for 3-axis rate sensing. On **May 5, 2004**, the Flight Operations Team (**FOT**) powered off **Gyro 3** after anomalous indications, leaving a **2-gyro** configuration with zero gyro redundancy [@usgs2024l7handbook; @esa2024eoportal_l7]. To protect against a second failure, NASA GSFC, USGS, Honeywell, The Hammers Company, and Lockheed Martin developed and uploaded **Virtual Gyro (V-Gyro)** contingency software on **February 1, 2006** [@esa2024eoportal_l7]. V-Gyro blended a **single remaining physical gyro** (1-gyro / reduced-gyro mode) with star-tracker, ESA, and magnetometer estimates to synthesize missing rate axes across precision imaging, maneuvers, and **Sun Pointing Attitude Mode (SPAM)** / Sun-Pointing Safehold (**SPSH**). Because both remaining gyros operated nominally through 2024 [@usgs2024l7handbook], V-Gyro remained validated in standby memory.
+
+### Distinguishing ADCS Reduced-Gyro Modes from ETM+ "Bumper Mode"
+
+ACDS reduced-gyro modes must not be confused with ETM+ **"Bumper Mode"**, a payload scan-mirror adaptation [@usgs2024l7handbook; @storey2004bumper]. The ETM+ **Scan Mirror Assembly (SMA)** swept bidirectionally at $6.997\,\mathrm{Hz}$ between leaf-spring bumpers, normally timed by optical **Scan Angle Monitor (SAM)** pulses. After the **May 31, 2003 (`21:45 UTC`) permanent Scan Line Corrector (SLC) failure** introduced $\sim 22\%$ wedge-shaped scan gaps [@usgs2024l7handbook], bumper wear degraded SAM turnaround synchronization. On **April 1, 2007**, ETM+ transitioned to **Bumper Mode**, letting the mirror bounce freely between physical bumpers while ground software applied geometric corrections pioneered on Landsat 5 in 2002 [@usgs2024l7handbook; @storey2004bumper].
+
+## Avionics, Flight Software, and the Solid State Recorder {#sec-ch06-avionics-ssr}
+
+### MIL-STD-1750A Spacecraft Controls Processors and MIL-STD-1553B Bus
+
+Spacecraft command, telemetry, power, thermal, and ACDS loops ran on dual-redundant **Spacecraft Controls Processors (SCPs)** paired with a **Controls Interface Unit (CIU)** and redundant Remote Telemetry and Command (**RTC**) boxes within the **Command and Data Handling (C&DH)** subsystem [@sabelhaus2001acds; @usgs2024l7handbook]. Both SCPs implemented the radiation-hardened 16-bit Military Standard 1750A (**MIL-STD-1750A**) instruction set architecture over a dual-redundant **MIL-STD-1553B** multiplex data bus [@holmes1998sim; @usgs2024l7handbook]. [Archival gap: exact SCP clock rate, RAM capacity, PROM/EEPROM byte sizes, and semiconductor part numbers are not reported in public primary NASA/USGS documentation.]
+
+Flight software comprised two independent loads [@sabelhaus2001acds; @holmes1998sim]: a **Safehold Package (SHP)** stored in non-volatile **Programmable Read-Only Memory (PROM) / Electrically Erasable PROM (EEPROM)** for launch (`RateNull`) and reset recovery, and a ground-modifiable **Flight Load Package (FLP)** compiled with the **JOVIAL (J73)** toolchain [@holmes1998sim] with critical state parameters backed in EEPROM. Hardware redundancy later saved the mission during two late-life failovers: **RTC A to RTC B on September 27, 2014** and **prime to redundant Clock Generator Circuit on October 18, 2014** [@usgs2024l7handbook].
+
+### The 378-Gigabit Solid State Recorder (SSR) and SEU Mitigation
+
+Landsat 7's defining avionics advance was its **$378\text{-Gbit}$ Solid State Recorder (SSR)** (often rounded to $380\,\mathrm{Gbit}$), the first high-capacity solid-state recorder on a civilian Landsat observatory [@usgs2024l7handbook; @williams1999overview; @esa2024eoportal_l7]. Built from **23 DRAM memory boards**, the SSR eliminated mechanical tape wear while storing **$42\text{ min}$** ($\sim 105$ uncompressed scenes) of wideband ETM+ data concurrently with **$29\text{ h}$** of narrowband housekeeping telemetry [@usgs2024l7handbook].
+
+Key operating features included [@usgs2024l7handbook]:
+
+- **Wideband Record vs. Playback:** The SSR recorded two $75\,\mathrm{Mbps}$ ETM+ **Channel Access Data Unit (CADU)** bitstreams ($150\,\mathrm{Mbps}$ total) into logical blocks and played back one or two pairs ($150$ or $300\,\mathrm{Mbps}$ aggregate) to the Broadband Switching Unit (**BSU**). It could record *or* play back wideband imagery—never both simultaneously—while concurrently recording and/or playing back narrowband housekeeping telemetry ($1.216$ or $4.864\,\mathrm{kbps}$ in; $256\,\mathrm{kbps}$ out to the S-band transponder) [@usgs2024l7handbook].
+- **Reed–Solomon EDAC and SEU Resilience:** Trapped protons and electrons in the **South Atlantic Anomaly (SAA)** and polar regions caused **Single Event Upsets (SEUs)** in DRAM (and triggered 14 ETM+ scan-mirror sync resets in one day during a **July 2000 solar flare**) [@usgs2024l7handbook]. **Reed–Solomon Error Detection and Correction (EDAC)** encoding on record and decoding on playback recovered single-bit and burst memory errors. Over 23 years, SEU-related shutdowns took **6 of 23 boards** offline (5 recoverable), leaving $\sim 84$-scene capacity—ample for LTAP's 400–500 daily scenes [@usgs2024l7handbook].
+- **Radio Frequency (RF) Downlinks:** Wideband links used **four X-band transmitters** switchable across **three GXAs** ($1.2^\circ$ beamwidth, $3.5\,\mathrm{W}$) at **$8082.5$, $8212.5$, and $8342.5\,\mathrm{MHz}$** ($150\,\mathrm{Mbps}$ per antenna) to the **Landsat Ground Network (LGN)**—Sioux Falls (**LGS**), Svalbard (**SGS**), Alice Springs (**ASN**), and North Pole (**NPA**)—and **International Ground Stations (IGS)**. Narrowband **Telemetry, Tracking, and Command (TT&C)** used zenith and nadir **S-band** omnidirectional antennas ($2106.4\,\mathrm{MHz}$ up; $2287.5\,\mathrm{MHz}$ down, $5\,\mathrm{W}$) via LGN and **TDRSS** (without a high-gain S-band dish, TDRSS supported real-time commands/telemetry and 2-way Doppler ranging, but not $256\,\mathrm{kbps}$ SSR telemetry dumps) [@usgs2024l7handbook; @esa2024eoportal_l7].
+
+| Subsystem | Verified Specification (Landsat 7 Observatory) | Primary Source |
+|:---|:---|:---|
+| **Bus & Contractor** | Modified Landsat 6 / TIROS–DMSP heritage 3-axis bus; LMMS Valley Forge (NASA `NAS5-32633`) | @holmes1998sim; @helfrich2000solar |
+| **Dimensions & Mass** | $4.3\,\mathrm{m}$ long $\times$ $2.8\,\mathrm{m}$ dia.; $\sim 2,200\,\mathrm{kg}$ ($4,800\,\mathrm{lb}$) launch mass | @usgs_l7_mission; @esa2024eoportal_l7 |
+| **Solar Array** | Single $8.5\,\mathrm{m}$ 4-panel Si wing ($17.1\,\mathrm{m}^2$, canted $20^\circ$); $2,252\,\mathrm{W}$ at $32.9\,\mathrm{V_{DC}}$ BOL ($1,658\,\mathrm{W}$ CDR EOL) | @helfrich2000solar; @usgs2024l7handbook |
+| **Batteries & Bus** | Two $50\,\mathrm{Ah}$ $\mathrm{NiH_2}$ batteries (modified wine-rack, $1.50^\circ\mathrm{C}$ flight $\Delta T$); $28\,\mathrm{V}$ bus | @usgs2024l7handbook; @choi1999battery |
+| **Propulsion** | Single-tank blowdown $\mathrm{N_2H_4}$, $122.5\,\mathrm{kg}$ ($270\,\mathrm{lb}$) loaded; twelve $4.45\,\mathrm{N}$ ($1\,\mathrm{lbf}$) Olin REAs | @usgs_l7_mission; @sabelhaus2001acds |
+| **ACDS Hardware** | Honeywell IMU (3 $\times$ 2-DOF gyros), dual Ball CT-601 star trackers (CSA), Barnes ESA, 9 Adcole CSS, 2 NASA TAM, 4 Honeywell RWAs, 2 Ithaco MTRs | @sabelhaus2001acds; @esa2024eoportal_l7 |
+| **Avionics & FSW** | Dual MIL-STD-1750A SCPs, CIU, redundant RTCs, MIL-STD-1553B bus; JOVIAL J73 Flight Software (FSW: SHP in PROM/EEPROM; FLP uploaded) | @sabelhaus2001acds; @holmes1998sim |
+| **SSR & Downlink** | $378\,\mathrm{Gbit}$ DRAM SSR (23 boards, Reed–Solomon EDAC; $\sim 105$ scenes BOL / $\sim 84$ scenes 2022); $3\times$ GXA X-band ($150\,\mathrm{Mbps}$/ch, $300\,\mathrm{Mbps}$ playback); S-band omni | @usgs2024l7handbook |
+| **End-of-Life & Decomm.** | Lowered to $697\,\mathrm{km}$ (Apr 2022 ESM); final imagery May 2024; disposal burns Apr 2025 ($688\,\mathrm{km}$); passivated & decommissioned **Jun 4, 2025** | @usgs_l7_esm; @usgs_l7_farewell_2025; @usgs_l7_decomm_2025 |
+
+: Verified Landsat 7 spacecraft bus, avionics, and end-of-life summary (snapshot as of December 30, 2026). {#tbl-l7-bus-specs}
+
+## Extended Science Mission, OSAM-1, and 2025 Decommissioning {#sec-ch06-end-of-life}
+
+### 2017–2022 Orbital Drift and the Extended Science Mission (697 km)
+
+Following its 20th and final inclination burn on **February 7, 2017**, Landsat 7 reached $10{:}14{:}58\text{ a.m.}$ MLT on August 11, 2017 and drifted steadily earlier, crossing below $09{:}00\text{ a.m.}$ by late 2021 [@usgs2024l7handbook]. @qiu2021drifting showed that drifting ETM+ observations remained scientifically valuable when paired with Landsat 8 and bidirectional reflectance normalization.
+
+To yield the $705\,\mathrm{km}$ WRS-2 orbit to **Landsat 9** (launched September 27, 2021), USGS paused imaging on **April 6, 2022** and lowered Landsat 7 by $8\,\mathrm{km}$ to **$697\,\mathrm{km}$** [@usgs2024l7handbook; @usgs_l7_esm]. Because ETM+ remained healthy, USGS launched the **Extended Science Mission (ESM)** on **May 5, 2022**, collecting **over 175,000 scenes** ($\sim 450\,\mathrm{scenes/day}$) in a non-repeating drifting orbit earlier than $08{:}30\text{–}08{:}45\text{ a.m.}$ processed to Collection 2 Level-1 and Level-2 products [@usgs2024l7handbook; @usgs_l7_esm].
+
+### OSAM-1 (Restore-L) Servicing Concept and 2024 Cancellation
+
+The $697\,\mathrm{km}$ orbit also served as an "orbit-in-waiting" for NASA's robotic servicing mission, initiated as **Restore-L** (2016; Key Decision Point-B [**KDP-B**] in April 2017 at $\$626\text{–}\$753\,\mathrm{M}$) and renamed **On-Orbit Servicing, Assembly, and Manufacturing 1 (OSAM-1)** in April 2020 upon adding Maxar's Space Infrastructure Dexterous Robot (**SPIDER**) payload [@nasa_oig_osam1; @usgs_l7_esm]. OSAM-1 aimed to grapple unprepared Landsat 7, cut thermal blankets and propellant caps, and transfer at least **$10\,\mathrm{kg}$ of hydrazine** [@nasa_oig_osam1; @usgs2024l7handbook].
+
+Entering Phase C in mid-2020 with a $\$1.78\,\mathrm{B}$ Agency Baseline Commitment (**ABC**), OSAM-1 was rebaselined in April 2022 to **$\$2.05\,\mathrm{B}$** and a December 2026 launch date, while **NASA Office of Inspector General (OIG) Report IG-24-002** (October 4, 2023) documented 25–30 month delays on Maxar's firm-fixed-price (**FFP**) bus and SPIDER contracts alongside GSFC robot-electronics and Light Detection and Ranging (**LiDAR**) bottlenecks [@nasa_oig_osam1]. On **March 1, 2024**, NASA formally canceled OSAM-1, citing cost/schedule growth and industry evolution away from refueling unprepared legacy satellites [@nasa_osam1_stop].
+
+### Imaging Suspension, Final Las Vegas Capture, and June 4, 2025 Passivation
+
+As orbital drift moved Landsat 7 into **continuous full sunlight**, constant solar-array charging overheated the $\mathrm{NiH_2}$ batteries. At **`02:41:50 UTC` on January 19, 2024**, controllers activated an alternate power-depletion mode that suspended science imaging [@usgs2024l7handbook; @usgs_l7_esm]. After exiting full sunlight in mid-April 2024, Landsat 7 downlinked its final imagery in **May 2024**, highlighted by a **May 28, 2024** scene of **Las Vegas, Nevada** paired with a July 4, 1999 calibration capture [@usgs_l7_final_images; @usgs_l7_decomm_2025].
+
+After solar-cycle drag lowered the orbit to $\sim 692\,\mathrm{km}$, controlled burns on **April 8 and April 15, 2025** exhausted all remaining usable hydrazine and circularized the orbit at **$688\,\mathrm{km}$ ($427.5\,\mathrm{mi}$)** to reduce conjunction risk with future missions such as **Landsat 10** [@usgs_l7_farewell_2025]. From **May 27 to June 4, 2025**, the FOT at GSFC executed **passivation**: bleeding batteries, disconnecting charging circuits, disabling fuel-line heaters, slewing the solar array off-sun, shutting down ACDS, and engaging a power-management safeguard loop [@usgs_l7_farewell_2025]. On **June 4, 2025 at 1:08 p.m. CST** (as reported by USGS; $19{:}08\,\mathrm{UTC}$ standard or $18{:}08\,\mathrm{UTC}$ if Central Daylight Time), the final S-band command permanently ended communications [@usgs_l7_farewell_2025; @usgs_l7_decomm_2025].
+
+### Post-Mission Disposal Standards: From the 25-Year Rule to the 5-Year Rule
+
+Left passive at $688\,\mathrm{km}$, Landsat 7 is projected to reenter Earth's atmosphere naturally in roughly **55 years** [@usgs_l7_farewell_2025; @usgs_l7_decomm_2025]. Its 1990s baseline predated modern disposal mandates: legacy Inter-Agency Space Debris Coordination Committee (**IADC**) and **NASA-STD-8719.14** standards specified a **25-year** post-mission disposal limit, yet after 26 years of life extensions Landsat 7 lacked the $\Delta v$ ($\sim 30\text{–}45\,\mathrm{m\,s^{-1}}$) to reach a $<25\text{-year}$ decay orbit [@nasa_std_8719_14; @usgs_l7_farewell_2025]. By contrast, in **September 2022**, the U.S. Federal Communications Commission (**FCC**) adopted its **FCC 22-74 "5-year rule"** (effective September 29, 2024 for new LEO licenses), cutting post-mission disposal from 25 years to **5 years** [@fcc_22_74_debris]. Consequently, Landsat 8, Landsat 9, and the preliminary Landsat 10 architecture must reserve dedicated end-of-life deorbit propellant from initial design.
+
+## Further Reading, Wikipedia, and Video Resources
+
+- **Further Reading**: @sabelhaus2001acds provides the primary engineering analysis of Landsat 7's ACDS hardware, Kalman filter architecture, and early anomalies; @goward2001landsat7 documents the scientific and operational design of the Landsat 7 mission; @usgs2024l7handbook (`LSDS-1927` v3.0) serves as the definitive reference on the observatory, SSR, Extended Science Mission, and subsystem status through 2024; and @nasa_oig_osam1 (`IG-24-002`) details the OSAM-1 robotic refueling effort targeting Landsat 7.
+- **Wikipedia**: [Landsat 7](https://en.wikipedia.org/wiki/Landsat_7); [Attitude control](https://en.wikipedia.org/wiki/Attitude_control); [OSAM-1](https://en.wikipedia.org/wiki/OSAM-1); [Delta II](https://en.wikipedia.org/wiki/Delta_II); [Space debris](https://en.wikipedia.org/wiki/Space_debris)
+- **YouTube**: [A Planet in Focus - Landsat 7's Legacy](https://www.youtube.com/watch?v=1ZBXntgvtIo) — NASA Goddard Space Flight Center retrospective on Landsat 7's 26-year mission and June 2025 decommissioning (2025); [Eyes on Earth Episode 85 - Landsat 7 Extended Science Mission](https://www.youtube.com/watch?v=R2BA2q0q3IQ) — U.S. Geological Survey (USGS) podcast on lowering Landsat 7 to 697 km and acquiring ESM imagery (2024).

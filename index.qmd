@@ -19,7 +19,7 @@ Core conceptual sections require only high-school algebra; calculus, spherical t
 | **ERTS-1 (ERTS-A / Landsat 1)** | Jul 23, 1972 | Nimbus-derived (GE) | RBV (3-cam), MSS (4-band) | 917 km, 18-day (WRS-1) | Decommissioned Jan 6, 1978 |
 | **Landsat 2** | Jan 22, 1975 | Nimbus-derived (GE) | RBV (3-cam), MSS (4-band) | 917 km, 18-day (WRS-1) | Ops ended Feb 1982; decommissioned Jul 27, 1983 |
 | **Landsat 3** | Mar 5, 1978 | Nimbus-derived (GE) | RBV (2-cam pan), MSS (5-band) | 917 km, 18-day (WRS-1) | Decommissioned Sep 7, 1983 |
-| **Landsat 4** | Jul 16, 1982 | MMS (GE Astro Space / Fairchild) | MSS (4-band), TM (7-band) | 705 km, 16-day (WRS-2) | Decommissioned Jun 15, 2001 |
+| **Landsat 4** | Jul 16, 1982 | MMS (GE Astro Space / Fairchild) | MSS (4-band), TM (7-band) | 705 km, 16-day (WRS-2) | Decommissioned Jun 15, 2001; decayed Oct 8, 2025 |
 | **Landsat 5** | Mar 1, 1984 | MMS (GE Astro Space / Fairchild) | MSS (4-band), TM (7-band) | 705 km, 16-day (WRS-2) | Decommissioned Jun 5, 2013 |
 | **Landsat 6** | Oct 5, 1993 | Tiros/DMSP-derived (GE Astro Space / Martin Marietta) | ETM (8-band w/ 15 m pan) | 705 km target | Launch failure (failed to reach orbit) |
 | **Landsat 7** | Apr 15, 1999 | Tiros/DMSP-derived (Lockheed Martin) | ETM+ (8-band; SLC-off post-2003) | 705 km, 16-day (WRS-2) | Imaging suspended Jan 2024; final science May 2024; decommissioned Jun 4, 2025 |

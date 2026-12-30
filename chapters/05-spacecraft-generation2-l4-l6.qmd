@@ -1,5 +1,194 @@
 # Second-Generation Spacecraft: Landsat 4, Landsat 5, and the Landsat 6 Loss
 
-<!-- STUB:stage-2 -->
+Landsats 4, 5, and 6 form the technological and institutional hinge of the Landsat program. With Landsats 4 and 5, the National Aeronautics and Space Administration (NASA) retired the adapted Nimbus weather-satellite bus of the 1970s and introduced a purpose-built modular architecture capable of supporting the $30\,\mathrm{m}$ Thematic Mapper (TM) from a $705\,\mathrm{km}$ orbit [@ge1982landsatd_vol1; @nasa_gsfc_landsat4]. That platform produced one of the most durable spacecraft in Earth-observation history: Landsat 5 operated for 29 years, 3 months, and 4 days despite a 3-year design life [@usgs_l5_decomm_2013]. By contrast, Landsat 6—built and launched under commercial management by the Earth Observation Satellite Company (EOSAT) on an adapted meteorological bus—detonated internally during ascent on October 5, 1993, leaving Landsat 5 alone to bridge the 15-year gap until Landsat 7 [@mcgunigal1995landsat6; @nasa_l5_guinness_2013].
 
-Section pending completion in stage-2.
+## Why Second-Generation Landsat Needed a New Bus {#sec-ch05-primer}
+
+To understand the architectural leap from Landsat 3 to Landsat 4, compare a wide-angle snapshot with a telephoto scan from a moving vehicle. Landsats 1–3 carried the Multispectral Scanner (MSS) and Return Beam Vidicon (RBV) at $917\,\mathrm{km}$ altitude, recording $15.06\,\mathrm{Mbps}$ of MSS imagery onto mechanical wideband tape recorders (Chapter 4). Landsat 4—originally designated **Landsat-D**—descended to a $705\,\mathrm{km}$, $98.2^\circ$ sun-synchronous orbit on Worldwide Reference System-2 (WRS-2) and introduced the seven-band **TM** at $30\,\mathrm{m}$ reflective resolution ($84.9\,\mathrm{Mbps}$, nearly six times the MSS rate) [@ge1982landsatd_vol1; @usgs_landsat4].
+
+Four coupled requirements rendered the first-generation Nimbus bus obsolete:
+
+1. **Sub-pixel pointing stability.** Registering $30\,\mathrm{m}$ pixels across a $185\,\mathrm{km}$ swath demanded three-axis zero-momentum attitude control accurate to $0.01^\circ$ with angular rate stability of $10^{-6}\,\mathrm{deg\,s^{-1}}$ [@ge1982landsatd_vol1; @usgs_landsat4].
+2. **Real-time wideband relay without tape recorders.** To eliminate wear-prone wideband payload tape recorders, NASA built Landsats 4 and 5 around real-time relay through the Tracking and Data Relay Satellite System (TDRSS) at Ku-band alongside direct X-band and S-band ground links [@ge1982landsatd_vol1; @nasa_gsfc_landsat4].
+3. **Higher power and thermal margin.** Running TM, MSS, and Traveling Wave Tube Amplifiers (TWTAs) simultaneously required a canted sun-tracking solar array and regulated direct current (DC) power bus [@ge1982landsatd_vol1].
+4. **Space Shuttle serviceability.** Late-1970s plans envisioned Space Shuttle astronauts retrieving or refueling Landsat-D in orbit, dictating slide-out modules, jettisonable booms, grapple trunnions, and an oversized auxiliary propellant tank [@ge1982landsatd_vol1; @nasa_gsfc_landsat5].
+
+When EOSAT later procured Landsat 6 under the Land Remote Sensing Commercialization Act of 1984 (Chapter 3), commercial cost pressure and the cancellation of polar Shuttle servicing drove a return to an expendable weather-satellite bus—with fatal consequences in the propulsion manifold [@mowle1991landsat6; @mcgunigal1995landsat6].
+
+## The Multimission Modular Spacecraft Architecture (Landsats 4 and 5) {#sec-ch05-mms}
+
+NASA Goddard Space Flight Center (GSFC) developed the **Multimission Modular Spacecraft (MMS)** in the mid-1970s as a standardized bus first flown on the Solar Maximum Mission (SMM, 1980) and later on Landsats 4 and 5, the Upper Atmosphere Research Satellite (UARS), the Extreme Ultraviolet Explorer (EUVE), and the Ocean Topography Experiment (TOPEX/Poseidon) [@trevathan1984nssc1; @nasa_gsfc_landsat4]. **Fairchild Space and Electronics Company** built the standardized MMS modules, while **General Electric (GE) Space Systems Division** (later **GE Astro Space**, Valley Forge, Pennsylvania) designed and integrated the mission-unique **Instrument Module (IM)**, transition adapter, solar array, and Delta launch interfaces under NASA contract NAS5-25300 [@ge1982landsatd_vol1; @usgs_landsat4].
+
+The Landsat-D flight segment comprised two mated halves [@ge1982landsatd_vol1]:
+
+- **Standard MMS Core:** A triangular primary structure carrying three $48 \times 48 \times 12\,\mathrm{in}$ ($1.22 \times 1.22 \times 0.30\,\mathrm{m}$) electronic modules—the **Modular Power Subsystem (MPS)**, **Modular Attitude Control Subsystem (MACS)**, and **Communications and Data Handling (C&DH)** module—plus the aft **Propulsion Module (PM-1A)** [@ge1982landsatd_vol1].
+- **Mission-Unique IM and Transition Adapter:** Built with aluminum and graphite struts forward of the MMS triangle, housing the TM, MSS, **Wideband Communications Subsystem (WBCS)**, **Power Distribution Unit (PDU)**, **Signal Conditioning and Control Unit (SC&CU)**, **Solar Array Retention, Deployment, and Jettison Assembly (SARDJA)**, an experimental **Global Positioning System (GPS)** receiver, and three forward Shuttle retrieval trunnions [@ge1982landsatd_vol1; @usgs_landsat5].
+
+The pre-launch mass budget in the *LANDSAT-D Flight Segment Operations Manual* totaled $4{,}424.24\,\mathrm{lb}$ ($2{,}006.8\,\mathrm{kg}$), including $517.20\,\mathrm{lb}$ ($234.6\,\mathrm{kg}$) of hydrazine and nitrogen pressurant for a dry mass of $3{,}907.04\,\mathrm{lb}$ ($1{,}772.2\,\mathrm{kg}$) [@ge1982landsatd_vol2]. NASA/U.S. Geological Survey (USGS) records report launch weights of $1{,}941\,\mathrm{kg}$ ($1{,}407\,\mathrm{kg}$ dry) for Landsat 4 and $1{,}938\,\mathrm{kg}$ ($1{,}407\,\mathrm{kg}$ dry; $\sim 2{,}200\,\mathrm{kg}$ rounded on USGS summary pages) for Landsat 5 [@usgs_landsat4; @usgs_landsat5].
+
+| Subsystem / Parameter | Landsat 4 (`1982-072A`) | Landsat 5 (`1984-021A`) | Landsat 6 *(Lost at Launch)* |
+|:---|:---|:---|:---|
+| **NORAD / COSPAR ID** | `13367` / `1982-072A` | `14780` / `1984-021A` | None *(failed prior to orbit)* |
+| **Launch & Site** | July 16, 1982; Delta 3920, VAFB | March 1, 1984; Delta 3920, VAFB | Oct 5, 1993 (`17:56:29 UTC`); Titan II 23G-5, VAFB SLC-4W |
+| **Bus / Integrator** | Fairchild MMS / GE Astro Space | Fairchild MMS / GE Astro Space | GE Astro Space / Martin Marietta (TIROS-N / DMSP) |
+| **Nominal Mass** | $1{,}941\,\mathrm{kg}$ ($1{,}407\,\mathrm{kg}$ dry; $2{,}006.8\,\mathrm{kg}$ manual) | $1{,}938\,\mathrm{kg}$ ($1{,}407\,\mathrm{kg}$ dry; $\sim 2{,}200\,\mathrm{kg}$ USGS) | $\sim 2{,}750\,\mathrm{kg}$ launch w/ AKM ($\sim 2{,}200\,\mathrm{kg}$ bus; $4.3 \times 2.8\,\mathrm{m}$) |
+| **Imaging Sensors** | TM + MSS *(no RBV)* | TM + MSS *(no RBV)* | ETM *(single sensor, $15\,\mathrm{m}$ panchromatic)* |
+| **Solar Array & Bus** | 4-panel Si ($13.9\,\mathrm{m}^2$); $1{,}430\,\mathrm{W}$ BOL; $28\,\mathrm{V\,DC}$ | 4-panel Si ($13.9\,\mathrm{m}^2$); $1{,}430\,\mathrm{W}$ BOL; $28\,\mathrm{V\,DC}$ | 4-panel ("Four-Pack") sun-tracking Si wing ($1{,}430\,\mathrm{W}$ design) |
+| **Batteries** | Three $50\,\mathrm{Ah}$ NiCd ($100\,\mathrm{Ah}$ rated ops) | Three $50\,\mathrm{Ah}$ NiCd ($100\,\mathrm{Ah}$ rated ops) | Two $50\,\mathrm{Ah}$ NiCd (`BP8` 8-cell, `BP9` 9-cell) |
+| **Flight Computer** | Dual 18-bit NSSC-1, $65{,}536$-word core | Dual 18-bit NSSC-1, $65{,}536$-word core | Dual MIL-STD-1750A SCPs |
+| **Propulsion** | PM-1A + ATK ($234.6\,\mathrm{kg}$); 12x $0.89\,\mathrm{N}$, 4x $22.2\,\mathrm{N}$ | PM-1A + ATK ($234.6\,\mathrm{kg}$); 12x $0.89\,\mathrm{N}$, 4x $22.2\,\mathrm{N}$ | Star 37XFP AKM; $122.5\,\mathrm{kg}$ $\mathrm{N_2H_4}$; 4x $445\,\mathrm{N}$ REAs, 4x $5.1\,\mathrm{N}$ OAEs, 8x $7.1\,\mathrm{N}$ NEAs |
+| **Wideband Storage** | None *(2 narrowband HK recorders)* | None *(2 narrowband HK recorders)* | Dual LRS digital tape recorders |
+| **Downlinks** | TDRSS Ku-band, direct X-band, S-band | TDRSS Ku-band, direct X-band, S-band | 5 X-band transmitters, 3 gimbaled X-band antennas |
+| **Status / Fate** | Decomm. Jun 15, 2001; decayed Oct 8, 2025 | Decomm. Jun 5, 2013; $597 \times 504\,\mathrm{km}$ orbit | Ruptured manifold Oct 5, 1993; reentered $\sim T+1{,}808\,\mathrm{s}$ |
+| **Sources** | @ge1982landsatd_vol1; @usgs_landsat4; @celestrak_satcat_l4 | @ge1982landsatd_vol1; @usgs_landsat5; @celestrak_satcat_l5 | @usgs_landsat6; @mowle1991landsat6; @mcgunigal1995landsat6 |
+
+: Comparative spacecraft bus specifications for Landsats 4, 5, and 6—covering Television Infrared Observation Satellite Next (TIROS-N), Defense Meteorological Satellite Program (DMSP), Enhanced Thematic Mapper (ETM), NASA Standard Spacecraft Computer-1 (NSSC-1), Auxiliary Tank Kit (ATK), Military Standard 1750A (MIL-STD-1750A) Spacecraft Controls Processors (SCPs), Apogee Kick Motor (AKM), Rocket Engine Assemblies (REAs), Orbit Adjust Engines (OAEs), Nitrogen Engine Assemblies (NEAs), Landsat Recorder System (LRS), housekeeping (HK) recorders, North American Aerospace Defense Command (NORAD) and Committee on Space Research (COSPAR) identifiers, Vandenberg Air Force Base (VAFB), and Space Launch Complex 4 West (SLC-4W) (snapshot as of December 30, 2026). {#tbl-gen2-comparison}
+
+## Power, Thermal Control, Propulsion, and Wideband Links (Landsats 4 and 5) {#sec-ch05-power-thermal-prop}
+
+### Electrical Power Subsystem and Solar Array
+
+A single-wing, rigid four-panel silicon solar array spanning $150\,\mathrm{ft}^2$ ($13.9\,\mathrm{m}^2$) generated approximately $1{,}430\,\mathrm{W}$ nominal beginning-of-life (BOL) power [@ge1982landsatd_vol1; @usgs_landsat4] (end-of-life [EOL] array wattage is [Archival gap: not reported in public primary documentation]). Driven at one revolution per orbit by redundant stepper motors inside the **Solar Array Drive and Power Transmission Assembly (SADAPTA)**, the outer three panels were canted $22^\circ$ with an offset rotation axis to maximize solar collection without obstructing the TDRSS dish [@ge1982landsatd_vol1].
+
+Array output ($40\text{–}125\,\mathrm{V\,DC}$, up to $72\,\mathrm{A}$ and $4{,}500\,\mathrm{W}$ peak rating) fed the MPS **Power Regulator Unit (PRU)**—a switching **Peak Power Tracker (PPT)** supplying up to $3{,}600\,\mathrm{W}$ onto an **unregulated $28\,\mathrm{V\,DC}$ bus** ($22\text{–}35\,\mathrm{V\,DC}$) [@ge1982landsatd_vol1]. When battery charge demand dropped, the PRU shifted to Voltage Limit mode with temperature-compensated charge control (inhibiting charge above $35^\circ\mathrm{C}$). Three **50-Ah NASA Standard Nickel-Cadmium (NiCd) batteries** (`BATT #1–#3`, 22 cells each; $150\,\mathrm{Ah}$ nameplate, $100\,\mathrm{Ah}$ operational rating as summarized on USGS mission pages, while Landsat 4 summaries cite a two-battery $100\,\mathrm{Ah}$ configuration) powered eclipse passes [@ge1982landsatd_vol1; @usgs_landsat4; @usgs_landsat5]. The MPS **Bus Protection Assembly (BPA)**, **Power Control Unit (PCU)**, **Signal Conditioning Assembly (SCA)**, and IM **PDU** protected payload buses with $150\,\mathrm{A}$ fuses and shed non-essential loads if battery voltage fell below $24.2\,\mathrm{V}$ ($1.10\,\mathrm{V\,cell^{-1}}$) for $24\,\mathrm{s}$ [@ge1982landsatd_vol1].
+
+### Thermal Control Subsystem
+
+The **Thermal Control Subsystem (TCS)** isolated each MMS module nearly adiabatically (suppressing conductive heat flow across structural mounts) to stabilize optical alignments and battery temperatures [@ge1982landsatd_vol1]:
+
+- **Thermal Louvers:** Bimetal-actuated louvers on the MACS, C&DH, MPS, and TM housings modulated radiative heat rejection automatically [@ge1982landsatd_vol2].
+- **Multilayer Insulation (MLI) and Coatings:** Aluminized-film MLI blankets and thermal coatings suppressed solar and deep-space heat exchange across the IM and PM-1A [@ge1982landsatd_vol2].
+- **Passive Radiative Cooler:** A two-stage cryogenic radiator on the anti-Sun side of the TM cooled Bands 5–7 infrared detectors passively toward deep space [@ge1982landsatd_vol1; @ge1982landsatd_vol2].
+- **Active Heaters:** Dual independent heater circuits (Delta on-orbit versus Shuttle recovery) with mechanical thermostats and thermistors protected hydrazine lines and optics [@ge1982landsatd_vol2].
+
+### PM-1A Hydrazine Propulsion Module
+
+The aft **PM-1A Propulsion Module** operated as a blowdown monopropellant hydrazine ($\mathrm{N_2H_4}$) system pressurized with $3.2\,\mathrm{lb}$ ($1.45\,\mathrm{kg}$) of nitrogen ($\mathrm{N_2}$) [@ge1982landsatd_vol1]. Alongside three standard baseline Propulsion Module (**PM-1**) spherical elastomeric-diaphragm tanks ($167\,\mathrm{lb}$ / $75.7\,\mathrm{kg}$ combined capacity across the three tanks, 3:1 blowdown), Landsats 4 and 5 carried a mission-unique **Auxiliary Tank Kit (ATK)** tank ($345\,\mathrm{lb}$ / $156.5\,\mathrm{kg}$, 6:1 blowdown), yielding **$517.20\,\mathrm{lb}$ ($234.6\,\mathrm{kg}$) total capacity ($510\,\mathrm{lb}$ / $231.3\,\mathrm{kg}$ usable, accounting for $2.0\,\mathrm{lb}$ line/manifold margin)** [@ge1982landsatd_vol1]. Sized originally to lower the spacecraft for Space Shuttle retrieval and re-boost it afterward, that reserve later enabled Landsat 5's multi-decade station-keeping against atmospheric drag [@ge1982landsatd_vol1; @nasa_gsfc_landsat5].
+
+Four aft **Rocket Engine Modules (REMs A–D)**—grouped into redundant pairs (primary `B/D`, backup `A/C`)—each held **three $0.2\,\mathrm{lbf}$ ($0.89\,\mathrm{N}$) attitude-control thrusters** ($12$ total) and **one $5.0\,\mathrm{lbf}$ ($22.2\,\mathrm{N}$) orbit-adjust thruster** ($4$ total) [@ge1982landsatd_vol1]. Redundant **Propulsion Module Electronics (`PME-A/B`)** stretched $6\,\mathrm{ms}$ discrete commands into $280\,\mathrm{ms}$ or $1\,\mathrm{s}$ pulses with off-pulsing to null center-of-gravity offset torques during orbital maneuvers [@ge1982landsatd_vol1].
+
+### Wideband Communications and the No-Recorder Gamble
+
+With no wideband payload tape recorders, the WBCS streamed imagery live [@ge1982landsatd_vol1; @nasa_gsfc_landsat4]. A **Digital Switching Unit (DSU)** encoded the $84.9\,\mathrm{Mbps}$ TM stream (in-phase) and $15.06\,\mathrm{Mbps}$ MSS stream (quadrature) via **Unbalanced Quadrature Phase-Shift Keying (UQPSK)** onto two radio frequency (RF) paths [@ge1982landsatd_vol1]:
+
+1. **Ku-Band TDRSS Link:** Upconverted to $15{,}003.4\,\mathrm{MHz}$ return ($13{,}775\,\mathrm{MHz}$ forward), amplified by redundant **$22\,\mathrm{W}$ Ku-band TWTAs**, and steered via a $1.8\,\mathrm{m}$ dish on a $13\,\mathrm{ft}$ ($\sim 4\,\mathrm{m}$) bifold boom with closed-loop monopulse autotrack ($0.10^\circ$ $3\sigma$ error) [@ge1982landsatd_vol1].
+2. **Direct X-Band and S-Band Links:** A **$44\,\mathrm{W}$ X-band TWTA** drove a shaped-beam Earth-coverage antenna at $8{,}213.5\,\mathrm{MHz}$ across a $\pm 63.8^\circ$ horizon-to-horizon cone ($127.6^\circ$ total beamwidth), complemented by $2{,}287.5\,\mathrm{MHz}$ S-band transmitters for MSS readout and $8/32\,\mathrm{kbps}$ C&DH telemetry from two **narrowband** housekeeping (HK) tape recorders [@ge1982landsatd_vol1; @nasa_gsfc_landsat4].
+
+## Attitude Control and NSSC-1 Avionics {#sec-ch05-adcs-avionics}
+
+### Zero-Momentum MACS Sensors and Actuators
+
+To maintain $0.01^\circ$ pointing and $10^{-6}\,\mathrm{deg\,s^{-1}}$ stability, the MACS integrated inertial, celestial, solar, magnetic, and Earth-horizon sensors with reaction-wheel and magnetic actuators [@ge1982landsatd_vol1]:
+
+- **DRIRU-II (Dry Rotor Inertial Reference Unit II):** Three orthogonal Teledyne `SDG-5` two-degree-of-freedom (2-DOF) dry tuned-gimbal gyroscopes (`Channels A, B, C`) provided six sensing axes so any two active channels delivered full three-axis rate and attitude increments ($0.05\,\mathrm{arcsec\,pulse^{-1}}$ low-rate; $0.8\,\mathrm{arcsec\,pulse^{-1}}$ high-rate) with analog temperature compensation [@ge1982landsatd_vol1].
+- **Fixed-Head Star Trackers (FHST #1 and #2):** Two **Image Dissector Tube (IDT)** star trackers locked onto stars of magnitude $3$ to $5.7$ (nominal threshold $4.0$) at $100\,\mathrm{Hz}$, shielded by **Bright Object Sensors (BOS)** that closed mechanical shutters whenever the Sun approached within $28^\circ$ or Earth's limb within $17.5^\circ$ [@ge1982landsatd_vol1].
+- **Fine Sun Sensors (FSS), Three-Axis Magnetometers (TAM1/2), and ESAM:** FSS units supported acquisition and solar referencing; redundant flux-gate magnetometers (`TAM1/2`, $\pm 1{,}000\,\mathrm{mG}$ [$\pm 100\,\mu\mathrm{T}$], $8\,\mathrm{mG}$ [$0.8\,\mu\mathrm{T}$] resolution) measured Earth's field; and a scanning infrared **Earth Sensor Assembly Module (ESAM)** drove an analog **Safehold Mode** whenever the **Computer Status Monitor (CSM)** missed three consecutive $1\,\mathrm{Hz}$ computer heartbeats [@ge1982landsatd_vol1].
+- **Standard Reaction Wheels (SRWs) and Magnetic Torquers:** Four NASA **SRWs** (Roll, Pitch, Yaw, and equiangular Skew) stored **$21.9\,\mathrm{N\cdot m\cdot s}$** nominal angular momentum at $2{,}400$ revolutions per minute ($\mathrm{RPM}$, $\approx 251\,\mathrm{rad\,s^{-1}}$) with **$0.16\,\mathrm{N\cdot m}$** torque [@ge1982landsatd_vol1]. Three orthogonal dual-winding **Magnetic Torquer** rods ($29.2\,\mathrm{in}$ on X/Y, $15.75\,\mathrm{in}$ on Z; $63\,\mathrm{A\cdot m^2}$ per winding) unloaded wheel momentum below $1{,}000\,\mathrm{RPM}$ ($\approx 105\,\mathrm{rad\,s^{-1}}$) against Earth's geomagnetic field [@ge1982landsatd_vol1].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Reaction-Wheel Momentum Exchange and Magnetic Unloading"}
+Let $\mathbf{J}_{\mathrm{sc}}$ be the spacecraft inertia tensor ($\mathrm{kg\,m^2}$), $\boldsymbol{\omega}$ the body angular velocity ($\mathrm{rad\,s^{-1}}$), and $\mathbf{h}_{\mathrm{w}}$ the net angular momentum stored in the four reaction wheels ($\mathrm{N\cdot m\cdot s}$). Under environmental disturbance torque $\boldsymbol{\tau}_{\mathrm{ext}}$ and magnetic unloading torque $\boldsymbol{\tau}_{\mathrm{mag}}$, Euler's equation gives:
+
+$$
+\mathbf{J}_{\mathrm{sc}}\dot{\boldsymbol{\omega}} + \boldsymbol{\omega} \times \left(\mathbf{J}_{\mathrm{sc}}\boldsymbol{\omega} + \mathbf{h}_{\mathrm{w}}\right) = -\dot{\mathbf{h}}_{\mathrm{w}} + \boldsymbol{\tau}_{\mathrm{ext}} + \boldsymbol{\tau}_{\mathrm{mag}}
+$$ {#eq-ch05-euler}
+
+Wheels absorb short-term disturbances via $-\dot{\mathbf{h}}_{\mathrm{w}}$, while magnetic torquers command dipole moment $\mathbf{m}_{\mathrm{torq}}$ against local geomagnetic flux density $\mathbf{B}$ measured by `TAM1/2`:
+
+$$
+\boldsymbol{\tau}_{\mathrm{mag}} = \mathbf{m}_{\mathrm{torq}} \times \mathbf{B} = -k_u \left(\mathbf{h}_{\mathrm{w}} - \mathbf{h}_{\mathrm{ref}}\right)_\perp
+$$ {#eq-ch05-magtorque}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $\mathbf{J}_{\mathrm{sc}}$ | Spacecraft inertia tensor | $\mathrm{kg\,m^2}$ |
+| $\boldsymbol{\omega}$ | Body angular velocity | $\mathrm{rad\,s^{-1}}$ |
+| $\mathbf{h}_{\mathrm{w}}, \mathbf{h}_{\mathrm{ref}}$ | Net and reference wheel momentum | $\mathrm{N\cdot m\cdot s}$ |
+| $\boldsymbol{\tau}_{\mathrm{ext}}, \boldsymbol{\tau}_{\mathrm{mag}}$ | Environmental and magnetic torque | $\mathrm{N\cdot m}$ |
+| $\mathbf{m}_{\mathrm{torq}}$ | Torquer dipole moment ($63\,\mathrm{A\cdot m^2}$/winding) | $\mathrm{A\cdot m^2}$ |
+| $\mathbf{B}$ | Geomagnetic flux density | $\mathrm{T}$ |
+| $k_u$ | Momentum-unloading gain | $\mathrm{s^{-1}}$ |
+
+Because $\mathbf{m}_{\mathrm{torq}} \times \mathbf{B}$ vanishes parallel to $\mathbf{B}$, full three-axis unloading relies on the $98.2^\circ$ polar orbit sweeping $\mathbf{B}$ through nearly orthogonal directions every $99\,\mathrm{min}$ [@ge1982landsatd_vol1].
+:::
+
+### NSSC-1 Onboard Computer and Core Memory
+
+Attitude control laws, TDRSS gimbal pointing, ephemeris propagation (including $6\,\mathrm{s}$ experimental GPS updates), and stored commands ran on the **NASA Standard Spacecraft Computer-1 (NSSC-1)** inside C&DH [@ge1982landsatd_vol1; @trevathan1984nssc1]. Evolved from the 1972 Orbiting Astronomical Observatory-3 (OAO-3) processor and built by **IBM** with medium-scale integration (MSI) transistor-transistor logic (TTL) circuits, the NSSC-1 paired cold-redundant **Central Processor Modules (`CPM A/B`)** and **Standard Telemetry and Command Components (STACC) Interfaces (`STINT A/B`)** with **eight $8\mathrm{K}$-word magnetic core memory modules ($64\mathrm{K}$ 18-bit words total) that were non-redundant because Landsat-D flight software required the entire $64\mathrm{K}$ address space** [@ge1982landsatd_vol1; @trevathan1984nssc1]. Non-volatile magnetic core memory inherently resisted radiation-induced single-event upsets (SEUs) in the $705\,\mathrm{km}$ polar radiation environment, while **Remote Interface Units (RIUs)** polled spacecraft subsystems across a redundant serial multiplex bus [@ge1982landsatd_vol1; @trevathan1984nssc1].
+
+| Parameter | NSSC-1 Specification on Landsats 4 and 5 |
+|:---|:---|
+| **Word & Instruction Format** | 18-bit parallel word; two's-complement fixed-point fraction; 36-bit accumulator |
+| **Instruction Set & Clock** | 55 instructions; 1 index register; no hardware floating-point; $800\,\mathrm{kHz}$ internal clock |
+| **Execution Speed** | $5.0\,\mu\mathrm{s}$ add, $38\,\mu\mathrm{s}$ multiply, $75\,\mu\mathrm{s}$ divide ($\sim 200{,}000\,\mathrm{ops\,s^{-1}}$ peak) |
+| **Memory** | $65{,}536$ ($64\,\mathrm{Ki}$) 18-bit words in eight $8{,}192$-word ($8\mathrm{K}$) magnetic core modules (non-redundant on Landsat-D) |
+| **Interrupts & Input/Output (I/O)** | 16 multilevel interrupts; $100\mathrm{K}$ words/s direct memory I/O; STACC `CU A/B` polling up to 62 RIUs |
+| **Primary Sources** | @ge1982landsatd_vol1; @trevathan1984nssc1 |
+
+: NSSC-1 onboard computer specifications on Landsats 4 and 5 (snapshot as of December 30, 2026). {#tbl-nssc1-specs}
+
+## Landsat 4 Anomalies and Landsat 5's 29-Year Survival {#sec-ch05-l4-l5-longevity}
+
+### Landsat 4's Crippled First Year (1982–1983)
+
+Launched on July 16, 1982, aboard a Delta 3920, Landsat 4 delivered the program's first natural-color TM scene over Lake Erie on July 25, 1982 [@nasa_gsfc_landsat4]. Within seven months, however, failures in the direct X-band downlink eliminated direct TM ground reception (after Fucino, Italy, briefly acquired X-band TM frames) [@nasa1984landsat4_summary; @nasa_gsfc_landsat4]. On March 18, 1983, intermittent open circuits in the solar-array flex cables halved available solar power [@nasa_gsfc_landsat4]. Rescued by **TDRS-1** (deployed on Space Shuttle mission STS-6 in April 1983), Landsat 4 became TDRSS's inaugural user in August 1983, transmitting TM scenes via Ku-band until its final Ku-band failure in 1993 [@nasa_gsfc_landsat4]. Decommissioned on June 15, 2001, Landsat 4 decayed naturally on October 8, 2025 [@usgs_landsat4; @celestrak_satcat_l4].
+
+### Landsat 5's Engineering Workarounds and Guinness Record (1984–2013)
+
+To prevent a data gap, NASA accelerated the launch of **Landsat-D'** as **Landsat 5** on March 1, 1984 [@nasa_gsfc_landsat5]. Transferred to NOAA and EOSAT in 1985—surviving a 1989 shutdown threat after Vice President Dan Quayle intervened, and returning to U.S. government control in 2001—Landsat 5 endured over twenty major hardware anomalies through creative flight operations led in its final decade by USGS Flight Systems Manager Steven J. Covington and Project Manager Kristi Kline [@nasa_gsfc_landsat6; @nasa_l5_guinness_2013; @usgs_l5_decomm_story].
+
+| Date | Anomaly or Milestone | Engineering Workaround / Outcome |
+|:---|:---|:---|
+| **Mar 1, 1984** | Launch aboard Delta 3920 | Enters $705\,\mathrm{km}$ WRS-2 orbit; 3-year design life; first clear TM scene Mar 6, 1984 [@usgs_landsat5; @nasa_gsfc_landsat5] |
+| **1987** | Primary TWTA anomaly & Ku-band TDRSS loss | Switches to redundant X-band TWTA; global collection relies on International Ground Stations (IGS) [@usgs_l5_decomm_story; @nasa_gsfc_landsat5] |
+| **May 21, 2004 & Oct 5–6, 2007** | Battery #1 (2004) and Battery #2 (2007) failures | Spacecraft operates on **Battery #3 alone** (1 of 3 packs) via strict duty-cycling and eclipse power budgeting [@nasa_l5_guinness_2013; @loveland2012landsat] |
+| **Jan & Nov 2005 – Aug 2006** | Primary and backup Solar Array Drive Assembly (SADA) failures | Jan 2006 overcomes backup SADA friction at $2\omega$/$3\omega$ drive speeds; after Aug 2006 slippage, flight team combines parked array orientation with periodic pitch maneuvers [@usgs_landsat5; @loveland2012landsat] |
+| **Aug 13, 2009** | High-rate gyro anomaly | Spacecraft enters Safehold; operations team recovers attitude control [@nasa_l5_guinness_2013] |
+| **Dec 18, 2009 – Jan 2010** | Secondary X-band TWTA over-current trip | Engineers reactivate the 1987 primary TWTA after 22 years offline, restoring TM downlinks [@nasa_gsfc_landsat5] |
+| **Nov 18, 2011** | Critical electronic amplifier degradation in TM downlink | Degrading amplifier performance forces 90-day TM suspension; routine TM imaging ends after 27.7 years [@usgs_l5_mss_2012; @nasa_gsfc_landsat5] |
+| **May – Jun 2012** | Reactivation of dormant MSS | MSS collects $>15{,}000$ scenes through Jan 6–7, 2013 [@usgs_l5_mss_2012; @nasa_gsfc_landsat5] |
+| **Nov – Dec 2012** | Critical gyroscope failure | Insufficient gyros for 3-axis control; USGS announces decommissioning Dec 21, 2012; Guinness World Record awarded Feb 2013 [@nasa_l5_guinness_2013] |
+| **Jan 15 & 23, 2013** | Disposal orbit-lowering burns | Burns lower orbit $\sim 22.9\,\mathrm{km}$ below the $705\,\mathrm{km}$ operational envelope [@usgs_l5_decomm_story] |
+| **Jun 5, 2013** | Final decommissioning command | Fuel exhausted; mechanisms/solar array disabled and transmitter silenced after 29 yr, 3 mo, 4 d [@usgs_l5_decomm_2013] |
+
+: Chronology of Landsat 5 hardware anomalies, workarounds, and decommissioning (1984–2013; snapshot as of December 30, 2026). {#tbl-l5-timeline}
+
+Across 150,000+ orbits, Landsat 5 transmitted over 2.5 million images (with 3,870,273 cumulative scenes in the USGS archive: 2,925,827 TM and 944,446 MSS), preserving global continuity across the loss of Landsat 6 [@usgs_l5_decomm_2013; @nasa_gsfc_landsat5]. As of December 29, 2026, it remains in a $597 \times 504\,\mathrm{km}$ disposal orbit [@celestrak_satcat_l5].
+
+## Landsat 6: Commercial Redesign and the October 5, 1993 Loss {#sec-ch05-landsat6}
+
+### TIROS-N / DMSP Bus Architecture
+
+Under EOSAT commercialization and NOAA oversight, **GE Astro Space** (acquired by **Martin Marietta** in 1993) built **Landsat 6** from an adapted RCA **Advanced Television Infrared Observation Satellite Next (TIROS-N) / Defense Meteorological Satellite Program (DMSP)** bus rather than the MMS architecture [@mowle1991landsat6; @mcgunigal1995landsat6]. Measuring $4.3\,\mathrm{m}$ long by $2.8\,\mathrm{m}$ in diameter with a **$\sim 2{,}750\,\mathrm{kg}$** Titan II launch mass including the solid **Star 37XFP Apogee Kick Motor (AKM)** (**$\sim 2{,}200\,\mathrm{kg}$** spacecraft bus/post-AKM mass), Landsat 6 carried a single sensor—the eight-band **Enhanced Thematic Mapper (ETM)** featuring a $15\,\mathrm{m}$ panchromatic band [@usgs_landsat6; @nasa_gsfc_landsat6].
+
+The bus stacked four structural sections [@mcgunigal1995landsat6]:
+
+1. **Instrument Mounting Platform (IPA):** Carried ETM, two **Celestial Sensor Assemblies (CSAs)**, the **Inertial Measurement Unit (IMU)** (three two-channel gyros), and static **Earth Sensor Assemblies (ESAs)**.
+2. **Equipment Support Module (ESM):** Housed C&DH avionics, four **Reaction Wheel Assemblies (RWAs)** (roll, pitch, yaw, skew), magnetic torque rods, and dual **Military Standard 1750A (MIL-STD-1750A) Spacecraft Controls Processors (SCPs)** executing **Ascent Guidance Software (AGS)** and **Orbit Mode Software (OMS)** [@mcgunigal1995landsat6; @usgs_landsat6] (internal SCP clock rate, random-access memory [RAM] size, and radiation/SEU hardening specifications: [Archival gap: not reported in public primary documentation]).
+3. **Lower Equipment Module (LEM), Four-Pack Solar Array, and Thermal Control:** Contained **two 50-Ah NiCd battery packs** (`BP8` 8-cell, `BP9` 9-cell), a single four-panel sun-tracking silicon solar array (**$1{,}430\,\mathrm{W}$** design rating; $17.1\,\mathrm{m}^2$ class heritage), **two wideband Landsat Recorder System (LRS) digital tape recorders** (replacing TDRSS; exact LRS data-rate/bit-capacity sub-specs: [Archival gap: not reported in public primary documentation]), **five X-band transmitters**, **three gimbaled X-band high-gain antennas (`GXA-01/02/03`)**, and the propulsion bay, while bus thermal control combined MLI blankets, louvers, and thermostatic propellant heaters inherited from the TIROS-N/DMSP platform (detailed Landsat 6 thermal radiator power budgets: [Archival gap: not reported in public primary documentation]) [@mcgunigal1995landsat6; @usgs_landsat6].
+
+Launched on a suborbital **Titan II 23G (`23G-5`)** trajectory, Landsat 6 relied on an integrated **Thiokol Star 37XFP** solid **AKM** to reach $705\,\mathrm{km}$ [@mcgunigal1995landsat6]. Its hybrid **Reaction Control System (RCS)** combined **two gaseous nitrogen ($\mathrm{GN_2}$) tanks** feeding **eight $1.6\,\mathrm{lbf}$ ($7.1\,\mathrm{N}$) Nitrogen Engine Assemblies (NEAs)** and pressurizing **three hydrazine tanks** ($270\,\mathrm{lb}$ / $122.5\,\mathrm{kg}$ total hydrazine), **four $100\,\mathrm{lbf}$ ($445\,\mathrm{N}$) Rocket Engine Assemblies (REAs)** for AKM-burn attitude control, and **four $1.15\,\mathrm{lbf}$ ($5.1\,\mathrm{N}$) Orbit Adjust Engines (OAEs)** for on-orbit drag makeup (USGS's summary condenses on-orbit jets to twelve $1\,\mathrm{lbf}$ thrusters, whereas the investigation schematic details the full $4 \times 100\,\mathrm{lbf}$ REAs, $8 \times 1.6\,\mathrm{lbf}$ NEAs, and $4 \times 1.15\,\mathrm{lbf}$ OAEs) [@usgs_landsat6; @mcgunigal1995landsat6].
+
+### The October 5, 1993 Failure Investigation
+
+Landsat 6 lifted off from Vandenberg SLC-4W on October 5, 1993, at `17:56:29 UTC` [@mcgunigal1995landsat6]. Because its S-band transmitter was silenced during ascent to avoid interfering with Titan II telemetry, forensic reconstruction relied on booster accelerometers, Mobile Object Tracking Radar (MOTR), Kiruna non-acquisition, and national tracking assets [@mcgunigal1995landsat6].
+
+The **NOAA-sponsored Government Investigative Board** (chaired by **Thomas E. McGunigal**) and **Martin Marietta Corporation Investigative Board** (chaired by **Robert J. Polutchko**, with **NASA** participation) reported on January 16, 1995, that **"Scenario Z"** caused the loss [@mcgunigal1995landsat6]:
+
+| Mission Elapsed Time (s) | Event | Forensic Evidence & Physical Mechanism |
+|:---|:---|:---|
+| **$T+0$ to $T+331$** | Titan II ascent & Stage 2 cutoff | Nominal booster trajectory [@mcgunigal1995landsat6] |
+| **$\sim T+395$** | Normally closed pyrovalves `PV-1`, `PV-2` actuated | `PV-2` produces an **8:1 higher booster accelerometer shock**; adiabatic-compression hydrazine detonation ruptures the $1/2$-inch manifold [@mcgunigal1995landsat6] |
+| **$T+395$ to $T+396$** | LEM pressurization & separation | Hydrazine vapor pressurizes LEM within $1\,\mathrm{s}$, ejecting base thermal blankets and imparting anomalous separation $\Delta V$ [@mcgunigal1995landsat6] |
+| **$T+396$ to $T+436$** | Coast prior to AKM ignition | Ruptured manifold drains hydrazine pressure at all four $100\,\mathrm{lbf}$ REAs to zero within $\sim 40\,\mathrm{s}$ [@mcgunigal1995landsat6] |
+| **$T+814.5$ to $T+885.5$** | Thiokol **Star 37XFP** AKM burn | Starved of REA pitch/yaw control, spacecraft tumbles during AKM burn, achieving only $\sim 82\,\mathrm{m\,s^{-1}}$ ($270\,\mathrm{ft\,s^{-1}}$) net velocity [@mcgunigal1995landsat6] |
+| **$\sim T+1{,}808$** | Atmospheric reentry | Reenters south of the equator ($51.5^\circ\text{–}52.5^\circ\mathrm{S}$, $143.3^\circ\text{–}144.2^\circ\mathrm{E}$); zero signal at Kiruna [@mcgunigal1995landsat6] |
+
+: Landsat 6 ascent failure sequence on October 5, 1993 (historical failure archive snapshot as of December 30, 2026) [@mcgunigal1995landsat6]. {#tbl-l6-failure}
+
+Full-scale RCS mock-up **Test #11** ($71^\circ\mathrm{F}$ hydrazine with a flight pyrovalve) reproduced the explosion: air trapped in internal valve cavities compressed adiabatically during actuation and mixed with downstream hydrazine, helium pressurant, and hot $\mathrm{TiH_2/KClO_4}$ initiator blow-by gases, detonating the manifold [@mcgunigal1995landsat6]. The board mandated full-sequence hot-fire qualification of normally closed pyrovalves, elimination of gas–liquid interfaces near pyrotechnic valves, and continuous ascent spacecraft telemetry—reforms embedded directly into Landsat 7 (Chapter 6) [@mcgunigal1995landsat6].
+
+## Further Reading, Wikipedia, and Video Resources
+
+- **Further Reading**: @ge1982landsatd_vol1 and @ge1982landsatd_vol2 for Landsat-D MMS subsystem schematics, MACS specifications, and PM-1A propulsion tolerances; @trevathan1984nssc1 for the architecture of the 18-bit NSSC-1 computer; @loveland2012landsat for Landsat 5 operational continuity; @mowle1991landsat6 for Landsat 6's bus design; and @mcgunigal1995landsat6 for the official NOAA/Martin Marietta failure investigation.
+- **Wikipedia**: [Landsat 4](https://en.wikipedia.org/wiki/Landsat_4); [Landsat 5](https://en.wikipedia.org/wiki/Landsat_5); [Landsat 6](https://en.wikipedia.org/wiki/Landsat_6); [Multimission Modular Spacecraft](https://en.wikipedia.org/wiki/Multimission_Modular_Spacecraft); [Tracking and Data Relay Satellite System](https://en.wikipedia.org/wiki/Tracking_and_Data_Relay_Satellite_System)
+- **YouTube**: [How to Manage a Satellite Going 17K MPH](https://www.youtube.com/watch?v=qEluMLptXfo) — Library of Congress lecture by Landsat 5 Flight Systems Manager Steven J. Covington detailing 29 years of engineering workarounds (2013); [NASA | Earth Observing Landsat 5 Turns 25 Years Old](https://www.youtube.com/watch?v=ArLvDtsewn0) — NASA Goddard overview of Landsat 5's legacy (2009); [Landsat: Celebrating 50 Years](https://www.youtube.com/watch?v=7XKVSTX1vdE) — U.S. Geological Survey retrospective covering the Landsat 4–6 era (2022).

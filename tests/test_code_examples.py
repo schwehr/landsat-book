@@ -40,3 +40,18 @@ def test_ch01_physics_and_orbits():
 
 def test_ch03_policy_figures():
     assert (ROOT / "figures" / "fig03_scene_downloads_policy.png").exists()
+
+
+def test_ch07_power_propulsion_budget():
+    mod = _load_module("code/ch07_power_propulsion_budget.py", "ch07_power_propulsion_budget")
+    bol_5yr = mod.solar_array_bol_power(4300.0, years=5.0, annual_degradation=0.0075)
+    assert abs(mod.solar_array_eol_power(bol_5yr, years=5.0, annual_degradation=0.0075) - 4300.0) < 1e-6
+    ecl_min = mod.max_eclipse_duration_s(705.0, beta_deg=22.0) / 60.0
+    assert 33.5 < ecl_min < 34.5
+    dod = mod.battery_dod_fraction(1500.0, ecl_min * 60.0, capacity_ah=125.0, bus_voltage_v=28.0)
+    assert 0.24 < dod < 0.29
+    dv = mod.tsiolkovsky_delta_v(2780.0, 386.0, isp_s=228.0)
+    assert 330.0 < dv < 340.0
+    assert mod.hohmann_transfer_delta_v(680.0, 705.0) > 10.0
+    assert 60.0 < mod.deorbit_perigee_lower_dv(705.0, 450.0) < 75.0
+    assert (ROOT / "figures" / "fig07_spacecraft_evolution.png").exists()

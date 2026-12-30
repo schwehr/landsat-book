@@ -9,6 +9,8 @@ import json
 import re
 import subprocess
 import sys
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -116,6 +118,26 @@ def extract_urls(text: str) -> list[str]:
     return sorted(found)
 
 
+_HOST_LOCKS: dict[str, threading.Lock] = {}
+_HOST_LOCKS_GUARD = threading.Lock()
+_HOST_LAST_CALL: dict[str, float] = {}
+
+
+def _pace_host(url: str) -> None:
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if not any(d in host for d in ("usgs.gov", "ntrs.nasa.gov", "nasa.gov")):
+        return
+    with _HOST_LOCKS_GUARD:
+        lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+    with lock:
+        now = time.monotonic()
+        last = _HOST_LAST_CALL.get(host, 0.0)
+        wait = 0.25 - (now - last)
+        if wait > 0:
+            time.sleep(wait)
+        _HOST_LAST_CALL[host] = time.monotonic()
+
+
 def check_single_url(url: str) -> tuple[str, str, str]:
     """Return (url, status_level ['OK'|'WARN'|'FAIL'], message)."""
     clean_url = strip_trailing_punct(url)
@@ -135,34 +157,50 @@ def check_single_url(url: str) -> tuple[str, str, str]:
         except Exception as exc:  # noqa: BLE001
             return clean_url, "FAIL", f"YouTube oEmbed failed: {exc}"
 
-    # Use curl for robust TLS/HTTP2 behavior on gov/academic domains
-    proc = subprocess.run(
-        [
+    # Use curl HEAD first (falling back to 1-byte GET if 405), with pacing & retries
+    code_str = ""
+    proc_returncode = 1
+    proc_stderr = ""
+    use_get = False
+    for attempt in range(4):
+        _pace_host(clean_url)
+        cmd = [
             "curl",
             "-sSL",
             "--max-time",
-            "12",
+            "15",
             "-A",
             headers["User-Agent"],
             "-o",
             "/dev/null",
             "-w",
             "%{http_code}",
-            clean_url,
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    code_str = proc.stdout.strip()
-    if proc.returncode == 0 and code_str.isdigit():
-        code = int(code_str)
-        if 200 <= code < 400:
-            return clean_url, "OK", f"HTTP {code}"
-        if code in {403, 418, 429} and ("doi.org" in clean_url or "sciencedirect" in clean_url or "wiley" in clean_url or "tandfonline" in clean_url):
-            return clean_url, "WARN", f"HTTP {code} (publisher bot-protection)"
-        return clean_url, "FAIL", f"HTTP {code}"
-    return clean_url, "FAIL", f"curl exit {proc.returncode}: {proc.stderr.strip()[:80]}"
+        ]
+        if use_get:
+            cmd.extend(["-r", "0-0"])
+        else:
+            cmd.append("-I")
+        cmd.append(clean_url)
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        proc_returncode = proc.returncode
+        proc_stderr = proc.stderr
+        code_str = proc.stdout.strip()
+        if proc_returncode == 0 and code_str.isdigit():
+            code = int(code_str)
+            if 200 <= code < 400:
+                return clean_url, "OK", f"HTTP {code}"
+            if code in {403, 405} and not use_get:
+                use_get = True
+                continue
+            if code in {429, 502, 503, 504} and attempt < 3:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            if code in {403, 418, 429} and ("doi.org" in clean_url or "sciencedirect" in clean_url or "wiley" in clean_url or "tandfonline" in clean_url):
+                return clean_url, "WARN", f"HTTP {code} (publisher bot-protection)"
+            return clean_url, "FAIL", f"HTTP {code}"
+        if attempt < 3:
+            time.sleep(1.5 * (attempt + 1))
+    return clean_url, "FAIL", f"curl exit {proc_returncode}: {proc_stderr.strip()[:80]}"
 
 
 def main() -> int:
@@ -284,7 +322,7 @@ def main() -> int:
 
     if args.check_urls and urls_to_check:
         print(f"Checking {len(urls_to_check)} URLs (Wikipedia, YouTube oEmbed, primary sources)...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             results = list(pool.map(check_single_url, sorted(urls_to_check)))
         for url, level, msg in results:
             if level == "OK":
