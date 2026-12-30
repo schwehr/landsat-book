@@ -8,6 +8,7 @@ _book/
 /site_libs/
 chapters/*.html
 appendices/*.html
+.url_cache.json
 
 # Python
 __pycache__/

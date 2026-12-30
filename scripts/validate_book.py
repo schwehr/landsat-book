@@ -125,17 +125,38 @@ _HOST_LAST_CALL: dict[str, float] = {}
 
 def _pace_host(url: str) -> None:
     host = urllib.parse.urlparse(url).netloc.lower()
-    if not any(d in host for d in ("usgs.gov", "ntrs.nasa.gov", "nasa.gov")):
+    if "usgs.gov" in host:
+        min_gap = 0.5
+    elif any(d in host for d in ("ntrs.nasa.gov", "nasa.gov")):
+        min_gap = 0.25
+    else:
         return
     with _HOST_LOCKS_GUARD:
         lock = _HOST_LOCKS.setdefault(host, threading.Lock())
     with lock:
         now = time.monotonic()
         last = _HOST_LAST_CALL.get(host, 0.0)
-        wait = 0.25 - (now - last)
+        wait = min_gap - (now - last)
         if wait > 0:
             time.sleep(wait)
         _HOST_LAST_CALL[host] = time.monotonic()
+
+
+def _load_url_cache(cache_path: Path, ttl_seconds: int = 86400) -> dict[str, dict]:
+    if not cache_path.exists():
+        return {}
+    try:
+        raw = json.loads(cache_path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return {}
+        now = time.time()
+        return {
+            u: meta
+            for u, meta in raw.items()
+            if isinstance(meta, dict) and (now - float(meta.get("ts", 0))) < ttl_seconds
+        }
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def check_single_url(url: str) -> tuple[str, str, str]:
@@ -168,7 +189,7 @@ def check_single_url(url: str) -> tuple[str, str, str]:
             "curl",
             "-sSL",
             "--max-time",
-            "15",
+            "20",
             "-A",
             headers["User-Agent"],
             "-o",
@@ -207,6 +228,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Landsat reference book repository")
     parser.add_argument("--stage", default="0", help="Stage (0..8, stage-0a..stage-8, or 'all')")
     parser.add_argument("--check-urls", action="store_true", help="Verify Wikipedia, YouTube, and primary URLs")
+    parser.add_argument("--refresh-urls", action="store_true", help="Ignore 24h .url_cache.json verified-OK cache")
     parser.add_argument("--min-words", type=int, default=1800, help="Min words for completed chapters")
     args = parser.parse_args()
 
@@ -321,16 +343,34 @@ def main() -> int:
             urls_to_check.add(u)
 
     if args.check_urls and urls_to_check:
-        print(f"Checking {len(urls_to_check)} URLs (Wikipedia, YouTube oEmbed, primary sources)...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            results = list(pool.map(check_single_url, sorted(urls_to_check)))
-        for url, level, msg in results:
-            if level == "OK":
-                print(f"  [URL OK] {url} -> {msg}")
-            elif level == "WARN":
-                warnings.append(f"URL WARN {url}: {msg}")
-            else:
-                errors.append(f"Broken URL {url}: {msg}")
+        cache_path = Path(".url_cache.json")
+        cache = {} if args.refresh_urls else _load_url_cache(cache_path)
+        sorted_urls = sorted(strip_trailing_punct(u) for u in urls_to_check)
+        # Deduplicate after stripping trailing punctuation
+        sorted_urls = sorted(set(sorted_urls))
+        cached_urls = [u for u in sorted_urls if u in cache]
+        uncached_urls = [u for u in sorted_urls if u not in cache]
+        print(
+            f"Checking {len(sorted_urls)} URLs "
+            f"({len(cached_urls)} cached OK within 24h, {len(uncached_urls)} live)..."
+        )
+        for url in cached_urls:
+            print(f"  [URL OK] {url} -> cached ({cache[url].get('msg', 'OK')})")
+        if uncached_urls:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                results = list(pool.map(check_single_url, uncached_urls))
+            updated = False
+            for url, level, msg in results:
+                if level == "OK":
+                    print(f"  [URL OK] {url} -> {msg}")
+                    cache[url] = {"ts": time.time(), "msg": msg}
+                    updated = True
+                elif level == "WARN":
+                    warnings.append(f"URL WARN {url}: {msg}")
+                else:
+                    errors.append(f"Broken URL {url}: {msg}")
+            if updated:
+                cache_path.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     for w in warnings:
         print(f"[WARN] {w}")

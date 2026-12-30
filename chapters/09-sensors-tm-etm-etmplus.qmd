@@ -1,5 +1,217 @@
 # Whiskbroom Radiometers: TM, ETM, and ETM+
 
-<!-- STUB:stage-3 -->
+For more than four decades—from Landsat 4's launch in July 1982 until Landsat 7 acquired its final imagery in May 2024—the **whiskbroom radiometer** family defined the global Earth-observation record. Three evolutionary instruments carried this lineage: the **Thematic Mapper (TM)** on Landsats 4 and 5, built by the Santa Barbara Research Center (**SBRC**, a subsidiary of Hughes Aircraft Company) under engineering leaders including **Jack L. Engel** (SBRC) and **Oscar Weinstein** (National Aeronautics and Space Administration [NASA] Goddard Space Flight Center [GSFC]); the **Enhanced Thematic Mapper (ETM)** built by Hughes SBRC for Landsat 6 (lost during ascent on October 5, 1993); and the **Enhanced Thematic Mapper Plus (ETM+)** built by Raytheon Santa Barbara Remote Sensing (**SBRS**, successor to Hughes SBRC) for Landsat 7 [@engel1983tm; @mowle1991landsat6; @usgs2024l7handbook].
 
-Section pending completion in stage-3.
+TM and ETM+ bridged the experimental Multispectral Scanner (**MSS**, Chapter 8) and the pushbroom Operational Land Imager (**OLI**, Chapter 10). They introduced $30\,\mathrm{m}$ multispectral resolution across seven channels, shortwave-infrared (**SWIR**) bands tuned to rock and vegetation chemistry, radiometrically calibrated 8-bit digital quantization, cryogenic focal planes cooled passively to $\sim 91\,\mathrm{K}$, and—on ETM+—a $15\,\mathrm{m}$ panchromatic channel, $60\,\mathrm{m}$ dual-gain thermal imaging, and full-aperture solar calibration [@engel1983tm; @markham2004performance; @markham2012forty]. Equally instructive are their operational pathologies: outgassing ice films on cold dewar windows, electronic memory and bias-shift artifacts, scan-bumper wear, and the permanent **May 31, 2003** failure of Landsat 7's **Scan Line Corrector (SLC)**, which drove two decades of gap-filling algorithm research [@helder2004artifacts; @helder2004outgassing; @chen2011nspi].
+
+## How a Whiskbroom Radiometer Sees the Earth {#sec-ch09-primer}
+
+Imagine painting a wide banner from a moving conveyor belt using only a narrow brush. Rather than pressing a banner-wide stamp onto the cloth all at once (the **pushbroom** strategy of Chapter 10), you sweep your brush briskly across the moving fabric, pause briefly at the edge while the belt advances, and sweep back. A **whiskbroom scanner** (across-track electromechanical scanner) applies this principle from $705\,\mathrm{km}$ altitude: an oscillating mirror sweeps Earth's surface perpendicular to the satellite's motion, funneling reflected sunlight and emitted heat through one compact telescope onto small columns of detectors.
+
+Compared with Landsats 1–3's MSS, TM overcame two coupled physical constraints:
+
+1. **Smaller pixels demand more photons.** Shrinking the **ground sample distance (GSD)** from $\sim 79\,\mathrm{m}$ (MSS) to $30\,\mathrm{m}$ (TM) reduces each pixel's ground area—and collected light—nearly sevenfold. To sustain a high **signal-to-noise ratio (SNR)** within narrower spectral bands, TM enlarged its collecting aperture, packed 16 detectors per reflective band instead of 6, and scanned **bidirectionally** (imaging on *both* forward and reverse mirror sweeps) to raise **scan efficiency** from $\sim 45\%$ on MSS to $\sim 85\%$ [@engel1983tm; @nasa_gsfc_l5_instruments].
+2. **Bidirectional sweeping introduces scan skew.** During each $\sim 60.7\,\mathrm{ms}$ mirror sweep, the spacecraft advances $\sim 413\,\mathrm{m}$ along-track. Uncompensated forward and reverse sweeps would trace a zig-zag ("bow-tie") pattern, overlapping at one swath edge and leaving gaps at the other. TM inserted a tiny twin-mirror **Scan Line Corrector (SLC)** behind the primary optics to tilt the line of sight backward during every sweep so forward and reverse swaths land strictly parallel [@engel1983tm; @usgs2024l7handbook].
+
+That mechanical solution—elegant while healthy—became Landsat 7's defining vulnerability when the SLC halted permanently in 2003.
+
+## The Thematic Mapper (Landsats 4 and 5) {#sec-ch09-tm}
+
+### Ritchey–Chrétien Optics and Bidirectional Scanning Geometry
+
+TM's optical train began with an egg-crate-ribbed **beryllium elliptical scan mirror** ($53.3\,\mathrm{cm} \times 40.6\,\mathrm{cm}$) inclined $45^\circ$ ahead of the aperture [@engel1983tm; @nasa_gsfc_l5_instruments]. Behind it sat a **$40.6\,\mathrm{cm}$ ($16\,\mathrm{in}$) aperture, $f/6$ Ritchey–Chrétien telescope** with a **$243.8\,\mathrm{cm}$ ($96\,\mathrm{in}$) effective focal length (EFL)** [@engel1983tm; @eoportal_l5_tm]. Hyperbolic primary and secondary mirrors canceled spherical aberration and coma while keeping the housing compact for the Multimission Modular Spacecraft (**MMS**, Chapter 5).
+
+Oscillating between elastomeric bumpers at **$6.997\,\mathrm{Hz}$ ($\approx 7.0\,\mathrm{Hz}$; $142.9\,\mathrm{ms}$ full forward-plus-reverse cycle)**, the scan mirror rotated mechanically by $\pm 3.85^\circ$ to sweep a **$\pm 7.7^\circ$ optical field of view (FOV)** across a **$183\text{–}185\,\mathrm{km}$ swath** from the $705\,\mathrm{km}$ Worldwide Reference System-2 (**WRS-2**) orbit [@engel1983tm; @usgs2024l7handbook]. Each single sweep took $\approx 71.45\,\mathrm{ms}$: **$\approx 60.74\,\mathrm{ms}$ of active imaging** ($6{,}320$ nominal samples at **$9.611\,\mu\mathrm{s}$** intervals) and **$\approx 10.71\,\mathrm{ms}$ of mirror turnaround**, yielding $\approx 85\%$ scan efficiency [@engel1983tm; @usgs2024l7handbook].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Scan Timing, IFOV, and SLC Compensation"}
+From nominal equatorial altitude $H = 705\,\mathrm{km}$, the angular **instantaneous field of view (IFOV)** $\beta$ of a detector of physical width $d_{\mathrm{det}}$ at focal length $f_{\mathrm{EFL}} = 2.438\,\mathrm{m}$ sets the nadir ground sample distance $\mathrm{GSD}_0$:
+
+$$
+\beta = \frac{d_{\mathrm{det}}}{f_{\mathrm{EFL}}}, \qquad \mathrm{GSD}_0 = H \beta
+$$ {#eq-ch09-ifov}
+
+Thus $\beta = 42.5\,\mu\mathrm{rad}$ ($d_{\mathrm{det}} \approx 103.6\,\mu\mathrm{m}$) yields $30\,\mathrm{m}$ pixels; $170\,\mu\mathrm{rad}$ yields $120\,\mathrm{m}$ TM Band 6; $85\,\mu\mathrm{rad}$ yields $60\,\mathrm{m}$ ETM+ Band 6; and $21.25\,\mu\mathrm{rad}$ yields $15\,\mathrm{m}$ ETM+ Band 8 [@engel1983tm; @usgs2024l7handbook].
+
+At sub-satellite ground speed $v_g \approx 6.80\,\mathrm{km\,s^{-1}}$, one half-cycle $T_{\mathrm{sw}} = T_{\mathrm{act}} + T_{\mathrm{turn}} = 71.45\,\mathrm{ms}$ advances the ground track by $\Delta y_{\mathrm{sw}} = v_g T_{\mathrm{sw}} \approx 486\,\mathrm{m}$ (matched to $N_d\,\mathrm{GSD}_0 = 16 \times 30\,\mathrm{m} = 480\,\mathrm{m}$). During the active sweep $T_{\mathrm{act}} = 60.74\,\mathrm{ms}$, the spacecraft moves forward $\Delta y_{\mathrm{act}} = v_g T_{\mathrm{act}} \approx 413\,\mathrm{m}$, tilting an uncompensated swath across width $W_{\mathrm{sw}} = 185\,\mathrm{km}$ by skew angle $\alpha_{\mathrm{skew}}$:
+
+$$
+\alpha_{\mathrm{skew}} = \arctan\!\left(\frac{v_g T_{\mathrm{act}}}{W_{\mathrm{sw}}}\right) \approx \arctan\!\left(\frac{0.413\,\mathrm{km}}{185\,\mathrm{km}}\right) \approx 0.128^\circ
+$$ {#eq-ch09-skew}
+
+The SLC twin-mirror assembly cancels this forward drift by sweeping object-space pitch angle $\theta_{\mathrm{SLC}}(t)$ linearly during active scan and snapping back during the $10.71\,\mathrm{ms}$ turnaround:
+
+$$
+\theta_{\mathrm{SLC}}(t) = -\frac{v_g}{H}\left(t - \frac{T_{\mathrm{act}}}{2}\right), \qquad \Delta\theta_{\mathrm{SLC,obj}} = \frac{v_g T_{\mathrm{act}}}{H} \approx 0.586\,\mathrm{mrad} \approx 0.034^\circ
+$$ {#eq-ch09-slc-angle}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $d_{\mathrm{det}}$ | Physical detector width in focal plane | $\mathrm{m}$ |
+| $f_{\mathrm{EFL}}$ | Telescope effective focal length ($2.438$) | $\mathrm{m}$ |
+| $\beta$ | Angular instantaneous field of view (IFOV) | $\mathrm{rad}$ |
+| $H$ | Nominal spacecraft altitude ($7.05 \times 10^5$) | $\mathrm{m}$ |
+| $\mathrm{GSD}_0$ | Nadir ground sample distance | $\mathrm{m}$ |
+| $v_g$ | Sub-satellite ground-track speed ($\approx 6.80 \times 10^3$) | $\mathrm{m\,s^{-1}}$ |
+| $T_{\mathrm{act}}, T_{\mathrm{turn}}, T_{\mathrm{sw}}$ | Active scan, turnaround, and half-cycle durations | $\mathrm{s}$ |
+| $W_{\mathrm{sw}}$ | Cross-track swath width ($\approx 1.85 \times 10^5$) | $\mathrm{m}$ |
+| $\alpha_{\mathrm{skew}}$ | Uncompensated swath skew angle | $\mathrm{rad}$ or $^\circ$ |
+| $\theta_{\mathrm{SLC}}(t), \Delta\theta_{\mathrm{SLC,obj}}$ | Instantaneous and peak-to-peak object-space SLC angle | $\mathrm{rad}$ |
+
+When the SLC fails, alternating sweeps touch near nadir and diverge by roughly one swath height ($\sim 14$ missing $30\,\mathrm{m}$ pixels) at the outer edges [@usgs2024l7handbook; @eoportal_l5_tm].
+:::
+
+### Dual Focal Planes and the Geologic Fight for Band 7
+
+Because visible photons carry $>20\times$ more energy than thermal infrared photons (Chapter 1), TM split its detectors across two thermally separated focal planes linked by a reflective **relay optical system** [@engel1983tm; @markham1985spectral]:
+
+1. **Prime Focal Plane (PFP):** Operating near ambient spacecraft temperature ($\sim 295\,\mathrm{K}$) at the Ritchey–Chrétien focus, the PFP held **four staggered 16-element monolithic silicon (Si) photodiode arrays** for Bands 1–4 (blue, green, red, near-infrared [NIR]) at $30\,\mathrm{m}$ GSD, eliminating dead space between pixels [@engel1983tm].
+2. **Cooled Focal Plane (CFP):** Re-imaged inside a cryogenic dewar, the CFP carried **16 photovoltaic indium antimonide (InSb) detectors per band** for SWIR Bands 5 and 7 ($30\,\mathrm{m}$ GSD) and **4 photoconductive mercury cadmium telluride (HgCdTe) detectors** for thermal infrared (**TIR**) Band 6 ($120\,\mathrm{m}$ GSD) [@engel1983tm; @markham1985spectral; @eoportal_l5_tm].
+
+The out-of-order numbering of **Band 7 ($2.08\text{–}2.35\,\mu\mathrm{m}$)** reflects a decisive episode of scientific advocacy. NASA's initial TM baseline specified only six bands—four visible/near-infrared (**VNIR**) channels, SWIR **Band 5** ($1.55\text{–}1.75\,\mu\mathrm{m}$), and TIR **Band 6** ($10.4\text{–}12.5\,\mu\mathrm{m}$). During 1976–1977, geologists **Alexander F. H. Goetz** (Jet Propulsion Laboratory) and **Lawrence C. Rowan** (U.S. Geological Survey [USGS]), backed by the **Geosat Committee**, used airborne Thematic Mapper Simulator data over hydrothermally altered rocks (e.g., Cuprite, Nevada) to show that hydroxyl ($\mathrm{OH}^-$) and carbonate ($\mathrm{CO_3^{2-}}$) clays and micas absorb diagnostically near $2.2\,\mu\mathrm{m}$ [@goetz1981geologic]. NASA added the $2.08\text{–}2.35\,\mu\mathrm{m}$ channel late in design as **Band 7** rather than renumbering existing six-band interface specifications [@engel1983tm; @goetz1981geologic].
+
+| Band | Regime | TM ($\mu\mathrm{m}$) | TM GSD / Det. (Mat.) | ETM+ ($\mu\mathrm{m}$) | ETM+ GSD / Det. (Mat.) | Primary Application |
+|:---:|:---|:---|:---|:---|:---|:---|
+| **1** | Blue | $0.45\text{–}0.52$ | $30\,\mathrm{m}$ / $16$ Si | $0.45\text{–}0.52$ | $30\,\mathrm{m}$ / $16$ Si | Bathymetry, soil/veg. |
+| **2** | Green | $0.52\text{–}0.60$ | $30\,\mathrm{m}$ / $16$ Si | $0.52\text{–}0.60$ | $30\,\mathrm{m}$ / $16$ Si | Green reflectance peak |
+| **3** | Red | $0.63\text{–}0.69$ | $30\,\mathrm{m}$ / $16$ Si | $0.63\text{–}0.69$ | $30\,\mathrm{m}$ / $16$ Si | Chlorophyll absorption |
+| **4** | NIR | $0.76\text{–}0.90$ | $30\,\mathrm{m}$ / $16$ Si | $0.77\text{–}0.90$ | $30\,\mathrm{m}$ / $16$ Si | Biomass, land–water |
+| **5** | SWIR-1 | $1.55\text{–}1.75$ | $30\,\mathrm{m}$ / $16$ InSb | $1.55\text{–}1.75$ | $30\,\mathrm{m}$ / $16$ InSb | Leaf/soil water, snow |
+| **7** | SWIR-2 | $2.08\text{–}2.35$ | $30\,\mathrm{m}$ / $16$ InSb | $2.09\text{–}2.35$ | $30\,\mathrm{m}$ / $16$ InSb | Clays, minerals, burn |
+| **6** | TIR | $10.4\text{–}12.5$ | $120\,\mathrm{m}$ / $4$ HgCdTe | $10.4\text{–}12.5$ | $60\,\mathrm{m}$ / $8$ HgCdTe (H+L) | Surface temperature |
+| **8** | Pan | *(absent)* | — | $0.52\text{–}0.90$ | $15\,\mathrm{m}$ / $32$ Si | Pan-sharpening, texture |
+
+: Spectral bands, ground sample distances (GSD), detector counts, and materials (Si, InSb, HgCdTe) for Landsat 4/5 TM and Landsat 7 ETM+ (snapshot December 30, 2026) [@engel1983tm; @markham1985spectral; @chander2009summary; @usgs2024l7handbook]. Band 7 precedes Band 6 by wavelength. {#tbl-ch09-bands}
+
+### Two-Stage Passive Radiative Cooler and Outgassing Ice Contamination
+
+To suppress dark current in InSb and HgCdTe without expendable cryogens, TM mounted a **two-stage passive radiative cooler** on its anti-Sun side shielded by specular baffles [@engel1983tm; @eoportal_l5_tm]. The outer stage intercepted structural heat ($\sim 134\text{–}150\,\mathrm{K}$), while the cold inner patch regulated the CFP at one of three **selectable setpoints: $91\,\mathrm{K}$, $95\,\mathrm{K}$, or $105\,\mathrm{K}$** (nominally **$91\,\mathrm{K}$** on TM; **$91.4\,\mathrm{K}$** on ETM+) [@usgs2024l7handbook; @eoportal_l5_tm].
+
+Because this $91\,\mathrm{K}$ cold trap sat in vacuum, residual moisture and volatiles slowly **outgassed** from spacecraft materials and condensed as a thin **ice-like contaminant film** on the anti-reflection-coated **zinc selenide (ZnSe)** dewar window [@helder2004outgassing]. Thin-film interference produced cyclic **$3\text{–}5\%$** responsivity oscillations in Landsat 5 SWIR Bands 5 and 7 (up to **$\sim 7.5\%$** on Landsat 4) alongside monotonic **exponential transmission decay** in TIR Band 6 [@helder2004outgassing; @barsi2003thermal]. Flight controllers ran periodic **decontamination heating cycles** (warming to **$318\,\mathrm{K}$** on ETM+) to sublimate the ice before returning to $91\,\mathrm{K}$ [@usgs2024l7handbook; @helder2004outgassing]. Thin-film optical interference models parameterized by Internal Calibrator trends later removed cyclic SWIR errors, improving lifetime Band 5/7 calibration by $\sim 5\%$ [@helder2004outgassing].
+
+### Quantization, Internal Calibrator (IC), and Radiometric Artifacts
+
+TM digitized every detector channel with **8-bit linear quantization** ($0\text{–}255$ digital numbers [DN]) at **$84.9\,\mathrm{Mbps}$** (nominal $84.903\,\mathrm{Mbps}$; Chapter 5) [@engel1983tm; @chander2009summary]. During every $10.71\,\mathrm{ms}$ mirror turnaround, an **Internal Calibrator (IC)** shutter flag swung across the PFP [@engel1983tm; @chander2004tm5]:
+
+- **Reflective bands (1–5, 7):** Three miniature **tungsten-filament lamps** cycled sequentially through **eight on/off states**, holding each state for **40 consecutive scans** (with the first $\sim 7$ discarded for stabilization), routing flux through fiber optics and a sapphire rod while the unlit blade gave the dark offset [@chander2004tm5].
+- **Thermal band (Band 6):** A mirror on the shutter flag reflected a temperature-controlled **cavity blackbody** as the warm reference alongside the ambient painted shutter body as the cool reference [@barsi2003thermal].
+
+After decades of tungsten-lamp darkening corrupted scene-by-scene IC gains on Landsat 5, USGS transitioned in May 2003 to a **lifetime calibration model** anchored to pseudo-invariant desert sites and Landsat 7 ETM+ cross-calibration [@chander2004tm5; @chander2009summary]. Thermal calibration validated against instrumented lakes (Lake Tahoe and Salton Sea) held effective **at-satellite brightness temperature** errors below $\sim 1\,\mathrm{K}$ [@barsi2003thermal; @hook2004tahoe].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: 8-Bit Radiance Rescaling and Brightness Temperature"}
+Standard Level-1 products convert 8-bit quantized digital numbers $Q_{\mathrm{cal}}$ to top-of-atmosphere (**TOA**) spectral radiance $L_\lambda$ linearly, and invert the band-integrated Planck function for TIR Band 6 brightness temperature $T_B$ [@barsi2003thermal; @chander2009summary]:
+
+$$
+L_\lambda = \left(\frac{L_{\max,\lambda} - L_{\min,\lambda}}{Q_{\mathrm{cal,max}} - Q_{\mathrm{cal,min}}}\right)\left(Q_{\mathrm{cal}} - Q_{\mathrm{cal,min}}\right) + L_{\min,\lambda} = G_{\mathrm{rescale}}\,Q_{\mathrm{cal}} + B_{\mathrm{rescale}}
+$$ {#eq-ch09-radiance}
+
+$$
+T_B = \frac{K_2}{\ln\!\left(\dfrac{K_1}{L_\lambda} + 1\right)}
+$$ {#eq-ch09-bt}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $L_\lambda$ | At-sensor TOA spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $Q_{\mathrm{cal}}$ | Quantized calibrated pixel value (DN, $0\text{–}255$ or $1\text{–}255$) | dimensionless |
+| $L_{\min,\lambda}, L_{\max,\lambda}$ | Radiance scaled to $Q_{\mathrm{cal,min}}, Q_{\mathrm{cal,max}}$ | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $G_{\mathrm{rescale}}, B_{\mathrm{rescale}}$ | Linear rescaling gain and bias | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}\,DN^{-1}}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $T_B$ | Effective at-satellite brightness temperature | $\mathrm{K}$ |
+| $K_1, K_2$ | Thermal constants: L5 TM ($607.76$, $1260.56$); L7 ETM+ ($666.09$, $1282.71$) | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$, $\mathrm{K}$ |
+
+For ETM+ Band 6, simultaneous Low-gain ($G_{\mathrm{rescale}} \approx 0.067087$, $B_{\mathrm{rescale}} \approx -0.07$) and High-gain ($G_{\mathrm{rescale}} \approx 0.037205$, $B_{\mathrm{rescale}} \approx +3.16$) outputs prevent desert/fire saturation while preserving thermal sensitivity over cool water [@chander2009summary].
+:::
+
+Archive characterization also isolated three **reflective-band electronic artifacts** on TM [@helder2004artifacts]:
+
+1. **Memory Effect (ME):** Exponential hysteresis in analog pre-amplifiers after sharp brightness steps (e.g., bright clouds over dark water), casting faint scan-aligned streaks whose direction flips between forward and reverse sweeps [@helder2004artifacts].
+2. **Scan-Correlated Shift (SCS):** Discrete bias jumps ($\lesssim 1\,\mathrm{DN}$) occurring during turnaround across all detectors simultaneously with detector-specific amplitudes, creating subtle 16-line striping [@helder2004artifacts].
+3. **Coherent Noise (CN):** Narrow-band sinusoidal interference from power and clock electronics, visible over uniform dark water as faint diagonal ripples [@helder2004artifacts].
+
+## Evolution to ETM (Landsat 6) and ETM+ (Landsat 7) {#sec-ch09-etm-etmplus}
+
+### Landsat 6 ETM: Innovations Lost at Launch
+
+Under commercial management by the Earth Observation Satellite Company (**EOSAT**), Hughes SBRC evolved TM into the **Enhanced Thematic Mapper (ETM)** for Landsat 6 [@mowle1991landsat6]. Although a ruptured hydrazine manifold destroyed Landsat 6 during its October 5, 1993 launch (Chapter 5), ETM introduced three architectural advances carried forward to Landsat 7 [@mowle1991landsat6; @usgs2024l7handbook]:
+
+- **15 m Panchromatic Band 8:** A $0.52\text{–}0.90\,\mu\mathrm{m}$ channel with **32 staggered Si detectors** ($21.25\,\mu\mathrm{rad}$ IFOV), doubling spatial detail for cartography and pan-sharpening [@usgs2024l7handbook].
+- **Monolithic VNIR/Panchromatic Focal Plane:** Placing Bands 1–4 and Band 8 on a unified silicon substrate improved inter-band geometric registration over TM's discrete arrays [@eoportal_l5_tm].
+- **Dual-Gain (`High`/`Low`) 8-Bit Amplification:** Selectable High and Low amplifier gains expanded dynamic range across bright snow/clouds and dark forests/water, feeding an **$85\,\mathrm{Mbps}$** per-channel digital format [@mowle1991landsat6; @usgs2024l7handbook].
+
+### Landsat 7 ETM+: Upgrades and Three-Tier Calibration
+
+Following the Land Remote Sensing Policy Act of 1992 (**P.L. 102-555**, Chapter 3), **Raytheon SBRS** upgraded ETM into **ETM+** [@williams1999overview; @goward2001landsat7; @usgs2024l7handbook]. Retaining the $40.6\,\mathrm{cm}$ $f/6$ Ritchey–Chrétien telescope, $6.997\,\mathrm{Hz}$ bidirectional scan mirror, and passive cooler ($91.4\,\mathrm{K}$ cold stage, $134\,\mathrm{K}$ intermediate stage, $318\,\mathrm{K}$ outgas heater [@usgs2024l7handbook]), ETM+ added:
+
+- **60 m Thermal Band 6:** Eight HgCdTe detectors ($85\,\mu\mathrm{rad}$ IFOV) halved TM's $120\,\mathrm{m}$ thermal footprint while **simultaneously acquiring High-gain (6H) and Low-gain (6L) 8-bit streams** on every scene [@usgs2024l7handbook; @barsi2003thermal].
+- **150 Mbps Aggregate Output:** Dual $75\,\mathrm{Mbps}$ streams feeding the $378\,\mathrm{Gbit}$ Solid State Recorder (**SSR**) and steerable X-band transmitters (Chapter 6) [@usgs2024l7handbook].
+- **Three-Tier Calibration Suite:** To meet its **$<5\%$ absolute reflective radiometric accuracy** specification (achieving $\sim 3\text{–}5\%$ in orbit [@markham2004etmplus; @markham2012forty]), ETM+ combined three onboard systems [@usgs2024l7handbook; @markham2004etmplus]:
+  1. **Internal Calibrator (IC):** Two redundant tungsten lamps, shutter flag, and cavity blackbody executing per-scan checks [@usgs2024l7handbook].
+  2. **Partial Aperture Solar Calibrator (PASC):** Reduced-aperture auxiliary optics imaging the Sun directly (~daily) without saturating detectors [@markham2004etmplus].
+  3. **Full Aperture Solar Calibrator (FASC):** A white-painted diffuser plate on the inner aperture door, deployed roughly monthly near the northern terminator to illuminate the *entire* telescope and scan mirror with diffuse sunlight [@markham2004etmplus; @usgs2024l7handbook].
+
+| Parameter | TM (Landsat 4 & 5) | ETM (Landsat 6, Lost) | ETM+ (Landsat 7) |
+|:---|:---|:---|:---|
+| **Manufacturer** | Hughes SBRC | Hughes SBRC | Raytheon SBRS |
+| **Telescope** | $40.6\,\mathrm{cm}$ $f/6$ R–C ($243.8\,\mathrm{cm}$ EFL) | $40.6\,\mathrm{cm}$ $f/6$ R–C ($243.8\,\mathrm{cm}$ EFL) | $40.6\,\mathrm{cm}$ $f/6$ R–C ($243.8\,\mathrm{cm}$ EFL) |
+| **Scan Rate / FOV** | $6.997\,\mathrm{Hz}$; $\pm 7.7^\circ$ | $\approx 7.0\,\mathrm{Hz}$; $\pm 7.7^\circ$ | $6.997\,\mathrm{Hz}$; $\pm 7.7^\circ$ ($\sim 183\text{–}185\,\mathrm{km}$) |
+| **Bands / Pan** | 7 bands; no Pan | 8 bands; $15\,\mathrm{m}$ Pan ($0.52\text{–}0.90\,\mu\mathrm{m}$) | 8 bands; $15\,\mathrm{m}$ Pan ($0.52\text{–}0.90\,\mu\mathrm{m}$) |
+| **TIR Band 6** | $120\,\mathrm{m}$, 4 HgCdTe, single gain | $120\,\mathrm{m}$, 4 HgCdTe *(never flew)* | $60\,\mathrm{m}$, 8 HgCdTe, **simul. H+L gain** |
+| **CFP Temp.** | $91 / 95 / 105\,\mathrm{K}$ setpoints | $91\,\mathrm{K}$ class *(never flew)* | $91.4\,\mathrm{K}$ ($134\,\mathrm{K}$ int.; $318\,\mathrm{K}$ outgas) |
+| **Quantization / Rate** | 8-bit linear; $84.9\,\mathrm{Mbps}$ | 8-bit cmd.-select H/L; $2\times 85\,\mathrm{Mbps}$ | 8-bit simul. B6 H/L; $150\,\mathrm{Mbps}$ ($2\times 75$) |
+| **Onboard Cal.** | IC (3 lamps + blackbody) | IC (lamps + blackbody) | IC (2 lamps + BB) + **PASC** + **FASC** |
+| **Reflective Accuracy** | $\sim 7\text{–}10\%$ (post-2003 model) | *(no on-orbit data)* | $<5\%$ spec ($\sim 3\text{–}5\%$ achieved) |
+| **Primary Sources** | @engel1983tm; @chander2004tm5 | @mowle1991landsat6; @eoportal_l5_tm | @usgs2024l7handbook; @markham2004etmplus |
+
+: Comparison of TM, ETM, and ETM+ (R–C = Ritchey–Chrétien; BB = blackbody; snapshot December 30, 2026). [Archival gap: exact ETM flight-unit mass and minor IC lamp-wattage details for lost Landsat 6 are not reported in public primary documentation.] {#tbl-ch09-comparison}
+
+## The May 31, 2003 SLC Failure, Bumper Mode, and Gap Filling {#sec-ch09-slc-failure}
+
+### Failure Investigation and Inconclusive Root Cause
+
+On **May 31, 2003, at 21:45 UTC**, ETM+'s **Scan Line Corrector** failed permanently [@usgs2024l7handbook; @markham2004performance]. Three brief **prior transient anomalies** had triggered safe-mode resets and recovered earlier in the mission, but the May 31 malfunction resisted all recovery commands.
+
+A joint NASA, USGS, and Raytheon SBRS **Anomaly Resolution Team (ART)** analyzed flight telemetry and tested the ground **Engineering Test Unit (ETU)**. Because the SLC twin-mirror assembly pivots on **flex-pivots** driven by a sealed torque-motor/drive-coil loop, two primary mechanisms were investigated:
+
+1. **Motor jam / debris:** An overdrive transient fracturing the beryllium motor housing and wedging debris in the clearance (judged highly unlikely in ETU testing).
+2. **Drive-shaft epoxy bond failure:** Shear or debonding between the motor/mirror cage and drive shaft (consistent with partial telemetry signatures, but unable to explain every recorded signal).
+
+With physical teardown impossible in orbit and no single hypothesis reconciling all telemetry without contradiction, the ART formally ruled the **exact physical root cause inconclusive** [@usgs2024l7handbook].
+
+### SLC-off Wedge Geometry and 2007 Bumper Mode
+
+In **SLC-off mode**, ETM+ optical focus and radiometric calibration stayed intact while bidirectional sweeps lost along-track alignment [@usgs2024l7handbook]:
+
+- **Nadir ("sweet spot"):** **0 missing pixels** across the central $\sim 22\,\mathrm{km}$ strip.
+- **Swath edges:** Wedge-shaped gaps widen linearly to **$\sim 14$ missing $30\,\mathrm{m}$ pixels ($\sim 420\,\mathrm{m}$)** at both edges, eliminating **$\sim 22\%$** of each nominal scene [@usgs2024l7handbook; @scaramuzza2004slc_phase1].
+
+Later, bumper wear degraded the primary scan mirror's optical **Scan Angle Monitor (SAM)** turnaround timing. On **April 1, 2007**, ETM+ switched to **Bumper Mode**, letting the mirror bounce freely between its physical leaf-spring bumpers while ground software applied dynamic turnaround corrections first developed for Landsat 5 in 2002 [@storey2004bumper; @usgs2024l7handbook] (distinct from spacecraft reduced-gyro modes in Chapter 6).
+
+### Gap-Filling Algorithms
+
+Four generations of **gap-filling algorithms** reconstructed missing SLC-off stripes:
+
+1. **USGS Phase 1 (Single SLC-on Fill, 2004):** Filled gaps using one seasonal pre-2003 **SLC-on** scene via **Localized Linear Histogram Matching (LLHM)**, fitting local gain-and-bias regressions from valid collocated neighbors [@scaramuzza2004slc_phase1].
+2. **USGS Phase 2 (Multi-Scene SLC-off Fill, 2004):** Stacked **multiple post-2003 SLC-off scenes** whose shifted gap phases filled each other's stripes while reducing phenological mismatch and cloud contamination [@scaramuzza2004slc_phase2].
+3. **Neighborhood Similar Pixel Interpolator (NSPI, 2011):** Chen et al. [-@chen2011nspi] selected spectrally similar neighboring pixels in an auxiliary scene using distance-weighted linear regression, preserving sharp edges and rapid land-cover changes where LLHM faltered.
+4. **Geostatistical NSPI (GNSPI, 2012):** Zhu et al. [-@zhu2012gnspi] combined NSPI with **ordinary kriging** of spatial residual semivariograms, suppressing striping inside wide 14-pixel edge gaps and providing per-pixel uncertainty estimates.
+
+Together with mask-aware cloud time-series workflows (Chapters 14–15), these methods preserved ETM+'s calibrated $30\,\mathrm{m}$ and $60\,\mathrm{m}$ thermal record until final imaging ended in May 2024 [@usgs2024l7handbook; @markham2012forty].
+
+## Further Reading, Wikipedia, and Video Resources
+
+### Primary Scholarly Literature
+
+- @engel1983tm — Engineering overview of the Thematic Mapper optics, scanning mirror, and focal plane architecture.
+- @helder2004artifacts — Characterization of Landsat TM reflective-band radiometric artifacts (memory effect, scan-correlated shift, coherent noise).
+- @markham2012forty — Forty-year review of calibrated Earth-reflected radiance continuity from MSS through TM and ETM+.
+- @usgs2024l7handbook — Official *Landsat 7 (L7) Data Users Handbook (Version 3.0)*, LSDS-1927.
+
+### Wikipedia Background Articles
+
+- [Thematic Mapper](https://en.wikipedia.org/wiki/Thematic_Mapper) — Overview of TM bands, whiskbroom scanning, and Landsats 4–5 operations.
+- [Enhanced Thematic Mapper Plus](https://en.wikipedia.org/wiki/Enhanced_Thematic_Mapper_Plus) — Summary of ETM+ upgrades, panchromatic band, and the SLC-off era.
+- [Whisk broom scanner](https://en.wikipedia.org/wiki/Whisk_broom_scanner) — Cross-track scanning geometry and detector array tradeoffs.
+- [Ritchey–Chrétien telescope](https://en.wikipedia.org/wiki/Ritchey%E2%80%93Chr%C3%A9tien_telescope) — Dual-hyperbolic optical design canceling spherical aberration and coma.
+
+### Verified Video Resources
+
+- [A Planet in Focus - Landsat 7's Legacy](https://www.youtube.com/watch?v=1ZBXntgvtIo) — *NASA Goddard* (2025). Retrospective on ETM+ imaging, the SLC-off era, and Landsat 7's 25-year global record.
+- [Landsat: Celebrating 50 Years](https://www.youtube.com/watch?v=7XKVSTX1vdE) — *USGS* (2022). Overview highlighting the transition from MSS through TM and ETM+.

@@ -1,5 +1,245 @@
 # Pushbroom Architecture, Cryogenics, and Program-Wide Radiometric Calibration (OLI, TIRS, and Metrology)
 
-<!-- STUB:stage-3 -->
+For four decades, Landsat relied on oscillating mechanical scan mirrors—first the Multispectral Scanner (MSS), then the Thematic Mapper (TM) and Enhanced Thematic Mapper Plus (ETM+)—to sweep small detector banks across Earth's surface. That "whiskbroom" paradigm delivered remarkable continuity, yet each detector stared at a $30\,\mathrm{m}$ ground patch for only microseconds per sweep, forcing wide apertures, tight mirror bearings, and fragile bumper-mode backups when scan mechanisms aged. With Landsat 8 (February 2013) and Landsat 9 (September 2021), the program shifted decisively to **pushbroom imaging** across both reflected solar wavelengths—the **Operational Land Imager (OLI)** and **OLI-2**—and emitted thermal infrared wavelengths—the **Thermal Infrared Sensor (TIRS)** and **TIRS-2** [@knight2014oli; @reuter2015tirs; @masek2020landsat9].
 
-Section pending completion in stage-3.
+This chapter examines the optics, semiconductor detector physics, cryogenic engineering, stray-light anomalies, and program-wide International System of Units (SI) radiometric metrology that turn raw photon counts into climate-grade Earth records from 1972 onward. All Landsat 10 **Landsat Instrument Suite (LandIS)** spectral parameters are explicitly labeled as *preliminary/target baseline as of May 2026* [@usgs_landsat10_baseline].
+
+## From Whiskbrooms to Pushbrooms: A First-Principles Primer {#sec-ch10-primer}
+
+Imagine photographing traffic from a highway overpass with two cameras. The first mounts one light meter on a motor whipping left and right across every lane while cars speed underneath (a **whiskbroom scanner**); because it visits thousands of spots per second, it collects very little light from each car. The second replaces the motor with a stationary ruler of thousands of side-by-side light meters spanning the entire road width simultaneously (a **pushbroom scanner**). As spacecraft motion carries the sensor downrange, the stationary row sweeps out a continuous image strip like a broom pushed across a floor.
+
+Eliminating the moving scan mirror yields three foundational engineering consequences:
+
+1. **Dwell-Time Signal-to-Noise Ratio (SNR) Gain:** Because every cross-track pixel has its own dedicated detector, integration (dwell) time increases from microseconds to milliseconds—roughly $10^2\text{–}10^3$ times longer than a whiskbroom at the same ground speed. Higher photon counts suppress shot noise relative to signal, permitting narrower spectral bands and finer quantization [@knight2014oli].
+2. **Mechanical Reliability:** Removing oscillatory scan bearings eliminates legacy Landsat's leading mechanical wear mode, leaving only slowly actuated calibration assemblies and a stepped scene-select mirror on TIRS.
+3. **Cross-Detector Flat-Fielding:** Rather than balancing 16 detectors per band (as on TM/ETM+), a pushbroom must equalize *thousands* of independent detectors—each with distinct dark offset, gain, and spectral edge—so residual mismatches do not appear as vertical along-track stripes [@markham2014oli_cal; @gerace2014sideslither].
+
+Meanwhile, **thermal infrared (TIR)** sensing near $10\text{–}12\,\mu\mathrm{m}$ confronts a second hurdle: *warm instruments glow inside the band they measure*. Photon energies at $\lambda \approx 11\,\mu\mathrm{m}$ are only $hc/\lambda \approx 0.11\,\mathrm{eV}$, comparable to lattice thermal energy ($k_B T \approx 0.026\,\mathrm{eV}$ at $300\,\mathrm{K}$). Unless the focal plane is chilled to cryogenic temperatures (below $43\,\mathrm{K}$ for TIRS quantum-well arrays) and the optics are cooled well below Earth temperature ($\sim 186\,\mathrm{K}$), dark current and barrel glow overwhelm surface thermal emission [@reuter2015tirs; @otero2013tirs].
+
+Finally, **radiometric calibration** converts dimensionless integer **Digital Numbers (DN)** into SI quantities—top-of-atmosphere (TOA) spectral radiance ($\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$), planetary reflectance (dimensionless), and brightness or surface temperature ($\mathrm{K}$). Traceability to the **National Institute of Standards and Technology (NIST)** ensures a 1986 Landsat 5 scene can be compared rigorously against 2026 Landsat 9 or European Space Agency (ESA) Sentinel-2 measurements without mistaking sensor drift for landscape change [@chander2009summary; @brown2006sircus].
+
+## EO-1 Advanced Land Imager (ALI) Pathfinder (2000–2017) {#sec-ch10-eo1-ali}
+
+Before committing an operational Landsat mission to a pushbroom focal plane, the National Aeronautics and Space Administration (NASA) validated the architecture aboard **Earth Observing-1 (EO-1)**, launched November 21, 2000, under the **New Millennium Program (NMP)** [@ungar2003eo1]. Planned for one year, EO-1 operated over sixteen years until March 2017, flying in formation one minute behind Landsat 7 on the same Worldwide Reference System-2 (WRS-2) ground track for direct whiskbroom-versus-pushbroom comparisons [@ungar2003eo1].
+
+Built by **Massachusetts Institute of Technology (MIT) Lincoln Laboratory** with partners including Raytheon Santa Barbara Remote Sensing (SBRS) and SSG Inc., the **Advanced Land Imager (ALI)** replaced Landsat 7's oscillating mirror with a silicon-carbide reflective telescope feeding **four staggered Sensor Chip Assemblies (SCAs)** populated by silicon and mercury cadmium telluride ($\mathrm{HgCdTe}$) linear arrays [@ungar2003eo1]. Covering a $37\,\mathrm{km}$ swath (one-fifth of Landsat's $185\,\mathrm{km}$ width), ALI retired pushbroom detector, baffling, and calibration risks at substantially lower mass and power [@ungar2003eo1].
+
+ALI carried **10 spectral bands** across the visible through shortwave infrared (VSWIR; no thermal channels)—**nine multispectral bands at $30\,\mathrm{m}$** ground sample distance (GSD) and **one panchromatic band at $10\,\mathrm{m}$** GSD—introducing three bands that shaped OLI's spectral design [@ungar2003eo1; @knight2014oli]:
+
+- **MS-1$'$ ($0.433\text{–}0.453\,\mu\mathrm{m}$):** Deep-blue coastal/aerosol band for aerosol retrieval and shallow-water bathymetry, adopted directly as OLI Band 1.
+- **MS-4$'$ ($0.845\text{–}0.890\,\mu\mathrm{m}$):** Narrowed near-infrared (NIR) band avoiding the $0.82\,\mu\mathrm{m}$ atmospheric water-vapor ($\mathrm{H_2O}$) absorption dip inside ETM+ Band 4 ($0.77\text{–}0.90\,\mu\mathrm{m}$; TM Band 4 spanned $0.76\text{–}0.90\,\mu\mathrm{m}$), directly inspiring OLI Band 5.
+- **MS-5$'$ ($1.20\text{–}1.30\,\mu\mathrm{m}$):** Experimental shortwave infrared (SWIR) band for water-vapor and snow/ice discrimination (omitted on OLI in favor of $1.38\,\mu\mathrm{m}$ cirrus sensing; LandIS instead targets liquid-water and snow/ice state with narrower bands at $0.975\text{–}1.100\,\mu\mathrm{m}$ [Bands 14–16] rather than $1.24\,\mu\mathrm{m}$).
+
+By proving sub-pixel band registration, high SNR, and solar-diffuser stability over 16+ years, EO-1 ALI cleared the engineering path for OLI [@ungar2003eo1; @irons2012next].
+
+## OLI and OLI-2: Four-Mirror Optics, Focal Planes, and Onboard Calibration {#sec-ch10-oli}
+
+### Optical Architecture and Ball Aerospace Design
+
+Both **OLI** (Landsat 8) and **OLI-2** (Landsat 9) were built by **Ball Aerospace & Technologies Corp.** in Boulder, Colorado, with key optical and radiometric leadership by **Edward J. Knight** and **Geir Kvaran** [@knight2014oli; @markham2020landsat9]. Scaling ALI's concept to operational width, OLI spans a **$15^\circ$ cross-track field of view (FOV)**—covering the full **$185\,\mathrm{km}$ swath** from $705\,\mathrm{km}$ altitude—with zero scan mirror [@knight2014oli; @usgs2019l8handbook].
+
+Its telescope is an **unobscured four-mirror anastigmat** (a folded evolution of three-mirror anastigmat [TMA] optics) with a **$13.5\,\mathrm{cm}$ ($135\,\mathrm{mm}$) entrance pupil** and **$886\,\mathrm{mm}$ effective focal length** ($f/6.5$) [@knight2014oli]. Avoiding central secondary-mirror obstructions eliminates strut diffraction spikes that contaminate dark water or shadow pixels, while telecentric flat-field imaging keeps interference-filter bandpasses uniform across the entire $15^\circ$ FOV [@knight2014oli].
+
+### Fourteen Staggered Focal Plane Modules and Detector Physics
+
+Because single semiconductor wafers cannot span the wide image plane, Ball Aerospace populated OLI's focal plane with **14 staggered Focal Plane Modules (FPMs)** arranged across two alternating rows along-track with edge pixel overlap [@knight2014oli]. Each FPM hosts:
+
+- **$494$ active detectors per FPM** for each of the eight $30\,\mathrm{m}$ multispectral bands ($14 \times 494 = 6,916$ cross-track active detectors per band), and
+- **$988$ active detectors per FPM** for the $15\,\mathrm{m}$ panchromatic band ($14 \times 988 = 13,832$ total) [@knight2014oli].
+
+Together, OLI and OLI-2 deploy **$8 \times 6,916 + 13,832 = 69,160$ active imaging detectors** across nine bands (supplemented by redundant backup detector rows selectable on-orbit; [Archival gap: exact total spare wafer pixel counts are not uniformly tabulated across public summaries]). Two photodiode materials span the $0.43\text{–}2.30\,\mu\mathrm{m}$ spectrum [@knight2014oli]:
+
+- **Silicon P-Intrinsic-N ($\mathrm{Si\ PIN}$):** Used in **Bands 1–4 and Band 8** ($0.43\text{–}0.68\,\mu\mathrm{m}$), leveraging silicon's $1.12\,\mathrm{eV}$ bandgap for high quantum efficiency and low noise.
+- **Mercury Cadmium Telluride ($\mathrm{HgCdTe}$):** Used in **Bands 5, 6, 7, and 9** ($0.85\text{–}2.30\,\mu\mathrm{m}$). Because narrower bandgaps generate thermal dark current, the focal plane assembly is passively cooled by a deep-space radiator to **$210\,\mathrm{K}$** ($-63^\circ\mathrm{C}$) while thermally isolated from the ambient optical bench [@knight2014oli].
+
+| Band | Name | Nominal ($\mu\mathrm{m}$) | Edge Spec ($\mu\mathrm{m}$) | GSD ($\mathrm{m}$) | Detector | Primary Science / Atmospheric Role |
+|:---|:---|:---|:---|:---|:---|:---|
+| B1 | Coastal / Aerosol | $0.43\text{–}0.45$ | $0.433\text{–}0.453$ | $30$ | $\mathrm{Si\ PIN}$ | Coastal ocean color, aerosol scattering |
+| B2 | Blue | $0.45\text{–}0.51$ | $0.450\text{–}0.515$ | $30$ | $\mathrm{Si\ PIN}$ | Bathymetry, soil/vegetation contrast |
+| B3 | Green | $0.53\text{–}0.59$ | $0.525\text{–}0.600$ | $30$ | $\mathrm{Si\ PIN}$ | Peak leaf reflectance, plant vigor |
+| B4 | Red | $0.64\text{–}0.67$ | $0.630\text{–}0.680$ | $30$ | $\mathrm{Si\ PIN}$ | Chlorophyll absorption, vegetation index |
+| B5 | Near-Infrared | $0.85\text{–}0.88$ | $0.845\text{–}0.885$ | $30$ | $\mathrm{HgCdTe}$ | Biomass, shoreline; avoids $0.82\,\mu\mathrm{m}$ $\mathrm{H_2O}$ |
+| B6 | SWIR-1 | $1.57\text{–}1.65$ | $1.560\text{–}1.660$ | $30$ | $\mathrm{HgCdTe}$ | Leaf/soil moisture, snow/cloud split |
+| B7 | SWIR-2 | $2.11\text{–}2.29$ | $2.100\text{–}2.300$ | $30$ | $\mathrm{HgCdTe}$ | Mineralogy, burn severity, soil moisture |
+| B8 | Panchromatic | $0.50\text{–}0.68$ | $0.500\text{–}0.680$ | $15$ | $\mathrm{Si\ PIN}$ | Pan-sharpening, high-resolution mapping |
+| B9 | Cirrus | $1.36\text{–}1.38$ | $1.360\text{–}1.390$ | $30$ | $\mathrm{HgCdTe}$ | Thin high-altitude cirrus cloud detection |
+
+: Operational Land Imager (OLI and OLI-2) spectral, spatial, and detector specifications. Sources: @knight2014oli, @usgs2019l8handbook, and @usgs2022l9handbook (snapshot cutoff: December 30, 2026). {#tbl-ch10-oli-bands}
+
+Following EO-1 ALI and Moderate Resolution Imaging Spectroradiometer (MODIS) heritage, **Band 5 (NIR)** was narrowed to $0.85\text{–}0.88\,\mu\mathrm{m}$ to avoid the $0.82\,\mu\mathrm{m}$ $\mathrm{H_2O}$ absorption feature, while **Band 9 (Cirrus)** sits inside the opaque $1.38\,\mu\mathrm{m}$ $\mathrm{H_2O}$ band so ground radiance is extinguished, isolating high-altitude ice-crystal clouds against a dark background [@knight2014oli].
+
+### Quantization: 14-Bit ADC, Landsat 8 Truncation, and Landsat 9 Full Precision
+
+Both OLI and OLI-2 digitize signals with a **14-bit Analog-to-Digital Converter (ADC)** ($16,384$ levels). On Landsat 8, Payload Interface Electronics (PIE) truncated the two least significant bits, transmitting **12-bit ($4,096$-level)** imagery to stay within downlink budgets [@markham2014oli_cal; @usgs2019l8handbook]. Landsat 9's upgraded Solid State Recorder (SSR) and downlink retained **full 14-bit precision** on OLI-2, sharpening radiometric resolution $4\times$ over dark coastal waters and shadowed forests [@markham2020landsat9; @masek2020landsat9]. For radiance span $[L_{\min}, L_{\max}]$ at bit depth $b$, quantization step $\Delta L_q$ and root-mean-square (RMS) quantization noise $\sigma_q$ obey:
+
+$$
+\Delta L_q = \frac{L_{\max} - L_{\min}}{2^b - 1}, \qquad \sigma_q = \frac{\Delta L_q}{\sqrt{12}}
+$$ {#eq-ch10-quantization}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\Delta L_q$ | Radiance quantization step size (least significant bit) | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_{\min},\, L_{\max}$ | Minimum and saturation-maximum band spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $b$ | Transmitted quantization bit depth ($8$, $12$, or $14$) | $\mathrm{bits}$ |
+| $\sigma_q$ | RMS uniform quantization noise | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+
+Moving from $8$-bit TM/ETM+ to $12$-bit OLI and $14$-bit OLI-2 cuts $\sigma_q$ by $16\times$ and $64\times$, respectively, preventing bright-cloud saturation without sacrificing dark-target fidelity [@knight2014oli].
+
+### Onboard Calibration Assembly
+
+To monitor gain drift and dark bias between vicarious campaigns, OLI carries a motorized front-aperture **calibration assembly** [@knight2014oli; @markham2014oli_cal]:
+
+1. **Dark Shutter:** Closes once per orbit to record per-detector dark offset.
+2. **Dual Spectralon Solar Diffusers:** Two space-grade **Spectralon** (sintered polytetrafluoroethylene [PTFE]) panels reflect sunlight uniformly across all $69,160$ detectors. A **working diffuser** deploys roughly biweekly while a **pristine backup diffuser** deploys roughly semi-annually to separate true detector drift from solar ultraviolet (UV) diffuser yellowing [@markham2014oli_cal].
+3. **Three Stimulation Lamp Assemblies:** Internal **tungsten filament lamp** sets near the aperture stop deliver frequent relative-gain trending without solar-geometry maneuvers [@knight2014oli; @markham2014oli_cal].
+
+## TIRS and TIRS-2: Refractive Optics, QWIP Cryogenics, and Stray Light {#sec-ch10-tirs}
+
+### Four-Element Refractive Telescope and Scene Select Mirror
+
+Built in-house at **NASA Goddard Space Flight Center (GSFC)** by teams including **Dennis C. Reuter**, **Allen W. Lunsford**, **Murzy D. Jhabvala**, **Matthew Montanaro**, and **Julia A. Barsi**, **TIRS** (Landsat 8) and **TIRS-2** (Landsat 9) replace the single broad thermal channel of TM/ETM+ ($10.4\text{–}12.5\,\mu\mathrm{m}$) with **Band 10 ($10.60\text{–}11.19\,\mu\mathrm{m}$)** and **Band 11 ($11.50\text{–}12.51\,\mu\mathrm{m}$)** to enable split-window atmospheric water-vapor correction [@reuter2015tirs; @jhabvala2010qwip].
+
+TIRS uses a **four-element all-refractive telecentric telescope** comprising **three germanium ($\mathrm{Ge}$) lenses and one zinc selenide ($\mathrm{ZnSe}$) lens**, giving a **$177.6\,\mathrm{mm}$ focal length** and **$f/1.64$ beam** (aperture $\sim 108\,\mathrm{mm}$) [@reuter2015tirs]. **Ethane heat pipes** passively cool the telescope barrel to **$180\text{–}190\,\mathrm{K}$** ($\sim 186\,\mathrm{K}$ nominal) to suppress lens thermal emission [@otero2013tirs; @reuter2015tirs]. In front of the optics, a stepped **Scene Select Mirror (SSM)** rotates twice per orbit between **nadir Earth**, **deep space** ($\sim 2.7\,\mathrm{K}$ zero reference), and an internal **variable-temperature blackbody** ($\sim 270\text{–}330\,\mathrm{K}$) for two-point absolute calibration [@reuter2015tirs; @barsi2014tirs_vicarious].
+
+### QWIP Detector Physics vs. HgCdTe and Two-Stage Cryocooling
+
+TIRS images the $185\,\mathrm{km}$ swath using **three staggered gallium arsenide / aluminum gallium arsenide ($\mathrm{GaAs/AlGaAs}$) Quantum Well Infrared Photodetector (QWIP) Sensor Chip Assemblies (SCAs)**—each **$640$ (cross-track) $\times$ $512$ (along-track)** pixels bonded to a readout integrated circuit (ROIC)—overlapping into **$\sim 1,850$ cross-track pixels** at **$100\,\mathrm{m}$ native GSD** (resampled to $30\,\mathrm{m}$ in USGS Collection 1/2 products) [@jhabvala2010qwip; @reuter2015tirs; @usgs2022l9handbook].
+
+Whereas $\mathrm{HgCdTe}$ relies on **interband absorption** across a bulk bandgap—making uniform wafer growth difficult past $11\,\mu\mathrm{m}$—QWIPs exploit mature molecular-beam epitaxy (MBE) of $\mathrm{GaAs}$ "quantum wells" sandwiched between $\mathrm{AlGaAs}$ barriers, absorbing TIR photons via **intersubband transitions** [@jhabvala2010qwip].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Intersubband Quantization in a GaAs Quantum Well"}
+Approximating a $\mathrm{GaAs}$ quantum well of thickness $L_w$ gives subband energies $E_n$ and peak transition wavelength $\lambda_{12}$ between ground ($n=1$) and excited ($n=2$) states:
+
+$$
+E_n = \frac{\hbar^2 \pi^2 n^2}{2 m^* L_w^2}, \qquad \Delta E_{12} = E_2 - E_1 = \frac{3 \hbar^2 \pi^2}{2 m^* L_w^2} = \frac{hc}{\lambda_{12}}
+$$ {#eq-ch10-qwip}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $E_n$ | Quantized energy of the $n$-th electron subband ($n = 1, 2, \dots$) | $\mathrm{J}$ |
+| $\hbar$ | Reduced Planck constant ($1.0545718 \times 10^{-34}$) | $\mathrm{J\,s}$ |
+| $m^*$ | Electron effective mass in $\mathrm{GaAs}$ ($\approx 0.067\,m_e$) | $\mathrm{kg}$ |
+| $L_w$ | Quantum well width (typically $\sim 4\text{–}6\,\mathrm{nm}$ for TIR) | $\mathrm{m}$ |
+| $h,\, c,\, \lambda_{12}$ | Planck constant, speed of light, peak absorption wavelength | $\mathrm{J\,s}$, $\mathrm{m\,s^{-1}}$, $\mathrm{m}$ |
+
+Because MBE fixes $L_w$ to atomic precision, QWIP arrays exhibit outstanding spatial uniformity. However, shallow subbands experience steep thermionic dark current, requiring a **Ball Aerospace two-stage mechanical cryocooler** (pulse-tube / Stirling heritage) coupled to **ammonia heat pipes** to cool the QWIP focal plane **below $43\,\mathrm{K}$** (**$\sim 39.5\text{–}43\,\mathrm{K}$** nominal) [@otero2013tirs; @reuter2015tirs].
+:::
+
+### On-Orbit Anomalies: SSM Encoder Failure and Stray-Light Ghosting
+
+Two hardware anomalies shaped TIRS operations and drove TIRS-2 redesigns:
+
+1. **2014–2015 SSM Encoder Current Anomaly:** In December 2014, Side-A encoder current spiked; after switching to Side-B in March 2015, a November 2015 fault corrupted upper position bits and caused band mis-registration [@usgs2019l8handbook]. NASA/USGS moved TIRS into **"Mode-0" open-loop control**, powering off the encoder during Earth imaging and tracking mirror position via motor step counts—sustaining operations far past its 3-year Class C design life [@usgs2019l8handbook].
+2. **Out-of-Field Stray-Light Ghosting:** Vicarious buoy studies led by **Julia Barsi**, **John Schott** (Rochester Institute of Technology [RIT]), and **Simon Hook** (NASA Jet Propulsion Laboratory [JPL]) uncovered warm scene-dependent biases reaching $\sim 2\text{–}4\,\mathrm{K}$ in Band 10 and **up to $\sim 8\%$ radiance ($\sim 8\text{–}10\,\mathrm{K}$)** in Band 11 [@barsi2014tirs_vicarious; @montanaro2014stray]. Using lunar scans and ray-tracing, **Matthew Montanaro**, **Aaron Gerace**, **Allen Lunsford**, and **Dennis Reuter** traced the ghosting to off-axis thermal light (notably near **$\sim 13^\circ$** out-of-field) reflecting off unbaffled lens-barrel hardware onto the QWIPs [@montanaro2014stray]. While USGS initially cautioned against split-window Band 11 use, **Gerace and Montanaro (2017)** developed an operational **Stray Light Correction Algorithm (SLCA)**—convolving reconstructed out-of-field scenes with lunar-derived scattering kernels—deployed in Collection 1 (February 2017) and refined in Collection 2 [@gerace2017stray; @usgs2023c2l2guide].
+
+**TIRS-2 Redesign (Landsat 9):** NASA GSFC upgraded **TIRS-2** from **Class C** (3-year single-string) to **Class B** (5-year redundant Main Electronics Box [MEB] and Cryocooler Electronics [CCE]), hardened the SSM encoder, and added **internal mechanical baffles** that reduce out-of-field stray light by **$>40\times$** in pre-launch and lunar testing [@markham2020landsat9; @montanaro2022tirs2].
+
+| Parameter | TIRS (Landsat 8) | TIRS-2 (Landsat 9) | Primary Reference |
+|:---|:---|:---|:---|
+| **Builder & Class** | NASA GSFC; Class C ($3\,\mathrm{yr}$, single-string) | NASA GSFC; Class B ($5\,\mathrm{yr}$, redundant MEB/CCE) | @reuter2015tirs; @markham2020landsat9 |
+| **Telescope Optics** | 4-element refractive ($3\,\mathrm{Ge} + 1\,\mathrm{ZnSe}$), $177.6\,\mathrm{mm}$, $f/1.64$ | 4-element refractive ($3\,\mathrm{Ge} + 1\,\mathrm{ZnSe}$), baffled | @reuter2015tirs; @montanaro2022tirs2 |
+| **Optics / Focal Plane Array (FPA) Temp.** | $\sim 186\,\mathrm{K}$ ($180\text{–}190\,\mathrm{K}$) / $<43\,\mathrm{K}$ ($\sim 39.5\text{–}43\,\mathrm{K}$) | $\sim 186\,\mathrm{K}$ / $<43\,\mathrm{K}$ (redundant CCEs) | @otero2013tirs; @eoportal_landsat9 |
+| **Detector Arrays** | $3 \times (640 \times 512)$ $\mathrm{GaAs/AlGaAs}$ QWIP SCAs ($\sim 1,850$ cross-track) | $3 \times (640 \times 512)$ $\mathrm{GaAs/AlGaAs}$ QWIP SCAs | @jhabvala2010qwip; @reuter2015tirs |
+| **Spectral Bands** | B10 ($10.60\text{–}11.19\,\mu\mathrm{m}$), B11 ($11.50\text{–}12.51\,\mu\mathrm{m}$) | B10 ($10.60\text{–}11.19\,\mu\mathrm{m}$), B11 ($11.50\text{–}12.51\,\mu\mathrm{m}$) | @usgs2019l8handbook; @usgs2022l9handbook |
+| **GSD (Native / Product)** | $100\,\mathrm{m}$ native / $30\,\mathrm{m}$ resampled (C2) | $100\,\mathrm{m}$ native / $30\,\mathrm{m}$ resampled (C2) | @usgs2022l9handbook |
+| **Stray-Light Mitigation** | Software SLCA (Coll. 1/2; post-launch fix) | Hardware internal baffles ($>40\times$ reduction) | @gerace2017stray; @montanaro2022tirs2 |
+| **SSM Status** | Mode-0 open-loop after 2014–2015 encoder anomalies | Upgraded encoder electronics; nominal closed-loop | @usgs2019l8handbook; @markham2021landsat9 |
+
+: Comparison of Thermal Infrared Sensor (TIRS and TIRS-2) optical, cryogenic, detector, and mitigation specifications (snapshot cutoff: December 30, 2026). {#tbl-ch10-tirs-comparison}
+
+## Program-Wide SI/NIST Metrology, Vicarious Calibration, and Harmonization {#sec-ch10-metrology}
+
+### Pre-Launch NIST/SIRCUS Traceability and On-Orbit Calibration and Validation (Cal/Val)
+
+Before launch, Ball Aerospace tied OLI and OLI-2 integrating spheres directly to NIST via transfer radiometers calibrated at NIST's **Spectral Irradiance and Radiance Responsivity Calibrations using Uniform Sources (SIRCUS)** tunable-laser facility [@brown2006sircus; @markham2014oli_cal]. SIRCUS established pre-launch uncertainty budgets of **$\sim 3\%$ in spectral radiance** and **$\sim 2\%$ in reflectance**, while thermal-vacuum blackbodies anchored TIRS [@knight2014oli; @reuter2015tirs]. In orbit, Landsat maintains long-term SI stability through five complementary pillars:
+
+- **Instrumented Vicarious Sites:** Ground campaigns and automated **Radiometric Calibration Network (RadCalNet)** stations at **Railroad Valley Playa (Nevada)** measure surface reflectance and aerosol optical depth during overpasses [@markham2014oli_cal].
+- **Pseudo-Invariant Calibration Sites (PICS):** Stable hyper-arid targets including **Libya-4** and **Algodones Dunes** track multi-year drift to within $\sim 1\%\text{–}2\%$ per decade across missions [@mishra2014libya4; @chander2013sbaf].
+- **Lunar Pitch Maneuvers & ROLO:** Monthly pitch maneuvers view the Moon against the USGS **Robotic Lunar Observatory (ROLO)** photometric model to monitor exo-atmospheric gain trends [@kieffer2005rolo; @markham2014oli_cal].
+- **Quarterly $\pm 90^\circ$ Side-Slither Flat-Fielding:** Yawing $90^\circ$ over uniform deserts or ice sheets marches every cross-track detector along the same ground track to equalize relative gains and suppress striping [@gerace2014sideslither].
+- **Simultaneous Underflies & Water Buoys:** Cross-calibration during **L7–L8 (March 2013)** [@mishra2014cross] and **L8–L9 (November 2021)** [@gross2022underfly] underflies locks constellation biases within $\sim 1\%\text{–}2\%$, while instrumented buoys on Lake Tahoe, the Salton Sea, and the Great Lakes validate TIRS/TIRS-2 via Moderate Resolution Atmospheric Transmission (MODTRAN) radiative transfer [@barsi2014tirs_vicarious; @berk2014modtran6].
+
+### Spectral Bandpass Adjustment Factors (SBAF) and Collection 2 Scaling
+
+Because sensor **Relative Spectral Response (RSR)** filters differ slightly (e.g., ETM+ Band 4 versus OLI Band 5), cross-sensor harmonization applies **Spectral Band Adjustment Factors (SBAF)** derived from hyperspectral profiles [@chander2013sbaf]:
+
+$$
+\rho_{\mathrm{tgt}} = \alpha\,\rho_{\mathrm{src}} + \beta
+$$ {#eq-ch10-sbaf}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\rho_{\mathrm{src}},\, \rho_{\mathrm{tgt}}$ | Reflectance on source (e.g., ETM+) and target (e.g., OLI) sensor scales | Dimensionless |
+| $\alpha,\, \beta$ | Linear SBAF gain slope ($\approx 0.98\text{–}1.03$) and additive offset | Dimensionless |
+
+@fig-ch10-spectral-bands compares spectral placement across Landsat generations—including the *preliminary May 2026 baseline* of **Landsat 10 LandIS** (26 bands: 21 VSWIR + 5 TIR)—against ESA Sentinel-2 MultiSpectral Instrument (MSI) over clear-sky atmospheric transmittance [@usgs_landsat10_baseline].
+
+![Spectral bandpass placement across Landsat generations—MSS (L1–L5; L4–L5 numbering B1–B4, omitting L1–L3 B4–B7 equivalence and short-lived L3 thermal B8 at $10.4\text{–}12.6\,\mu\mathrm{m}$), TM/ETM+ (L4–L7; Pan on ETM+ only), OLI/TIRS (L8–L9, @knight2014oli edge specifications versus FWHM bars in @fig-blackbody), and the preliminary May 2026 LandIS (Landsat 10) baseline (9 narrow adjacent VSWIR bands left unlabeled for legibility)—compared against ESA Sentinel-2 MSI over a schematic clear-sky atmospheric transmittance profile. Generated by `code/ch10_radiometric_calibration.py`.](../figures/fig10_spectral_bands_all_gens.png){#fig-ch10-spectral-bands width=100%}
+
+Across the unified **USGS Landsat Collection 2** archive [@usgs2023c2l2guide; @cook2014lst; @vermote2016lasrc], radiometric processing follows four standard steps:
+
+1. **MSS 6-Bit Decompression:** Compressed Landsat 1–5 MSS visible/NIR values ($\mathrm{DN}_c \in [0, 63]$) pass through a 64-entry Calibration Parameter File (CPF) lookup table (LUT) inverting the four-segment square-root amplifier back onto a linear $0\text{–}127$ scale before radiance scaling [@chander2009summary].
+2. **Level-1 TOA Radiance and Planetary Reflectance:** Scene Metadata File (`_MTL.txt`) multipliers ($M_L, M_\rho$) and offsets ($A_L, A_\rho$) yield:
+
+$$
+L_\lambda = M_L\,Q_{\mathrm{cal}} + A_L, \qquad \rho_\lambda = \frac{M_\rho\,Q_{\mathrm{cal}} + A_\rho}{\sin\theta_{\mathrm{elev}}} = \frac{\pi\,L_\lambda\,d^2}{\mathrm{ESUN}_\lambda\,\cos\theta_s}
+$$ {#eq-ch10-l1-scaling}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $Q_{\mathrm{cal}},\, L_\lambda$ | Quantized calibrated Level-1 DN and TOA spectral radiance | Integer DN, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $M_L,\, A_L$ | Band radiance multiplicative and additive rescaling factors | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}\,DN^{-1}}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $\rho_\lambda,\, M_\rho,\, A_\rho$ | TOA planetary reflectance and Metadata File (MTL) reflectance scaling factors | Dimensionless, $\mathrm{DN}^{-1}$, Dimensionless |
+| $\theta_{\mathrm{elev}},\, \theta_s$ | Solar elevation and solar zenith angles ($\theta_s = 90^\circ - \theta_{\mathrm{elev}}$) | $\mathrm{rad}$ or $^\circ$ |
+| $d,\, \mathrm{ESUN}_\lambda$ | Earth–Sun distance and mean solar exoatmospheric irradiance (`ESUN`) | $\mathrm{AU}$, $\mathrm{W\,m^{-2}\,\mu m^{-1}}$ |
+
+3. **Collection 2 Level-2 Surface Products:** Outputs from the **Land Surface Reflectance Code (LaSRC)** [@vermote2016lasrc] and thermal inversion [@cook2014lst] decode directly via fixed constants [@usgs2023c2l2guide]:
+
+$$
+\rho_{\mathrm{surf}} = 0.0000275 \cdot Q_{\mathrm{SR}} - 0.2, \qquad T_{\mathrm{surf}} = 0.00341802 \cdot Q_{\mathrm{ST}} + 149.0
+$$ {#eq-ch10-c2-l2}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $Q_{\mathrm{SR}},\, Q_{\mathrm{ST}}$ | Collection 2 Level-2 integer DN (`SR_Bk`, `ST_B10`; `0` = fill) | Integer DN |
+| $\rho_{\mathrm{surf}},\, T_{\mathrm{surf}}$ | Bottom-of-atmosphere surface reflectance and Land Surface Temperature (LST) | Dimensionless, $\mathrm{K}$ |
+
+4. **Planck Brightness Temperature and Single-Channel RTE LST:** Using scene MTL constants $(K_1, K_2)$—for example Landsat 8 B10 ($774.8853$, $1321.0789\,\mathrm{K}$) and B11 ($480.8883$, $1201.1442\,\mathrm{K}$), or Landsat 9 B10 ($799.0284$, $1329.2405\,\mathrm{K}$) and B11 ($475.6581$, $1198.3494\,\mathrm{K}$) [@usgs2019l8handbook; @usgs2022l9handbook]—at-sensor brightness temperature $T_B$ and true surface temperature $T_s$ obey the **single-channel radiative transfer equation (RTE)** parameterized by **Advanced Spaceborne Thermal Emission and Reflection Radiometer Global Emissivity Dataset (ASTER GED)** surface emissivity $\varepsilon_\lambda$ and MODTRAN atmospheric terms [@cook2014lst]:
+
+$$
+T_B = \frac{K_2}{\ln\!\left(\dfrac{K_1}{L_\lambda} + 1\right)}, \qquad L_{\mathrm{sensor},\lambda} = \tau_\lambda \left[\varepsilon_\lambda B_\lambda(T_s) + (1 - \varepsilon_\lambda) L_\lambda^{\downarrow}\right] + L_\lambda^{\uparrow}
+$$ {#eq-ch10-rte}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $T_B,\, T_s$ | At-sensor brightness temperature and retrieved surface temperature | $\mathrm{K}$ |
+| $K_1,\, K_2$ | Band-effective Planck thermal conversion constants | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$, $\mathrm{K}$ |
+| $L_{\mathrm{sensor},\lambda},\, B_\lambda(T_s)$ | Stray-light-corrected TOA radiance and surface Planck radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $\tau_\lambda,\, \varepsilon_\lambda$ | Atmospheric transmittance and ASTER GED surface emissivity ($0 < \tau_\lambda, \varepsilon_\lambda \le 1$) | Dimensionless |
+| $L_\lambda^{\uparrow},\, L_\lambda^{\downarrow}$ | Upwelling atmospheric path radiance and downwelling sky radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+
+Because every thermal band adds one unknown surface emissivity $\varepsilon_\lambda$ while the entire scene shares one surface temperature $T_s$, measuring $N$ thermal bands yields **$N$ radiance equations in $N + 1$ unknowns**—the classic **Temperature–Emissivity Separation (TES)** underdetermination problem. With a single operational thermal band (TM/ETM+ Band 6, or TIRS Band 10 after Band 11 stray-light contamination degraded split-window confidence), Collection 2 Level-2 LST cannot solve for $\varepsilon_\lambda$ and $T_s$ simultaneously; instead, it prescribes emissivity from the ASTER GED climatology adjusted by vegetation fraction and pulls vertical temperature/water-vapor profiles from atmospheric reanalysis—specifically the Goddard Earth Observing System Model, Version 5 (**GEOS-5**) Forward Processing for Instrument Teams (**FP-IT**) and Modern-Era Retrospective analysis for Research and Applications, Version 2 (**MERRA-2**) [@cook2014lst; @usgs2023c2l2guide]. Moving to five thermal infrared bands on the preliminary Landsat 10 LandIS baseline (Chapter 18) enables empirical multi-band TES constraints without relying solely on static emissivity priors.
+
+All five transformations—MSS decompression, Level-1 TOA scaling, Level-2 surface scaling, Planck/RTE LST inversion, and ETM+ $\leftrightarrow$ OLI SBAF adjustment—are implemented and verified offline in `code/ch10_radiometric_calibration.py`.
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch10-further-reading}
+
+### Primary Scholarly Literature
+
+- @knight2014oli — Ball Aerospace engineering specification of OLI's four-mirror anastigmat telescope, 14 FPMs, and detector performance.
+- @reuter2015tirs — NASA GSFC specification of TIRS refractive optics, QWIP focal planes, cryocooling, and characterization.
+- @markham2014oli_cal — OLI pre-launch NIST/SIRCUS traceability, dual Spectralon diffusers, lunar scans, and stability.
+- @montanaro2014stray and @montanaro2022tirs2 — Characterization of Landsat 8 TIRS stray-light ghosting and verification of $>40\times$ suppression by TIRS-2 baffles.
+- @cook2014lst and @chander2013sbaf — Operational Collection 2 single-channel LST inversion and cross-sensor SBAF methodology.
+
+### Wikipedia Background Articles
+
+- [Operational Land Imager](https://en.wikipedia.org/wiki/Operational_Land_Imager) — Overview of OLI heritage, spectral bands, and pushbroom design.
+- [Push broom scanner](https://en.wikipedia.org/wiki/Push_broom_scanner) — Geometric comparison of linear pushbroom arrays versus whiskbroom scanners.
+- [Quantum well infrared photodetector](https://en.wikipedia.org/wiki/Quantum_well_infrared_photodetector) — Introductory physics of intersubband transitions used in TIRS and TIRS-2.
+- [Earth Observing-1](https://en.wikipedia.org/wiki/Earth_Observing-1) — Mission summary for NASA's ALI pathfinder (2000–2017).
+- [Radiometric calibration](https://en.wikipedia.org/wiki/Radiometric_calibration) — Metrology concepts covering absolute, relative, and vicarious calibration.
+
+### Verified Video Resources
+
+- [NASA | TIRS: The Thermal InfraRed Sensor on LDCM](https://www.youtube.com/watch?v=c6OmfYEgzA0) — *NASA Goddard* (2012). Official mission overview introducing TIRS's cryogenically cooled QWIP focal plane, blackbody calibration, and thermal science applications.

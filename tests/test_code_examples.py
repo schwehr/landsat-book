@@ -55,3 +55,24 @@ def test_ch07_power_propulsion_budget():
     assert mod.hohmann_transfer_delta_v(680.0, 705.0) > 10.0
     assert 60.0 < mod.deorbit_perigee_lower_dv(705.0, 450.0) < 75.0
     assert (ROOT / "figures" / "fig07_spacecraft_evolution.png").exists()
+
+
+def test_ch10_radiometric_calibration():
+    import math
+    mod = _load_module("code/ch10_radiometric_calibration.py", "ch10_radiometric_calibration")
+    lut = mod.mss_decompression_lut()
+    assert len(lut) == 64
+    assert lut[0] == 0 and lut[-1] == 127
+    assert all(lut[i] <= lut[i + 1] for i in range(63))
+    assert abs(mod.c2_l2_surface_reflectance(20000) - (0.0000275 * 20000 - 0.2)) < 1e-12
+    assert math.isnan(mod.c2_l2_surface_reflectance(0))
+    assert abs(mod.c2_l2_surface_temperature_k(44178) - (0.00341802 * 44178 + 149.0)) < 1e-9
+    k1, k2 = 774.8853, 1321.0789
+    rad = mod.brightness_temp_to_radiance(300.0, k1, k2)
+    assert abs(mod.toa_radiance_to_brightness_temp_k(rad, k1, k2) - 300.0) < 1e-9
+    l_sen = mod.single_channel_rte_sensor_radiance(305.0, 0.97, 0.82, 1.2, 1.9, k1, k2)
+    t_inv = mod.single_channel_lst_invert(l_sen, 0.97, 0.82, 1.2, 1.9, k1, k2)
+    assert abs(t_inv - 305.0) < 1e-9
+    rho_oli = mod.apply_sbaf_linear(0.35, 1.028, -0.0032)
+    assert abs(mod.invert_sbaf_linear(rho_oli, 1.028, -0.0032) - 0.35) < 1e-12
+    assert (ROOT / "figures" / "fig10_spectral_bands_all_gens.png").exists()

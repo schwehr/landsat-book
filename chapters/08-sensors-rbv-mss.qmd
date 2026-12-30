@@ -1,5 +1,212 @@
 # Early Imagers: Return Beam Vidicon (RBV) and Multispectral Scanner (MSS)
 
-<!-- STUB:stage-3 -->
+When Earth Resources Technology Satellite 1 (**ERTS-1**, later renamed **Landsat 1**) launched on July 23, 1972, two contrasting imaging philosophies shared its nadir payload deck [@nasa1971erts_handbook; @nasa1976landsat_handbook]. The **Return Beam Vidicon (RBV)**, built by the **Radio Corporation of America (RCA)** Astro-Electronics Division drawing on television-resolution studies by **Otto H. Schade Sr.**, represented peak analog framing technology: three precision-shuttered television tubes prized by cartographers for snapshot geometry [@schade1970rbv; @weinstein1971rbv]. Beside it rode the **Multispectral Scanner (MSS)**, conceived by **Virginia T. Norwood** at **Hughes Aircraft Company**'s Santa Barbara Research Center (**SBRC**)—a digital optomechanical line scanner many program planners initially treated as a backup experiment [@norwood1972mss; @mack1990viewing; @goward2017landsat].
 
-Section pending completion in stage-3.
+Within two weeks of launch, orbital reality overturned expectations. On August 5, 1972, an electrical transient forced shutdown of Landsat 1's RBV, leaving the MSS to carry the mission [@usgs_landsat1]. More decisively, scientists discovered that the MSS's digital encoding, band-to-band coregistration, and onboard calibration enabled quantitative computer classification and multi-temporal change detection impossible with analog television frames [@norwood1974balance; @markham2012forty]. Before examining both instruments, this chapter opens with a first-principles primer on optics, scanning geometry, and detector physics.
+
+## Optics, Imaging Geometry, and Detector Physics Primer {#sec-ch08-primer}
+
+Every spaceborne optical sensor executes the same chain: a telescope gathers photons from Earth, filters them by wavelength, focuses them onto a sensitive target, converts photon energy into electrical signal, and digitizes that signal into binary **Digital Numbers (DNs)** [@schott2007remote]. Four physical concepts explain the design choices spanning Landsats 1 through 9.
+
+### Aperture, Focal Length, IFOV, GSD, and the Diffraction Limit
+
+Think of a satellite telescope as a light bucket coupled to a magnifying lens. Its **aperture diameter** ($D$) sets collecting area ($\propto D^2$): doubling $D$ admits four times as many photons per second. Its **effective focal length** ($f$) sets magnification: longer $f$ spreads a smaller ground patch across the focal plane, while the **$f$-number** ($f/\# = f/D$) measures optical speed.
+
+At the focal plane, each detector or fiber face of width $d$ subtends an angular **Instantaneous Field of View (IFOV)** ($\beta \approx d/f$). From orbital altitude $H$, that cone projects onto a ground footprint of width $G_{\mathrm{nadir}} = H\beta$. By contrast, **Ground Sample Distance (GSD)** is the center-to-center spacing between adjacent pixels in the recorded grid. When electronics sample faster than the scan sweeps one footprint, consecutive pixels overlap, making GSD smaller than the optical IFOV footprint [@schott2007remote].
+
+Wave optics also impose a hard ceiling: light passing through a circular aperture of diameter $D$ spreads into a diffraction pattern (**Airy disk**). Under the **Rayleigh diffraction limit**, two points closer in angle than $\theta_{\mathrm{diff}}$ blur together:
+
+$$
+\mathrm{IFOV} = \beta \approx \frac{d}{f}, \qquad G_{\mathrm{nadir}} = H \cdot \beta, \qquad \theta_{\mathrm{diff}} \approx 1.22\,\frac{\lambda}{D}
+$$ {#eq-ch08-optics}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $\beta$ | Angular Instantaneous Field of View (IFOV) | $\mathrm{rad}$ |
+| $d$ | Physical detector element or field-stop width | $\mathrm{m}$ |
+| $f$ | Telescope effective focal length | $\mathrm{m}$ |
+| $G_{\mathrm{nadir}}$ | Projected IFOV ground footprint at nadir | $\mathrm{m}$ |
+| $H$ | Spacecraft altitude above terrain | $\mathrm{m}$ |
+| $\theta_{\mathrm{diff}}$ | Diffraction-limited angular resolution | $\mathrm{rad}$ |
+| $\lambda$ | Wavelength of electromagnetic radiation | $\mathrm{m}$ |
+| $D$ | Clear aperture diameter of primary optic | $\mathrm{m}$ |
+
+By @eq-ch08-optics, thermal infrared (**TIR**) wavelengths ($\lambda \approx 11\,\mu\mathrm{m}$) are twenty times longer than green light ($\lambda \approx 0.55\,\mu\mathrm{m}$). For an identical aperture $D$, diffraction blur is twenty times wider in TIR—explaining why Landsat thermal bands always have coarser spatial resolution than visible channels [@schott2007remote; @norwood1974balance].
+
+### Framing vs. Whiskbroom vs. Pushbroom and the Dwell-Time Trade-Off
+
+Spaceborne imagers build two-dimensional scenes using three geometries:
+
+1. **Framing imagers:** A shutter exposes a full two-dimensional frame simultaneously (e.g., RBV television tubes or modern **charge-coupled device [CCD]** / **complementary metal–oxide–semiconductor [CMOS]** cameras). Every pixel shares one exposure instant, avoiding scan skew, though wide-field lenses risk edge distortion.
+2. **Whiskbroom (cross-track) scanners:** Used by MSS (Ch. 8), Thematic Mapper (**TM**), and Enhanced Thematic Mapper Plus (**ETM+**) (Ch. 9), a small detector cluster sits behind an oscillating mirror sweeping perpendicular to spacecraft motion. Every column shares the same few detectors, simplifying relative calibration, but mirror bearings age and per-pixel integration time is minuscule.
+3. **Pushbroom (along-track) scanners:** Used by Landsat 8–9's Operational Land Imager (**OLI**) and Thermal Infrared Sensor (**TIRS**) (Ch. 10), linear arrays of thousands of detectors span the entire swath with no scanning mirror, swept forward solely by orbital motion.
+
+The governing trade-off is **dwell time** ($\tau_d$): how long one detector integrates photons from a single ground cell. For a swath of $N_{\mathrm{cross}}$ pixels scanned by $N_{\mathrm{det}}$ parallel detectors per band within line period $T_{\mathrm{line}}$ at active scan duty cycle $\eta_{\mathrm{scan}}$:
+
+$$
+\tau_d = \frac{\eta_{\mathrm{scan}}\, T_{\mathrm{line}}\, N_{\mathrm{det}}}{N_{\mathrm{cross}}}, \qquad \mathrm{SNR} \propto \sqrt{\tau_d}
+$$ {#eq-ch08-dwell}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $\tau_d$ | Per-pixel detector dwell (integration) time | $\mathrm{s}$ |
+| $\eta_{\mathrm{scan}}$ | Active forward-scan duty cycle | Dimensionless |
+| $T_{\mathrm{line}}$ | Time for spacecraft to advance one swath line | $\mathrm{s}$ |
+| $N_{\mathrm{det}}$ | Detectors per band at each cross-track position | Dimensionless |
+| $N_{\mathrm{cross}}$ | Cross-track resolution cells across swath | Dimensionless |
+| $\mathrm{SNR}$ | Shot-noise-limited Signal-to-Noise Ratio | Dimensionless |
+
+In the MSS whiskbroom scanner ($N_{\mathrm{det}} = 1$ per cross-track pixel, $\sim 3{,}240$ samples in $33\,\mathrm{ms}$), $\tau_d$ drops to roughly **$10\,\mu\mathrm{s}$**. In a pushbroom imager where $N_{\mathrm{cross}} \approx 6{,}900$ detectors stare simultaneously ($\eta_{\mathrm{scan}} \approx 1$), dwell time expands into **milliseconds**—hundreds of times longer, multiplying **Signal-to-Noise Ratio (SNR)** and enabling narrower bands and smaller pixels [@norwood1974balance; @schott2007remote].
+
+### SNR, Noise-Equivalent Radiance/Temperature, and Quantization
+
+**SNR** ($\mathrm{SNR} = S / \sigma_N$) compares mean signal $S$ to root-mean-square (**RMS**) noise $\sigma_N$. Calibration teams express noise floors directly in physical units:
+
+- **Noise-Equivalent Differential Radiance ($\mathrm{NE\Delta L}$):** The smallest change in spectral radiance ($\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$) equal to RMS noise ($\mathrm{SNR} = L / \mathrm{NE\Delta L}$).
+- **Noise-Equivalent Differential Temperature ($\mathrm{NE\Delta T}$):** The smallest blackbody temperature change (in $\mathrm{K}$, typically at $300\,\mathrm{K}$) equal to RMS thermal noise.
+
+An **analog-to-digital converter (ADC)** then rounds detector voltage into $2^b$ integer levels (**quantization** at bit depth $b$): **6-bit** (`0–63` DN, MSS raw telemetry) [@norwood1972mss], **8-bit** (`0–255` DN, TM/ETM+), **12-bit** (`0–4,095` DN, Landsat 8 OLI/TIRS), and **14-bit** (`0–16,383` DN, Landsat 9 OLI-2/TIRS-2). Higher bit depth preserves dark water and bright cloud detail simultaneously without clipping.
+
+### Vacuum-Tube and Semiconductor Detector Physics
+
+To free a bound electron inside a photocathode or semiconductor, an incident photon's energy must equal or exceed the material's work-function or bandgap threshold $E_g$:
+
+$$
+E_{\mathrm{ph}} = \frac{h c}{\lambda} \ge E_g \implies \lambda_c = \frac{h c}{E_g} \approx \frac{1.24\,\mathrm{eV\cdot\mu m}}{E_g}
+$$ {#eq-ch08-bandgap}
+
+| Symbol | Quantity | SI Units |
+|:---|:---|:---|
+| $E_{\mathrm{ph}}$ | Incident photon energy | $\mathrm{J}$ (commonly $\mathrm{eV}$) |
+| $h$ | Planck constant ($6.62607015 \times 10^{-34}$) | $\mathrm{J\,s}$ |
+| $c$ | Speed of light in vacuum ($2.99792458 \times 10^8$) | $\mathrm{m\,s^{-1}}$ |
+| $\lambda, \lambda_c$ | Wavelength and detector cutoff wavelength | $\mathrm{m}$ (often $\mu\mathrm{m}$) |
+| $E_g$ | Material bandgap or threshold energy | $\mathrm{J}$ (commonly $\mathrm{eV}$) |
+
+Five detector classes power Landsat's five-decade evolution:
+
+1. **Photomultiplier Tubes (PMTs):** Vacuum tubes whose photocathode releases electrons multiplied across high-voltage dynodes ($10^5\text{–}10^7$ gain). Ideal in visible light, PMTs lose quantum efficiency rapidly past $\sim 0.8\,\mu\mathrm{m}$ [@norwood1972mss].
+2. **Silicon Photodiodes (Si PIN):** With $E_g \approx 1.11\,\mathrm{eV}$, silicon reaches $\lambda_c \approx 1.12\,\mu\mathrm{m}$, covering visible and **near-infrared (NIR)** bands cleanly near room temperature.
+3. **Indium Antimonide (InSb):** Narrower bandgap ($E_g \approx 0.17\text{–}0.23\,\mathrm{eV}$, $\lambda_c \approx 5.4\,\mu\mathrm{m}$) serves **shortwave/mid-wave infrared (SWIR/MWIR)** channels (e.g., cooled TM/ETM+ SWIR; Ch. 9).
+4. **Mercury Cadmium Telluride ($\mathrm{Hg_{1-x}Cd_xTe}$, or MCT):** Tuning cadmium fraction $x$ adjusts $E_g$ smoothly across SWIR and **long-wave infrared (LWIR) / thermal infrared (TIR)** past $12\,\mu\mathrm{m}$ (MSS Band 8, TM/ETM+ thermal, OLI SWIR) [@lansing1975mss; @schott2007remote].
+5. **Quantum Well Infrared Photodetectors (QWIPs):** Engineered gallium-arsenide (**GaAs/AlGaAs**) nanolayers tuned to $10\text{–}12\,\mu\mathrm{m}$ (Landsat 8–9 TIRS/TIRS-2; Ch. 10).
+
+Because narrow-bandgap TIR detectors respond to $0.11\,\mathrm{eV}$ photons, room-temperature lattice vibrations ($k_B T \approx 0.0259\,\mathrm{eV}$ at $300\,\mathrm{K}$) flood them with thermally generated **dark current** unless cooled cryogenically—to $\sim 90\text{–}105\,\mathrm{K}$ passively for MCT or $\sim 43\,\mathrm{K}$ actively for QWIPs.
+
+## The Return Beam Vidicon (RBV) Camera System {#sec-ch08-rbv}
+
+### Electron-Beam Readout and Otto Schade's Vidicon Design
+
+Conventional vidicon tubes suffered preamplifier noise when reading weak plate currents. Drawing on **Otto H. Schade Sr.**'s high-definition television and modulation transfer function (**MTF**) work, **RCA Astro-Electronics** amplified signal inside the tube itself [@schade1970rbv; @weinstein1971rbv]. Opening a mechanical shutter projected filtered ground light onto a **$25.4 \times 25.4\,\mathrm{mm}$ ($1.0 \times 1.0\,\mathrm{in}$)** photoconductive faceplate coated with **antimony sulfide oxysulfide (ASOS)**—a modified antimony trisulfide ($\mathrm{Sb_2S_3}$) film storing a two-dimensional electrostatic charge image [@schade1970rbv; @nasa1976landsat_handbook].
+
+A magnetically deflected electron beam scanned that latent image in a **4,125-line raster** (nearly eight times North American 525-line television) [@nasa1976landsat_handbook; @usgs1979landsat_handbook]. Unabsorbed electrons bounced back toward the electron gun—the "return beam"—entering an internal five-stage electron multiplier before readout as **$3.2\text{–}4.0\,\mathrm{MHz}$** analog **frequency-modulated (FM)** video [@schade1970rbv; @hayes1973wbvtr]. An optical flood-lamp erase cycle then reset the faceplate.
+
+### Landsats 1 and 2: Three-Camera Multispectral RBV
+
+On **ERTS-1 (Landsat 1)** and **Landsat 2**, three co-aligned RBV cameras fired simultaneously every $25\,\mathrm{s}$ across a **$185 \times 185\,\mathrm{km}$** ground footprint from $917\,\mathrm{km}$ altitude [@nasa1971erts_handbook; @nasa1976landsat_handbook]:
+
+- **Camera 1 (Band 1, blue-green):** $0.475\text{–}0.575\,\mu\mathrm{m}$
+- **Camera 2 (Band 2, orange-red):** $0.580\text{–}0.680\,\mu\mathrm{m}$
+- **Camera 3 (Band 3, red/near-infrared):** $0.690\text{–}0.830\,\mu\mathrm{m}$
+
+Each camera paired a **$126\,\mathrm{mm}$** ($f/2.8$ nominal) lens with selectable mechanical shutter speeds of **$4, 5.6, 8, 12,$ and $16\,\mathrm{ms}$** ($4\text{–}16\,\mathrm{ms}$) and read out sequentially over $\sim 3.5\,\mathrm{s}$ per tube [@nasa1976landsat_handbook; @eoportal_landsat13]. Although snapshot optics froze ground geometry, magnetic deflection coils and stray bus fields warped the electron raster, while center-to-corner **shading** and faceplate blemishes distorted brightness [@weinstein1971rbv; @nasa1976landsat_handbook]. To enable geometric rectification, RCA etched a **$9 \times 9$ grid of 81 fiducial crosses (reseau marks)** directly onto each faceplate [@nasa1976landsat_handbook].
+
+On **August 5, 1972** (Orbit 196), a stuck-closed power-switching relay triggered an electrical bus surge on Landsat 1, and controllers permanently shut down the RBV after roughly **1,690–1,692 frames** [@usgs_landsat1; @mack1990viewing]. Landsat 2's three-camera RBV operated normally from its January 1975 launch, serving mainly cartographic and engineering roles [@usgs_landsat2; @ge1978landsat23_eval].
+
+### Landsat 3: Two-Camera Panchromatic RBV
+
+For **Landsat 3** (launched March 5, 1978), the **U.S. Geological Survey (USGS)** and NASA abandoned multispectral RBV tubes in favor of sharper panchromatic mapping [@usgs_landsat3; @usgs1979landsat_handbook]. Two side-by-side cameras shared a single **$0.505\text{–}0.750\,\mu\mathrm{m}$** bandpass behind **$236\,\mathrm{mm}$** lenses, roughly doubling focal length (mass and volume limits required dropping the third camera) [@usgs1979landsat_handbook; @eoportal_landsat13]. Keeping the $25.4 \times 25.4\,\mathrm{mm}$ ASOS target and 4,125-line raster halved ground resolution to **$38\text{–}40\,\mathrm{m}$** (canonically **$40\,\mathrm{m}$**), while alternating shutters ($2.4\text{–}12\,\mathrm{ms}$) captured four **$98 \times 98\,\mathrm{km}$** subscenes (**A, B, C, D**) forming a **$2 \times 2$ mosaic** inside each MSS scene [@usgs1979landsat_handbook; @usgs_landsat3].
+
+| Parameter | Landsat 1 & 2 RBV (3-Camera) | Landsat 3 RBV (2-Camera) | Primary Source |
+|:---|:---|:---|:---|
+| **Contractor / Lead** | RCA Astro-Electronics (O. H. Schade Sr. heritage) | RCA Astro-Electronics | @schade1970rbv; @nasa1976landsat_handbook |
+| **Spectral Bandpass ($\mu\mathrm{m}$)** | B1: $0.475\text{–}0.575$; B2: $0.580\text{–}0.680$; B3: $0.690\text{–}0.830$ | Single panchromatic: $0.505\text{–}0.750$ | @nasa1976landsat_handbook; @usgs_landsat3 |
+| **Effective Focal Length** | $126\,\mathrm{mm}$ | $236\,\mathrm{mm}$ | @nasa1976landsat_handbook; @usgs1979landsat_handbook |
+| **Target & Format** | ASOS ($\mathrm{Sb_2S_3}$ deriv.), $25.4 \times 25.4\,\mathrm{mm}$ | ASOS ($\mathrm{Sb_2S_3}$ deriv.), $25.4 \times 25.4\,\mathrm{mm}$ | @schade1970rbv; @nasa1976landsat_handbook |
+| **Scan Lines & Reseau** | $4{,}125$ lines; $9 \times 9$ ($81$ etched marks) | $4{,}125$ lines; $9 \times 9$ ($81$ etched marks) | @nasa1976landsat_handbook; @usgs1979landsat_handbook |
+| **Shutter Speeds** | $4, 5.6, 8, 12, 16\,\mathrm{ms}$ | $2.4\text{–}12\,\mathrm{ms}$ | @nasa1976landsat_handbook; @usgs1979landsat_handbook |
+| **Scene Size & Resolution** | $185 \times 185\,\mathrm{km}$; $\sim 80\,\mathrm{m}$ | $98 \times 98\,\mathrm{km}$ ($2\times 2$); $\sim 38\text{–}40\,\mathrm{m}$ | @usgs_landsat1; @usgs_landsat3 |
+| **Video Link & Outcome** | Analog FM ($3.2\text{–}4.0\,\mathrm{MHz}$); L1 off Aug 5, 1972 | Analog FM ($3.2\text{–}4.0\,\mathrm{MHz}$); ops to Mar 1983 | @hayes1973wbvtr; @usgs_landsat3 |
+
+: Specifications of the Return Beam Vidicon (RBV) cameras across Landsats 1–3 (historical archive snapshot as of December 30, 2026). {#tbl-ch08-rbv-specs}
+
+## The Multispectral Scanner (MSS) {#sec-ch08-mss}
+
+### Ritchey–Chrétien Telescope and Beryllium Scan Mirror
+
+**Virginia T. Norwood**—widely honored as the "Mother of Landsat"—persuaded NASA to fly a digital whiskbroom scanner at Hughes **SBRC** alongside the RBV [@norwood1972mss; @mack1990viewing; @goward2017landsat]. Ground light first struck a flat, elliptical **silvered beryllium scan mirror** ($22.9 \times 33.0\,\mathrm{cm}$ / $9 \times 13\,\mathrm{in}$, hollowed in an "eggcrate" backing for low inertia) oscillating at **$13.62\,\mathrm{Hz}$** (**$73.42\,\mathrm{ms}$** cycle) [@norwood1972mss; @lansing1975mss]. Because mirror reflection doubles mechanical tilt, a **$\pm 2.89^\circ$** mechanical sweep on Landsats 1–3 covered an **$11.56^\circ$** optical **angular field of view (AFOV)** across the $185\,\mathrm{km}$ swath during the **$33\,\mathrm{ms}$** west-to-east active scan; a rotating shutter blocked Earth light during the $\sim 40.4\,\mathrm{ms}$ retrace [@lansing1975mss; @nasa1976landsat_handbook].
+
+Light then entered a **$22.86\,\mathrm{cm}$ ($9.0\,\mathrm{in}$)** aperture **Ritchey–Chrétien** all-reflective telescope ($f/3.6$, **$82.55\,\mathrm{cm}$** effective focal length [**EFL**], often rounded to $82\,\mathrm{cm}$), eliminating chromatic aberration across visible, NIR, and thermal wavelengths [@norwood1972mss; @lansing1975mss].
+
+### Scanning Geometry: 57 m Along-Scan vs. 79 m IFOV—and the 705 km Shift
+
+MSS pixel dimensions reflect the distinction between optical footprint and electronic sampling [@nasa1976landsat_handbook; @usgs1984l4handbook]:
+
+- **Along-track IFOV ($79\,\mathrm{m}$):** Each optical fiber subtended **$0.086\,\mathrm{mrad}$** on Landsats 1–3. At $H = 917\,\mathrm{km}$, $H \cdot \beta = 917{,}000 \times 8.6 \times 10^{-5} \approx \mathbf{79\,\mathrm{m}}$ ($78.9\,\mathrm{m}$). Six parallel lines per sweep covered $6 \times 78.9\,\mathrm{m} \approx 473\,\mathrm{m}$, matching spacecraft ground advance ($\sim 6.46\,\mathrm{km\,s^{-1}} \times 0.07342\,\mathrm{s} \approx 474\,\mathrm{m}$).
+- **Cross-track GSD ($57\,\mathrm{m}$):** Sampling each detector every **$9.95\,\mu\mathrm{s}$** across the $33\,\mathrm{ms}$ active sweep yielded $\sim 3{,}240$ Earth samples across $185\,\mathrm{km}$ ($185{,}000 / 3{,}240 \approx \mathbf{57\,\mathrm{m}}$), creating a **$57 \times 79\,\mathrm{m}$** raw lattice later resampled to $60\,\mathrm{m}$ grids [@norwood1972mss; @short1982workbook].
+
+When **Landsats 4 and 5** lowered altitude to **$705\,\mathrm{km}$** for TM (Chapter 5), retaining $11.56^\circ$ AFOV and $0.086\,\mathrm{mrad}$ IFOV would have shrunk the swath to $142\,\mathrm{km}$ and footprint to $61\,\mathrm{m}$. Instead, Hughes widened the scan to **$14.92^\circ$** AFOV ($\pm 3.73^\circ$ mechanical) and rescaled optics to **$0.116\,\mathrm{mrad}$** IFOV, yielding $705{,}000 \times 1.16 \times 10^{-4} \approx \mathbf{82\,\mathrm{m}}$ ($81.8\,\mathrm{m}$) and preserving the $185\,\mathrm{km}$ swath ($57 \times 82\,\mathrm{m}$ raw sampling) [@usgs1984l4handbook; @nasa1984landsat4_summary].
+
+### Fiber-Optic Bundle, 24 Detectors, and Band Renumbering
+
+At the focal plane, a **$4 \times 6$ array of 24 optical fibers** dissected four spectral channels across six scan lines and piped light through bandpass filters to **24 detectors** [@norwood1972mss; @lansing1975mss]:
+
+- **18 Photomultiplier Tubes (PMTs)** (six each for $0.5\text{–}0.6$, $0.6\text{–}0.7$, and $0.7\text{–}0.8\,\mu\mathrm{m}$) using **trialkali (S-20-class)** photocathodes extending red response to $0.8\,\mu\mathrm{m}$ where blue-peaked S-11 tubes failed [@norwood1972mss; @lansing1975mss]. [Archival gap: individual flight-lot PMT vendor part numbers are not tabulated in the public summary handbooks.]
+- **6 Silicon Photodiodes** for $0.8\text{–}1.1\,\mu\mathrm{m}$, exploiting silicon's $1.11\,\mathrm{eV}$ bandgap ($\lambda_c \approx 1.12\,\mu\mathrm{m}$) where PMT efficiency collapsed [@lansing1975mss; @nasa1976landsat_handbook].
+
+Because RBV occupied Bands 1–3 on Landsats 1–3, MSS channels were numbered **Bands 4–7**; on Landsats 4–5 (with RBV gone and TM added), USGS and the **National Oceanic and Atmospheric Administration (NOAA)** renumbered them **Bands 1–4** (@tbl-ch08-mss-bands) [@nasa1976landsat_handbook; @usgs1984l4handbook].
+
+| L1–L3 Band | L4–L5 Band | Spectral Range ($\mu\mathrm{m}$) | Detector (Count) | Encoding Mode | IFOV (L1–3 / L4–5) | Primary Citation |
+|:---|:---|:---|:---|:---|:---|:---|
+| **Band 4** | **Band 1** | $0.5\text{–}0.6$ (Green) | Trialkali S-20-class PMT (6) | 6-bit comp. (`0–127` decomp.) | $79\,\mathrm{m}$ / $82\,\mathrm{m}$ | @norwood1972mss; @usgs1984l4handbook |
+| **Band 5** | **Band 2** | $0.6\text{–}0.7$ (Red) | Trialkali S-20-class PMT (6) | 6-bit comp. (`0–127` decomp.) | $79\,\mathrm{m}$ / $82\,\mathrm{m}$ | @norwood1972mss; @usgs1984l4handbook |
+| **Band 6** | **Band 3** | $0.7\text{–}0.8$ (NIR) | Trialkali S-20-class PMT (6) | 6-bit comp. (`0–127` decomp.) | $79\,\mathrm{m}$ / $82\,\mathrm{m}$ | @norwood1972mss; @usgs1984l4handbook |
+| **Band 7** | **Band 4** | $0.8\text{–}1.1$ (NIR) | Silicon photodiode (6) | 6-bit linear (`0–63`) | $79\,\mathrm{m}$ / $82\,\mathrm{m}$ | @norwood1972mss; @usgs1984l4handbook |
+| **Band 8** *(L3)* | *—* | $10.4\text{–}12.6$ (TIR) | $\mathrm{HgCdTe}$ (2), rad. cooled | Linear thermal (`260–340 K`) | $237\text{–}240\,\mathrm{m}$ | @lansing1975mss; @usgs_landsat3 |
+
+: Spectral bands, detector assignments, cross-generation renumbering, and encoding modes of the Multispectral Scanner (MSS) (historical archive snapshot as of December 30, 2026). {#tbl-ch08-mss-bands}
+
+### Landsat 3 MSS Band 8: Experimental Thermal Infrared Channel
+
+On **Landsat 3**, a relay lens bypassed the glass fibers to feed **$10.4\text{–}12.6\,\mu\mathrm{m}$** thermal radiation onto **two $\mathrm{HgCdTe}$ detectors** cooled by a **two-stage passive radiative cooler** [@lansing1975mss; @usgs1979landsat_handbook]. [Archival gap: exact flight cold-patch operating temperature for Landsat 3 Band 8 is not tabulated in the public summary handbooks; comparable spaceborne LWIR MCT passive coolers operate near $90\text{–}105\,\mathrm{K}$.] Spanning the $474\,\mathrm{m}$ swath with two detectors instead of six tripled pixel dimensions to **$237\text{–}240\,\mathrm{m}$** (canonically $240\,\mathrm{m}$) across a **$260\text{–}340\,\mathrm{K}$** dynamic range with **$1.2\text{–}1.5\,\mathrm{K}$** early sensitivity [@usgs1979landsat_handbook; @usgs_landsat3].
+
+Shortly after launch, rapid instrument **outgassing** condensed volatile contaminants onto the cold detector window, degrading sensitivity by mid-1978 (notably July 1978) despite repeated thermal bake-out cycles [@usgs_landsat3; @ge1978landsat23_eval]. Operational Band 8 collection ended permanently on **March 28, 1979**, motivating stricter contamination control on TM Band 6 (Chapter 9).
+
+### 6-Bit Compression, Calibration Wedge, and Cross-Generation Continuity
+
+Multiplexing 24 6-bit samples every $9.95\,\mu\mathrm{s}$ ($14.47\,\mathrm{Mbps}$ raw) plus sync and calibration words produced a **$15.06\,\mathrm{Mbps}$** pulse-code-modulated (**PCM**) stream matched to the spacecraft's $15\,\mathrm{Mbps}$ tape recorders and S-band downlinks [@norwood1972mss; @hayes1973wbvtr; @nasa1976landsat_handbook]. To avoid wasting scarce 6-bit (`0–63` DN) steps on bright-target photon shot noise ($\sigma_I \propto \sqrt{I}$), Norwood routed PMT **Bands 4–6** through an analog **four-segment piecewise-linear compression amplifier** approximating $y \propto \sqrt{I}$ (colloquially called "logarithmic" compression), preserving dark-target sensitivity; resistor-noise-limited **Band 7** stayed **linear** (`0–63` DN) [@norwood1972mss; @markham1987radiometric].
+
+::: {.callout-note collapse="true" title="Mathematical Deep Dive: Shot-Noise Compression and Radiometric Calibration"}
+To keep quantization step size proportional to shot noise ($\sigma_I \propto I^{1/2}$), optimal pre-ADC gain satisfies $dy/dI \propto I^{-1/2}$, integrating to $y(I) \propto \sqrt{I}$. On the ground, NASA and USGS inverted the four-segment approximation with **decompression lookup tables (LUTs)**, expanding Bands 4–6 (`0–63` DN) to a **linearized `0–127` DN scale** before computing at-sensor spectral radiance $L_\lambda$ [@markham1986dynamic; @markham1987radiometric; @chander2009summary]:
+$$
+L_\lambda = \left(\frac{L_{\max,\lambda} - L_{\min,\lambda}}{Q_{\mathrm{cal,max}} - Q_{\mathrm{cal,min}}}\right)\left(Q_{\mathrm{cal}} - Q_{\mathrm{cal,min}}\right) + L_{\min,\lambda}
+$$ {#eq-ch08-radcal}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $L_\lambda$ | At-sensor spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_{\min,\lambda},\, L_{\max,\lambda}$ | Post-calibration spectral radiance endpoints | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $Q_{\mathrm{cal}}$ | Calibrated integer pixel value | Dimensionless DN |
+| $Q_{\mathrm{cal,min}},\, Q_{\mathrm{cal,max}}$ | Minimum and maximum quantized calibrated pixel values | Dimensionless DN |
+:::
+
+During every **even mirror retrace**, an internal tungsten lamp shone through a rotating variable neutral-density filter to inject a **6-step calibration wedge** across all 24 fibers, enabling detector equalization ("destriping"), while a dedicated mirror sampled **direct solar irradiance near the North Pole** each orbit to track long-term lamp and optical drift [@lansing1975mss; @nasa1976landsat_handbook]. Building on **Brian L. Markham and John L. Barker**'s 1986 Earth Observation Satellite Company (**EOSAT**) technical note and 1987 *Remote Sensing of Environment* synthesis [@markham1986dynamic; @markham1987radiometric], **Gyanesh Chander, Markham, and Dennis L. Helder** (2009), **Helder et al.** (2012), and **Pinto et al.** (2019) tied Landsats 1–5 MSS continuously into TM, ETM+, and OLI using **Pseudo-Invariant Calibration Sites (PICS)**—preserving a unified multi-decadal physical record from 1972 forward [@chander2009summary; @helder2012mss; @pinto2019mss; @markham2012forty].
+
+| Specification | Landsat 1–3 MSS | Landsat 4–5 MSS | Primary Citation |
+|:---|:---|:---|:---|
+| **Prime Contractor / Lead** | Hughes SBRC (V. T. Norwood) | Hughes SBRC | @norwood1972mss; @lansing1975mss |
+| **Telescope Optics** | $22.86\,\mathrm{cm}$ Ritchey–Chrétien ($f/3.6$, $82.55\,\mathrm{cm}$ EFL) | $22.86\,\mathrm{cm}$ Ritchey–Chrétien (rescaled) | @norwood1972mss; @usgs1984l4handbook |
+| **Scan Mirror & Rate** | Silvered Be, $13.62\,\mathrm{Hz}$ ($73.42\,\mathrm{ms}$, $33\,\mathrm{ms}$ active) | Silvered Be, $13.62\,\mathrm{Hz}$ ($73.42\,\mathrm{ms}$, $33\,\mathrm{ms}$ active) | @lansing1975mss; @usgs1984l4handbook |
+| **Scan Angle (Mech. / AFOV)** | $\pm 2.89^\circ$ / $11.56^\circ$ | $\pm 3.73^\circ$ / $14.92^\circ$ | @nasa1976landsat_handbook; @usgs1984l4handbook |
+| **Altitude / Swath / IFOV** | $917\,\mathrm{km}$ / $185\,\mathrm{km}$ / $0.086\,\mathrm{mrad}$ ($79\,\mathrm{m}$) | $705\,\mathrm{km}$ / $185\,\mathrm{km}$ / $0.116\,\mathrm{mrad}$ ($82\,\mathrm{m}$) | @nasa1976landsat_handbook; @usgs1984l4handbook |
+| **Sample Period & Telemetry** | $9.95\,\mu\mathrm{s}$ ($57 \times 79\,\mathrm{m}$); $15.06\,\mathrm{Mbps}$ PCM | $9.95\,\mu\mathrm{s}$ ($57 \times 82\,\mathrm{m}$); $15.06\,\mathrm{Mbps}$ PCM | @norwood1972mss; @usgs1984l4handbook |
+| **Onboard Calibration** | 6-step tungsten wedge (even retrace) + North Pole solar | Same | @lansing1975mss; @markham2012forty |
+| **Operational Span** | Jul 1972 (L1) – Mar 1983 (L3) | Jul 1982 (L4) – Jan 2013 (L5; brief 2012 test) | @usgs_landsat1; @usgs_l5_mss_2012 |
+
+: System comparison of the Multispectral Scanner (MSS) across first- and second-generation Landsat missions (historical archive snapshot as of December 30, 2026). {#tbl-ch08-mss-specs}
+
+## Further Reading, Wikipedia, and Video Resources
+
+- **Further Reading**: @schade1970rbv and @weinstein1971rbv for RCA RBV electron-optics and simulation; @norwood1972mss, @norwood1974balance, and @lansing1975mss for Hughes SBRC MSS engineering and Band 8; @nasa1976landsat_handbook, @usgs1979landsat_handbook, and @usgs1984l4handbook for mission handbooks; and @markham1986dynamic, @markham1987radiometric, @chander2009summary, @helder2012mss, @markham2012forty, and @pinto2019mss for cross-generation MSS radiometric calibration.
+- **Wikipedia**: [Multispectral Scanner](https://en.wikipedia.org/wiki/Multispectral_Scanner); [Virginia T. Norwood](https://en.wikipedia.org/wiki/Virginia_T._Norwood); [Otto H. Schade](https://en.wikipedia.org/wiki/Otto_H._Schade); [Video camera tube](https://en.wikipedia.org/wiki/Video_camera_tube); [Photomultiplier tube](https://en.wikipedia.org/wiki/Photomultiplier_tube); [Mercury cadmium telluride](https://en.wikipedia.org/wiki/Mercury_cadmium_telluride); [Whisk broom scanner](https://en.wikipedia.org/wiki/Whisk_broom_scanner); [Push broom scanner](https://en.wikipedia.org/wiki/Push_broom_scanner)
+- **YouTube**: [Virginia Norwood and the Little Scanner That Could](https://www.youtube.com/watch?v=dwNKFcGdS0M) — NASA Goddard (2022), documentary profile of Virginia Norwood and the digital MSS breakthrough; [Whiskbroom vs. Pushbroom Sensors (Class 5- V2)](https://www.youtube.com/watch?v=S7o0E593uc0) — Middlebury Remote Sensing (2020), illustrating cross-track scanning versus linear-array architectures across Landsat generations.
