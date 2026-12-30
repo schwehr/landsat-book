@@ -96,13 +96,13 @@ Column 69 on both Line 1 and Line 2 verifies transmission integrity against sing
 
 ### Beyond Legacy 5-Digit TLEs: Alpha-5 and CCSDS OMM
 
-Because active mega-constellations and debris cataloging have driven 18 SDS catalog numbers past `99999`, CelesTrak and Space-Track.org recommend transitioning modern software pipelines from fixed-column TLEs to **General Perturbations (GP)** messages structured according to the CCSDS **Orbit Mean-Elements Message (OMM)** standard (`CCSDS 502.0-B-3`) in JSON, XML, CSV, or KVN encodings [@ccsds502_omm; @celestrak_gp_docs]. All seven active Landsat spacecraft still possess legacy 5-digit identifiers (`06126`–`49260`), so standard TLE format remains lossless and fully compatible across all archival tools.
+Because active mega-constellations and debris cataloging have driven 18 SDS catalog numbers past `99999`, CelesTrak and Space-Track.org recommend transitioning modern software pipelines from fixed-column TLEs to **General Perturbations (GP)** messages structured according to the CCSDS **Orbit Mean-Elements Message (OMM)** standard (`CCSDS 502.0-B-3`) in JSON, XML, CSV, or KVN encodings [@ccsds502_omm; @celestrak_gp_docs]. All seven in-orbit (cataloged, non-decayed) Landsat spacecraft still possess legacy 5-digit identifiers (`06126`–`49260`), so standard TLE format remains lossless and fully compatible across all archival tools.
 
 ---
 
 ## Verbatim Active TLE Snapshot and Derived Keplerian Elements {#sec-appB-tle-snapshot}
 
-The fenced block below reproduces all seven active Landsat 3LE sets verbatim from `data/tle_landsat.txt` (fetched `2026-12-30T06:22:18Z`; Landsat 4 `13367` decayed `2025-10-08` and therefore has no active GP/TLE record). All 14 checksum digits pass validation via `tle_checksum()`.
+The fenced block below reproduces all seven in-orbit Landsat 3LE sets verbatim from `data/tle_landsat.txt` (fetched `2026-12-30T06:22:18Z`; Landsat 4 `13367` decayed `2025-10-08` and therefore has no active GP/TLE record). All 14 checksum digits pass validation via `tle_checksum()`.
 
 ```text
 # CelesTrak GP/TLE Snapshot for Landsat Fleet (8 cataloged spacecraft; Landsat 4 decayed 2025-10-08; Landsat 6 failed to orbit)
