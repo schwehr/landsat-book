@@ -1,0 +1,35 @@
+# Quarto & build outputs
+_book/
+.quarto/
+*_cache/
+*_files/
+.DS_Store
+
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+
+# Temporary / scratch
+*.tmp
+*.bak
