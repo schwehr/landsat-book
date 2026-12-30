@@ -225,3 +225,17 @@ def test_gcmd_tools_and_snapshot():
     finally:
         os.chdir(orig_cwd)
     assert errs == [], f"GCMD validation errors: {errs}"
+
+
+def test_glossary_links_snapshot():
+    mod = _load_module("scripts/glossary_links.py", "glossary_links")
+    snap_path = ROOT / "data" / "glossary_links_snapshot.json"
+    assert snap_path.exists()
+    import os
+    orig_cwd = Path.cwd()
+    try:
+        os.chdir(ROOT)
+        errs = mod.validate_glossary_links()
+    finally:
+        os.chdir(orig_cwd)
+    assert errs == [], f"Glossary link validation errors: {errs}"

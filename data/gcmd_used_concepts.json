@@ -1,5 +1,5 @@
 {
-  "concept_count": 405,
+  "concept_count": 437,
   "concepts": {
     "DataFormat/131c1f06-d827-4b0f-b2cf-d0585f221be1": {
       "full_path": "PNG",
@@ -190,6 +190,13 @@
       "scheme": "instruments",
       "uuid": "1138ec18-a2a5-4cff-84bc-ce5fdfe29f0a"
     },
+    "instruments/16268fa7-9efd-403d-9bcb-fc622d535ff6": {
+      "full_path": "In Situ/Laboratory Instruments > Recorders/Loggers > IMU",
+      "label": "IMU",
+      "long_name": "INERTIAL MEASUREMENT UNIT",
+      "scheme": "instruments",
+      "uuid": "16268fa7-9efd-403d-9bcb-fc622d535ff6"
+    },
     "instruments/16da019f-39a2-4ccf-9dbc-b4de1e14c6cd": {
       "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > ALI",
       "label": "ALI",
@@ -309,6 +316,13 @@
       "scheme": "instruments",
       "uuid": "5455b670-66d7-417b-b616-877b94caafe0"
     },
+    "instruments/57854209-ce09-4dc9-90e2-5c4e1060fdad": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > AVIRIS-NG",
+      "label": "AVIRIS-NG",
+      "long_name": "Airborne Visible-Infrared Imaging Spectrometer - Next Generation",
+      "scheme": "instruments",
+      "uuid": "57854209-ce09-4dc9-90e2-5c4e1060fdad"
+    },
     "instruments/58207caf-121d-4f88-bd79-11cafefa3f5b": {
       "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > TIRS",
       "label": "TIRS",
@@ -344,12 +358,26 @@
       "scheme": "instruments",
       "uuid": "74ee2866-0e9e-4c20-8003-0621af6552f3"
     },
+    "instruments/7c1508ab-b7c9-402a-9779-cd4388dcefdd": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > IFSAR",
+      "label": "IFSAR",
+      "long_name": "Interferometric Synthetic Aperture Radar",
+      "scheme": "instruments",
+      "uuid": "7c1508ab-b7c9-402a-9779-cd4388dcefdd"
+    },
     "instruments/80b5c374-728b-4ae3-b3e9-f86cc70475e0": {
       "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PSB.SD",
       "label": "PSB.SD",
       "long_name": "SuperDove",
       "scheme": "instruments",
       "uuid": "80b5c374-728b-4ae3-b3e9-f86cc70475e0"
+    },
+    "instruments/86402184-15ee-435c-933f-d70eb986c715": {
+      "full_path": "Earth Remote Sensing Instruments > Passive Remote Sensing > Photon/Optical Detectors > Cameras > AWIFS",
+      "label": "AWIFS",
+      "long_name": "Advanced Wide Field Sensor",
+      "scheme": "instruments",
+      "uuid": "86402184-15ee-435c-933f-d70eb986c715"
     },
     "instruments/87a3848a-9791-4039-8005-2692f3818762": {
       "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Telescopes > PS2.SD",
@@ -371,6 +399,13 @@
       "long_name": "Advanced Vidicon Camera System",
       "scheme": "instruments",
       "uuid": "9b1a9aa9-65ed-466d-bb24-e00c110b5a2f"
+    },
+    "instruments/a37282d4-322c-4dd0-8edc-36099b9b586c": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > SAR",
+      "label": "SAR",
+      "long_name": "Synthetic Aperture Radar",
+      "scheme": "instruments",
+      "uuid": "a37282d4-322c-4dd0-8edc-36099b9b586c"
     },
     "instruments/ac65054e-932d-4f59-b000-7fb3becd5509": {
       "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > Capella X-SAR",
@@ -435,6 +470,13 @@
       "scheme": "instruments",
       "uuid": "e1539872-b5fd-43e9-b67b-7b4252885aa0"
     },
+    "instruments/e2f5c85c-ca3b-4f7e-8cbb-106f5fd99b53": {
+      "full_path": "Solar/Space Observing Instruments > Photon/Optical Detectors > Charged Coupled Devices > CCD",
+      "label": "CCD",
+      "long_name": "Charge-Coupled Device",
+      "scheme": "instruments",
+      "uuid": "e2f5c85c-ca3b-4f7e-8cbb-106f5fd99b53"
+    },
     "instruments/e5c4d64f-fb76-40e1-84f0-d3019b70642d": {
       "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Imaging Radars > KaRIn",
       "label": "KaRIn",
@@ -476,6 +518,13 @@
       "long_name": "Sentinel-2 Multispectral Imager",
       "scheme": "instruments",
       "uuid": "fc57a9a0-a287-4bcf-a517-20811b55596b"
+    },
+    "instruments/ff309a1a-606d-456b-82b6-5b3c182f66ff": {
+      "full_path": "Earth Remote Sensing Instruments > Active Remote Sensing > Altimeters > Lidar/Laser Altimeters > AIRBORNE LASER SCANNER",
+      "label": "AIRBORNE LASER SCANNER",
+      "long_name": "AIRBORNE LASER SCANNER",
+      "scheme": "instruments",
+      "uuid": "ff309a1a-606d-456b-82b6-5b3c182f66ff"
     },
     "platforms/007c3084-89db-458e-8387-14e192b6cb8e": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-1",
@@ -533,6 +582,13 @@
       "scheme": "platforms",
       "uuid": "19a621c6-f735-4972-ab32-fcf001a38a46"
     },
+    "platforms/2b68d69c-e4c8-4194-8db6-8b9002607fb6": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > China-Brazil Earth Resources Satellite (CBERS)",
+      "label": "China-Brazil Earth Resources Satellite (CBERS)",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "2b68d69c-e4c8-4194-8db6-8b9002607fb6"
+    },
     "platforms/2ce20983-98b2-40b9-bb0e-a08074fb93b3": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-2",
       "label": "Sentinel-2",
@@ -561,6 +617,13 @@
       "scheme": "platforms",
       "uuid": "3cc4a1e8-3b94-4567-90b3-32137aec2d9e"
     },
+    "platforms/45ec5189-ffc5-452d-b365-f6989f1433f1": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > NPOESS (National Polar-orbiting Operational Environmental Satellite System )",
+      "label": "NPOESS (National Polar-orbiting Operational Environmental Satellite System )",
+      "long_name": "",
+      "scheme": "platforms",
+      "uuid": "45ec5189-ffc5-452d-b365-f6989f1433f1"
+    },
     "platforms/51bf313d-a403-412e-b672-a1312e823675": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > Television Infrared Observation Satellite (TIROS) > TIROS-N",
       "label": "TIROS-N",
@@ -574,6 +637,13 @@
       "long_name": "Sentinel-2C",
       "scheme": "platforms",
       "uuid": "522e3ca9-7997-4b7b-9c8d-f10699e4ee32"
+    },
+    "platforms/5615d18d-4217-42a0-a53d-77298834fc2e": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Systeme Probatoire Pour l'Observation de la Terre (SPOT)",
+      "label": "Systeme Probatoire Pour l'Observation de la Terre (SPOT)",
+      "long_name": "Systeme Probatoire Pour l'Observation de la Terre",
+      "scheme": "platforms",
+      "uuid": "5615d18d-4217-42a0-a53d-77298834fc2e"
     },
     "platforms/586db0b3-5f94-466e-b7c1-a2dbedc0c1fc": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > Joint Polar Satellite System (JPSS) > NOAA-20",
@@ -652,6 +722,13 @@
       "scheme": "platforms",
       "uuid": "77d92504-8160-4f72-90b9-a7c9640f4361"
     },
+    "platforms/77e9a75e-2c3b-428b-8b21-b6a902dd8fee": {
+      "full_path": "Space-based Platforms > Earth Observation Satellites > Sentinel-5 > Sentinel-5P",
+      "label": "Sentinel-5P",
+      "long_name": "Sentinel-5 Precursor",
+      "scheme": "platforms",
+      "uuid": "77e9a75e-2c3b-428b-8b21-b6a902dd8fee"
+    },
     "platforms/7d97b6ca-83de-44e1-8d3b-f45755e38a8d": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > HEXAGON KH-9",
       "label": "HEXAGON KH-9",
@@ -701,6 +778,13 @@
       "scheme": "platforms",
       "uuid": "8d323d5a-0332-4e58-80c5-8dd9f486f482"
     },
+    "platforms/93c5d18c-be62-46c4-9545-42f73a854d85": {
+      "full_path": "Space-based Platforms > Space Stations/Crewed Spacecraft > Space Station > ISS",
+      "label": "ISS",
+      "long_name": "International Space Station",
+      "scheme": "platforms",
+      "uuid": "93c5d18c-be62-46c4-9545-42f73a854d85"
+    },
     "platforms/9b6da136-51c7-4941-8023-5826be7a9273": {
       "full_path": "Air-based Platforms > Uncrewed Aerial Vehicles > UAV",
       "label": "UAV",
@@ -728,6 +812,13 @@
       "long_name": "Upper Atmosphere Research Satellite",
       "scheme": "platforms",
       "uuid": "b6c5c7d5-ad6a-4cdd-82cc-9259377ff044"
+    },
+    "platforms/b8d95bb8-6841-4a77-8ae7-53375a98bf8f": {
+      "full_path": "Land-based Platforms > Permanent Land Sites > ASOS",
+      "label": "ASOS",
+      "long_name": "Automated Surface Observing System",
+      "scheme": "platforms",
+      "uuid": "b8d95bb8-6841-4a77-8ae7-53375a98bf8f"
     },
     "platforms/b912164c-36a5-4d93-9638-1afb3e4c4354": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > Landsat > LANDSAT-6",
@@ -792,6 +883,13 @@
       "scheme": "platforms",
       "uuid": "e5eb6afb-5d3e-4767-ad08-5293c5b2d88b"
     },
+    "platforms/e66a90c4-3a5c-4e52-b039-bc93857642bf": {
+      "full_path": "Space-based Platforms > Navigation Satellites > Global Positioning System (GPS) > GPS",
+      "label": "GPS",
+      "long_name": "Global Positioning System Satellites",
+      "scheme": "platforms",
+      "uuid": "e66a90c4-3a5c-4e52-b039-bc93857642bf"
+    },
     "platforms/e9611632-822d-468b-9748-a392991a0718": {
       "full_path": "Space-based Platforms > Earth Observation Satellites > SkySat",
       "label": "SkySat",
@@ -834,6 +932,13 @@
       "scheme": "platforms",
       "uuid": "fe920fff-7852-42cf-b1dc-b2223b24cf2e"
     },
+    "projects/01406abd-c93d-40d1-9bc3-7bc6388bc508": {
+      "full_path": "A - C > CSDA",
+      "label": "CSDA",
+      "long_name": "Commercial Satellite Data Acquisition Program",
+      "scheme": "projects",
+      "uuid": "01406abd-c93d-40d1-9bc3-7bc6388bc508"
+    },
     "projects/0d753886-ad92-4fe5-b487-cb09f52e001e": {
       "full_path": "G - I > HLS",
       "label": "HLS",
@@ -854,6 +959,13 @@
       "long_name": "Shipboard Environmental Aquisition System",
       "scheme": "projects",
       "uuid": "309eb110-b4cd-45f2-9722-b4041d669ed8"
+    },
+    "projects/38fc7b53-48bf-4019-980c-87303420bb18": {
+      "full_path": "G - I > GNSS",
+      "label": "GNSS",
+      "long_name": "Global Navigation Satellite Systems",
+      "scheme": "projects",
+      "uuid": "38fc7b53-48bf-4019-980c-87303420bb18"
     },
     "projects/3a7e051c-befd-4904-a36e-9e720b9471b8": {
       "full_path": "A - C > ASTER GED",
@@ -904,6 +1016,13 @@
       "scheme": "projects",
       "uuid": "59a1345e-c0b6-435d-9e0a-510a70fb0436"
     },
+    "projects/6757be57-5f02-4303-a2e1-2cb7ff721463": {
+      "full_path": "J - L > JPSS",
+      "label": "JPSS",
+      "long_name": "Joint Polar Satellite System",
+      "scheme": "projects",
+      "uuid": "6757be57-5f02-4303-a2e1-2cb7ff721463"
+    },
     "projects/67f93e65-5991-4ffa-85ec-a26bd324181e": {
       "full_path": "S - U > UNFCCC",
       "label": "UNFCCC",
@@ -939,6 +1058,13 @@
       "scheme": "projects",
       "uuid": "83f29d58-ae4a-4825-984d-a9d198607ab0"
     },
+    "projects/8d8038bb-2664-4cbe-8838-878f1083e401": {
+      "full_path": "D - F > EMIT",
+      "label": "EMIT",
+      "long_name": "Earth Surface Mineral Dust Source Investigation",
+      "scheme": "projects",
+      "uuid": "8d8038bb-2664-4cbe-8838-878f1083e401"
+    },
     "projects/992c1887-5567-4b7e-b069-02982c672db6": {
       "full_path": "J - L > LCLUC",
       "label": "LCLUC",
@@ -952,6 +1078,13 @@
       "long_name": "",
       "scheme": "projects",
       "uuid": "9a6bdacb-6ff5-4852-9575-43048576a83b"
+    },
+    "projects/a2cd5a8a-fb88-47a1-8dfa-91c519403f24": {
+      "full_path": "A - C > COSPAR",
+      "label": "COSPAR",
+      "long_name": "Committee on Space Research",
+      "scheme": "projects",
+      "uuid": "a2cd5a8a-fb88-47a1-8dfa-91c519403f24"
     },
     "projects/b4ee0e0e-56b3-4833-842d-ac04a4d78984": {
       "full_path": "A - C > AERONET",
@@ -1093,6 +1226,13 @@
       "scheme": "providers",
       "uuid": "37e8cd0f-4d14-4f87-8c23-b33fb3b89c12"
     },
+    "providers/3929201b-7949-49dc-83c6-60f3bcf56a63": {
+      "full_path": "GOVERNMENT AGENCIES-NON-US > INDIA > IN/ISRO",
+      "label": "IN/ISRO",
+      "long_name": "Indian Space Research Organization, India",
+      "scheme": "providers",
+      "uuid": "3929201b-7949-49dc-83c6-60f3bcf56a63"
+    },
     "providers/3cb2890a-5f19-4c27-b6f5-1c2b7ae498dc": {
       "full_path": "ACADEMIC > DRI",
       "label": "DRI",
@@ -1121,6 +1261,13 @@
       "scheme": "providers",
       "uuid": "54160e11-1dcc-4e8a-9733-ee1e6c897d1a"
     },
+    "providers/5527d704-a0fe-45ab-99f9-90fa64f4af7f": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOC",
+      "label": "DOC",
+      "long_name": "U.S. Department of Commerce",
+      "scheme": "providers",
+      "uuid": "5527d704-a0fe-45ab-99f9-90fa64f4af7f"
+    },
     "providers/60a2a918-d6ff-4a39-8038-92e55abfa5c2": {
       "full_path": "GOVERNMENT AGENCIES-NON-US > GERMANY > DE/DLR/DFD",
       "label": "DE/DLR/DFD",
@@ -1134,6 +1281,13 @@
       "long_name": "National Space Science Data Center Coordinated Archive, Space Science Data Operation Office, Goddard Space Flight Center, NASA",
       "scheme": "providers",
       "uuid": "62906a96-a51d-471e-8cd6-08f15440306d"
+    },
+    "providers/69f42e8a-e76e-41a6-99c6-564410e917c7": {
+      "full_path": "CONSORTIA/INSTITUTIONS > FEWS-NET",
+      "label": "FEWS-NET",
+      "long_name": "Famine Early Warning Systems Network",
+      "scheme": "providers",
+      "uuid": "69f42e8a-e76e-41a6-99c6-564410e917c7"
     },
     "providers/6c2cfb98-2ea8-4a4e-b3be-badc637587f0": {
       "full_path": "COMMERCIAL > GDAIS",
@@ -1155,6 +1309,13 @@
       "long_name": "National Environmental Satellite, Data, and Information Services, NOAA, U.S. Department of Commerce",
       "scheme": "providers",
       "uuid": "71a5b7b8-b944-4d42-8338-80811fdf335e"
+    },
+    "providers/782baf09-4a51-4245-b913-40008bde17dd": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > EPA",
+      "label": "EPA",
+      "long_name": "U.S. Environmental Protection Agency",
+      "scheme": "providers",
+      "uuid": "782baf09-4a51-4245-b913-40008bde17dd"
     },
     "providers/7f108a54-e4e4-4630-a0fc-e3c1311623ef": {
       "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > USGS > DOI/USGS/EROS",
@@ -1183,6 +1344,13 @@
       "long_name": "",
       "scheme": "providers",
       "uuid": "8fae8701-a78b-426e-8b7a-c10efcb3d8c3"
+    },
+    "providers/90bb0b25-358d-4f12-afca-fc54e99379ff": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > USDA",
+      "label": "USDA",
+      "long_name": "U. S. Department of Agriculture",
+      "scheme": "providers",
+      "uuid": "90bb0b25-358d-4f12-afca-fc54e99379ff"
     },
     "providers/97d229ff-6693-4b97-bc16-33ab5c9f1661": {
       "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > DOI",
@@ -1233,12 +1401,33 @@
       "scheme": "providers",
       "uuid": "a6ce1f8b-fd7a-4196-b6a5-ac99ac81b96f"
     },
+    "providers/a7137177-9bee-4053-8a11-7f5bdd4548b6": {
+      "full_path": "CONSORTIA/INSTITUTIONS > OGC",
+      "label": "OGC",
+      "long_name": "Open Geospatial Consortium",
+      "scheme": "providers",
+      "uuid": "a7137177-9bee-4053-8a11-7f5bdd4548b6"
+    },
+    "providers/ad296f85-c3a6-4652-999e-fdd521d95df2": {
+      "full_path": "MULTINATIONAL ORGANIZATIONS > IERS",
+      "label": "IERS",
+      "long_name": "International Earth Rotation Service",
+      "scheme": "providers",
+      "uuid": "ad296f85-c3a6-4652-999e-fdd521d95df2"
+    },
     "providers/b84e7c7b-588b-4df7-8d6a-2010371dcf90": {
       "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > USGS > DOI/USGS",
       "label": "DOI/USGS",
       "long_name": "U.S. Geological Survey, U.S. Department of the Interior",
       "scheme": "providers",
       "uuid": "b84e7c7b-588b-4df7-8d6a-2010371dcf90"
+    },
+    "providers/be11d2fc-7681-44be-b37f-8dbc8da31f70": {
+      "full_path": "MULTINATIONAL ORGANIZATIONS > EU/JRC/IES",
+      "label": "EU/JRC/IES",
+      "long_name": "Institute for Environment and Sustainability, Joint Research Center, European Union",
+      "scheme": "providers",
+      "uuid": "be11d2fc-7681-44be-b37f-8dbc8da31f70"
     },
     "providers/c1f25c07-eb90-4086-8b4e-6567546d6b84": {
       "full_path": "GOVERNMENT AGENCIES-NON-US > BRAZIL > BR/INPE",
@@ -1267,6 +1456,13 @@
       "long_name": "ESRIN Earth Observation, European Space Agency",
       "scheme": "providers",
       "uuid": "c56b4a86-82f8-4f15-98ba-c5f7abe8ee5a"
+    },
+    "providers/cdd35fca-21c8-4b5f-a88c-9cedb9eede6e": {
+      "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > DOI > USGS > DOI/USGS/WRD/NWIS",
+      "label": "DOI/USGS/WRD/NWIS",
+      "long_name": "National Water Information System, Water Resources Division, U.S. Geological Survey, U.S. Department of the Interior",
+      "scheme": "providers",
+      "uuid": "cdd35fca-21c8-4b5f-a88c-9cedb9eede6e"
     },
     "providers/d0826e81-05fd-4bb4-aeaf-9ae1b40d27d7": {
       "full_path": "GOVERNMENT AGENCIES-U.S. FEDERAL AGENCIES > NASA > NASA/GSFC/SED/ESD/LANDSAT",
@@ -1506,6 +1702,13 @@
       "scheme": "sciencekeywords",
       "uuid": "16ab0040-7763-44f6-b2e2-be41857bb32b"
     },
+    "sciencekeywords/176b5227-3666-47bf-a32b-26a9c5b354b4": {
+      "full_path": "EARTH SCIENCE > HUMAN DIMENSIONS > HABITAT CONVERSION/FRAGMENTATION > NIGHTTIME LIGHTS > DAY-NIGHT BAND",
+      "label": "DAY-NIGHT BAND",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "176b5227-3666-47bf-a32b-26a9c5b354b4"
+    },
     "sciencekeywords/18e0fad3-b6f4-4120-9221-f82fb2ffd384": {
       "full_path": "EARTH SCIENCE > OCEANS > OCEAN CHEMISTRY > ORGANIC MATTER > COLORED DISSOLVED ORGANIC MATTER",
       "label": "COLORED DISSOLVED ORGANIC MATTER",
@@ -1568,6 +1771,13 @@
       "long_name": "",
       "scheme": "sciencekeywords",
       "uuid": "2dc96cc9-a128-4dc8-b8c8-1d799201b5c6"
+    },
+    "sciencekeywords/2dce1d90-f958-4e96-b8d8-c8b0bc69d16e": {
+      "full_path": "EARTH SCIENCE > CRYOSPHERE > SNOW/ICE > REFLECTANCE > BIDIRECTIONAL REFLECTANCE DISTRIBUTION FUNCTION",
+      "label": "BIDIRECTIONAL REFLECTANCE DISTRIBUTION FUNCTION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "2dce1d90-f958-4e96-b8d8-c8b0bc69d16e"
     },
     "sciencekeywords/2f72ebfd-bbbd-4cda-bfc1-0d650272b51d": {
       "full_path": "EARTH SCIENCE > LAND SURFACE > LAND USE/LAND COVER > LAND USE/LAND COVER CHANGE",
@@ -2115,6 +2325,13 @@
       "scheme": "sciencekeywords",
       "uuid": "8cea15de-b376-433f-9306-95e3169a0141"
     },
+    "sciencekeywords/8cf3a3ce-4dd4-4364-8414-83e3b01354ec": {
+      "full_path": "EARTH SCIENCE SERVICES > MODELS > MACHINE LEARNING MODELS > DECISION TREE",
+      "label": "DECISION TREE",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "8cf3a3ce-4dd4-4364-8414-83e3b01354ec"
+    },
     "sciencekeywords/8fb5ea8a-96ba-47cf-91cd-c7b64fbcd54a": {
       "full_path": "EARTH SCIENCE SERVICES > MODELS > SPHERICAL HARMONIC MODELS",
       "label": "SPHERICAL HARMONIC MODELS",
@@ -2590,6 +2807,13 @@
       "long_name": "",
       "scheme": "sciencekeywords",
       "uuid": "db692676-a2f6-4fd9-91b6-92ae4f9c04fd"
+    },
+    "sciencekeywords/db69ecb1-0738-4d82-943f-ae92093f500d": {
+      "full_path": "EARTH SCIENCE > BIOSPHERE > VEGETATION > PHOTOSYNTHETICALLY ACTIVE RADIATION",
+      "label": "PHOTOSYNTHETICALLY ACTIVE RADIATION",
+      "long_name": "",
+      "scheme": "sciencekeywords",
+      "uuid": "db69ecb1-0738-4d82-943f-ae92093f500d"
     },
     "sciencekeywords/dc2088f9-ffb7-41c3-b0a1-856ecfec89de": {
       "full_path": "EARTH SCIENCE SERVICES > EDUCATION/OUTREACH",

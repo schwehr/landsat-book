@@ -1,0 +1,4395 @@
+{
+  "counts": {
+    "gcmd": 125,
+    "rows_with_any_link": 299,
+    "total_links": 510,
+    "wikipedia": 279,
+    "wiktionary": 106
+  },
+  "entries": {
+    "$J_2$": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Theoretical description of Earth's gravimetric shape",
+        "title": "Geopotential spherical harmonic model",
+        "url": "https://en.wikipedia.org/wiki/Geopotential_spherical_harmonic_model"
+      },
+      "wiktionary": null
+    },
+    "3DEP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ACDS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Process of controlling orientation of an aerospace vehicle",
+        "title": "Spacecraft attitude determination and control",
+        "url": "https://en.wikipedia.org/wiki/Spacecraft_attitude_determination_and_control"
+      },
+      "wiktionary": null
+    },
+    "ACS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Process of controlling orientation of an aerospace vehicle",
+        "title": "Spacecraft attitude determination and control",
+        "url": "https://en.wikipedia.org/wiki/Spacecraft_attitude_determination_and_control"
+      },
+      "wiktionary": {
+        "title": "ACS",
+        "url": "https://en.wiktionary.org/wiki/ACS"
+      }
+    },
+    "ADC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "System that converts an analog signal into a digital signal",
+        "title": "Analog-to-digital converter",
+        "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+      },
+      "wiktionary": {
+        "title": "analog-to-digital converter",
+        "url": "https://en.wiktionary.org/wiki/analog-to-digital_converter"
+      }
+    },
+    "ADCS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Process of controlling orientation of an aerospace vehicle",
+        "title": "Spacecraft attitude determination and control",
+        "url": "https://en.wikipedia.org/wiki/Spacecraft_attitude_determination_and_control"
+      },
+      "wiktionary": null
+    },
+    "AEA": {
+      "gcmd": {
+        "label": "Albers Equal-Area Conic",
+        "scheme": "ProjectionName",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/ProjectionName/5ed83cee-33fe-40fb-bdad-06f565810942",
+        "uuid": "5ed83cee-33fe-40fb-bdad-06f565810942"
+      },
+      "wikipedia": {
+        "description": "Conic equal-area map projection",
+        "title": "Albers projection",
+        "url": "https://en.wikipedia.org/wiki/Albers_projection"
+      },
+      "wiktionary": {
+        "title": "Albers projection",
+        "url": "https://en.wiktionary.org/wiki/Albers_projection"
+      }
+    },
+    "AERONET": {
+      "gcmd": {
+        "label": "AERONET",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/b4ee0e0e-56b3-4833-842d-ac04a4d78984",
+        "uuid": "b4ee0e0e-56b3-4833-842d-ac04a4d78984"
+      },
+      "wikipedia": {
+        "description": "Network of ground-based sun photometers",
+        "title": "AERONET",
+        "url": "https://en.wikipedia.org/wiki/AERONET"
+      },
+      "wiktionary": null
+    },
+    "AGDC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "Australian Geoscience Data Cube",
+        "url": "https://en.wikipedia.org/wiki/Australian_Geoscience_Data_Cube"
+      },
+      "wiktionary": null
+    },
+    "AKM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Rocket motor used to circularise a satellite's orbit after launch",
+        "title": "Apogee kick motor",
+        "url": "https://en.wikipedia.org/wiki/Apogee_kick_motor"
+      },
+      "wiktionary": null
+    },
+    "ALEXI / DisALEXI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ALI": {
+      "gcmd": {
+        "label": "ALI",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/16da019f-39a2-4ccf-9dbc-b4de1e14c6cd",
+        "uuid": "16da019f-39a2-4ccf-9dbc-b4de1e14c6cd"
+      },
+      "wikipedia": {
+        "description": "NASA Earth Observation Satellite (2000–2017)",
+        "title": "Earth Observing-1",
+        "url": "https://en.wikipedia.org/wiki/Earth_Observing-1"
+      },
+      "wiktionary": null
+    },
+    "ALS": {
+      "gcmd": {
+        "label": "AIRBORNE LASER SCANNER",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/ff309a1a-606d-456b-82b6-5b3c182f66ff",
+        "uuid": "ff309a1a-606d-456b-82b6-5b3c182f66ff"
+      },
+      "wikipedia": {
+        "description": "Use of lidar onboard aircraft",
+        "title": "Airborne lidar",
+        "url": "https://en.wikipedia.org/wiki/Airborne_lidar"
+      },
+      "wiktionary": {
+        "title": "lidar",
+        "url": "https://en.wiktionary.org/wiki/lidar"
+      }
+    },
+    "AMSI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "AOI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Samples within a data set identified for a particular purpose",
+        "title": "Region of interest",
+        "url": "https://en.wikipedia.org/wiki/Region_of_interest"
+      },
+      "wiktionary": null
+    },
+    "AOP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "AOS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "API": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Connection between computers or programs",
+        "title": "API",
+        "url": "https://en.wikipedia.org/wiki/API"
+      },
+      "wiktionary": {
+        "title": "application programming interface",
+        "url": "https://en.wiktionary.org/wiki/application_programming_interface"
+      }
+    },
+    "APID": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ARD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ASIST": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ASM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "\"Preamble\" to communications message data after a header",
+        "title": "Syncword",
+        "url": "https://en.wikipedia.org/wiki/Syncword"
+      },
+      "wiktionary": {
+        "title": "syncword",
+        "url": "https://en.wiktionary.org/wiki/syncword"
+      }
+    },
+    "ASOS": {
+      "gcmd": {
+        "label": "ASOS",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/b8d95bb8-6841-4a77-8ae7-53375a98bf8f",
+        "uuid": "b8d95bb8-6841-4a77-8ae7-53375a98bf8f"
+      },
+      "wikipedia": {
+        "description": "Automated sensor suites",
+        "title": "Automated airport weather station",
+        "url": "https://en.wikipedia.org/wiki/Automated_airport_weather_station"
+      },
+      "wiktionary": null
+    },
+    "ASTER": {
+      "gcmd": {
+        "label": "ASTER",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/c811bdaf-649f-4e23-b495-940d64e675f4",
+        "uuid": "c811bdaf-649f-4e23-b495-940d64e675f4"
+      },
+      "wikipedia": {
+        "description": "Japanese imaging device aboard NASA's Terra satellite",
+        "title": "Advanced Spaceborne Thermal Emission and Reflection Radiometer",
+        "url": "https://en.wikipedia.org/wiki/Advanced_Spaceborne_Thermal_Emission_and_Reflection_Radiometer"
+      },
+      "wiktionary": null
+    },
+    "ATK": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "American aerospace and defense firm (1990–2015)",
+        "title": "Alliant Techsystems",
+        "url": "https://en.wikipedia.org/wiki/Alliant_Techsystems"
+      },
+      "wiktionary": null
+    },
+    "ATLIS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "AU": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Mean distance between Earth and the Sun",
+        "title": "Astronomical unit",
+        "url": "https://en.wikipedia.org/wiki/Astronomical_unit"
+      },
+      "wiktionary": {
+        "title": "astronomical unit",
+        "url": "https://en.wiktionary.org/wiki/astronomical_unit"
+      }
+    },
+    "AVIRIS-NG": {
+      "gcmd": {
+        "label": "AVIRIS-NG",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/57854209-ce09-4dc9-90e2-5c4e1060fdad",
+        "uuid": "57854209-ce09-4dc9-90e2-5c4e1060fdad"
+      },
+      "wikipedia": {
+        "description": "NASA airborne imaging spectrometer",
+        "title": "Airborne visible/infrared imaging spectrometer",
+        "url": "https://en.wikipedia.org/wiki/Airborne_visible/infrared_imaging_spectrometer"
+      },
+      "wiktionary": null
+    },
+    "AWS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "AWiFS": {
+      "gcmd": {
+        "label": "AWIFS",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/86402184-15ee-435c-933f-d70eb986c715",
+        "uuid": "86402184-15ee-435c-933f-d70eb986c715"
+      },
+      "wikipedia": {
+        "description": "Indian earth observation satellite",
+        "title": "Resourcesat-1",
+        "url": "https://en.wikipedia.org/wiki/Resourcesat-1"
+      },
+      "wiktionary": null
+    },
+    "AgriMet": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "Albedo": {
+      "gcmd": {
+        "label": "ALBEDO",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/136b1de3-4b2e-49e6-80cd-cf2e9bac2c48",
+        "uuid": "136b1de3-4b2e-49e6-80cd-cf2e9bac2c48"
+      },
+      "wikipedia": {
+        "description": "Ratio of how much light is reflected back from a body",
+        "title": "Albedo",
+        "url": "https://en.wikipedia.org/wiki/Albedo"
+      },
+      "wiktionary": {
+        "title": "albedo",
+        "url": "https://en.wiktionary.org/wiki/albedo"
+      }
+    },
+    "AmeriFlux": {
+      "gcmd": {
+        "label": "AMERIFLUX",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/d3e59590-c9b4-46f2-9f66-e7de357935f5",
+        "uuid": "d3e59590-c9b4-46f2-9f66-e7de357935f5"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "BAE": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "British defence, security and aerospace company",
+        "title": "BAE Systems",
+        "url": "https://en.wikipedia.org/wiki/BAE_Systems"
+      },
+      "wiktionary": null
+    },
+    "BAER": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Wildfire risk management process",
+        "title": "Burned area emergency response",
+        "url": "https://en.wikipedia.org/wiki/Burned_area_emergency_response"
+      },
+      "wiktionary": null
+    },
+    "BER": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Number of incorrect bits transmitted",
+        "title": "Bit error rate",
+        "url": "https://en.wikipedia.org/wiki/Bit_error_rate"
+      },
+      "wiktionary": null
+    },
+    "BFAST": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "BNC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Radio-frequency connector for coaxial cable",
+        "title": "BNC connector",
+        "url": "https://en.wikipedia.org/wiki/BNC_connector"
+      },
+      "wiktionary": {
+        "title": "BNC",
+        "url": "https://en.wiktionary.org/wiki/BNC"
+      }
+    },
+    "BOB": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Office in the Executive Office of the US President",
+        "title": "Office of Management and Budget",
+        "url": "https://en.wikipedia.org/wiki/Office_of_Management_and_Budget"
+      },
+      "wiktionary": null
+    },
+    "BOL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "BPSK": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Type of data encoding",
+        "title": "Phase-shift keying",
+        "url": "https://en.wikipedia.org/wiki/Phase-shift_keying"
+      },
+      "wiktionary": {
+        "title": "phase-shift keying",
+        "url": "https://en.wiktionary.org/wiki/phase-shift_keying"
+      }
+    },
+    "BQA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "BRDF": {
+      "gcmd": {
+        "label": "BIDIRECTIONAL REFLECTANCE DISTRIBUTION FUNCTION",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/2dce1d90-f958-4e96-b8d8-c8b0bc69d16e",
+        "uuid": "2dce1d90-f958-4e96-b8d8-c8b0bc69d16e"
+      },
+      "wikipedia": {
+        "description": "Function of four real variables that defines how light is reflected at an opaque surface",
+        "title": "Bidirectional reflectance distribution function",
+        "url": "https://en.wikipedia.org/wiki/Bidirectional_reflectance_distribution_function"
+      },
+      "wiktionary": {
+        "title": "BRDF",
+        "url": "https://en.wiktionary.org/wiki/BRDF"
+      }
+    },
+    "C&DH": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "On-board data handling",
+        "url": "https://en.wikipedia.org/wiki/On-board_data_handling"
+      },
+      "wiktionary": null
+    },
+    "C2": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CAP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Civilian auxiliary of the US Air Force",
+        "title": "Civil Air Patrol",
+        "url": "https://en.wikipedia.org/wiki/Civil_Air_Patrol"
+      },
+      "wiktionary": {
+        "title": "CAP",
+        "url": "https://en.wiktionary.org/wiki/CAP"
+      }
+    },
+    "CAPE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CARA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CARD4L": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CART": {
+      "gcmd": {
+        "label": "DECISION TREE",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/8cf3a3ce-4dd4-4364-8414-83e3b01354ec",
+        "uuid": "8cf3a3ce-4dd4-4364-8414-83e3b01354ec"
+      },
+      "wikipedia": {
+        "description": "Machine learning algorithm",
+        "title": "Decision tree learning",
+        "url": "https://en.wikipedia.org/wiki/Decision_tree_learning"
+      },
+      "wiktionary": {
+        "title": "CART",
+        "url": "https://en.wiktionary.org/wiki/CART"
+      }
+    },
+    "CBERS": {
+      "gcmd": {
+        "label": "China-Brazil Earth Resources Satellite (CBERS)",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/2b68d69c-e4c8-4194-8db6-8b9002607fb6",
+        "uuid": "2b68d69c-e4c8-4194-8db6-8b9002607fb6"
+      },
+      "wikipedia": {
+        "description": "Satellite cooperation program between China and Brazil",
+        "title": "China–Brazil Earth Resources Satellite program",
+        "url": "https://en.wikipedia.org/wiki/China%E2%80%93Brazil_Earth_Resources_Satellite_program"
+      },
+      "wiktionary": null
+    },
+    "CBI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Extension of cubic spline interpolation",
+        "title": "Bicubic interpolation",
+        "url": "https://en.wikipedia.org/wiki/Bicubic_interpolation"
+      },
+      "wiktionary": null
+    },
+    "CCD": {
+      "gcmd": {
+        "label": "CCD",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/e2f5c85c-ca3b-4f7e-8cbb-106f5fd99b53",
+        "uuid": "e2f5c85c-ca3b-4f7e-8cbb-106f5fd99b53"
+      },
+      "wikipedia": {
+        "description": "Digital imaging circuit",
+        "title": "Charge-coupled device",
+        "url": "https://en.wikipedia.org/wiki/Charge-coupled_device"
+      },
+      "wiktionary": {
+        "title": "charge-coupled device",
+        "url": "https://en.wiktionary.org/wiki/charge-coupled_device"
+      }
+    },
+    "CCDC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CCSDS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Coordinator of data standards for space communication",
+        "title": "Consultative Committee for Space Data Systems",
+        "url": "https://en.wikipedia.org/wiki/Consultative_Committee_for_Space_Data_Systems"
+      },
+      "wiktionary": null
+    },
+    "CCT": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Magnetic tape format introduced by IBM in 1964",
+        "title": "9-track tape",
+        "url": "https://en.wikipedia.org/wiki/9-track_tape"
+      },
+      "wiktionary": null
+    },
+    "CDEM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CDL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CDOM": {
+      "gcmd": {
+        "label": "COLORED DISSOLVED ORGANIC MATTER",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/18e0fad3-b6f4-4120-9221-f82fb2ffd384",
+        "uuid": "18e0fad3-b6f4-4120-9221-f82fb2ffd384"
+      },
+      "wikipedia": {
+        "description": "Optically measurable component of the dissolved organic matter in water",
+        "title": "Colored dissolved organic matter",
+        "url": "https://en.wikipedia.org/wiki/Colored_dissolved_organic_matter"
+      },
+      "wiktionary": {
+        "title": "CDOM",
+        "url": "https://en.wiktionary.org/wiki/CDOM"
+      }
+    },
+    "CDR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Key technical evaluation in procurement processes",
+        "title": "Design review (U.S. government)",
+        "url": "https://en.wikipedia.org/wiki/Design_review_(U.S._government)"
+      },
+      "wiktionary": null
+    },
+    "CDSE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CE90": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Ballistics measure of a weapon system's precision",
+        "title": "Circular error probable",
+        "url": "https://en.wikipedia.org/wiki/Circular_error_probable"
+      },
+      "wiktionary": null
+    },
+    "CEOS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "International organization",
+        "title": "Committee on Earth Observation Satellites",
+        "url": "https://en.wikipedia.org/wiki/Committee_on_Earth_Observation_Satellites"
+      },
+      "wiktionary": null
+    },
+    "CESTEM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CFDP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Protocol for transferring files from space to Earth",
+        "title": "CCSDS File Delivery Protocol",
+        "url": "https://en.wikipedia.org/wiki/CCSDS_File_Delivery_Protocol"
+      },
+      "wiktionary": null
+    },
+    "CFMask": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CFP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CFR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Codification of US federal regulations",
+        "title": "Code of Federal Regulations",
+        "url": "https://en.wikipedia.org/wiki/Code_of_Federal_Regulations"
+      },
+      "wiktionary": {
+        "title": "CFR",
+        "url": "https://en.wiktionary.org/wiki/CFR"
+      }
+    },
+    "CHIME": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CHPS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CHS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CIA": {
+      "gcmd": {
+        "label": "CIA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/d8027d67-d7c0-4e91-881b-f43dd8a01a9c",
+        "uuid": "d8027d67-d7c0-4e91-881b-f43dd8a01a9c"
+      },
+      "wikipedia": {
+        "description": "U.S. intelligence and covert action agency",
+        "title": "Central Intelligence Agency",
+        "url": "https://en.wikipedia.org/wiki/Central_Intelligence_Agency"
+      },
+      "wiktionary": {
+        "title": "CIA",
+        "url": "https://en.wiktionary.org/wiki/CIA"
+      }
+    },
+    "CIMIS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CMG": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CMOS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Technology for constructing integrated circuits",
+        "title": "CMOS",
+        "url": "https://en.wikipedia.org/wiki/CMOS"
+      },
+      "wiktionary": {
+        "title": "CMOS",
+        "url": "https://en.wiktionary.org/wiki/CMOS"
+      }
+    },
+    "CNES": {
+      "gcmd": {
+        "label": "FR/CNES",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/a6ce1f8b-fd7a-4196-b6a5-ac99ac81b96f",
+        "uuid": "a6ce1f8b-fd7a-4196-b6a5-ac99ac81b96f"
+      },
+      "wikipedia": {
+        "description": "French space agency",
+        "title": "CNES",
+        "url": "https://en.wikipedia.org/wiki/CNES"
+      },
+      "wiktionary": null
+    },
+    "CNN": {
+      "gcmd": {
+        "label": "CONVOLUTIONAL NEURAL NETWORKS",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/94febaa2-74d0-4f38-93d5-f91cf15f9037",
+        "uuid": "94febaa2-74d0-4f38-93d5-f91cf15f9037"
+      },
+      "wikipedia": {
+        "description": "Type of feedforward neural network",
+        "title": "Convolutional neural network",
+        "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network"
+      },
+      "wiktionary": {
+        "title": "convolutional neural network",
+        "url": "https://en.wiktionary.org/wiki/convolutional_neural_network"
+      }
+    },
+    "COFUR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "COG": {
+      "gcmd": {
+        "label": "COG",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/23a0f833-fc2b-4922-8998-371a4a18bd17",
+        "uuid": "23a0f833-fc2b-4922-8998-371a4a18bd17"
+      },
+      "wikipedia": {
+        "description": "Georefence standard for TIFF file format",
+        "title": "GeoTIFF",
+        "url": "https://en.wikipedia.org/wiki/GeoTIFF"
+      },
+      "wiktionary": null
+    },
+    "COLD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "COMSTOR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CONUS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "48 states of the US apart from Alaska and Hawaii",
+        "title": "Contiguous United States",
+        "url": "https://en.wikipedia.org/wiki/Contiguous_United_States"
+      },
+      "wiktionary": {
+        "title": "CONUS",
+        "url": "https://en.wiktionary.org/wiki/CONUS"
+      }
+    },
+    "COSPAR": {
+      "gcmd": {
+        "label": "COSPAR",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/a2cd5a8a-fb88-47a1-8dfa-91c519403f24",
+        "uuid": "a2cd5a8a-fb88-47a1-8dfa-91c519403f24"
+      },
+      "wikipedia": {
+        "description": "Organization",
+        "title": "Committee on Space Research",
+        "url": "https://en.wikipedia.org/wiki/Committee_on_Space_Research"
+      },
+      "wiktionary": null
+    },
+    "COTS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Products that are not heavily customized",
+        "title": "Commercial off-the-shelf",
+        "url": "https://en.wikipedia.org/wiki/Commercial_off-the-shelf"
+      },
+      "wiktionary": {
+        "title": "commercial off-the-shelf",
+        "url": "https://en.wiktionary.org/wiki/commercial_off-the-shelf"
+      }
+    },
+    "CPF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CPLBS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CRESDA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CRS": {
+      "gcmd": {
+        "label": "COORDINATE REFERENCE SYSTEM",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/14b19e68-0fb3-43b1-a102-537c4e33c338",
+        "uuid": "14b19e68-0fb3-43b1-a102-537c4e33c338"
+      },
+      "wikipedia": {
+        "description": "System to specify locations on Earth",
+        "title": "Spatial reference system",
+        "url": "https://en.wikipedia.org/wiki/Spatial_reference_system"
+      },
+      "wiktionary": null
+    },
+    "CRSRA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "CSDA": {
+      "gcmd": {
+        "label": "CSDA",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/01406abd-c93d-40d1-9bc3-7bc6388bc508",
+        "uuid": "01406abd-c93d-40d1-9bc3-7bc6388bc508"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "Cal/Val": {
+      "gcmd": {
+        "label": "CALIBRATION/VALIDATION",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/4f938731-d686-4d89-b72b-ff60474bb1f0",
+        "uuid": "4f938731-d686-4d89-b72b-ff60474bb1f0"
+      },
+      "wikipedia": {
+        "description": "Check on the accuracy of measurement devices",
+        "title": "Calibration",
+        "url": "https://en.wikipedia.org/wiki/Calibration"
+      },
+      "wiktionary": {
+        "title": "calibration",
+        "url": "https://en.wiktionary.org/wiki/calibration"
+      }
+    },
+    "CryoSat-2": {
+      "gcmd": {
+        "label": "CRYOSAT-2",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/a915ab2f-46c5-493b-9f18-aeb3383ee72b",
+        "uuid": "a915ab2f-46c5-493b-9f18-aeb3383ee72b"
+      },
+      "wikipedia": {
+        "description": "European Space Agency environmental research satellite",
+        "title": "CryoSat-2",
+        "url": "https://en.wikipedia.org/wiki/CryoSat-2"
+      },
+      "wiktionary": null
+    },
+    "DAG": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Directed graph with no directed cycles",
+        "title": "Directed acyclic graph",
+        "url": "https://en.wikipedia.org/wiki/Directed_acyclic_graph"
+      },
+      "wiktionary": {
+        "title": "directed acyclic graph",
+        "url": "https://en.wiktionary.org/wiki/directed_acyclic_graph"
+      }
+    },
+    "DC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Unidirectional flow of electric charge",
+        "title": "Direct current",
+        "url": "https://en.wikipedia.org/wiki/Direct_current"
+      },
+      "wiktionary": {
+        "title": "direct current",
+        "url": "https://en.wiktionary.org/wiki/direct_current"
+      }
+    },
+    "DDV": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DEA / DE Africa": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DEM": {
+      "gcmd": {
+        "label": "DIGITAL ELEVATION/TERRAIN MODEL (DEM)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/395372ad-2883-4b6a-a481-6383a310ca47",
+        "uuid": "395372ad-2883-4b6a-a481-6383a310ca47"
+      },
+      "wikipedia": {
+        "description": "3D computer-generated imagery and measurements of terrain",
+        "title": "Digital elevation model",
+        "url": "https://en.wikipedia.org/wiki/Digital_elevation_model"
+      },
+      "wiktionary": {
+        "title": "DEM",
+        "url": "https://en.wiktionary.org/wiki/DEM"
+      }
+    },
+    "DETER": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DH": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DLR": {
+      "gcmd": {
+        "label": "DE/DLR",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/2f9d7c12-c02d-41fb-a168-4d91794187f7",
+        "uuid": "2f9d7c12-c02d-41fb-a168-4d91794187f7"
+      },
+      "wikipedia": {
+        "description": "German research center for aerospace and power engineering",
+        "title": "German Aerospace Center",
+        "url": "https://en.wikipedia.org/wiki/German_Aerospace_Center"
+      },
+      "wiktionary": null
+    },
+    "DLT": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Magnetic tape-based data storage technology",
+        "title": "Digital Linear Tape",
+        "url": "https://en.wikipedia.org/wiki/Digital_Linear_Tape"
+      },
+      "wiktionary": {
+        "title": "DLT",
+        "url": "https://en.wiktionary.org/wiki/DLT"
+      }
+    },
+    "DMSP": {
+      "gcmd": {
+        "label": "DMSP",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/d313966a-c22e-4c20-898e-b741d9d2138d",
+        "uuid": "d313966a-c22e-4c20-898e-b741d9d2138d"
+      },
+      "wikipedia": {
+        "description": "United States Department of Defense weather monitoring program",
+        "title": "Defense Meteorological Satellite Program",
+        "url": "https://en.wikipedia.org/wiki/Defense_Meteorological_Satellite_Program"
+      },
+      "wiktionary": null
+    },
+    "DN": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DNB": {
+      "gcmd": {
+        "label": "DAY-NIGHT BAND",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/176b5227-3666-47bf-a32b-26a9c5b354b4",
+        "uuid": "176b5227-3666-47bf-a32b-26a9c5b354b4"
+      },
+      "wikipedia": {
+        "description": "Spacecraft instrument",
+        "title": "Visible Infrared Imaging Radiometer Suite",
+        "url": "https://en.wikipedia.org/wiki/Visible_Infrared_Imaging_Radiometer_Suite"
+      },
+      "wiktionary": null
+    },
+    "DOC": {
+      "gcmd": {
+        "label": "DOC",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/5527d704-a0fe-45ab-99f9-90fa64f4af7f",
+        "uuid": "5527d704-a0fe-45ab-99f9-90fa64f4af7f"
+      },
+      "wikipedia": {
+        "description": "Executive department of the federal government",
+        "title": "United States Department of Commerce",
+        "url": "https://en.wikipedia.org/wiki/United_States_Department_of_Commerce"
+      },
+      "wiktionary": {
+        "title": "DOC",
+        "url": "https://en.wiktionary.org/wiki/DOC"
+      }
+    },
+    "DOI": {
+      "gcmd": {
+        "label": "DOI",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/0111fbd3-e6ec-464a-bc65-2323c2328e7c",
+        "uuid": "0111fbd3-e6ec-464a-bc65-2323c2328e7c"
+      },
+      "wikipedia": {
+        "description": "Department of the US federal government",
+        "title": "United States Department of the Interior",
+        "url": "https://en.wikipedia.org/wiki/United_States_Department_of_the_Interior"
+      },
+      "wiktionary": {
+        "title": "DOI",
+        "url": "https://en.wiktionary.org/wiki/DOI"
+      }
+    },
+    "DOS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DPAS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DRFP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "DSN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Network of radio communication facilities run by NASA",
+        "title": "NASA Deep Space Network",
+        "url": "https://en.wikipedia.org/wiki/NASA_Deep_Space_Network"
+      },
+      "wiktionary": {
+        "title": "DSN",
+        "url": "https://en.wiktionary.org/wiki/DSN"
+      }
+    },
+    "DSWE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "Dask": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Python library for parallel computing",
+        "title": "Dask (software)",
+        "url": "https://en.wikipedia.org/wiki/Dask_(software)"
+      },
+      "wiktionary": null
+    },
+    "ECAM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ECEF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "3-D coordinate system centered on the Earth",
+        "title": "Earth-centered, Earth-fixed coordinate system",
+        "url": "https://en.wikipedia.org/wiki/Earth-centered,_Earth-fixed_coordinate_system"
+      },
+      "wiktionary": null
+    },
+    "ECI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Coordinate frames",
+        "title": "Earth-centered inertial",
+        "url": "https://en.wikipedia.org/wiki/Earth-centered_inertial"
+      },
+      "wiktionary": null
+    },
+    "ECOSTRESS": {
+      "gcmd": {
+        "label": "ECOSTRESS",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/1138ec18-a2a5-4cff-84bc-ce5fdfe29f0a",
+        "uuid": "1138ec18-a2a5-4cff-84bc-ce5fdfe29f0a"
+      },
+      "wikipedia": {
+        "description": "NASA vegetation temperature experiment",
+        "title": "ECOSTRESS",
+        "url": "https://en.wikipedia.org/wiki/ECOSTRESS"
+      },
+      "wiktionary": null
+    },
+    "EDAC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Reliable digital data delivery methods on unreliable channels",
+        "title": "Error detection and correction",
+        "url": "https://en.wikipedia.org/wiki/Error_detection_and_correction"
+      },
+      "wiktionary": null
+    },
+    "EDC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "US Geological Survey data management, systems development, and research field center",
+        "title": "Center for Earth Resources Observation and Science",
+        "url": "https://en.wikipedia.org/wiki/Center_for_Earth_Resources_Observation_and_Science"
+      },
+      "wiktionary": null
+    },
+    "EDIPS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "EEPROM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Computer memory used for small quantities of data",
+        "title": "EEPROM",
+        "url": "https://en.wikipedia.org/wiki/EEPROM"
+      },
+      "wiktionary": {
+        "title": "EEPROM",
+        "url": "https://en.wiktionary.org/wiki/EEPROM"
+      }
+    },
+    "EESS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Satellite designed to observe Earth from orbit",
+        "title": "Earth observation satellite",
+        "url": "https://en.wikipedia.org/wiki/Earth_observation_satellite"
+      },
+      "wiktionary": null
+    },
+    "EFL": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Measure of how strongly an optical system converges or diverges light",
+        "title": "Focal length",
+        "url": "https://en.wikipedia.org/wiki/Focal_length"
+      },
+      "wiktionary": {
+        "title": "focal length",
+        "url": "https://en.wiktionary.org/wiki/focal_length"
+      }
+    },
+    "EGM96 / EGM2008": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Geopotential descriptions used by the US DoD",
+        "title": "Earth Gravitational Model",
+        "url": "https://en.wikipedia.org/wiki/Earth_Gravitational_Model"
+      },
+      "wiktionary": null
+    },
+    "EIRP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Definition of directional radio frequency power",
+        "title": "Effective radiated power",
+        "url": "https://en.wikipedia.org/wiki/Effective_radiated_power"
+      },
+      "wiktionary": null
+    },
+    "EM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Physical model of propagating energy",
+        "title": "Electromagnetic radiation",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetic_radiation"
+      },
+      "wiktionary": {
+        "title": "electromagnetic",
+        "url": "https://en.wiktionary.org/wiki/electromagnetic"
+      }
+    },
+    "EMIT": {
+      "gcmd": {
+        "label": "EMIT",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/8d8038bb-2664-4cbe-8838-878f1083e401",
+        "uuid": "8d8038bb-2664-4cbe-8838-878f1083e401"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "EO-1": {
+      "gcmd": {
+        "label": "EO-1",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/19a621c6-f735-4972-ab32-fcf001a38a46",
+        "uuid": "19a621c6-f735-4972-ab32-fcf001a38a46"
+      },
+      "wikipedia": {
+        "description": "NASA Earth Observation Satellite (2000–2017)",
+        "title": "Earth Observing-1",
+        "url": "https://en.wikipedia.org/wiki/Earth_Observing-1"
+      },
+      "wiktionary": null
+    },
+    "EOL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "EOP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Concept from geodesy",
+        "title": "Earth orientation parameters",
+        "url": "https://en.wikipedia.org/wiki/Earth_orientation_parameters"
+      },
+      "wiktionary": null
+    },
+    "EOSAT": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "EPA": {
+      "gcmd": {
+        "label": "EPA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/782baf09-4a51-4245-b913-40008bde17dd",
+        "uuid": "782baf09-4a51-4245-b913-40008bde17dd"
+      },
+      "wikipedia": {
+        "description": "Federal government agency",
+        "title": "United States Environmental Protection Agency",
+        "url": "https://en.wikipedia.org/wiki/United_States_Environmental_Protection_Agency"
+      },
+      "wiktionary": null
+    },
+    "EROS": {
+      "gcmd": {
+        "label": "DOI/USGS/EROS",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/7f108a54-e4e4-4630-a0fc-e3c1311623ef",
+        "uuid": "7f108a54-e4e4-4630-a0fc-e3c1311623ef"
+      },
+      "wikipedia": {
+        "description": "US Geological Survey data management, systems development, and research field center",
+        "title": "Center for Earth Resources Observation and Science",
+        "url": "https://en.wikipedia.org/wiki/Center_for_Earth_Resources_Observation_and_Science"
+      },
+      "wiktionary": null
+    },
+    "ERTS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "American earth observation satellite (1972–1978)",
+        "title": "Landsat 1",
+        "url": "https://en.wikipedia.org/wiki/Landsat_1"
+      },
+      "wiktionary": null
+    },
+    "ESA": {
+      "gcmd": {
+        "label": "ESA/EO",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/2e91a3a8-bd80-4d68-bcae-74bc513b09e9",
+        "uuid": "2e91a3a8-bd80-4d68-bcae-74bc513b09e9"
+      },
+      "wikipedia": {
+        "description": "European organisation dedicated to space exploration",
+        "title": "European Space Agency",
+        "url": "https://en.wikipedia.org/wiki/European_Space_Agency"
+      },
+      "wiktionary": null
+    },
+    "ESM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ESPA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ESTO": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ET": {
+      "gcmd": {
+        "label": "EVAPOTRANSPIRATION",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/26fc4850-7ba9-44d8-a156-5c623e17b72f",
+        "uuid": "26fc4850-7ba9-44d8-a156-5c623e17b72f"
+      },
+      "wikipedia": {
+        "description": "Natural processes of water movement within the water cycle",
+        "title": "Evapotranspiration",
+        "url": "https://en.wikipedia.org/wiki/Evapotranspiration"
+      },
+      "wiktionary": {
+        "title": "evapotranspiration",
+        "url": "https://en.wiktionary.org/wiki/evapotranspiration"
+      }
+    },
+    "ETM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "American earth observation satellite",
+        "title": "Landsat 6",
+        "url": "https://en.wikipedia.org/wiki/Landsat_6"
+      },
+      "wiktionary": null
+    },
+    "ETM+": {
+      "gcmd": {
+        "label": "ETM+",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/4dbe7764-a2ea-4a19-b754-696c35ac3205",
+        "uuid": "4dbe7764-a2ea-4a19-b754-696c35ac3205"
+      },
+      "wikipedia": {
+        "description": "American earth observation satellite (1999–2025)",
+        "title": "Landsat 7",
+        "url": "https://en.wikipedia.org/wiki/Landsat_7"
+      },
+      "wiktionary": null
+    },
+    "EULA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Software license agreements",
+        "title": "End-user license agreement",
+        "url": "https://en.wikipedia.org/wiki/End-user_license_agreement"
+      },
+      "wiktionary": {
+        "title": "EULA",
+        "url": "https://en.wiktionary.org/wiki/EULA"
+      }
+    },
+    "EVI": {
+      "gcmd": {
+        "label": "ENHANCED VEGETATION INDEX (EVI)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/067a4ce7-c7d1-499c-bc86-4a9f747f89ca",
+        "uuid": "067a4ce7-c7d1-499c-bc86-4a9f747f89ca"
+      },
+      "wikipedia": {
+        "description": "Index for improving vegetation monitoring",
+        "title": "Enhanced vegetation index",
+        "url": "https://en.wikipedia.org/wiki/Enhanced_vegetation_index"
+      },
+      "wiktionary": null
+    },
+    "Earth MRI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "EnMAP": {
+      "gcmd": {
+        "label": "EnMAP",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/edd3cc77-31a1-4ed3-8da4-64a9554aa6fa",
+        "uuid": "edd3cc77-31a1-4ed3-8da4-64a9554aa6fa"
+      },
+      "wikipedia": {
+        "description": "German hyperspectral satellite launched in 2022",
+        "title": "EnMAP",
+        "url": "https://en.wikipedia.org/wiki/EnMAP"
+      },
+      "wiktionary": null
+    },
+    "FAO": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Specialized agency of the United Nations",
+        "title": "Food and Agriculture Organization",
+        "url": "https://en.wikipedia.org/wiki/Food_and_Agriculture_Organization"
+      },
+      "wiktionary": {
+        "title": "FAO",
+        "url": "https://en.wiktionary.org/wiki/FAO"
+      }
+    },
+    "FCC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "U.S. government agency",
+        "title": "Federal Communications Commission",
+        "url": "https://en.wikipedia.org/wiki/Federal_Communications_Commission"
+      },
+      "wiktionary": null
+    },
+    "FCDAS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "FDF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "FDS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "FEC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Scheme for controlling errors in data over noisy communication channels",
+        "title": "Error correction code",
+        "url": "https://en.wikipedia.org/wiki/Error_correction_code"
+      },
+      "wiktionary": null
+    },
+    "FEMA": {
+      "gcmd": {
+        "label": "DHS/FEMA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/2161b9f9-9195-4d7e-a2a1-8bfe90c54181",
+        "uuid": "2161b9f9-9195-4d7e-a2a1-8bfe90c54181"
+      },
+      "wikipedia": {
+        "description": "United States disaster response agency",
+        "title": "Federal Emergency Management Agency",
+        "url": "https://en.wikipedia.org/wiki/Federal_Emergency_Management_Agency"
+      },
+      "wiktionary": {
+        "title": "FEMA",
+        "url": "https://en.wiktionary.org/wiki/FEMA"
+      }
+    },
+    "FEWS NET": {
+      "gcmd": {
+        "label": "FEWS-NET",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/69f42e8a-e76e-41a6-99c6-564410e917c7",
+        "uuid": "69f42e8a-e76e-41a6-99c6-564410e917c7"
+      },
+      "wikipedia": {
+        "description": "USAID website",
+        "title": "Famine Early Warning Systems Network",
+        "url": "https://en.wikipedia.org/wiki/Famine_Early_Warning_Systems_Network"
+      },
+      "wiktionary": null
+    },
+    "FIA": {
+      "gcmd": {
+        "label": "USDA/FS/FIA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/3e9c36c0-854e-4c21-817f-3da526e173f6",
+        "uuid": "3e9c36c0-854e-4c21-817f-3da526e173f6"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "FLUXNET": {
+      "gcmd": {
+        "label": "Fluxnet",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/fc35b6d6-ab5b-407f-bc83-871d9cf73cc1",
+        "uuid": "fc35b6d6-ab5b-407f-bc83-871d9cf73cc1"
+      },
+      "wikipedia": {
+        "description": "Global network of micrometeorological towers",
+        "title": "FLUXNET",
+        "url": "https://en.wikipedia.org/wiki/FLUXNET"
+      },
+      "wiktionary": null
+    },
+    "FM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Electronic method of transmitting information with a carrier wave",
+        "title": "Frequency modulation",
+        "url": "https://en.wikipedia.org/wiki/Frequency_modulation"
+      },
+      "wiktionary": {
+        "title": "frequency modulation",
+        "url": "https://en.wiktionary.org/wiki/frequency_modulation"
+      }
+    },
+    "FOV": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Extent of the observable world seen at any given moment",
+        "title": "Field of view",
+        "url": "https://en.wikipedia.org/wiki/Field_of_view"
+      },
+      "wiktionary": {
+        "title": "field of view",
+        "url": "https://en.wiktionary.org/wiki/field_of_view"
+      }
+    },
+    "FPM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "FSA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Agency of the US Department of Agriculture",
+        "title": "Farm Service Agency",
+        "url": "https://en.wikipedia.org/wiki/Farm_Service_Agency"
+      },
+      "wiktionary": null
+    },
+    "FY": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "One-year term for government and business financial reporting",
+        "title": "Fiscal year",
+        "url": "https://en.wikipedia.org/wiki/Fiscal_year"
+      },
+      "wiktionary": {
+        "title": "fiscal year",
+        "url": "https://en.wiktionary.org/wiki/fiscal_year"
+      }
+    },
+    "Fmask": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "G/T": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Measure of antenna performance",
+        "title": "Antenna gain-to-noise-temperature",
+        "url": "https://en.wikipedia.org/wiki/Antenna_gain-to-noise-temperature"
+      },
+      "wiktionary": null
+    },
+    "GAO": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "US federal government agency",
+        "title": "United States Government Accountability Office",
+        "url": "https://en.wikipedia.org/wiki/United_States_Government_Accountability_Office"
+      },
+      "wiktionary": {
+        "title": "GAO",
+        "url": "https://en.wiktionary.org/wiki/GAO"
+      }
+    },
+    "GCMD": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "NASA Earth science metadata directory",
+        "title": "Global Change Master Directory",
+        "url": "https://en.wikipedia.org/wiki/Global_Change_Master_Directory"
+      },
+      "wiktionary": null
+    },
+    "GCP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Coordinate transformation of raster or vector dataset in geographic space",
+        "title": "Georeferencing",
+        "url": "https://en.wikipedia.org/wiki/Georeferencing"
+      },
+      "wiktionary": null
+    },
+    "GCS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Cloud-based file storage service",
+        "title": "Google Cloud Storage",
+        "url": "https://en.wikipedia.org/wiki/Google_Cloud_Storage"
+      },
+      "wiktionary": null
+    },
+    "GDAL": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Translator library for raster and vector geospatial data formats",
+        "title": "GDAL",
+        "url": "https://en.wikipedia.org/wiki/GDAL"
+      },
+      "wiktionary": {
+        "title": "GDAL",
+        "url": "https://en.wiktionary.org/wiki/GDAL"
+      }
+    },
+    "GDEM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Japanese imaging device aboard NASA's Terra satellite",
+        "title": "Advanced Spaceborne Thermal Emission and Reflection Radiometer",
+        "url": "https://en.wikipedia.org/wiki/Advanced_Spaceborne_Thermal_Emission_and_Reflection_Radiometer"
+      },
+      "wiktionary": null
+    },
+    "GE": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "American multinational conglomerate (1892–2024)",
+        "title": "General Electric",
+        "url": "https://en.wikipedia.org/wiki/General_Electric"
+      },
+      "wiktionary": null
+    },
+    "GEDI": {
+      "gcmd": {
+        "label": "GEDI",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/5218fe2e-bea7-4654-bc54-7b9ec5503b60",
+        "uuid": "5218fe2e-bea7-4654-bc54-7b9ec5503b60"
+      },
+      "wikipedia": {
+        "description": "Scientific space mission",
+        "title": "Global Ecosystem Dynamics Investigation",
+        "url": "https://en.wikipedia.org/wiki/Global_Ecosystem_Dynamics_Investigation"
+      },
+      "wiktionary": null
+    },
+    "GEE": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "3D Internet global map program",
+        "title": "Google Earth",
+        "url": "https://en.wikipedia.org/wiki/Google_Earth"
+      },
+      "wiktionary": null
+    },
+    "GEO": {
+      "gcmd": {
+        "label": "GEO",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/283815b3-8467-422e-9def-114d3436b772",
+        "uuid": "283815b3-8467-422e-9def-114d3436b772"
+      },
+      "wikipedia": {
+        "description": "Scientific coordination organization",
+        "title": "Group on Earth Observations",
+        "url": "https://en.wikipedia.org/wiki/Group_on_Earth_Observations"
+      },
+      "wiktionary": null
+    },
+    "GEOGLAM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GEOSS": {
+      "gcmd": {
+        "label": "GEOSS",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/7e9895b9-496e-4e49-8f46-383a9a34e82e",
+        "uuid": "7e9895b9-496e-4e49-8f46-383a9a34e82e"
+      },
+      "wikipedia": {
+        "description": "Satellite constellation",
+        "title": "Global Earth Observation System of Systems",
+        "url": "https://en.wikipedia.org/wiki/Global_Earth_Observation_System_of_Systems"
+      },
+      "wiktionary": null
+    },
+    "GFW": {
+      "gcmd": {
+        "label": "GFW",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/426079ee-fb66-4e15-a23b-b91e58669e4d",
+        "uuid": "426079ee-fb66-4e15-a23b-b91e58669e4d"
+      },
+      "wikipedia": {
+        "description": "Forest monitoring web application",
+        "title": "Global Forest Watch",
+        "url": "https://en.wikipedia.org/wiki/Global_Forest_Watch"
+      },
+      "wiktionary": null
+    },
+    "GIS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "System to capture, manage, and present geographic data",
+        "title": "Geographic information system",
+        "url": "https://en.wikipedia.org/wiki/Geographic_information_system"
+      },
+      "wiktionary": {
+        "title": "geographic information system",
+        "url": "https://en.wiktionary.org/wiki/geographic_information_system"
+      }
+    },
+    "GKV": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GLAD": {
+      "gcmd": {
+        "label": "UMD/GLAD",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/06e0386c-0c62-479c-ba21-c14ccb2c3f5e",
+        "uuid": "06e0386c-0c62-479c-ba21-c14ccb2c3f5e"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GLO-30": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GLS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GMES": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "EU Earth-observation programme",
+        "title": "Copernicus Programme",
+        "url": "https://en.wikipedia.org/wiki/Copernicus_Programme"
+      },
+      "wiktionary": null
+    },
+    "GMTED2010": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GNSS": {
+      "gcmd": {
+        "label": "GNSS",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/38fc7b53-48bf-4019-980c-87303420bb18",
+        "uuid": "38fc7b53-48bf-4019-980c-87303420bb18"
+      },
+      "wikipedia": {
+        "description": "Use of satellite signals for navigation or geo-spatial positioning",
+        "title": "Satellite navigation",
+        "url": "https://en.wikipedia.org/wiki/Satellite_navigation"
+      },
+      "wiktionary": {
+        "title": "GNSS",
+        "url": "https://en.wiktionary.org/wiki/GNSS"
+      }
+    },
+    "GOES": {
+      "gcmd": {
+        "label": "GOES",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/6b9ee582-1641-4f3b-8ce2-22ad3aae93fa",
+        "uuid": "6b9ee582-1641-4f3b-8ce2-22ad3aae93fa"
+      },
+      "wikipedia": {
+        "description": "US series of weather satellites",
+        "title": "Geostationary Operational Environmental Satellite",
+        "url": "https://en.wikipedia.org/wiki/Geostationary_Operational_Environmental_Satellite"
+      },
+      "wiktionary": {
+        "title": "GOES",
+        "url": "https://en.wiktionary.org/wiki/GOES"
+      }
+    },
+    "GPS": {
+      "gcmd": {
+        "label": "GPS",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/e66a90c4-3a5c-4e52-b039-bc93857642bf",
+        "uuid": "e66a90c4-3a5c-4e52-b039-bc93857642bf"
+      },
+      "wikipedia": {
+        "description": "American satellite-based radio navigation service",
+        "title": "Global Positioning System",
+        "url": "https://en.wikipedia.org/wiki/Global_Positioning_System"
+      },
+      "wiktionary": {
+        "title": "Global Positioning System",
+        "url": "https://en.wiktionary.org/wiki/Global_Positioning_System"
+      }
+    },
+    "GRACE-FO": {
+      "gcmd": {
+        "label": "GRACE-FO",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/f75e34e2-ebe7-4a6c-8bf6-da596a36b632",
+        "uuid": "f75e34e2-ebe7-4a6c-8bf6-da596a36b632"
+      },
+      "wikipedia": {
+        "description": "Joint American-German space mission to map Earth's gravitational field",
+        "title": "GRACE and GRACE-FO",
+        "url": "https://en.wikipedia.org/wiki/GRACE_and_GRACE-FO"
+      },
+      "wiktionary": null
+    },
+    "GRI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GSD": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Distance between pixel centers in remote sensing",
+        "title": "Ground sample distance",
+        "url": "https://en.wikipedia.org/wiki/Ground_sample_distance"
+      },
+      "wiktionary": null
+    },
+    "GSFC": {
+      "gcmd": {
+        "label": "NASA/GSFC",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/8fae8701-a78b-426e-8b7a-c10efcb3d8c3",
+        "uuid": "8fae8701-a78b-426e-8b7a-c10efcb3d8c3"
+      },
+      "wikipedia": {
+        "description": "NASA research facility in Maryland",
+        "title": "Goddard Space Flight Center",
+        "url": "https://en.wikipedia.org/wiki/Goddard_Space_Flight_Center"
+      },
+      "wiktionary": null
+    },
+    "GSWE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GeoJSON": {
+      "gcmd": {
+        "label": "GeoJSON",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/2648d5e0-a8fd-4cd0-8060-0c63e15d3a67",
+        "uuid": "2648d5e0-a8fd-4cd0-8060-0c63e15d3a67"
+      },
+      "wikipedia": {
+        "description": "JSON subset for geospatial data",
+        "title": "GeoJSON",
+        "url": "https://en.wikipedia.org/wiki/GeoJSON"
+      },
+      "wiktionary": null
+    },
+    "GeoParquet": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GeoTIFF": {
+      "gcmd": {
+        "label": "GeoTIFF",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/668db73b-2a1c-4e92-8e0e-fda3131b4aac",
+        "uuid": "668db73b-2a1c-4e92-8e0e-fda3131b4aac"
+      },
+      "wikipedia": {
+        "description": "Georefence standard for TIFF file format",
+        "title": "GeoTIFF",
+        "url": "https://en.wikipedia.org/wiki/GeoTIFF"
+      },
+      "wiktionary": null
+    },
+    "GloVis": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GoLIVE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "HAB": {
+      "gcmd": {
+        "label": "HARMFUL ALGAL BLOOM (HABs)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/ab804ba3-7551-4ca2-83a0-6af042c870e9",
+        "uuid": "ab804ba3-7551-4ca2-83a0-6af042c870e9"
+      },
+      "wikipedia": {
+        "description": "Population explosion of organisms that can kill marine life",
+        "title": "Harmful algal bloom",
+        "url": "https://en.wikipedia.org/wiki/Harmful_algal_bloom"
+      },
+      "wiktionary": null
+    },
+    "HDDS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "HDDT": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "HLS": {
+      "gcmd": {
+        "label": "HLS",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/0d753886-ad92-4fe5-b487-cb09f52e001e",
+        "uuid": "0d753886-ad92-4fe5-b487-cb09f52e001e"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "HPC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Computing with supercomputers and clusters",
+        "title": "High-performance computing",
+        "url": "https://en.wikipedia.org/wiki/High-performance_computing"
+      },
+      "wiktionary": null
+    },
+    "HRV": {
+      "gcmd": {
+        "label": "HRV",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/3d84cea2-1361-46fc-b0e2-eab9cc393258",
+        "uuid": "3d84cea2-1361-46fc-b0e2-eab9cc393258"
+      },
+      "wikipedia": {
+        "description": "Commercial Earth-imaging satellite system operated by the French space agency CNES",
+        "title": "SPOT (satellite)",
+        "url": "https://en.wikipedia.org/wiki/SPOT_(satellite)"
+      },
+      "wiktionary": null
+    },
+    "HTTP / HTTPS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Application layer protocol",
+        "title": "HTTP",
+        "url": "https://en.wikipedia.org/wiki/HTTP"
+      },
+      "wiktionary": {
+        "title": "HTTP",
+        "url": "https://en.wiktionary.org/wiki/HTTP"
+      }
+    },
+    "HgCdTe": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Alloy",
+        "title": "Mercury cadmium telluride",
+        "url": "https://en.wikipedia.org/wiki/Mercury_cadmium_telluride"
+      },
+      "wiktionary": null
+    },
+    "HyMap": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Australian airborne hyperspectral imaging sensor",
+        "title": "HyMap",
+        "url": "https://en.wikipedia.org/wiki/HyMap"
+      },
+      "wiktionary": null
+    },
+    "IAS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "IC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Electronic circuit formed on a small, flat piece of semiconductor material",
+        "title": "Integrated circuit",
+        "url": "https://en.wikipedia.org/wiki/Integrated_circuit"
+      },
+      "wiktionary": {
+        "title": "integrated circuit",
+        "url": "https://en.wiktionary.org/wiki/integrated_circuit"
+      }
+    },
+    "ICESat-2": {
+      "gcmd": {
+        "label": "ICESat-2",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/0a7dad22-dace-4cdc-9a5b-7dfde4aa2822",
+        "uuid": "0a7dad22-dace-4cdc-9a5b-7dfde4aa2822"
+      },
+      "wikipedia": {
+        "description": "NASA Earth observation satellite",
+        "title": "ICESat-2",
+        "url": "https://en.wikipedia.org/wiki/ICESat-2"
+      },
+      "wiktionary": null
+    },
+    "ICRF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Current standard celestial reference system and frame",
+        "title": "International Celestial Reference System and its realizations",
+        "url": "https://en.wikipedia.org/wiki/International_Celestial_Reference_System_and_its_realizations"
+      },
+      "wiktionary": null
+    },
+    "IDWR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "IERS": {
+      "gcmd": {
+        "label": "IERS",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/ad296f85-c3a6-4652-999e-fdd521d95df2",
+        "uuid": "ad296f85-c3a6-4652-999e-fdd521d95df2"
+      },
+      "wikipedia": {
+        "description": "Body responsible for maintaining global time and reference frame standards",
+        "title": "International Earth Rotation and Reference Systems Service",
+        "url": "https://en.wikipedia.org/wiki/International_Earth_Rotation_and_Reference_Systems_Service"
+      },
+      "wiktionary": null
+    },
+    "IFD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "IFOV": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Extent of the observable world seen at any given moment",
+        "title": "Field of view",
+        "url": "https://en.wikipedia.org/wiki/Field_of_view"
+      },
+      "wiktionary": null
+    },
+    "IFZ": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "IGS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "IM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "IMU": {
+      "gcmd": {
+        "label": "IMU",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/16268fa7-9efd-403d-9bcb-fc622d535ff6",
+        "uuid": "16268fa7-9efd-403d-9bcb-fc622d535ff6"
+      },
+      "wikipedia": {
+        "description": "Accelerometer-based navigational device",
+        "title": "Inertial measurement unit",
+        "url": "https://en.wikipedia.org/wiki/Inertial_measurement_unit"
+      },
+      "wiktionary": {
+        "title": "IMU",
+        "url": "https://en.wiktionary.org/wiki/IMU"
+      }
+    },
+    "INPE": {
+      "gcmd": {
+        "label": "BR/INPE",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/c1f25c07-eb90-4086-8b4e-6567546d6b84",
+        "uuid": "c1f25c07-eb90-4086-8b4e-6567546d6b84"
+      },
+      "wikipedia": {
+        "description": "Brazilian space technology organization",
+        "title": "National Institute for Space Research",
+        "url": "https://en.wikipedia.org/wiki/National_Institute_for_Space_Research"
+      },
+      "wiktionary": null
+    },
+    "IPF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ISRO": {
+      "gcmd": {
+        "label": "IN/ISRO",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/3929201b-7949-49dc-83c6-60f3bcf56a63",
+        "uuid": "3929201b-7949-49dc-83c6-60f3bcf56a63"
+      },
+      "wikipedia": {
+        "description": "Indian national space and aeronautics agency",
+        "title": "ISRO",
+        "url": "https://en.wikipedia.org/wiki/ISRO"
+      },
+      "wiktionary": {
+        "title": "ISRO",
+        "url": "https://en.wiktionary.org/wiki/ISRO"
+      }
+    },
+    "ISS": {
+      "gcmd": {
+        "label": "ISS",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/93c5d18c-be62-46c4-9545-42f73a854d85",
+        "uuid": "93c5d18c-be62-46c4-9545-42f73a854d85"
+      },
+      "wikipedia": {
+        "description": "Modular space station in low Earth orbit",
+        "title": "International Space Station",
+        "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+      },
+      "wiktionary": null
+    },
+    "ITOS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ITRF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "World spatial reference system co-rotating with the Earth in its diurnal motion in space",
+        "title": "International Terrestrial Reference System and Frame",
+        "url": "https://en.wikipedia.org/wiki/International_Terrestrial_Reference_System_and_Frame"
+      },
+      "wiktionary": null
+    },
+    "ITS_LIVE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ITU": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Specialized agency of the United Nations",
+        "title": "International Telecommunication Union",
+        "url": "https://en.wikipedia.org/wiki/International_Telecommunication_Union"
+      },
+      "wiktionary": null
+    },
+    "InSAR": {
+      "gcmd": {
+        "label": "IFSAR",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/7c1508ab-b7c9-402a-9779-cd4388dcefdd",
+        "uuid": "7c1508ab-b7c9-402a-9779-cd4388dcefdd"
+      },
+      "wikipedia": {
+        "description": "Geodesy and remote sensing technique",
+        "title": "Interferometric synthetic-aperture radar",
+        "url": "https://en.wikipedia.org/wiki/Interferometric_synthetic-aperture_radar"
+      },
+      "wiktionary": null
+    },
+    "InSb": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Chemical compound",
+        "title": "Indium antimonide",
+        "url": "https://en.wikipedia.org/wiki/Indium_antimonide"
+      },
+      "wiktionary": null
+    },
+    "JAXA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Japan's national air and space agency",
+        "title": "JAXA",
+        "url": "https://en.wikipedia.org/wiki/JAXA"
+      },
+      "wiktionary": {
+        "title": "JAXA",
+        "url": "https://en.wiktionary.org/wiki/JAXA"
+      }
+    },
+    "JPSS": {
+      "gcmd": {
+        "label": "JPSS",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/6757be57-5f02-4303-a2e1-2cb7ff721463",
+        "uuid": "6757be57-5f02-4303-a2e1-2cb7ff721463"
+      },
+      "wikipedia": {
+        "description": "Constellation of American meteorology satellites",
+        "title": "Joint Polar Satellite System",
+        "url": "https://en.wikipedia.org/wiki/Joint_Polar_Satellite_System"
+      },
+      "wiktionary": null
+    },
+    "JRC": {
+      "gcmd": {
+        "label": "EU/JRC/IES",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/be11d2fc-7681-44be-b37f-8dbc8da31f70",
+        "uuid": "be11d2fc-7681-44be-b37f-8dbc8da31f70"
+      },
+      "wikipedia": {
+        "description": "European Commission's science and knowledge service",
+        "title": "Joint Research Centre",
+        "url": "https://en.wikipedia.org/wiki/Joint_Research_Centre"
+      },
+      "wiktionary": null
+    },
+    "JSON": {
+      "gcmd": {
+        "label": "JSON",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/6a602f95-1d4d-483f-90e6-674dec7bc01b",
+        "uuid": "6a602f95-1d4d-483f-90e6-674dec7bc01b"
+      },
+      "wikipedia": {
+        "description": "Data-interchange format",
+        "title": "JSON",
+        "url": "https://en.wikipedia.org/wiki/JSON"
+      },
+      "wiktionary": {
+        "title": "JSON",
+        "url": "https://en.wiktionary.org/wiki/JSON"
+      }
+    },
+    "KMS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "Ka-band": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Portion of the microwave part of the electromagnetic spectrum (26.5–40 gigahertz)",
+        "title": "Ka band",
+        "url": "https://en.wikipedia.org/wiki/Ka_band"
+      },
+      "wiktionary": null
+    },
+    "Kerchunk": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "Ku-band": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Range of radio frequencies from 11-20 GHz",
+        "title": "Ku band",
+        "url": "https://en.wikipedia.org/wiki/Ku_band"
+      },
+      "wiktionary": null
+    },
+    "L-band": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Range of radio frequencies from 1-2 GHz",
+        "title": "L band",
+        "url": "https://en.wikipedia.org/wiki/L_band"
+      },
+      "wiktionary": null
+    },
+    "L1GS / L1GT / L1TP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "L2SP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LAI": {
+      "gcmd": {
+        "label": "LEAF AREA INDEX (LAI)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/f829171e-8b22-4f93-8f71-7932dfd7a70b",
+        "uuid": "f829171e-8b22-4f93-8f71-7932dfd7a70b"
+      },
+      "wikipedia": {
+        "description": "Dimensionless quantity that characterizes plant canopies",
+        "title": "Leaf area index",
+        "url": "https://en.wikipedia.org/wiki/Leaf_area_index"
+      },
+      "wiktionary": null
+    },
+    "LCLU": {
+      "gcmd": {
+        "label": "LAND USE/LAND COVER",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e5815f58-8232-4c7f-b50d-ea71d73891a9",
+        "uuid": "e5815f58-8232-4c7f-b50d-ea71d73891a9"
+      },
+      "wikipedia": {
+        "description": "Physical material covering the surface of Earth",
+        "title": "Land cover",
+        "url": "https://en.wikipedia.org/wiki/Land_cover"
+      },
+      "wiktionary": null
+    },
+    "LCMAP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LCMS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LDCM": {
+      "gcmd": {
+        "label": "LDCM",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/776d08e1-814b-4772-883b-d3a1a81ddabe",
+        "uuid": "776d08e1-814b-4772-883b-d3a1a81ddabe"
+      },
+      "wikipedia": {
+        "description": "American earth observation satellite",
+        "title": "Landsat 8",
+        "url": "https://en.wikipedia.org/wiki/Landsat_8"
+      },
+      "wiktionary": null
+    },
+    "LDPC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Linear error correcting code",
+        "title": "Low-density parity-check code",
+        "url": "https://en.wikipedia.org/wiki/Low-density_parity-check_code"
+      },
+      "wiktionary": null
+    },
+    "LE90": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LEDAPS": {
+      "gcmd": {
+        "label": "LEDAPS",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/4d703a80-e5c6-4476-86f8-81e778d1197c",
+        "uuid": "4d703a80-e5c6-4476-86f8-81e778d1197c"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LEO": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Orbit around Earth between 160 and 2000 km",
+        "title": "Low Earth orbit",
+        "url": "https://en.wikipedia.org/wiki/Low_Earth_orbit"
+      },
+      "wiktionary": {
+        "title": "low Earth orbit",
+        "url": "https://en.wiktionary.org/wiki/low_Earth_orbit"
+      }
+    },
+    "LGAC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LGN": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LGS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LIMA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LMOC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LOS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Unobstructed line between an observer and a subject of interest",
+        "title": "Line of sight",
+        "url": "https://en.wikipedia.org/wiki/Line_of_sight"
+      },
+      "wiktionary": {
+        "title": "line of sight",
+        "url": "https://en.wiktionary.org/wiki/line_of_sight"
+      }
+    },
+    "LPGS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LRD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LST": {
+      "gcmd": {
+        "label": "LAND SURFACE TEMPERATURE",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/d559b900-eca6-42a4-9311-0297b2ef98ab",
+        "uuid": "d559b900-eca6-42a4-9311-0297b2ef98ab"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LSTM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LSWI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Remote sensing-derived indexes related to liquid water",
+        "title": "Normalized difference water index",
+        "url": "https://en.wikipedia.org/wiki/Normalized_difference_water_index"
+      },
+      "wiktionary": null
+    },
+    "LTAP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LTDN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Type of geocentric orbit",
+        "title": "Sun-synchronous orbit",
+        "url": "https://en.wikipedia.org/wiki/Sun-synchronous_orbit"
+      },
+      "wiktionary": {
+        "title": "Sun-synchronous orbit",
+        "url": "https://en.wiktionary.org/wiki/Sun-synchronous_orbit"
+      }
+    },
+    "LaSRC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LandIS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LandTrendr": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "M2M": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MACS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "METRIC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Computer model to map evapotranspiration",
+        "title": "METRIC",
+        "url": "https://en.wikipedia.org/wiki/METRIC"
+      },
+      "wiktionary": null
+    },
+    "MGRS": {
+      "gcmd": {
+        "label": "Military Grid Reference",
+        "scheme": "ProjectionName",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/ProjectionName/8dd2020b-4806-4450-8a82-451aebb693e3",
+        "uuid": "8dd2020b-4806-4450-8a82-451aebb693e3"
+      },
+      "wikipedia": {
+        "description": "NATO global coordinate reference system",
+        "title": "Military Grid Reference System",
+        "url": "https://en.wikipedia.org/wiki/Military_Grid_Reference_System"
+      },
+      "wiktionary": null
+    },
+    "MIL-STD-1553B": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "US military computer network standard",
+        "title": "MIL-STD-1553",
+        "url": "https://en.wikipedia.org/wiki/MIL-STD-1553"
+      },
+      "wiktionary": null
+    },
+    "MIL-STD-1750A": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "US military standard for 16-bit computer",
+        "title": "MIL-STD-1750A",
+        "url": "https://en.wikipedia.org/wiki/MIL-STD-1750A"
+      },
+      "wiktionary": null
+    },
+    "MLI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Thermal insulation using several thin layers",
+        "title": "Multi-layer insulation",
+        "url": "https://en.wikipedia.org/wiki/Multi-layer_insulation"
+      },
+      "wiktionary": {
+        "title": "MLI",
+        "url": "https://en.wiktionary.org/wiki/MLI"
+      }
+    },
+    "MMD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MMOD": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Pollution around Earth by defunct artificial objects",
+        "title": "Space debris",
+        "url": "https://en.wikipedia.org/wiki/Space_debris"
+      },
+      "wiktionary": {
+        "title": "MMOD",
+        "url": "https://en.wiktionary.org/wiki/MMOD"
+      }
+    },
+    "MMS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "NASA modular spacecraft platform",
+        "title": "Multi-mission Modular Spacecraft",
+        "url": "https://en.wikipedia.org/wiki/Multi-mission_Modular_Spacecraft"
+      },
+      "wiktionary": null
+    },
+    "MNDWI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MOC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Facility that manages aerospace vehicle flights",
+        "title": "Mission control center",
+        "url": "https://en.wikipedia.org/wiki/Mission_control_center"
+      },
+      "wiktionary": null
+    },
+    "MODIS": {
+      "gcmd": {
+        "label": "MODIS",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/2878f334-35dc-47a7-a3ae-8c5da1adccd3",
+        "uuid": "2878f334-35dc-47a7-a3ae-8c5da1adccd3"
+      },
+      "wikipedia": {
+        "description": "Payload imaging sensor",
+        "title": "Moderate Resolution Imaging Spectroradiometer",
+        "url": "https://en.wikipedia.org/wiki/Moderate_Resolution_Imaging_Spectroradiometer"
+      },
+      "wiktionary": null
+    },
+    "MODVOLC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MOU": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Agreement between two (bilateral) or more (multilateral) parties",
+        "title": "Memorandum of understanding",
+        "url": "https://en.wikipedia.org/wiki/Memorandum_of_understanding"
+      },
+      "wiktionary": {
+        "title": "memorandum of understanding",
+        "url": "https://en.wiktionary.org/wiki/memorandum_of_understanding"
+      }
+    },
+    "MPC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MPS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MRLC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MRV": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MSI": {
+      "gcmd": {
+        "label": "Sentinel-2 MSI",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/fc57a9a0-a287-4bcf-a517-20811b55596b",
+        "uuid": "fc57a9a0-a287-4bcf-a517-20811b55596b"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MSS": {
+      "gcmd": {
+        "label": "MSS",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/0c5b0ed1-205b-497d-84b5-9ea87b5ad7b1",
+        "uuid": "0c5b0ed1-205b-497d-84b5-9ea87b5ad7b1"
+      },
+      "wikipedia": {
+        "description": "Earth observing sensor",
+        "title": "Multispectral Scanner",
+        "url": "https://en.wikipedia.org/wiki/Multispectral_Scanner"
+      },
+      "wiktionary": null
+    },
+    "MTBS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MTF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Characteristic of an optical system",
+        "title": "Optical transfer function",
+        "url": "https://en.wikipedia.org/wiki/Optical_transfer_function"
+      },
+      "wiktionary": null
+    },
+    "MultiGAS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "Multi-component gas analyzer system",
+        "url": "https://en.wikipedia.org/wiki/Multi-component_gas_analyzer_system"
+      },
+      "wiktionary": null
+    },
+    "NAD83": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Reference frame for geodesy on the continent",
+        "title": "North American Datum",
+        "url": "https://en.wikipedia.org/wiki/North_American_Datum"
+      },
+      "wiktionary": null
+    },
+    "NAE": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Engineering branch of the United States National Academies",
+        "title": "National Academy of Engineering",
+        "url": "https://en.wikipedia.org/wiki/National_Academy_of_Engineering"
+      },
+      "wiktionary": null
+    },
+    "NAIP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "National Agriculture Imagery Program",
+        "url": "https://en.wikipedia.org/wiki/National_Agriculture_Imagery_Program"
+      },
+      "wiktionary": null
+    },
+    "NASA": {
+      "gcmd": {
+        "label": "NASA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/4fd0aa9d-1a80-4dde-8452-c69b5c4d08cc",
+        "uuid": "4fd0aa9d-1a80-4dde-8452-c69b5c4d08cc"
+      },
+      "wikipedia": {
+        "description": "American space and aeronautics agency",
+        "title": "NASA",
+        "url": "https://en.wikipedia.org/wiki/NASA"
+      },
+      "wiktionary": {
+        "title": "NASA",
+        "url": "https://en.wiktionary.org/wiki/NASA"
+      }
+    },
+    "NASCOM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Terrestrial communications network operated by NASA",
+        "title": "NASCOM",
+        "url": "https://en.wikipedia.org/wiki/NASCOM"
+      },
+      "wiktionary": null
+    },
+    "NASS": {
+      "gcmd": {
+        "label": "USDA/NASS",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/c373186f-c8be-454d-8308-069d57d10039",
+        "uuid": "c373186f-c8be-454d-8308-069d57d10039"
+      },
+      "wikipedia": {
+        "description": "US federal government agricultural statistical agency",
+        "title": "National Agricultural Statistics Service",
+        "url": "https://en.wikipedia.org/wiki/National_Agricultural_Statistics_Service"
+      },
+      "wiktionary": null
+    },
+    "NBR / dNBR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NDMI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NDPF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NDSI": {
+      "gcmd": {
+        "label": "NORMALIZED DIFFERENCE SNOW INDEX (NDSI)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/13354468-9b4c-4a42-9d21-447b34723283",
+        "uuid": "13354468-9b4c-4a42-9d21-447b34723283"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NDVI": {
+      "gcmd": {
+        "label": "NORMALIZED DIFFERENCE VEGETATION INDEX (NDVI)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/2297a00a-80f5-466e-b28e-b9ca42562d3f",
+        "uuid": "2297a00a-80f5-466e-b28e-b9ca42562d3f"
+      },
+      "wikipedia": {
+        "description": "Metric quantifying vegetation density",
+        "title": "Normalized difference vegetation index",
+        "url": "https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index"
+      },
+      "wiktionary": null
+    },
+    "NDWI": {
+      "gcmd": {
+        "label": "NORMALIZED DIFFERENCE WATER INDEX (NDWI)",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/2426eba5-3817-466a-9be1-879be097227b",
+        "uuid": "2426eba5-3817-466a-9be1-879be097227b"
+      },
+      "wikipedia": {
+        "description": "Remote sensing-derived indexes related to liquid water",
+        "title": "Normalized difference water index",
+        "url": "https://en.wikipedia.org/wiki/Normalized_difference_water_index"
+      },
+      "wiktionary": null
+    },
+    "NE$\\Delta$L": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NE$\\Delta$T": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "Noise-equivalent temperature",
+        "url": "https://en.wikipedia.org/wiki/Noise-equivalent_temperature"
+      },
+      "wiktionary": null
+    },
+    "NEON": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Organization providing ecological data in the United States",
+        "title": "National Ecological Observatory Network",
+        "url": "https://en.wikipedia.org/wiki/National_Ecological_Observatory_Network"
+      },
+      "wiktionary": null
+    },
+    "NGA": {
+      "gcmd": {
+        "label": "DOD/NGA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/1e555eb1-d504-4d91-8f21-1afa6c7303ae",
+        "uuid": "1e555eb1-d504-4d91-8f21-1afa6c7303ae"
+      },
+      "wikipedia": {
+        "description": "US DoD division",
+        "title": "National Geospatial-Intelligence Agency",
+        "url": "https://en.wikipedia.org/wiki/National_Geospatial-Intelligence_Agency"
+      },
+      "wiktionary": {
+        "title": "NGA",
+        "url": "https://en.wiktionary.org/wiki/NGA"
+      }
+    },
+    "NIR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Form of electromagnetic radiation",
+        "title": "Infrared",
+        "url": "https://en.wikipedia.org/wiki/Infrared"
+      },
+      "wiktionary": {
+        "title": "near infrared",
+        "url": "https://en.wiktionary.org/wiki/near_infrared"
+      }
+    },
+    "NIROPS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NISAR": {
+      "gcmd": {
+        "label": "NISAR",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/a6fddcb3-881b-484a-bbc9-39591b6359ab",
+        "uuid": "a6fddcb3-881b-484a-bbc9-39591b6359ab"
+      },
+      "wikipedia": {
+        "description": "NASA/ISRO synthetic radar aperture spacecraft",
+        "title": "NISAR (satellite)",
+        "url": "https://en.wikipedia.org/wiki/NISAR_(satellite)"
+      },
+      "wiktionary": null
+    },
+    "NIST": {
+      "gcmd": {
+        "label": "DOC/NIST",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/54160e11-1dcc-4e8a-9733-ee1e6c897d1a",
+        "uuid": "54160e11-1dcc-4e8a-9733-ee1e6c897d1a"
+      },
+      "wikipedia": {
+        "description": "Measurement standards laboratory in the United States",
+        "title": "National Institute of Standards and Technology",
+        "url": "https://en.wikipedia.org/wiki/National_Institute_of_Standards_and_Technology"
+      },
+      "wiktionary": {
+        "title": "NIST",
+        "url": "https://en.wiktionary.org/wiki/NIST"
+      }
+    },
+    "NLCD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NOAA": {
+      "gcmd": {
+        "label": "DOC/NOAA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/8885d56e-58ca-40c1-aa6a-3e79fb6f34e3",
+        "uuid": "8885d56e-58ca-40c1-aa6a-3e79fb6f34e3"
+      },
+      "wikipedia": {
+        "description": "US government scientific agency",
+        "title": "National Oceanic and Atmospheric Administration",
+        "url": "https://en.wikipedia.org/wiki/National_Oceanic_and_Atmospheric_Administration"
+      },
+      "wiktionary": {
+        "title": "NOAA",
+        "url": "https://en.wiktionary.org/wiki/NOAA"
+      }
+    },
+    "NORAD": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Bi-national military alliance",
+        "title": "NORAD",
+        "url": "https://en.wikipedia.org/wiki/NORAD"
+      },
+      "wiktionary": {
+        "title": "NORAD",
+        "url": "https://en.wiktionary.org/wiki/NORAD"
+      }
+    },
+    "NPOESS": {
+      "gcmd": {
+        "label": "NPOESS (National Polar-orbiting Operational Environmental Satellite System )",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/45ec5189-ffc5-452d-b365-f6989f1433f1",
+        "uuid": "45ec5189-ffc5-452d-b365-f6989f1433f1"
+      },
+      "wikipedia": {
+        "description": "Canceled American weather satellite program",
+        "title": "NPOESS",
+        "url": "https://en.wikipedia.org/wiki/NPOESS"
+      },
+      "wiktionary": {
+        "title": "NPOESS",
+        "url": "https://en.wiktionary.org/wiki/NPOESS"
+      }
+    },
+    "NRO": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "US intelligence agency in charge of satellite intelligence",
+        "title": "National Reconnaissance Office",
+        "url": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office"
+      },
+      "wiktionary": {
+        "title": "NRO",
+        "url": "https://en.wiktionary.org/wiki/NRO"
+      }
+    },
+    "NSN": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "NTIA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "American government agency",
+        "title": "National Telecommunications and Information Administration",
+        "url": "https://en.wikipedia.org/wiki/National_Telecommunications_and_Information_Administration"
+      },
+      "wiktionary": null
+    },
+    "NWIS": {
+      "gcmd": {
+        "label": "DOI/USGS/WRD/NWIS",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/cdd35fca-21c8-4b5f-a88c-9cedb9eede6e",
+        "uuid": "cdd35fca-21c8-4b5f-a88c-9cedb9eede6e"
+      },
+      "wikipedia": {
+        "description": "Scientific agency of the US government",
+        "title": "United States Geological Survey",
+        "url": "https://en.wikipedia.org/wiki/United_States_Geological_Survey"
+      },
+      "wiktionary": null
+    },
+    "OAS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ODC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "OGC": {
+      "gcmd": {
+        "label": "OGC",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/a7137177-9bee-4053-8a11-7f5bdd4548b6",
+        "uuid": "a7137177-9bee-4053-8a11-7f5bdd4548b6"
+      },
+      "wikipedia": {
+        "description": "Standards organization",
+        "title": "Open Geospatial Consortium",
+        "url": "https://en.wikipedia.org/wiki/Open_Geospatial_Consortium"
+      },
+      "wiktionary": null
+    },
+    "OGR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Translator library for raster and vector geospatial data formats",
+        "title": "GDAL",
+        "url": "https://en.wikipedia.org/wiki/GDAL"
+      },
+      "wiktionary": null
+    },
+    "OIG": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Oversight division of a United States federal or state agency",
+        "title": "Office of inspector general (United States)",
+        "url": "https://en.wikipedia.org/wiki/Office_of_inspector_general_(United_States)"
+      },
+      "wiktionary": {
+        "title": "OIG",
+        "url": "https://en.wiktionary.org/wiki/OIG"
+      }
+    },
+    "OLCI": {
+      "gcmd": {
+        "label": "OLCI",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/65ed042c-df53-4afb-8b6a-1ea16958015d",
+        "uuid": "65ed042c-df53-4afb-8b6a-1ea16958015d"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "OLI / OLI-2": {
+      "gcmd": {
+        "label": "OLI",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/e8a6f9ad-e376-495c-869e-3467526b49ec",
+        "uuid": "e8a6f9ad-e376-495c-869e-3467526b49ec"
+      },
+      "wikipedia": {
+        "description": "Sensing instrument aboard the Landsat 8 satellite orbiting Earth",
+        "title": "Operational Land Imager",
+        "url": "https://en.wikipedia.org/wiki/Operational_Land_Imager"
+      },
+      "wiktionary": null
+    },
+    "OMB": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Office in the Executive Office of the US President",
+        "title": "Office of Management and Budget",
+        "url": "https://en.wikipedia.org/wiki/Office_of_Management_and_Budget"
+      },
+      "wiktionary": {
+        "title": "OMB",
+        "url": "https://en.wiktionary.org/wiki/OMB"
+      }
+    },
+    "OQPSK": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Type of data encoding",
+        "title": "Phase-shift keying",
+        "url": "https://en.wikipedia.org/wiki/Phase-shift_keying"
+      },
+      "wiktionary": null
+    },
+    "OSTP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Department of the United States government",
+        "title": "Office of Science and Technology Policy",
+        "url": "https://en.wikipedia.org/wiki/Office_of_Science_and_Technology_Policy"
+      },
+      "wiktionary": {
+        "title": "OSTP",
+        "url": "https://en.wiktionary.org/wiki/OSTP"
+      }
+    },
+    "OpenET": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "P.L. 102-555": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "P.L. 98-365": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "US statute dealing with use of satellite imagery data",
+        "title": "Land Remote-Sensing Commercialization Act of 1984",
+        "url": "https://en.wikipedia.org/wiki/Land_Remote-Sensing_Commercialization_Act_of_1984"
+      },
+      "wiktionary": null
+    },
+    "PAR": {
+      "gcmd": {
+        "label": "PHOTOSYNTHETICALLY ACTIVE RADIATION",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/db69ecb1-0738-4d82-943f-ae92093f500d",
+        "uuid": "db69ecb1-0738-4d82-943f-ae92093f500d"
+      },
+      "wikipedia": {
+        "description": "Range of light usable for photosynthesis",
+        "title": "Photosynthetically active radiation",
+        "url": "https://en.wikipedia.org/wiki/Photosynthetically_active_radiation"
+      },
+      "wiktionary": {
+        "title": "PAR",
+        "url": "https://en.wiktionary.org/wiki/PAR"
+      }
+    },
+    "PCM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Digital representation of sampled analog signals",
+        "title": "Pulse-code modulation",
+        "url": "https://en.wikipedia.org/wiki/Pulse-code_modulation"
+      },
+      "wiktionary": {
+        "title": "PCM",
+        "url": "https://en.wiktionary.org/wiki/PCM"
+      }
+    },
+    "PDR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Key technical evaluation in procurement processes",
+        "title": "Design review (U.S. government)",
+        "url": "https://en.wikipedia.org/wiki/Design_review_(U.S._government)"
+      },
+      "wiktionary": {
+        "title": "PDR",
+        "url": "https://en.wiktionary.org/wiki/PDR"
+      }
+    },
+    "PI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Leader of research project",
+        "title": "Principal investigator",
+        "url": "https://en.wikipedia.org/wiki/Principal_investigator"
+      },
+      "wiktionary": {
+        "title": "principal investigator",
+        "url": "https://en.wiktionary.org/wiki/principal_investigator"
+      }
+    },
+    "PICS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "PIE": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "PM-1A": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "PMT": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Fast, high sensitivity, low noise electronic photon detector",
+        "title": "Photomultiplier tube",
+        "url": "https://en.wikipedia.org/wiki/Photomultiplier_tube"
+      },
+      "wiktionary": {
+        "title": "photomultiplier tube",
+        "url": "https://en.wiktionary.org/wiki/photomultiplier_tube"
+      }
+    },
+    "POSIX": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Family of IEEE standards for compatibility between operating systems",
+        "title": "POSIX",
+        "url": "https://en.wikipedia.org/wiki/POSIX"
+      },
+      "wiktionary": {
+        "title": "POSIX",
+        "url": "https://en.wiktionary.org/wiki/POSIX"
+      }
+    },
+    "PPD": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Classified instructions from the US president",
+        "title": "National security directive",
+        "url": "https://en.wikipedia.org/wiki/National_security_directive"
+      },
+      "wiktionary": null
+    },
+    "PRODES": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "PROJ": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "PROJ",
+        "url": "https://en.wikipedia.org/wiki/PROJ"
+      },
+      "wiktionary": null
+    },
+    "PSF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Response of an optical system to a point source of light",
+        "title": "Point spread function",
+        "url": "https://en.wikipedia.org/wiki/Point_spread_function"
+      },
+      "wiktionary": null
+    },
+    "QA_PIXEL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "QA_RADSAT": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "QGIS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Geographic information system software",
+        "title": "QGIS",
+        "url": "https://en.wikipedia.org/wiki/QGIS"
+      },
+      "wiktionary": null
+    },
+    "QPSK": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Type of data encoding",
+        "title": "Phase-shift keying",
+        "url": "https://en.wikipedia.org/wiki/Phase-shift_keying"
+      },
+      "wiktionary": null
+    },
+    "QWIP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Electronic device",
+        "title": "Quantum well infrared photodetector",
+        "url": "https://en.wikipedia.org/wiki/Quantum_well_infrared_photodetector"
+      },
+      "wiktionary": null
+    },
+    "RAAN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Defining the orbit of an object in space",
+        "title": "Longitude of the ascending node",
+        "url": "https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node"
+      },
+      "wiktionary": {
+        "title": "RAAN",
+        "url": "https://en.wiktionary.org/wiki/RAAN"
+      }
+    },
+    "RAD750": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Radiation-hardened computer (2001)",
+        "title": "RAD750",
+        "url": "https://en.wikipedia.org/wiki/RAD750"
+      },
+      "wiktionary": null
+    },
+    "RADD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "RAP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "RAWS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "Remote Automated Weather Station",
+        "url": "https://en.wikipedia.org/wiki/Remote_Automated_Weather_Station"
+      },
+      "wiktionary": null
+    },
+    "RBV": {
+      "gcmd": {
+        "label": "RBV",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/19b1f097-50a4-4a8b-9a2e-8b02fdc80855",
+        "uuid": "19b1f097-50a4-4a8b-9a2e-8b02fdc80855"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "RCA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "American electronics company (1919–1988)",
+        "title": "RCA Corporation",
+        "url": "https://en.wikipedia.org/wiki/RCA_Corporation"
+      },
+      "wiktionary": {
+        "title": "RCA",
+        "url": "https://en.wiktionary.org/wiki/RCA"
+      }
+    },
+    "REDD+": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Climate change mitigation policy",
+        "title": "REDD+",
+        "url": "https://en.wikipedia.org/wiki/REDD%2B"
+      },
+      "wiktionary": null
+    },
+    "RF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "RFP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Document that solicits a proposal",
+        "title": "Request for proposal",
+        "url": "https://en.wikipedia.org/wiki/Request_for_proposal"
+      },
+      "wiktionary": {
+        "title": "request for proposal",
+        "url": "https://en.wiktionary.org/wiki/request_for_proposal"
+      }
+    },
+    "RMS / RMSE": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Square root of the mean square",
+        "title": "Root mean square",
+        "url": "https://en.wikipedia.org/wiki/Root_mean_square"
+      },
+      "wiktionary": {
+        "title": "root mean square",
+        "url": "https://en.wiktionary.org/wiki/root_mean_square"
+      }
+    },
+    "ROIC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Integrated circuit used for reading detectors of a particular type",
+        "title": "Readout integrated circuit",
+        "url": "https://en.wikipedia.org/wiki/Readout_integrated_circuit"
+      },
+      "wiktionary": null
+    },
+    "RPC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "Rational polynomial coefficient",
+        "url": "https://en.wikipedia.org/wiki/Rational_polynomial_coefficient"
+      },
+      "wiktionary": null
+    },
+    "RS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "RSR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Relative efficiency of detecting a signal as a function of its frequency or wavelength",
+        "title": "Spectral sensitivity",
+        "url": "https://en.wikipedia.org/wiki/Spectral_sensitivity"
+      },
+      "wiktionary": null
+    },
+    "RT": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "RadCalNet": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ResourceSat": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "S-band": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Frequency range",
+        "title": "S band",
+        "url": "https://en.wikipedia.org/wiki/S_band"
+      },
+      "wiktionary": null
+    },
+    "S3": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Cloud-based object storage service",
+        "title": "Amazon S3",
+        "url": "https://en.wikipedia.org/wiki/Amazon_S3"
+      },
+      "wiktionary": null
+    },
+    "SAM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SAR": {
+      "gcmd": {
+        "label": "SAR",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/a37282d4-322c-4dd0-8edc-36099b9b586c",
+        "uuid": "a37282d4-322c-4dd0-8edc-36099b9b586c"
+      },
+      "wikipedia": {
+        "description": "Form of radar used to create images of landscapes",
+        "title": "Synthetic-aperture radar",
+        "url": "https://en.wikipedia.org/wiki/Synthetic-aperture_radar"
+      },
+      "wiktionary": {
+        "title": "SAR",
+        "url": "https://en.wiktionary.org/wiki/SAR"
+      }
+    },
+    "SAS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SATCAT": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "NORAD satellite identifier",
+        "title": "Satellite Catalog Number",
+        "url": "https://en.wikipedia.org/wiki/Satellite_Catalog_Number"
+      },
+      "wiktionary": null
+    },
+    "SAVI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Vegetation index",
+        "title": "Soil-adjusted vegetation index",
+        "url": "https://en.wikipedia.org/wiki/Soil-adjusted_vegetation_index"
+      },
+      "wiktionary": null
+    },
+    "SBAF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SBG": {
+      "gcmd": {
+        "label": "SBG",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/59a1345e-c0b6-435d-9e0a-510a70fb0436",
+        "uuid": "59a1345e-c0b6-435d-9e0a-510a70fb0436"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SBRC / SBRS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SCA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SDB": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Bathymetry mapping",
+        "title": "Satellite-derived bathymetry",
+        "url": "https://en.wikipedia.org/wiki/Satellite-derived_bathymetry"
+      },
+      "wiktionary": null
+    },
+    "SDR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Radio communication system implemented in software",
+        "title": "Software-defined radio",
+        "url": "https://en.wikipedia.org/wiki/Software-defined_radio"
+      },
+      "wiktionary": {
+        "title": "SDR",
+        "url": "https://en.wiktionary.org/wiki/SDR"
+      }
+    },
+    "SEBAL": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "SEBAL",
+        "url": "https://en.wikipedia.org/wiki/SEBAL"
+      },
+      "wiktionary": null
+    },
+    "SGP4": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Models used to calculate the orbital state of a satellite",
+        "title": "Simplified perturbations models",
+        "url": "https://en.wikipedia.org/wiki/Simplified_perturbations_models"
+      },
+      "wiktionary": null
+    },
+    "SI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Modern form of the metric system",
+        "title": "International System of Units",
+        "url": "https://en.wikipedia.org/wiki/International_System_of_Units"
+      },
+      "wiktionary": {
+        "title": "SI",
+        "url": "https://en.wiktionary.org/wiki/SI"
+      }
+    },
+    "SLC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SLI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SMAP": {
+      "gcmd": {
+        "label": "SMAP",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/7ee03239-24ff-433e-ab7e-8be8b9b2636b",
+        "uuid": "7ee03239-24ff-433e-ab7e-8be8b9b2636b"
+      },
+      "wikipedia": {
+        "description": "NASA earth monitoring satellite",
+        "title": "Soil Moisture Active Passive",
+        "url": "https://en.wikipedia.org/wiki/Soil_Moisture_Active_Passive"
+      },
+      "wiktionary": null
+    },
+    "SNO": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SNOTEL": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Network of snowpack sensors",
+        "title": "SNOTEL",
+        "url": "https://en.wikipedia.org/wiki/SNOTEL"
+      },
+      "wiktionary": null
+    },
+    "SNR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Ratio of the desired signal to the background noise",
+        "title": "Signal-to-noise ratio",
+        "url": "https://en.wikipedia.org/wiki/Signal-to-noise_ratio"
+      },
+      "wiktionary": {
+        "title": "SNR",
+        "url": "https://en.wiktionary.org/wiki/SNR"
+      }
+    },
+    "SNS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Cloud-based service",
+        "title": "Amazon Simple Notification Service",
+        "url": "https://en.wikipedia.org/wiki/Amazon_Simple_Notification_Service"
+      },
+      "wiktionary": {
+        "title": "SNS",
+        "url": "https://en.wiktionary.org/wiki/SNS"
+      }
+    },
+    "SPOT": {
+      "gcmd": {
+        "label": "Systeme Probatoire Pour l'Observation de la Terre (SPOT)",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/5615d18d-4217-42a0-a53d-77298834fc2e",
+        "uuid": "5615d18d-4217-42a0-a53d-77298834fc2e"
+      },
+      "wikipedia": {
+        "description": "Commercial Earth-imaging satellite system operated by the French space agency CNES",
+        "title": "SPOT (satellite)",
+        "url": "https://en.wikipedia.org/wiki/SPOT_(satellite)"
+      },
+      "wiktionary": null
+    },
+    "SR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SRF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Relative efficiency of detecting a signal as a function of its frequency or wavelength",
+        "title": "Spectral sensitivity",
+        "url": "https://en.wikipedia.org/wiki/Spectral_sensitivity"
+      },
+      "wiktionary": null
+    },
+    "SRTM": {
+      "gcmd": {
+        "label": "SRTM",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/e8c70f5e-290f-4459-b906-3d2fe5539f7d",
+        "uuid": "e8c70f5e-290f-4459-b906-3d2fe5539f7d"
+      },
+      "wikipedia": {
+        "description": "Project to create a digital topographic database of Earth",
+        "title": "Shuttle Radar Topography Mission",
+        "url": "https://en.wikipedia.org/wiki/Shuttle_Radar_Topography_Mission"
+      },
+      "wiktionary": {
+        "title": "SRTM",
+        "url": "https://en.wiktionary.org/wiki/SRTM"
+      }
+    },
+    "SSEBop": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SSM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SSO": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Type of geocentric orbit",
+        "title": "Sun-synchronous orbit",
+        "url": "https://en.wikipedia.org/wiki/Sun-synchronous_orbit"
+      },
+      "wiktionary": {
+        "title": "SSO",
+        "url": "https://en.wiktionary.org/wiki/SSO"
+      }
+    },
+    "SSR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SST": {
+      "gcmd": {
+        "label": "SEA SURFACE TEMPERATURE",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/bd24a9a9-7d52-4c29-b2a0-6cefd216ae78",
+        "uuid": "bd24a9a9-7d52-4c29-b2a0-6cefd216ae78"
+      },
+      "wikipedia": {
+        "description": "Water temperature close to the ocean's surface",
+        "title": "Sea surface temperature",
+        "url": "https://en.wikipedia.org/wiki/Sea_surface_temperature"
+      },
+      "wiktionary": {
+        "title": "SST",
+        "url": "https://en.wiktionary.org/wiki/SST"
+      }
+    },
+    "ST": {
+      "gcmd": {
+        "label": "LAND SURFACE TEMPERATURE",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/d559b900-eca6-42a4-9311-0297b2ef98ab",
+        "uuid": "d559b900-eca6-42a4-9311-0297b2ef98ab"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "STAC": {
+      "gcmd": {
+        "label": "STAC",
+        "scheme": "rucontenttype",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/rucontenttype/118a19f2-ea68-400d-b139-4c32632e2602",
+        "uuid": "118a19f2-ea68-400d-b139-4c32632e2602"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "STARFM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "STDN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "1960s American spacecraft communications system",
+        "title": "Spacecraft Tracking and Data Acquisition Network",
+        "url": "https://en.wikipedia.org/wiki/Spacecraft_Tracking_and_Data_Acquisition_Network"
+      },
+      "wiktionary": null
+    },
+    "SVM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Set of methods for supervised statistical learning",
+        "title": "Support vector machine",
+        "url": "https://en.wikipedia.org/wiki/Support_vector_machine"
+      },
+      "wiktionary": {
+        "title": "SVM",
+        "url": "https://en.wiktionary.org/wiki/SVM"
+      }
+    },
+    "SWE": {
+      "gcmd": {
+        "label": "SNOW WATER EQUIVALENT",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/587e4d68-36f0-45b5-9978-4b3edd58a1c0",
+        "uuid": "587e4d68-36f0-45b5-9978-4b3edd58a1c0"
+      },
+      "wikipedia": {
+        "description": "Interdisciplinary field of hydrology, mechanics and meteorology",
+        "title": "Snow science",
+        "url": "https://en.wikipedia.org/wiki/Snow_science"
+      },
+      "wiktionary": {
+        "title": "snow water equivalent",
+        "url": "https://en.wiktionary.org/wiki/snow_water_equivalent"
+      }
+    },
+    "SWIR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Form of electromagnetic radiation",
+        "title": "Infrared",
+        "url": "https://en.wikipedia.org/wiki/Infrared"
+      },
+      "wiktionary": {
+        "title": "SWIR",
+        "url": "https://en.wiktionary.org/wiki/SWIR"
+      }
+    },
+    "SWOT": {
+      "gcmd": {
+        "label": "SWOT",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/63b6f3d6-3e9a-40c9-ae91-13f580c7b6c3",
+        "uuid": "63b6f3d6-3e9a-40c9-ae91-13f580c7b6c3"
+      },
+      "wikipedia": {
+        "description": "NASA/CNES oceanography mission (2022–present)",
+        "title": "Surface Water and Ocean Topography",
+        "url": "https://en.wikipedia.org/wiki/Surface_Water_and_Ocean_Topography"
+      },
+      "wiktionary": null
+    },
+    "Sentinel-1": {
+      "gcmd": {
+        "label": "Sentinel-1",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/007c3084-89db-458e-8387-14e192b6cb8e",
+        "uuid": "007c3084-89db-458e-8387-14e192b6cb8e"
+      },
+      "wikipedia": {
+        "description": "Earth observation satellite",
+        "title": "Sentinel-1",
+        "url": "https://en.wikipedia.org/wiki/Sentinel-1"
+      },
+      "wiktionary": null
+    },
+    "Sentinel-2": {
+      "gcmd": {
+        "label": "Sentinel-2",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/2ce20983-98b2-40b9-bb0e-a08074fb93b3",
+        "uuid": "2ce20983-98b2-40b9-bb0e-a08074fb93b3"
+      },
+      "wikipedia": {
+        "description": "Earth observation mission",
+        "title": "Sentinel-2",
+        "url": "https://en.wikipedia.org/wiki/Sentinel-2"
+      },
+      "wiktionary": null
+    },
+    "Sentinel-5P": {
+      "gcmd": {
+        "label": "Sentinel-5P",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/77e9a75e-2c3b-428b-8b21-b6a902dd8fee",
+        "uuid": "77e9a75e-2c3b-428b-8b21-b6a902dd8fee"
+      },
+      "wikipedia": {
+        "description": "European Earth observation satellite",
+        "title": "Sentinel-5 Precursor",
+        "url": "https://en.wikipedia.org/wiki/Sentinel-5_Precursor"
+      },
+      "wiktionary": null
+    },
+    "Si:PIN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Optical diode invented by Jun-Ichi Nishizawa",
+        "title": "PIN diode",
+        "url": "https://en.wikipedia.org/wiki/PIN_diode"
+      },
+      "wiktionary": null
+    },
+    "SkySat": {
+      "gcmd": {
+        "label": "SkySat",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/e9611632-822d-468b-9748-a392991a0718",
+        "uuid": "e9611632-822d-468b-9748-a392991a0718"
+      },
+      "wikipedia": {
+        "description": "Constellation of small Earth observation satellites",
+        "title": "SkySat",
+        "url": "https://en.wikipedia.org/wiki/SkySat"
+      },
+      "wiktionary": null
+    },
+    "SpaceWire": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Spacecraft communications network",
+        "title": "SpaceWire",
+        "url": "https://en.wikipedia.org/wiki/SpaceWire"
+      },
+      "wiktionary": null
+    },
+    "T1 / T2": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TCS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Process of keeping all parts of a spacecraft within acceptable temperature ranges",
+        "title": "Spacecraft thermal control",
+        "url": "https://en.wikipedia.org/wiki/Spacecraft_thermal_control"
+      },
+      "wiktionary": null
+    },
+    "TDI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Type of image sensor",
+        "title": "Time delay and integration",
+        "url": "https://en.wikipedia.org/wiki/Time_delay_and_integration"
+      },
+      "wiktionary": null
+    },
+    "TDRSS": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Network of American communications satellites",
+        "title": "Tracking and Data Relay Satellite System",
+        "url": "https://en.wikipedia.org/wiki/Tracking_and_Data_Relay_Satellite_System"
+      },
+      "wiktionary": {
+        "title": "TDRSS",
+        "url": "https://en.wiktionary.org/wiki/TDRSS"
+      }
+    },
+    "TEMPO": {
+      "gcmd": {
+        "label": "TEMPO",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/20b24a77-036d-46d0-9d3d-34dc924586cf",
+        "uuid": "20b24a77-036d-46d0-9d3d-34dc924586cf"
+      },
+      "wikipedia": {
+        "description": "NASA atmospheric pollution monitoring mission",
+        "title": "Tropospheric Emissions: Monitoring of Pollution",
+        "url": "https://en.wikipedia.org/wiki/Tropospheric_Emissions:_Monitoring_of_Pollution"
+      },
+      "wiktionary": null
+    },
+    "TES": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TIN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Representation of a surface as a triangle mesh with elevated vertices",
+        "title": "Triangulated irregular network",
+        "url": "https://en.wikipedia.org/wiki/Triangulated_irregular_network"
+      },
+      "wiktionary": null
+    },
+    "TIR": {
+      "gcmd": {
+        "label": "THERMAL INFRARED",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/68c2baba-b9b9-41d4-89bf-07488728bc4f",
+        "uuid": "68c2baba-b9b9-41d4-89bf-07488728bc4f"
+      },
+      "wikipedia": {
+        "description": "Form of electromagnetic radiation",
+        "title": "Infrared",
+        "url": "https://en.wikipedia.org/wiki/Infrared"
+      },
+      "wiktionary": null
+    },
+    "TIROS-N": {
+      "gcmd": {
+        "label": "TIROS-N",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/51bf313d-a403-412e-b672-a1312e823675",
+        "uuid": "51bf313d-a403-412e-b672-a1312e823675"
+      },
+      "wikipedia": {
+        "description": "American weather satellite",
+        "title": "TIROS-N",
+        "url": "https://en.wikipedia.org/wiki/TIROS-N"
+      },
+      "wiktionary": null
+    },
+    "TIRS / TIRS-2": {
+      "gcmd": {
+        "label": "TIRS",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/58207caf-121d-4f88-bd79-11cafefa3f5b",
+        "uuid": "58207caf-121d-4f88-bd79-11cafefa3f5b"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TLE": {
+      "gcmd": {
+        "label": "TLE",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/f831ec03-4d23-4322-a789-f9404187aa33",
+        "uuid": "f831ec03-4d23-4322-a789-f9404187aa33"
+      },
+      "wikipedia": {
+        "description": "Orbital data format",
+        "title": "Two-line element set",
+        "url": "https://en.wikipedia.org/wiki/Two-line_element_set"
+      },
+      "wiktionary": {
+        "title": "TLE",
+        "url": "https://en.wiktionary.org/wiki/TLE"
+      }
+    },
+    "TM": {
+      "gcmd": {
+        "label": "TM",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/bfc07fb2-ca22-48e6-8171-84527b0faae7",
+        "uuid": "bfc07fb2-ca22-48e6-8171-84527b0faae7"
+      },
+      "wikipedia": {
+        "description": "Landsat Earth observation instrument",
+        "title": "Thematic Mapper",
+        "url": "https://en.wikipedia.org/wiki/Thematic_Mapper"
+      },
+      "wiktionary": null
+    },
+    "TOA": {
+      "gcmd": {
+        "label": "TOP OF ATMOSPHERE (TOA) REFLECTANCE",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/c1cb99a3-67a4-4ad8-855a-e98a1e0b23ac",
+        "uuid": "c1cb99a3-67a4-4ad8-855a-e98a1e0b23ac"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TRISHNA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Planned joint Indo-French weather satellite",
+        "title": "TRISHNA",
+        "url": "https://en.wikipedia.org/wiki/TRISHNA"
+      },
+      "wiktionary": null
+    },
+    "TROPOMI": {
+      "gcmd": {
+        "label": "TROPOMI",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/74ee2866-0e9e-4c20-8003-0621af6552f3",
+        "uuid": "74ee2866-0e9e-4c20-8003-0621af6552f3"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TT&C": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "TWTA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Microwave signal amplifier",
+        "title": "Traveling-wave tube",
+        "url": "https://en.wikipedia.org/wiki/Traveling-wave_tube"
+      },
+      "wiktionary": null
+    },
+    "TiTiler": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "UAV": {
+      "gcmd": {
+        "label": "UAV",
+        "scheme": "platforms",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/platforms/9b6da136-51c7-4941-8023-5826be7a9273",
+        "uuid": "9b6da136-51c7-4941-8023-5826be7a9273"
+      },
+      "wikipedia": {
+        "description": "Aircraft without any human pilot on board",
+        "title": "Unmanned aerial vehicle",
+        "url": "https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle"
+      },
+      "wiktionary": {
+        "title": "UAV",
+        "url": "https://en.wiktionary.org/wiki/UAV"
+      }
+    },
+    "UHF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Electromagnetic spectrum 300–3000 MHz",
+        "title": "Ultra high frequency",
+        "url": "https://en.wikipedia.org/wiki/Ultra_high_frequency"
+      },
+      "wiktionary": {
+        "title": "UHF",
+        "url": "https://en.wiktionary.org/wiki/UHF"
+      }
+    },
+    "UHI": {
+      "gcmd": {
+        "label": "Urban Heat Island",
+        "scheme": "sciencekeywords",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/5ce8b673-cdb9-4000-ad00-774d1c67c1b1",
+        "uuid": "5ce8b673-cdb9-4000-ad00-774d1c67c1b1"
+      },
+      "wikipedia": {
+        "description": "Situation where cities are warmer than surrounding areas",
+        "title": "Urban heat island",
+        "url": "https://en.wikipedia.org/wiki/Urban_heat_island"
+      },
+      "wiktionary": {
+        "title": "UHI",
+        "url": "https://en.wiktionary.org/wiki/UHI"
+      }
+    },
+    "UN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Global intergovernmental organization",
+        "title": "United Nations",
+        "url": "https://en.wikipedia.org/wiki/United_Nations"
+      },
+      "wiktionary": {
+        "title": "UN",
+        "url": "https://en.wiktionary.org/wiki/UN"
+      }
+    },
+    "URI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "String used to identify a name of a web or internet resource",
+        "title": "Uniform Resource Identifier",
+        "url": "https://en.wikipedia.org/wiki/Uniform_Resource_Identifier"
+      },
+      "wiktionary": {
+        "title": "URI",
+        "url": "https://en.wiktionary.org/wiki/URI"
+      }
+    },
+    "USB": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Tracking and communication system developed by NASA and JPL",
+        "title": "Unified S-band",
+        "url": "https://en.wikipedia.org/wiki/Unified_S-band"
+      },
+      "wiktionary": {
+        "title": "USB",
+        "url": "https://en.wiktionary.org/wiki/USB"
+      }
+    },
+    "USDA": {
+      "gcmd": {
+        "label": "USDA",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/90bb0b25-358d-4f12-afca-fc54e99379ff",
+        "uuid": "90bb0b25-358d-4f12-afca-fc54e99379ff"
+      },
+      "wikipedia": {
+        "description": "Department of the US government",
+        "title": "United States Department of Agriculture",
+        "url": "https://en.wikipedia.org/wiki/United_States_Department_of_Agriculture"
+      },
+      "wiktionary": {
+        "title": "USDA",
+        "url": "https://en.wiktionary.org/wiki/USDA"
+      }
+    },
+    "USFS": {
+      "gcmd": {
+        "label": "USDA/FS",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/f274fd77-02d2-4c98-b3c4-a9073b9c2e5a",
+        "uuid": "f274fd77-02d2-4c98-b3c4-a9073b9c2e5a"
+      },
+      "wikipedia": {
+        "description": "Agency of the U.S. Department of Agriculture",
+        "title": "United States Forest Service",
+        "url": "https://en.wikipedia.org/wiki/United_States_Forest_Service"
+      },
+      "wiktionary": {
+        "title": "USFS",
+        "url": "https://en.wiktionary.org/wiki/USFS"
+      }
+    },
+    "USGS": {
+      "gcmd": {
+        "label": "DOI/USGS",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/b84e7c7b-588b-4df7-8d6a-2010371dcf90",
+        "uuid": "b84e7c7b-588b-4df7-8d6a-2010371dcf90"
+      },
+      "wikipedia": {
+        "description": "Scientific agency of the US government",
+        "title": "United States Geological Survey",
+        "url": "https://en.wikipedia.org/wiki/United_States_Geological_Survey"
+      },
+      "wiktionary": {
+        "title": "USGS",
+        "url": "https://en.wiktionary.org/wiki/USGS"
+      }
+    },
+    "UTC": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Primary time standard globally used to regulate clocks and time",
+        "title": "Coordinated Universal Time",
+        "url": "https://en.wikipedia.org/wiki/Coordinated_Universal_Time"
+      },
+      "wiktionary": {
+        "title": "UTC",
+        "url": "https://en.wiktionary.org/wiki/UTC"
+      }
+    },
+    "UTM": {
+      "gcmd": {
+        "label": "Universal Transverse Mercator",
+        "scheme": "ProjectionName",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/ProjectionName/0793e236-b391-4331-b53d-df4d898325ee",
+        "uuid": "0793e236-b391-4331-b53d-df4d898325ee"
+      },
+      "wikipedia": {
+        "description": "Map projection system",
+        "title": "Universal Transverse Mercator coordinate system",
+        "url": "https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system"
+      },
+      "wiktionary": {
+        "title": "UTM",
+        "url": "https://en.wiktionary.org/wiki/UTM"
+      }
+    },
+    "VCDU": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "VCID": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "VHF": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Electromagnetic wave range of 30–300 MHz",
+        "title": "Very high frequency",
+        "url": "https://en.wikipedia.org/wiki/Very_high_frequency"
+      },
+      "wiktionary": {
+        "title": "VHF",
+        "url": "https://en.wiktionary.org/wiki/VHF"
+      }
+    },
+    "VHR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "VIIRS": {
+      "gcmd": {
+        "label": "VIIRS",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/dd7c719e-5767-4ceb-b83a-66c1401dab4a",
+        "uuid": "dd7c719e-5767-4ceb-b83a-66c1401dab4a"
+      },
+      "wikipedia": {
+        "description": "Spacecraft instrument",
+        "title": "Visible Infrared Imaging Radiometer Suite",
+        "url": "https://en.wikipedia.org/wiki/Visible_Infrared_Imaging_Radiometer_Suite"
+      },
+      "wiktionary": null
+    },
+    "VNIR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Portion of the electromagnetic spectrum between 400–1100 nm",
+        "title": "VNIR",
+        "url": "https://en.wikipedia.org/wiki/VNIR"
+      },
+      "wiktionary": null
+    },
+    "VSWIR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": {
+        "title": "VSWIR",
+        "url": "https://en.wiktionary.org/wiki/VSWIR"
+      }
+    },
+    "Viterbi": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Decodes a bitstream with the Viterbi algorithm",
+        "title": "Viterbi decoder",
+        "url": "https://en.wikipedia.org/wiki/Viterbi_decoder"
+      },
+      "wiktionary": null
+    },
+    "WBVTR": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Device for recording video and audio on magnetic tape",
+        "title": "Video tape recorder",
+        "url": "https://en.wikipedia.org/wiki/Video_tape_recorder"
+      },
+      "wiktionary": null
+    },
+    "WFI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "WGS 84": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Geodetic reference system",
+        "title": "World Geodetic System",
+        "url": "https://en.wikipedia.org/wiki/World_Geodetic_System"
+      },
+      "wiktionary": null
+    },
+    "WPM": {
+      "gcmd": {
+        "label": "WPM",
+        "scheme": "instruments",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/2ca3bf89-4e0d-4dcd-a5f3-5494d5601b1c",
+        "uuid": "2ca3bf89-4e0d-4dcd-a5f3-5494d5601b1c"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "WRS-1 / WRS-2 / WRS-3": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "WTP": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Maximum price at or below which a consumer will buy one unit of a product",
+        "title": "Willingness to pay",
+        "url": "https://en.wikipedia.org/wiki/Willingness_to_pay"
+      },
+      "wiktionary": {
+        "title": "willingness to pay",
+        "url": "https://en.wiktionary.org/wiki/willingness_to_pay"
+      }
+    },
+    "WUI": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Transition zone between wilderness and developed land",
+        "title": "Wildland–urban interface",
+        "url": "https://en.wikipedia.org/wiki/Wildland%E2%80%93urban_interface"
+      },
+      "wiktionary": {
+        "title": "WUI",
+        "url": "https://en.wiktionary.org/wiki/WUI"
+      }
+    },
+    "X-band": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Microwave radio frequency band from 8–12 GHz",
+        "title": "X band",
+        "url": "https://en.wikipedia.org/wiki/X_band"
+      },
+      "wiktionary": null
+    },
+    "Xarray": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "Zarr": {
+      "gcmd": {
+        "label": "Zarr",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/ed9804d8-e1ad-4209-8fea-30fba3d47ed7",
+        "uuid": "ed9804d8-e1ad-4209-8fea-30fba3d47ed7"
+      },
+      "wikipedia": {
+        "description": "Storage format for multidimensional arrays",
+        "title": "Zarr (data format)",
+        "url": "https://en.wikipedia.org/wiki/Zarr_(data_format)"
+      },
+      "wiktionary": null
+    },
+    "eeMETRIC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "fSCA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "odc-stac": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "pystac": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "rasterio": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "rioxarray": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "stackstac": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    }
+  },
+  "gcmd_keyword_version": "25.5",
+  "gcmd_revision": "2026-12-22T14:40:38.794Z",
+  "row_count": 464,
+  "source": "NASA GCMD KMS v25.5 + en.wiktionary.org + en.wikipedia.org MediaWiki APIs",
+  "verified_utc": "2026-12-30T17:04:11Z"
+}
