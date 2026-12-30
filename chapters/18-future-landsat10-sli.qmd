@@ -1,5 +1,266 @@
-# The Future of Sustained Land Imaging: Landsat Next and Landsat 10
+# The Future of Sustainable Land Imaging: Landsat Next and Landsat 10 {#sec-ch18-future}
 
-<!-- STUB:stage-6 -->
+For more than half a century, the Landsat program has operated on a paradox: a nominally *operational* global Earth-observation record funded largely as a sequence of episodic, single-mission acquisitions. Whenever a spacecraft approached end of life, agencies, Congress, and the science community debated whether to build a replacement, who should pay for it, and whether commercial systems could substitute for government-calibrated radiometry. The **Sustainable Land Imaging (SLI)** program—established jointly by the National Aeronautics and Space Administration (NASA) and the U.S. Geological Survey (USGS) between 2014 and 2016—was designed to break that cycle by establishing a multi-decade architecture, stable funding horizons, and sustained technology maturation.
 
-Section pending completion in stage-6.
+Yet the road beyond Landsat 9 has tested that institutional promise. Between 2022 and 2025, NASA and USGS promoted **Landsat Next**, an ambitious three-satellite constellation carrying 26 spectral bands at 10–60 m resolution with a 6-day global revisit. In **May 2026**, responding to constrained federal Earth-science budgets and schedule realities, the agencies restructured the program into a single flagship observatory designated **Landsat 10 (L10)**, retaining the 26-band **Landsat Instrument Suite (LandIS)** while targeting a launch readiness date (LRD) no later than December 2031 [@eoportal_landsat_next; @nasa_landsat10_drfp_2026; @sam_80gsfc26r0015].
+
+> **Epistemic Status & Baseline Notice (Data Cutoff: December 30, 2026):** All Landsat 10, LandIS, spacecraft-bus, downlink, and Worldwide Reference System-3 (WRS-3) parameters reported in this chapter reflect the ***preliminary target baseline as of May 2026*** (together with subsequent July–August 2026 solicitation milestones). They are *not* as-built flight specifications and remain subject to change through final contract award, Preliminary and Critical Design Reviews (PDR/CDR), integration, and launch.
+
+## Sustainable Land Imaging Governance and Origins {#sec-ch18-sli}
+
+### From Ad Hoc Continuity Crises to a Multi-Decade Partnership
+
+The institutional template for SLI emerged directly from the near-misses preceding Landsat 8—originally called the Landsat Data Continuity Mission (LDCM)—and the protracted budget debates over its successor [@irons2012next; @loveland2012landsat]. As examined in Chapter 3, earlier efforts to commercialize Landsat or attach the optical payload to the National Polar-orbiting Operational Environmental Satellite System (NPOESS) delayed replacement flights and forced the program to rely on Landsat 5 (operating nearly three decades) and Landsat 7 (with its failed Scan Line Corrector). Following the **National Research Council (NRC)** report *Landsat and Beyond: Sustaining and Enhancing the Nation's Land Imaging Program* [@nrc2013landsat_beyond], federal policymakers recognized that land imaging required an enduring, climate-grade baseline rather than ad hoc rescue missions.
+
+Between 2014 and 2015, the Executive Office of the President's **Office of Management and Budget (OMB)** worked with NASA and the Department of the Interior (DOI)—the USGS parent department—to codify **Sustainable Land Imaging (SLI)**. (Notably, the official program title uses *Sustainable*, emphasizing enduring interagency stewardship and budget viability, rather than *Sustained*.) The OMB-endorsed funding architecture rested on two complementary pillars:
+
+1. **Near-term continuity:** Rapidly build and launch **Landsat 9** as a near-copy ("rebuild") of Landsat 8 to eliminate schedule risk and maintain two-satellite 8-day imaging into the 2020s [@masek2020landsat9].
+2. **Long-term modernization:** Fund a rolling research-and-development pipeline to reduce the mass, cost, and risk of future optical and thermal instruments capable of delivering richer spectral and spatial observations beyond Landsat 9.
+
+On **September 27, 2016**, DOI and NASA formalized this governance arrangement through an umbrella **Memorandum of Understanding (MOU)** on Sustainable Land Imaging Research, Development, and Operations [@usgs_sli_mou_2016]. Under the MOU, NASA leads space-segment architecture studies, instrument technology development, spacecraft acquisition, launch, and on-orbit checkout; USGS manages requirements gathering, ground-segment development, routine flight operations, calibration validation, long-term archiving, and free-and-open public distribution via the Earth Resources Observation and Science (EROS) Center.
+
+### User Needs Assessment, Decadal Survey, and Advisory Bodies
+
+Rather than designing Landsat 10 around sensor-engineering convenience alone, SLI institutionalized formal stakeholder input through three mechanisms:
+
+- **User Needs Assessment (UNA):** Beginning in 2015–2016, USGS executed a structured Requirements, Capabilities, and Analysis for Earth Observation (RCA-EO) survey across federal agencies, state water managers, academic researchers, and private industry. Synthesized by @wu2019user_needs, the UNA confirmed that users prioritized *spatial resolution finer than 30 m* (ideally 10–15 m for visible–near-infrared bands), *more frequent revisit* (sub-weekly when combined with international partners), *additional narrow spectral bands* (especially red-edge, water-quality, and multiple thermal bands), and *uncompromising radiometric continuity* with the historical archive.
+- **National Academies Decadal Survey:** The 2017–2027 Earth Science Decadal Survey, *Thriving on Our Changing Planet* [@nasem2018decadal], affirmed global moderate-resolution land imaging continuity as a core Program of Record commitment while identifying surface biology, geology, hydrology, and thermal emissivity as high-priority scientific observables—reinforcing the move toward narrower shortwave-infrared (SWIR) and multi-band thermal infrared (TIR) channels.
+- **Landsat Science Team and NGAC:** Successive cohorts of the USGS–NASA Landsat Science Team and the **National Geospatial Advisory Committee (NGAC)** Landsat Advisory Group [@ngac2018future; @ngac2021revisiting] repeatedly warned against compromising calibration rigor or public open-data licensing in pursuit of lower spacecraft cost, and recommended treating Sentinel-2 synergy as an explicit design constraint.
+
+### Sustainable Land Imaging–Technology (SLI-T)
+
+To turn ambitious user requirements into flight-ready hardware without ballooning flagship budgets, NASA's **Earth Science Technology Office (ESTO)** established the **Sustainable Land Imaging–Technology (SLI-T)** program under Research Opportunities in Space and Earth Sciences (ROSES) solicitations [@nasa_esto_slit_2016]. SLI-T operates in two tiers: **Advanced Technology Demonstrations (ATD)** targeting full-instrument prototypes suitable for future missions, and **Technology Investments (TI)** maturing component-level breakthroughs (detectors, prisms, photonic integrated circuits, and cryogenic coolers).
+
+The inaugural SLI-T selections announced in August 2016—six projects chosen from 33 proposals, totaling roughly $6.5 million in first-year funding—illustrated the breadth of the technology trade space [@nasa_esto_slit_2016]:
+
+- **Compact Hyperspectral Prism Spectrometer (CHPS)** — Ball Aerospace & Technologies Corp. (Principal Investigator [PI]: Thomas Kampe), exploring compact high-throughput imaging spectroscopy.
+- **Reduced Envelope Multi-Spectral Imager (REMI)** — Ball Aerospace & Technologies Corp. (PI: Paula Wamsley), pursuing drastic mass and volume reductions relative to the Operational Land Imager (OLI).
+- **Advanced Technology Land Imaging Spectroradiometer (ATLIS)** — Raytheon Corporation (PI: Jeffery Puschell), evaluating integrated visible-to-thermal architectures.
+- **Integrated Photonic Imaging Spectrometer** — Northrop Grumman Systems Corporation (PI: Stephanie Sandor-Leahy), investigating chip-scale photonic dispersion.
+- **Long Wavelength Infrared Focal Plane Array** — NASA Jet Propulsion Laboratory (JPL) (PI: David Ting), advancing detector sensitivity and operating-temperature margins for multi-band TIR.
+- **Multi-Spectral, Low-Mass Integrated Photonic Land Imaging** — University of California, Davis (PI: Ben Yoo), maturing ultra-compact photonic multiplexers.
+
+Collectively, SLI-T reduced risk for compact, wide-swath, multi-band optical and thermal architectures—laying the technical foundation that enabled NASA and USGS to specify a 26-band instrument suite without multiplying spacecraft mass beyond practical launch-vehicle envelopes.
+
+## From Landsat Next Triplet to the May 2026 Restructured Landsat 10 {#sec-ch18-restructuring}
+
+### The Original Landsat Next Constellation Concept (2022–2025)
+
+In December 2022, NASA and USGS publicly unveiled the baseline architecture for **Landsat Next** [@nasa_landsat_next_2022]. Breaking with five decades of large single-spacecraft missions, Landsat Next envisioned a **constellation of three identical, smaller observatories** launched together into a **sun-synchronous orbit (SSO)** near **653 km** altitude. Spaced evenly around the orbital plane, the triplet would achieve a **6-day global repeat cycle**—nearly tripling the cadence of a single 16-day Landsat satellite and surpassing the combined 8-day cadence of Landsat 8 and 9. Each spacecraft would carry a 26-band **LandIS** payload delivering 10–20 m visible-to-shortwave-infrared (VSWIR) and 60 m TIR observations, with a nominal **late-2030** launch target.
+
+That constellation architecture directly answered agricultural, hydrological, and harmful-algal-bloom (HAB) user demands for sub-weekly observations. However, it carried substantial programmatic overhead: fabricating, integrating, calibrating, and cross-calibrating three flight instruments, three spacecraft buses, and a three-satellite ground-operations footprint drove projected lifecycle costs well above historical single-observatory budgets.
+
+### Budget Pressure and the May 2026 Restructuring
+
+Fiscal Year 2026 federal budget pressures across NASA's Earth Science Division—compounded by inflation in space-qualified optical fabrication and launch services—forced a reassessment of SLI's cost profile. Rather than cancelling the 26-band science leap or slipping indefinitely into the mid-2030s, NASA and USGS restructured the architecture into a **single flagship observatory**, officially naming it **Landsat 10 (L10)** [@eoportal_landsat_next; @nasa_landsat10_mission].
+
+The restructuring preserved the **entire 26-band LandIS payload** and its finer 10–20 m VSWIR / 60 m TIR ground sample distances (GSDs), trading *temporal revisit* (dropping from the triplet's 6-day repeat to a single-satellite **18-day repeat**) and *single-string programmatic redundancy* for affordability and a realistic schedule. @tbl-ch18-architecture-shift compares the heritage Landsat 8/9 pair, the 2022–2025 Landsat Next triplet concept, and the restructured May 2026 Landsat 10 baseline.
+
+| Attribute | Landsat 8 / 9 (Heritage) | Landsat Next Triplet (2022–2025 Concept) | Landsat 10 (May 2026 Preliminary Baseline) |
+|:---|:---|:---|:---|
+| **Observatories** | 2 independent flagships (8 days apart) | 3 identical smaller satellites | 1 flagship observatory (Category 2, Class C*) |
+| **Payload** | OLI / OLI-2 + Thermal Infrared Sensor (TIRS / TIRS-2) | 3 × LandIS | 1 × LandIS |
+| **Spectral bands** | 11 (9 VSWIR + 2 TIR) | 26 (21 VSWIR + 5 TIR) | 26 (21 VSWIR + 5 TIR) |
+| **Nominal GSD** | 30 m (15 m panchromatic [Pan]); 100 m TIR | 10 m / 20 m / 60 m VSWIR; 60 m TIR | 10 m / 20 m / 60 m VSWIR; 60 m TIR |
+| **Altitude / Inclination** | ~705 km / 98.2° SSO | ~653 km / ~98° SSO | ~653 km / ~98° SSO (preliminary) |
+| **Equatorial crossing (LTDN)** | 10:00 a.m. ± 15 min | ~10:10 a.m. | 10:10 a.m. ± 5 min (descending node) |
+| **Repeat cycle & grid** | 16 days; WRS-2 (233 paths) | 6 days (constellation); WRS-3 | 18 days; WRS-3 (265 paths) |
+| **Swath / Scene size** | 185 km / 185 km × 180 km | ~164 km (target) | 164 km / 164 km × 168 km (preliminary) |
+| **Launch mass (per spacecraft)** | ~2,623–2,780 kg (L8) / 2,711 kg (L9) wet | Smaller multi-manifest class | ~5,000 kg (preliminary target; cf. $\le 4{,}000\,\mathrm{kg}$ bus cap in Ch. 4) |
+| **Solar array power** | ~4.3 kW end-of-life (EOL) | [Archival gap: final solar array power sizing not publicly disclosed prior to May 2026 restructuring] | ~4.7 kW (Li-ion batteries, preliminary) |
+| **Design life / Propellant** | 5 yr design (extended ops) | 5 yr design | 5 yr design (5–10 yr target; ~10 yr propellant) |
+| **Target launch window** | Feb 2013 (L8); Sep 2021 (L9) | Late 2030 (superseded) | Launch Readiness Date (LRD) no later than (NLT) December 2031 |
+
+: Evolution from heritage Landsat 8/9 and the retired 2022–2025 Landsat Next triplet concept to the restructured May 2026 Landsat 10 preliminary target baseline (data cutoff: December 30, 2026). *NASA Category 2 denotes a mid-tier lifecycle-cost/priority mission; Class C accepts moderate risk tolerance and reduced single-string redundancy relative to Class A/B flagships. Sources: @nasa_landsat8, @nasa_landsat9, @nasa_landsat_next_2022, @eoportal_landsat_next, @nasa_landsat10_details, @wmo_oscar_landis, and @sam_80gsfc26r0015. {#tbl-ch18-architecture-shift}
+
+### 2026 Procurement Milestones and Spacecraft Baseline
+
+Following the restructuring, procurement progressed briskly across spring and summer 2026:
+
+- **May 7, 2026:** USGS issued a **Request for Information (RFI)** seeking industry feedback on the Landsat 10 **Mission Operations Center (MOC)** and flight-operations architecture [@usgs_l10_moc_rfi_2026].
+- **May 18, 2026:** NASA's Goddard Space Flight Center (GSFC) released **Draft Request for Proposal (DRFP) `80GSFC26R0015`** covering design, fabrication, integration of the government-furnished LandIS payload, observatory-level testing, launch-site delivery, and commissioning support for a single Landsat 10 spacecraft [@nasa_landsat10_drfp_2026; @sam_80gsfc26r0015].
+- **July 14, 2026:** NASA released the formal **final RFP** under solicitation `80GSFC26R0015` (full and open competition, combining Firm-Fixed-Price [FFP] and Time-and-Materials [T&M] elements), subsequently amending the proposal deadline to **August 31, 2026** [@sam_80gsfc26r0015].
+- **December 30, 2026 (target):** Anticipated contract award date, driving toward an **LRD no later than December 2031**, followed by roughly 100 days of nominal on-orbit commissioning [@sam_80gsfc26r0015; @ceos_landsat10_2026].
+
+In the May 2026 preliminary baseline, Landsat 10 is described as a **three-axis-stabilized** observatory with precision pointing, an estimated **launch mass near 5,000 kg** (note: early summary bus caps cited $\le 4{,}000\,\mathrm{kg}$; exact observatory wet mass awaits post-award preliminary design), roughly **4.7 kW** of electrical power supported by solar arrays and lithium-ion batteries, and a **hydrazine monopropellant** propulsion system sized for approximately **10 years** of orbit maintenance, inclination control, collision avoidance, and end-of-life disposal [@eoportal_landsat_next]. Because spacecraft vendor selection occurs after the December 2026 data cutoff, detailed avionics specifications—[Archival gap: flight computer processor, radiation-hardened memory capacity, solid-state recorder size, and specific reaction-wheel/star-tracker vendor models are not yet publicly disclosed in pre-award documentation]—remain open to industry proposals.
+
+### Why a 653 km Orbit and WRS-3?
+
+Lowering altitude from the 705 km sun-synchronous orbit used by Landsats 4–9 to **653 km** is a classic optical-engineering trade. Ground sample distance scales approximately linearly with orbital range ($R \approx h$ at nadir). Reducing altitude by ~7.4% shrinks the telescope aperture required to achieve 10 m VSWIR and 60 m TIR diffraction-limited sampling—saving mass and mirror-fabrication cost inside LandIS. The trade-off is a slightly narrower swath (**164 km** preliminary versus 185 km on WRS-2) and higher atmospheric drag, which requires periodic drag make-up burns over a 5–10 year mission.
+
+Because 653 km yields a different nodal period and ground-track spacing than 705 km, Landsat 10 cannot reuse WRS-2 (16 days, 233 paths). Instead, NASA and USGS defined a preliminary **Worldwide Reference System-3 (WRS-3)** grid spanning **265 orbital paths** over an **18-day repeat cycle**, dividing swaths into nominal **164 km × 168 km** scenes [@eoportal_landsat_next; @nasa_landsat10_details]. The local time of descending node (LTDN) shifts modestly to **10:10 a.m. ± 5 min**, optimizing illumination geometry and temporal spacing relative to Landsat 8/9 (10:00 a.m.) and Sentinel-2 (10:30 a.m.) [@eoportal_landsat_next].
+
+## The 26-Band Landsat Instrument Suite (LandIS) — Preliminary May 2026 Baseline {#sec-ch18-landis}
+
+### First-Principles Primer: Why "Superspectral"?
+
+An imaging sensor faces a fundamental budget balancing **spatial sharpness** (pixel size), **spectral fineness** (band width and count), and **signal-to-noise ratio (SNR)**—how cleanly a real surface signal rises above detector and photon noise. Broad heritage bands (like OLI's 40–200 nm wide channels) collect abundant photons for crisp imagery but blur together narrow absorption dips caused by specific molecules—such as chlorophyll, phycocyanin, liquid water, clay minerals, or crop residue. Full **hyperspectral** sensors split light into hundreds of contiguous ~5–10 nm slices, capturing rich chemistry at the cost of massive data rates, lower SNR per band, and narrower swaths.
+
+**Superspectral** sensing occupies the operational middle ground. LandIS selects **26 carefully placed spectral bands**—21 across the reflected solar **VSWIR** region ($0.402\text{--}2.231\ \mu\mathrm{m}$) and 5 across the emitted **TIR** region ($8.175\text{--}12.275\ \mu\mathrm{m}$)—targeting the exact physical absorption features demanded by land, water, snow, and geological applications while preserving global, systematic mapping at 10–60 m resolution [@nasa_landsat10_mission; @eoportal_landsat_next; @wmo_oscar_landis]. All bands are designed to be acquired nearly simultaneously to minimize illumination and cloud-motion mismatch across derived products.
+
+### Complete 26-Band Specification Table
+
+@tbl-ch18-landis-bands compiles the **preliminary May 2026 target baseline** for all 26 LandIS bands, matching the bandpass definitions implemented in `code/ch10_radiometric_calibration.py` (Chapter 10). Note that Band 14 (*Liquid Water*) appears as `0.975–0.995 µm` (985 nm center, 20 nm bandwidth) in the May 2026 eoPortal/code baseline, whereas the earlier September 2024 World Meteorological Organization (WMO) Observing Systems Capability Analysis and Review Tool (OSCAR) instrument record lists `0.975–0.997 µm` [@wmo_oscar_landis]—a minor 2 nm catalog discrepancy typical of pre-CDR filter specifications.
+
+| Band | Name | Wavelength Range (µm) | Center / Width (nm) | GSD (m) | Heritage / Alignment | Primary Science Motivation |
+|:---:|:---|:---:|:---:|:---:|:---|:---|
+| 1 | Violet | 0.402–0.422 | 412 / 20 | 60 | New | Aerosol retrieval; CDOM in inland/coastal water |
+| 2 | Coastal / Aerosol | 0.433–0.453 | 443 / 20 | 20 | L8/9 B1 & S2 B1 | Coastal bathymetry, aerosols, aquatic color |
+| 3 | Blue | 0.4575–0.5225 | 490 / 65 | 10 | L8/9 B2 & S2 B2 | True color, water clarity, bathymetry |
+| 4 | Green | 0.5425–0.5775 | 560 / 35 | 10 | L8/9 B3 & S2 B3 | Chlorophyll peak, sediment, surface reflectance |
+| 5 | Yellow | 0.585–0.615 | 600 / 30 | 20 | New | Leaf chlorosis, vegetation stress, benthic mapping |
+| 6 | Orange | 0.610–0.630 | 620 / 20 | 20 | New | Phycocyanin detection for cyanobacterial HABs |
+| 7 | Red 1 | 0.640–0.660 | 650 / 20 | 20 | New | Phycocyanin, chlorophyll-*a* discrimination |
+| 8 | Red 2 | 0.650–0.680 | 665 / 30 | 10 | L8/9 B4 & S2 B4 | High-resolution chlorophyll absorption, Normalized Difference Vegetation Index (NDVI) |
+| 9 | Red Edge 1 | 0.6975–0.7125 | 705 / 15 | 20 | S2 B5 | LAI, canopy chlorophyll, nitrogen stress |
+| 10 | Red Edge 2 | 0.7325–0.7475 | 740 / 15 | 20 | S2 B6 | LAI, crop phenology, early stress detection |
+| 11 | NIR Broad | 0.7845–0.8995 | 842 / 115 | 10 | S2 B8 | 10 m NDVI, biomass, high-res land/water edge |
+| 12 | NIR 1 | 0.855–0.875 | 865 / 20 | 20 | ~L8/9 B5 & S2 B8A | Heritage NIR continuity (narrowed vs. OLI) |
+| 13 | Water Vapor | 0.935–0.955 | 945 / 20 | 60 | S2 B9 | Self-contained atmospheric water-vapor correction |
+| 14 | Liquid Water | 0.975–0.995* | 985 / 20 | 20 | New | Liquid water absorption, water/snow surface state |
+| 15 | Snow / Ice 1 | 1.025–1.045 | 1035 / 20 | 20 | New | Snow grain size for mountain water resources |
+| 16 | Snow / Ice 2 | 1.080–1.100 | 1090 / 20 | 20 | New | Ice absorption, snow albedo, meltwater physics |
+| 17 | Cirrus | 1.360–1.390 | 1375 / 30 | 60 | L8/9 B9 & S2 B10 | Thin cirrus cloud detection and masking |
+| 18 | SWIR 1 | 1.565–1.655 | 1610 / 90 | 10 | L8/9 B6 & S2 B11 | Snow/cloud separation, canopy water, burn scar |
+| 19 | SWIR 2a | 2.0255–2.0505 | 2038 / 25 | 20 | ~L8/9 B7 (split) | Cellulose/lignin & crop-residue continuum |
+| 20 | SWIR 2b | 2.088–2.128 | 2108 / 40 | 20 | ~L8/9 B7 (split) | Non-photosynthetic vegetation (NPV) absorption |
+| 21 | SWIR 2c | 2.191–2.231 | 2211 / 40 | 20 | ~L8/9 B7 (split) | Clay/hydroxyl minerals, soil & tillage mapping |
+| 22 | TIR 1 | 8.175–8.425 | 8300 / 250 | 60 | Advanced Spaceborne Thermal Emission and Reflection Radiometer (ASTER) B10 | Silicate mineral & surface emissivity mapping |
+| 23 | TIR 2 | 8.425–8.775 | 8600 / 350 | 60 | ASTER B11 / Moderate Resolution Imaging Spectroradiometer (MODIS) | Emissivity separation; volcanic $\mathrm{SO_2}$ |
+| 24 | TIR 3 | 8.925–9.275 | 9100 / 350 | 60 | ASTER B12 | Reststrahlen quartz/silicate mapping, TES |
+| 25 | TIR 4 | 11.025–11.575 | 11300 / 550 | 60 | L8/9 B10 (shifted) | Land surface temperature (LST), carbonates |
+| 26 | TIR 5 | 11.725–12.275 | 12000 / 550 | 60 | L8/9 B11 (shifted) | Split-window LST, snow grain size |
+
+: Preliminary May 2026 target baseline spectral specification for the 26-band Landsat Instrument Suite (LandIS) aboard Landsat 10 (data cutoff: December 30, 2026; subject to change through CDR). *Note: Band 14 is listed as 0.975–0.995 µm in @eoportal_landsat_next and `code/ch10_radiometric_calibration.py`, and as 0.975–0.997 µm in the September 2024 WMO OSCAR record [@wmo_oscar_landis]. Sources: @eoportal_landsat_next, @wmo_oscar_landis, and @nasa_landsat10_mission. {#tbl-ch18-landis-bands}
+
+### New Science Enabled Across the Spectrum
+
+1. **Inland and Coastal Water Quality (Bands 1–7):** Adding Violet (412 nm), Yellow (600 nm), Orange (620 nm), and narrow Red 1 (650 nm) unlocks optical discrimination previously restricted to coarser ocean-color missions. Band 1 separates **colored dissolved organic matter (CDOM)** from phytoplankton pigments and improves blue-wavelength aerosol correction. Band 6 (620 nm) targets the absorption feature of **phycocyanin**, enabling routine tracking of toxic cyanobacterial **harmful algal blooms (HABs)** inside drinking-water reservoirs and narrow estuaries where 300 m sensors suffer mixed-pixel contamination.
+2. **Vegetation Physiology and Red-Edge Synergy (Bands 9–12):** Adopting the **Sentinel-2 MultiSpectral Instrument (MSI)** red-edge channels at 705 nm and 740 nm [@drusch2012sentinel2] lets Landsat 10 directly measure the slope of the chlorophyll reflectance jump, tightly linked to **leaf area index (LAI)**, canopy chlorophyll, and early foliar nitrogen stress. Pairing those bands with 10 m NIR Broad (842 nm) matches Sentinel-2's 10 m geometry, shrinking Spectral Band Adjustment Factor (SBAF) corrections in harmonized time series.
+3. **Self-Contained Atmospheric Correction and Cryosphere (Bands 13–16):** Band 13 (945 nm) sits inside a strong water-vapor absorption feature, letting LandIS retrieve column precipitable water vapor *directly per pixel* instead of relying solely on external reanalysis grids—a major accuracy boost for both surface reflectance and thermal LST retrievals. Bands 14–16 (985, 1035, 1090 nm) resolve subtle ice-versus-liquid-water absorption shifts to estimate **snow grain size**, liquid-water content, and melt-onset timing across mountain watersheds.
+4. **Agriculture, Crop Residue, and Geology (Bands 19–21):** Heritage OLI Band 7 merges 2.10–2.30 µm into a single wide SWIR-2 channel, confounding dry crop residue with bare clay soils. Splitting SWIR-2 into **three narrow bands (2038, 2108, and 2211 nm)** isolates the 2.1 µm **cellulose and lignin absorption** feature of **non-photosynthetic vegetation (NPV)**—crucial for conservation-tillage audits, soil-carbon accounting, and post-harvest wildfire fuel mapping—while Band 21 (2211 nm) pinpoints **clay/hydroxyl minerals** (Al–OH bending near 2.2 µm) used in mineral exploration and soil characterization.
+
+### Five-Band TIR and Temperature–Emissivity Separation (TES)
+
+Single- or dual-band thermal instruments such as TM (1 band) or TIRS/TIRS-2 (2 bands) face an underdetermined inverse problem: at every pixel, measuring $N$ thermal bands yields $N$ equations in $N + 1$ unknowns ($N$ spectral emissivities $\varepsilon_i$ plus one land surface temperature $T_s$). Operational Collection 2 LST retrievals therefore depend on *external* emissivity priors (primarily from ASTER Global Emissivity Dataset [GED]; Chapter 10).
+
+By flying **five TIR bands** spanning 8.175–12.275 µm—including three **ASTER-heritage** bands in the 8.2–9.3 µm silicate *reststrahlen* region—LandIS enables **on-board, per-pixel Temperature–Emissivity Separation (TES)** following the @gillespie1998tes heritage algorithm.
+
+::: {.callout-note}
+## Mathematical Deep Dive: Why Five TIR Bands Unlock TES
+
+After atmospheric correction removes upwelling path radiance ($L_{\mathrm{up},i}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$) and divides out atmospheric transmittance ($\tau_i$, dimensionless) while modeling downwelling sky radiance ($L_{\mathrm{down},i}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$), each LandIS thermal band $i \in \{22,\dots,26\}$ yields surface-leaving spectral radiance:
+
+$$L_{\mathrm{surf},i} = \varepsilon_i\, B(\lambda_i, T_s) + (1 - \varepsilon_i)\, L_{\mathrm{down},i}$$ {#eq-ch18-tes-radiance}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $L_{\mathrm{surf},i}$ | Atmospherically corrected surface-leaving spectral radiance in band $i$ | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $\varepsilon_i$ | Band-effective surface emissivity in band $i$ ($0 < \varepsilon_i \le 1$) | Dimensionless |
+| $B(\lambda_i, T_s)$ | Planck blackbody spectral radiance at effective wavelength $\lambda_i$ and temperature $T_s$ | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_{\mathrm{down},i}$ | Downwelling atmospheric thermal radiance reaching the surface | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $\lambda_i$ | Effective center wavelength of LandIS TIR band $i$ | $\mathrm{\mu m}$ |
+| $T_s$ | Land surface thermodynamic temperature | $\mathrm{K}$ |
+
+With 5 bands, there are 5 measurements and 6 unknowns ($\varepsilon_{22},\dots,\varepsilon_{26}, T_s$). The **TES algorithm** [@gillespie1998tes] supplies the missing sixth constraint empirically: using normalized spectral shapes (Normalized Emissivity Method and Ratio modules), it computes the **Minimum–Maximum Difference (MMD)** across the 5 relative emissivities and relates MMD to absolute minimum emissivity via a laboratory-calibrated regression ($\varepsilon_{\min} = 0.994 - 0.687\,\mathrm{MMD}^{0.737}$ for canonical ASTER bands; band-specific coefficients will be re-derived for LandIS). Solving dynamically for both $T_s$ and the 5-band emissivity spectrum reduces temperature bias over arid soils, deserts, and urban minerals while directly mapping quartz, feldspars, carbonates, and volcanic $\mathrm{SO_2}$ plumes.
+:::
+
+## Spacecraft, Ground Segment, and Synergy with Sentinel-2 Next Generation {#sec-ch18-synergy}
+
+### High-Rate Ka-Band Downlink and Ground Segment
+
+Finer spatial resolution and more than double the band count create an order-of-magnitude data-volume jump over Landsat 8/9. In the preliminary May 2026 baseline, Landsat 10 is projected to collect roughly **900 scenes per day**, generating approximately **3.3 TB/day** of new archive volume (about **3.7 GB** per compressed Level-1 scene) [@eoportal_landsat_next]. Downlinking that volume within short high-latitude polar ground-station passes pushes science communications into the **Ka-band** Earth Exploration-Satellite Service (EESS) allocation at **25.5–27.0 GHz** (Chapter 11), targeting preliminary downlink rates on the order of **2.2–2.6 Gbit/s** alongside S-band telemetry, tracking, and command (TT&C) [@itu_rr_sa1027; @eoportal_landsat_next].
+
+A quick order-of-magnitude check links daily archive volume to required ground-contact time:
+
+$$T_{\mathrm{contact}} \ge \frac{8\, V_{\mathrm{day}}}{R_{\mathrm{down}} \cdot \eta_{\mathrm{link}}}$$ {#eq-ch18-daily-volume}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $T_{\mathrm{contact}}$ | Minimum cumulative daily Ka-band downlink contact duration | $\mathrm{s}$ |
+| $V_{\mathrm{day}}$ | Daily compressed science data volume ($\approx 3.3 \times 10^{12}\,\mathrm{bytes}$) | $\mathrm{B}$ |
+| $R_{\mathrm{down}}$ | Preliminary Ka-band raw downlink rate ($2.2\text{--}2.6 \times 10^{9}\,\mathrm{bit\,s^{-1}}$) | $\mathrm{bit\,s^{-1}}$ |
+| $\eta_{\mathrm{link}}$ | Effective framing/coding/margin efficiency (illustrative: $0.75$) | Dimensionless |
+
+Substituting $V_{\mathrm{day}} = 3.3\,\mathrm{TB}$ (decimal) and $R_{\mathrm{down}} = 2.4\,\mathrm{Gbit\,s^{-1}}$ at $\eta_{\mathrm{link}} = 0.75$ yields $T_{\mathrm{contact}} \approx 1.47 \times 10^{4}\,\mathrm{s}$ ($\approx 4.1\ \mathrm{hours/day}$)—or roughly 25–30 typical 8–10 minute polar ground-station passes per day if all compressed products are downlinked directly. Note that exact Ka-band modulation, coding, link margin, and station-network allocations remain *preliminary* pending contractor spacecraft design and final ground-segment architecture [@usgs_l10_moc_rfi_2026].
+
+Operationally, the ground segment retains the proven NASA–USGS division centered on the **USGS EROS Center** in Sioux Falls, South Dakota: a primary **MOC**, a backup MOC, a modernized **Data Processing and Archive System (DPAS)**—increasingly coupled to cloud-native object storage and automated Level-1/Level-2 generation—and international ground stations, supported during launch and operations by NASA's **Near Space Network (NSN)**, White Sands Complex, **Flight Dynamics Facility (FDF)**, and **Conjunction Assessment Risk Analysis (CARA)** services [@eoportal_landsat_next].
+
+### Complementarity with Sentinel-2C/D, S2NG, LSTM, and TRISHNA
+
+Because a single Landsat 10 observatory provides only an **18-day** revisit on its own, international interoperability is no longer a bonus feature—it is the backbone of sub-weekly global monitoring. Building on the operational success of NASA's **Harmonized Landsat and Sentinel-2 (HLS)** project [@claverie2018hls], LandIS was explicitly engineered to align radiometrically and spatially with Europe's Copernicus fleet and Franco-Indian thermal missions (@tbl-ch18-international-synergy).
+
+| Mission (Agency) | Launch / Target Status | Orbit & Revisit (Constellation) | Key Spectral Payload | Nominal GSD | Primary Synergy with Landsat 10 |
+|:---|:---|:---|:---|:---|:---|
+| **Landsat 10** (NASA/USGS) | LRD NLT Dec 2031 *(May 2026 baseline)* | ~653 km SSO, 10:10 LTDN; **18 days** (1 sat) | **LandIS**: 26 bands (21 VSWIR + 5 TIR) | 10/20/60 m VSWIR; 60 m TIR | Reference radiometry, 5-band TES, split SWIR-2 |
+| **Sentinel-2C / 2D** (European Space Agency [ESA] / European Commission [EC]) | S2C launched Sep 5, 2024; S2D ~2028–2029 | 786 km SSO, 10:30 LTDN; **5 days** (2 sats) | **MSI**: 13 bands (VSWIR only) | 10/20/60 m | Operational VSWIR revisit bridging & HLS continuity |
+| **Sentinel-2 NG (S2NG-A/B)** (ESA/EC) | Approved; S2NG-A ~2033, S2NG-B ~2035 *(planned)* | ~650 km SSO; dual-sat high revisit | **AMSI**: 21 bands (16 visible and near-infrared [VNIR] + 5 SWIR) | Improved vs. MSI (10–60 m class) | Near-matched ~650 km altitude & superspectral VSWIR pairing |
+| **Copernicus LSTM** (ESA/EC) | Planned ~2029 *(target; earlier plans 2028)* | SSO; 2-satellite constellation (~1–3 d) | High-res TIR + VNIR/SWIR | ~50 m TIR | Sub-weekly thermal & evapotranspiration (ET) densification alongside LandIS |
+| **TRISHNA** (Centre National d'Études Spatiales [CNES] / Indian Space Research Organisation [ISRO]) | Approved development *(late 2027 target)* | SSO; single sat (~3 d revisit) | 4-band TIR + VNIR/SWIR | ~57–60 m TIR | Cross-calibrated thermal emissivity & diurnal/ET synergy |
+
+: Planned international moderate-resolution optical and thermal synergy landscape around the preliminary Landsat 10 baseline (data cutoff: December 30, 2026). Sources: @eoportal_landsat_next, @esa_sentinel2_overview, @eoportal_sentinel2, @koetz2018lstm, @lagouarde2018trishna, @eoportal_trishna, and @ceos_landsat10_2026. {#tbl-ch18-international-synergy}
+
+Especially notable is the orbital convergence between **Landsat 10 (~653 km)** and **Sentinel-2 Next Generation (~650 km)** carrying the 21-band **Advanced Multi-Spectral Imager (AMSI)** [@esa_expansion_missions]. While S2NG adds dedicated vegetation, non-photosynthetic vegetation, and aquatic-quality bands without a thermal payload, Landsat 10 contributes 5-band TIR TES and absolute radiometric tie-points anchored back to 1972. Together with Europe's two-satellite **Land Surface Temperature Monitoring (LSTM)** mission [@koetz2018lstm] and the Franco-Indian **Thermal infraRed Imaging Satellite for High-resolution Natural resource Assessment (TRISHNA)** [@lagouarde2018trishna], the late-2020s and 2030s promise the first globally coordinated virtual constellation spanning 10–60 m optical *and* thermal Earth observation.
+
+## Continuity and Gap Risk Through the 2030s {#sec-ch18-risk}
+
+### An Aging Fleet After Landsat 7's Decommissioning
+
+Program schedules look reassuring on Gantt charts, but spacecraft age inexorably. On **June 4, 2025**, USGS and NASA transmitted the final shutdown command to **Landsat 7**, permanently terminating S-band communications after more than 26 years in orbit [@usgs_l7_decomm_2025; @usgs_l7_farewell_2025]. Although Landsat 7 had already ceased primary science imaging in early 2024 after transitioning to a lower orbit, its decommissioning left the Landsat program with **zero third operational satellite** and zero on-orbit spare.
+
+By the **December 30, 2026** cutoff of this volume, the remaining two-satellite baseline relies entirely on **Landsat 8** and **Landsat 9**—both built to **5-year design lives** (@tbl-ch18-fleet-risk).
+
+| Spacecraft | Launch Date | Status (Dec 30, 2026) | Design Life | Age at Dec 30, 2026 | Age at L10 LRD (Dec 2031) | Key Continuity Risk Note |
+|:---|:---|:---|:---:|:---:|:---:|:---|
+| **Landsat 7** | Apr 15, 1999 | Decommissioned (Jun 4, 2025) | 5 yr | — | — | Over 3 million archive scenes preserved at EROS |
+| **Landsat 8** | Feb 11, 2013 | Operational (extended) | 5 yr | 13.9 yr | **18.8 yr** | Well past design life; fuel, reaction wheels, TIRS electronics |
+| **Landsat 9** | Sep 27, 2021 | Operational (extended) | 5 yr | 5.3 yr | **10.2 yr** | Enters extended ops in late 2026; single-string bridge if L8 fails |
+| **Landsat 10** | LRD NLT Dec 2031 *(target)* | Pre-award procurement | 5 yr *(5–10 yr target)* | Pre-launch | 0 yr *(if on schedule)* | Single observatory; zero built-in duplicate spare |
+
+: Operational Landsat fleet age and continuity exposure relative to the preliminary December 2031 Landsat 10 launch readiness date (data cutoff: December 30, 2026). Sources: @usgs_l7_decomm_2025, @nasa_landsat8, @nasa_landsat9, and @sam_80gsfc26r0015. {#tbl-ch18-fleet-risk}
+
+### Data-Gap Scenarios
+
+The arithmetic in @tbl-ch18-fleet-risk is stark. For Landsat 8 to overlap Landsat 10's nominal commissioning in early 2032, it would need to survive nearly **19 years**—almost **four times** its design life. Even **Landsat 9** will exceed **10 years** in orbit by December 2031. Four realistic gap scenarios confront SLI planners:
+
+1. **Degradation from 8-day to 16-day cadence:** A loss of Landsat 8 prior to 2031 immediately halves U.S. thermal and Landsat-native optical revisit—degrading western U.S. evapotranspiration monitoring (OpenET), wildfire burn-severity timing, and rapid flood/disaster response.
+2. **Schedule slip in Landsat 10:** Because Landsat 10 integrates a brand-new 26-band instrument suite (LandIS) onto a newly competed commercial spacecraft bus under a compressed ~5-year development window (late 2026 award to December 2031 LRD), even a 12–24 month delay due to optical coating, focal-plane, cryocooler, or integration issues pushes Landsat 9 past 11–12 years on orbit.
+3. **Total U.S. optical/thermal gap:** A simultaneous failure of Landsat 9 before Landsat 10 achieves operational status—or a **launch vehicle failure** of the single Landsat 10 observatory (mirroring Landsat 6's 1993 loss; Chapter 5)—would sever the unbroken 1972–present U.S. land-imaging record entirely.
+4. **Post-2031 single-observatory vulnerability:** Unlike the dual-flagship Landsat 8/9 pair or the retired Landsat Next triplet, a lone Landsat 10 spacecraft delivers an 18-day native repeat and provides no domestic redundancy should an on-orbit anomaly strike during its 2032–2041 mission window.
+
+### Bridging and Mitigation Strategies
+
+No single contingency eliminates gap risk, so NASA and USGS rely on a layered defense:
+
+- **International VSWIR and TIR harmonization:** Continued cross-calibration with **Sentinel-2C/D** (and later **S2NG**) protects global optical continuity via HLS-style products [@claverie2018hls], while **Copernicus LSTM** and **TRISHNA** offer potential thermal-infrared continuity buffers if launched on schedule in the late 2020s—though international missions remain governed by foreign budgets and differing spectral bandpasses.
+- **Commercial data evaluation and CSDA:** Under NASA's **Commercial Satellite Data Acquisition (CSDA)** program (established as a pilot in 2017) and companion USGS commercial-data evaluations, agencies assess whether commercial optical, hyperspectral, and thermal smallsat constellations can augment spatial/temporal coverage under End User License Agreements (EULAs). Crucially, however, commercial sensors rarely replicate Landsat's *on-board radiometric stability*, *open redistribution rights* (which underpin public science, litigation, and global policy archives), or *long-term calibration traceability*—making them complements rather than drop-in replacements for a government flagship.
+- **Orbit-extension discipline:** Preserving Landsat 8 and 9 propellant reserves through careful maneuver optimization, conjunction screening, and cross-mission orbital phasing extends their statistical survival horizon without accelerating premature depletion.
+
+As Landsat moves from its sixth decade toward the 2030s, the core policy question posed in 1972 endures in sharper form: sustaining a planetary reference record is never a one-time engineering victory, but a continuous commitment to redundant orbits, open data, and uncompromising physics.
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch18-resources}
+
+### Primary Scholarly Literature
+
+- @wu2019user_needs — Comprehensive synthesis of the USGS Requirements, Capabilities, and Analysis for Earth Observation (RCA-EO) survey defining the spectral, spatial, and temporal priorities that shaped LandIS.
+- @gillespie1998tes — Foundational algorithm paper for Temperature–Emissivity Separation (TES) on ASTER's five thermal bands, providing the mathematical heritage for Landsat 10's TIR suite.
+- @drusch2012sentinel2 — Reference mission paper detailing ESA's Copernicus Sentinel-2 optical constellation, spectral band placements, and operational design principles mirrored in LandIS synergy.
+- @nrc2013landsat_beyond — National Research Council assessment recommending a sustainable, long-term U.S. land-imaging program beyond Landsat 8, directly catalyzing SLI.
+- @nasem2018decadal — National Academies 2017–2027 Earth Science Decadal Survey framing Program of Record continuity alongside next-generation surface-biology and thermal priorities.
+- @koetz2018lstm — Overview of the Copernicus Land Surface Temperature Monitoring (LSTM) mission concept and agricultural evapotranspiration objectives.
+- @lagouarde2018trishna — Foundational paper describing the Franco-Indian TRISHNA high-resolution thermal infrared mission.
+
+### Wikipedia Background Articles
+
+- [Landsat program](https://en.wikipedia.org/wiki/Landsat_program) — Historical arc and mission fleet context from ERTS-1 through modern Sustainable Land Imaging planning.
+- [Landsat 7](https://en.wikipedia.org/wiki/Landsat_7) — Mission overview covering extended operations and the June 2025 decommissioning milestone.
+- [Landsat 8](https://en.wikipedia.org/wiki/Landsat_8) — Spacecraft, OLI/TIRS instrumentation, and orbital parameters of the oldest currently operational Landsat satellite.
+- [Landsat 9](https://en.wikipedia.org/wiki/Landsat_9) — Mission architecture and status as the current primary continuity bridge toward Landsat 10.
+- [Sentinel-2](https://en.wikipedia.org/wiki/Sentinel-2) — Copernicus high-resolution optical constellation central to HLS harmonization and international gap mitigation.
+- [Copernicus Programme](https://en.wikipedia.org/wiki/Copernicus_Programme) — European Union Earth-observation governance framework encompassing Sentinel-2, S2NG, and LSTM.
+- [TRISHNA](https://en.wikipedia.org/wiki/TRISHNA) — Overview of the Franco-Indian thermal infrared satellite complementary to LandIS and LSTM.
+
+### Verified Video Resources
+
+- [Landsat's Next Chapter](https://www.youtube.com/watch?v=339KeL29tig) — *NASA Goddard* (2022). Official introduction explaining the scientific rationale for the 26-band LandIS spectral suite and the original Landsat Next triplet concept prior to the May 2026 restructuring.
+- [Landsat Next Defined](https://www.youtube.com/watch?v=O67fZNW_RBM) — *NASA Goddard* (2023). Detailed visual briefing on the new superspectral bands, 10–60 m spatial resolution improvements, and emerging applications in water quality, agriculture, and snow hydrology.
