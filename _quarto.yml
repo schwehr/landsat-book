@@ -10,6 +10,10 @@ book:
   output-file: "landsat"
   chapters:
     - index.qmd
+    - part: "Part 0: Introduction"
+      chapters:
+        - chapters/00a-introduction-landsat-in-context.qmd
+        - chapters/00b-current-use-cases-and-sensor-synergy.qmd
     - part: "Part I: Foundations, Politics, Funding, and Programmatic History"
       chapters:
         - chapters/01-foundations-physics-orbits.qmd

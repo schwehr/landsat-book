@@ -62,6 +62,10 @@ STAGE_DOC_MAP = {
         "appendices/E-glossary-acronyms.qmd",
     ],
     "8": [],
+    "9": [
+        "chapters/00a-introduction-landsat-in-context.qmd",
+        "chapters/00b-current-use-cases-and-sensor-synergy.qmd",
+    ],
 }
 
 FORBIDDEN_URL_RE = re.compile(r"vertexaisearch\.cloud\.google\.com/grounding-api-redirect", re.I)
@@ -93,7 +97,7 @@ def normalize_stage(raw_stage: str) -> str:
 
 def docs_for_stage(stage: str) -> list[Path]:
     norm = normalize_stage(stage)
-    max_s = 8 if norm == "all" else int(norm)
+    max_s = 9 if norm == "all" else int(norm)
     seen: list[str] = []
     for s in range(0, max_s + 1):
         for p in STAGE_DOC_MAP.get(str(s), []):
@@ -226,7 +230,7 @@ def check_single_url(url: str) -> tuple[str, str, str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Landsat reference book repository")
-    parser.add_argument("--stage", default="0", help="Stage (0..8, stage-0a..stage-8, or 'all')")
+    parser.add_argument("--stage", default="0", help="Stage (0..9, stage-0a..stage-9, or 'all')")
     parser.add_argument("--check-urls", action="store_true", help="Verify Wikipedia, YouTube, and primary URLs")
     parser.add_argument("--refresh-urls", action="store_true", help="Ignore 24h .url_cache.json verified-OK cache")
     parser.add_argument("--min-words", type=int, default=1800, help="Min words for completed chapters")

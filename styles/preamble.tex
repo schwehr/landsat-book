@@ -4,3 +4,7 @@
 \usepackage{amssymb}
 \usepackage{microtype}
 \setcounter{secnumdepth}{3}
+\renewcommand*{\partformat}{}
+\renewcommand*{\partheadmidvskip}{}
+\renewcommand*{\addparttocentry}[2]{\addtocentrydefault{part}{}{#2}}
+\DeclareTOCStyleEntry[numwidth=0pt,numsep=0pt]{part}{part}

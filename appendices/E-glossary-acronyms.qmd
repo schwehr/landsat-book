@@ -1,8 +1,8 @@
 # Comprehensive Glossary and Acronym Reference {#sec-appE-glossary}
 
-This appendix provides a strictly alphabetized reference of acronyms, technical terms, sensor designations, spacecraft subsystems, orbital parameters, communications standards, processing tiers, cloud-native formats, algorithms, statutory instruments, organizations, and companion Earth-observation missions used across *The Landsat Program: Politics, Engineering, Data Systems, and Global Earth Observation* (Ch. 1–19 and App. A–D). Every entry states its full expansion, a concise technical definition anchored to SI units where applicable, and the primary chapter(s) where the concept is introduced or examined in depth. Terms pertaining to the restructured **Landsat 10 / Landsat Next** mission and its **LandIS** payload are explicitly noted as *preliminary/target baseline as of May 2026*.
+This appendix provides a strictly alphabetized reference of acronyms, technical terms, sensor designations, spacecraft subsystems, orbital parameters, communications standards, processing tiers, cloud-native formats, algorithms, statutory instruments, organizations, and companion Earth-observation missions used across *The Landsat Program: Politics, Engineering, Data Systems, and Global Earth Observation* (Part 0, Ch. 1–19, and App. A–D). Every entry states its full expansion, a concise technical definition anchored to SI units where applicable, and the primary chapter(s) where the concept is introduced or examined in depth. Terms pertaining to the restructured **Landsat 10 / Landsat Next** mission and its **LandIS** payload are explicitly noted as *preliminary/target baseline as of May 2026*.
 
-Entries are grouped alphabetically by initial letter (**A–Z**); numeric identifiers attached to standard prefixes are alphabetized under their letter prefix (for example, `MIL-STD-1553B` under **M** and `P.L. 98-365` under **P**). Greek-letter and symbol-prefixed metrics such as `NEΔL` and `NEΔT` are placed under **N** according to their Latin spelling.
+Entries are grouped alphabetically by initial letter (**A–Z**); numeric identifiers attached to standard prefixes are alphabetized under their letter prefix (for example, `MIL-STD-1553B` under **M** and `P.L. 98-365` under **P**). Digit-leading names such as `3DEP` (*Three-Dimensional Elevation Program*) are listed phonetically under **T**. Greek-letter and symbol-prefixed metrics such as `NEΔL` and `NEΔT` are placed under **N** according to their Latin spelling.
 
 ::: {.callout-note #nte-appE-collisions}
 ## Disambiguation of Overloaded Acronyms
@@ -11,7 +11,9 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 
 | Acronym | Meaning 1 (Context & Chapters) | Meaning 2 / Notes (Context & Chapters) |
 | :------ | :----------------------------------------- | :----------------------------------------- |
+| **AOP** | *Advanced On-Board Processor* — auxiliary GSFC flight computer (part `GF1308902`) integrated onto Landsat 1–3 spacecraft (Ch. 4). | *Airborne Observation Platform* — NEON aircraft payload suite combining lidar, imaging spectroscopy, and digital cameras (Part 0). |
 | **AOS** | *Acquisition of Signal* — instant a spacecraft rises above a ground station's minimum elevation mask, initiating a contact pass (Ch. 11, App. A). | *Advanced Orbiting Systems* — CCSDS `732.0-B` space data link framing protocol carrying multiplexed `VCDU` transfer frames (Ch. 11). |
+| **AWS** | *Amazon Web Services* — commercial cloud provider hosting the public `usgs-landsat` Collection 2 S3 bucket (Ch. 3, 14, 17, 19). | *Automated Weather Station* — ground-based meteorological station measuring air temperature, wind, humidity, and radiation for ET and cryosphere validation (Part 0). |
 | **C2** | *Collection 2* — USGS Landsat archive reprocessing baseline released starting December 2020 featuring Sentinel-2 GRI control and global surface reflectance/temperature (Ch. 10, 12–14). | Not to be confused with generic command-and-control ("C2") military terminology. |
 | **EROS** | *Earth Resources Observation and Science* Center — current name (since 2005) of the USGS facility near Sioux Falls, South Dakota, originally opened as the *Earth Resources Observation Systems* Data Center (EDC; Ch. 2, 3, 12). | *Earth Resources Observation Satellites* — historical 1966 Department of the Interior program label ("Project EROS") that preceded NASA's ERTS-1/Landsat 1 (Ch. 2, 19). |
 | **ESM** | *Equipment Support Module* — aft spacecraft bus compartment housing C&DH, reaction wheels, and propulsion interfaces on Landsats 4–5 (Ch. 5). | *Extended Science Mission* — Landsat 7's lowered-orbit (~697 km) post-nominal science campaign beginning May 5, 2022 (Ch. 6). |
@@ -40,31 +42,39 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **ADC** | Analog-to-Digital Converter | Electronic stage quantizing analog detector voltages into discrete digital numbers (6-bit MSS, 8-bit TM/ETM+, 12-bit OLI, 14-bit OLI-2). | Ch. 8–10 |
 | **ADCS** | Attitude Determination and Control System | Spacecraft subsystem combining inertial/optical sensors and actuators to estimate and control 3-axis pointing. | Ch. 4, 6, 7 |
 | **AEA** | Albers Equal-Area Conic | Map projection preserving area fidelity across mid-latitude regions; standard CRS for USGS Landsat U.S. ARD tiles. | Ch. 13, 14 |
+| **AERONET** | Aerosol Robotic Network | Federated global ground network of sun photometers measuring aerosol optical depth and water vapor to validate atmospheric correction. | Part 0 |
 | **AGDC** | Australian Geoscience Data Cube | Early continental-scale Landsat data-cube infrastructure that evolved into Digital Earth Australia and the Open Data Cube (ODC). | Ch. 14 |
+| **AgriMet** | Cooperative Agricultural Weather Network | U.S. Bureau of Reclamation network of automated weather stations supplying reference ET and meteorological data across the Pacific Northwest. | Part 0 |
 | **AKM** | Apogee Kick Motor | Solid-propellant rocket motor fired at apogee to circularize transfer orbits or boost upper-stage payloads (e.g., Landsat 6 failure investigation). | Ch. 5 |
 | **Albedo** | Surface Broadband Albedo | Ratio of hemispherically reflected shortwave solar irradiance to incident irradiance (dimensionless, $[0, 1]$). | Ch. 1, 15, 16 |
+| **ALEXI / DisALEXI** | Atmosphere–Land Exchange Inverse (and Disaggregation) | Two-source surface energy-balance modeling framework combining geostationary thermal rise with Landsat LST for field-scale ET. | Part 0, Ch. 15, 16 |
 | **ALI** | Advanced Land Imager | Pushbroom technology-demonstration sensor flown on NASA's EO-1 (2000–2017) validating the architecture later adopted by OLI. | Ch. 10, 13 |
+| **ALS** | Airborne Laser Scanning | Aircraft-mounted lidar mapping 3D bare-earth terrain and forest-canopy structure beneath cloud decks (e.g., USGS 3DEP). | Part 0 |
+| **AmeriFlux** | AmeriFlux Network | Regional network of eddy-covariance flux towers across the Americas contributing water, carbon, and energy measurements to FLUXNET. | Part 0 |
 | **AMSI** | Advanced Multi-Spectral Imager | Conceptual 21-band multispectral sensor studied during Landsat Next architecture trade analyses (*preliminary historical trade study*). | Ch. 18 |
 | **AOI** | Area of Interest | Geographic polygon or bounding box filtering scene searches, STAC queries, or cloud-masked analytical stacks. | Ch. 14, 15 |
-| **AOP** | Advanced On-Board Processor | Auxiliary GSFC flight computer (also labeled `ECAM`, part `GF1308902`) integrated onto Landsat 1–3 spacecraft. | Ch. 4 |
+| **AOP** | Advanced On-Board Processor / Airborne Observation Platform | Overloaded: auxiliary GSFC flight computer on Landsats 1–3 (`ECAM`, part `GF1308902`; Ch. 4), or NEON airborne lidar/hyperspectral platform (Part 0). See Disambiguation Box. | Part 0, Ch. 4 |
 | **AOS** | Acquisition of Signal / Advanced Orbiting Systems | Overloaded: ground-pass start instant (Ch. 11, App. A), or CCSDS `732.0-B` link-layer framing protocol (Ch. 11). See Disambiguation Box. | Ch. 11, App. A |
 | **API** | Application Programming Interface | Formal programmatic interface enabling scripted catalog discovery, ordering, or raster access (e.g., USGS M2M, STAC API). | Ch. 14 |
 | **APID** | Application Process Identifier | 11-bit field in a CCSDS `133.0-B` Space Packet header routing payload or housekeeping packets to logical onboard/ground destinations. | Ch. 11 |
 | **ARD** | Analysis Ready Data | Pre-processed satellite imagery normalized for atmospheric, radiometric, and geometric effects on a consistent tile grid (e.g., USGS ARD, CEOS-ARD). | Ch. 3, 12–15, 17 |
 | **ASIST** | Advanced Spacecraft Integration and System Test | GSFC-developed real-time spacecraft command, telemetry, and test-bed software suite succeeding ITOS. | Ch. 12 |
 | **ASM** | Attached Sync Marker | Fixed 32-bit synchronization pattern prefixing each CCSDS channel-coded transfer frame (e.g., `LDPC (8160, 7136)` becomes 8,192 bits on the link). | Ch. 11 |
+| **ASOS** | Automated Surface Observing System | Joint NWS/FAA/DOD ground weather-station network reporting continuous air temperature, wind, humidity, and pressure near airports. | Part 0 |
 | **ASTER** | Advanced Spaceborne Thermal Emission and Reflection Radiometer | Five-band TIR (plus VNIR/SWIR) joint NASA–METI instrument on Terra (1999) supporting global DEM (GDEM) and emissivity libraries. | Ch. 10, 13, 17, 18 |
 | **ATK** | Alliant Techsystems | Aerospace propulsion and structures contractor supplying components and heritage buses (later Orbital ATK, then Northrop Grumman). | Ch. 5, 7, 19 |
 | **ATLIS** | Advanced Technology Land Imaging Spectroradiometer | Conceptual prism-based imaging spectrometer architecture evaluated in SLI/Landsat Next technology studies (*preliminary/target study*). | Ch. 18 |
 | **AU** | Astronomical Unit | Exact mean Earth–Sun reference distance ($1.495\,978\,707 \times 10^{11}\,\mathrm{m}$) used to scale TOA reflectance for seasonal irradiance variation. | Ch. 1, 10 |
+| **AVIRIS-NG** | Airborne Visible/Infrared Imaging Spectrometer–Next Generation | NASA/JPL airborne VSWIR imaging spectrometer acquiring high-resolution contiguous narrow-band spectra for ecosystems, minerals, and calibration. | Part 0 |
 | **AWiFS** | Advanced Wide Field Sensor | Wide-swath (740 km, 56 m GSD) optical sensor aboard ISRO's ResourceSat series complementing Landsat-class imagery. | Ch. 17 |
-| **AWS** | Amazon Web Services | Commercial cloud provider hosting the USGS Landsat Collection 2 public S3 bucket (`usgs-landsat`, requester-pays / open tiers). | Ch. 3, 14, 17, 19 |
+| **AWS** | Amazon Web Services / Automated Weather Station | Overloaded: commercial cloud provider hosting the USGS `usgs-landsat` Collection 2 S3 bucket (Ch. 3, 14, 17, 19), or ground meteorological station (Part 0). See Disambiguation Box. | Part 0, Ch. 3, 14, 17, 19 |
 
 ## B
 
 | Term / Acronym | Full Name | Concise Definition | Primary Chapter(s) |
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **BAE** | BAE Systems | Aerospace defense contractor (acquired Ball Aerospace in 2024) providing precision optical sensors (OLI/OLI-2 heritage via Ball) and avionics. | Ch. 7, 19 |
+| **BAER** | Burned Area Emergency Response | Rapid U.S. interagency post-wildfire assessment program deploying Landsat/Sentinel-2 `dNBR` and soil surveys to mitigate flood and debris-flow hazards. | Part 0 |
 | **BER** | Bit Error Rate | Fraction of transmitted bits received erroneously over a communications link (dimensionless; target typically $\le 10^{-6}$ after FEC). | Ch. 11 |
 | **BFAST** | Breaks For Additive Season and Trend | Statistical time-series decomposition separating seasonal, trend, and abrupt structural breakpoint components in satellite records. | Ch. 15 |
 | **BNC** | Bayonet Neill–Concelman | Quick-disconnect coaxial RF connector commonly used on amateur/DIY SDR receiver and reference-clock setups. | App. A |
@@ -81,11 +91,13 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **C&DH** | Command and Data Handling | Core spacecraft avionics module executing flight software, decoding uplink commands, managing timekeeping, and routing science/housekeeping telemetry. | Ch. 5–7 |
 | **C2** | Collection 2 | Second major reprocessing of the global USGS Landsat archive (released starting 2020) with Sentinel-2 GRI control, COGs, STAC, and global L2 products. | Ch. 10, 12–14, 19 |
 | **Cal/Val** | Calibration and Validation | Ongoing pre-launch, onboard, and vicarious measurement activities verifying sensor radiometric, spectral, and geometric accuracy against SI references. | Ch. 8–10, 13, 17 |
+| **CAP** | Civil Air Patrol | U.S. Air Force Auxiliary flying rapid-response low-altitude aerial photography missions after major disasters. | Part 0 |
 | **CAPE** | Collection Activity Planning Element | Automated mission-planning software subsystem managing LTAP-8/9 daily global acquisition scheduling for Landsats 8 and 9. | Ch. 7, 12 |
 | **CARA** | Conjunction Assessment Risk Analysis | NASA operational service screening active spacecraft ephemerides against tracked orbital debris to evaluate collision probability and avoidance burns. | Ch. 18 |
 | **CARD4L** | CEOS Analysis Ready Data for Land | Early CEOS product-family specification defining metadata, radiometric, and geometric interoperability standards for land-surface ARD. | Ch. 17 |
 | **CART** | Classification and Regression Tree | Single nonparametric binary decision-tree algorithm foundational to land-cover classification and ensemble methods such as Random Forest. | Ch. 15 |
 | **CBERS** | China–Brazil Earth Resources Satellite | Joint INPE–CAST/CRESDA series of medium-resolution Earth-observation satellites modeled on open-data cooperation and cross-calibrated with Landsat. | Ch. 17 |
+| **CBI** | Composite Burn Index | Standardized field plot score quantifying post-fire ecological damage across vegetation and soil strata to calibrate satellite `dNBR`. | Part 0, Ch. 16 |
 | **CC** | Cubic Convolution | Sixteen-neighbor ($4 \times 4$) parametric interpolation kernel preserving sharper edges than bilinear resampling during geometric rectification. | Ch. 13 |
 | **CCD** | Charge-Coupled Device | Solid-state silicon imaging array shifting accumulated photo-charge across pixels to readout amplifiers; used in pushbroom panchromatic/VNIR sensors. | Ch. 6, 8, 17 |
 | **CCDC** | Continuous Change Detection and Classification | Harmonic regression time-series algorithm fitting multi-band Landsat observations to detect subtle and abrupt land-cover transitions continuously. | Ch. 15, 16, 19 |
@@ -98,6 +110,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **CDSE** | Copernicus Data Space Ecosystem | European Commission/ESA cloud-native distribution platform providing open access to Sentinel imagery and analysis APIs. | Ch. 14, 17 |
 | **CE90** | Circular Error at 90% Confidence | Horizontal geolocation accuracy metric specifying the radius (m) enclosing 90% of true ground positions relative to measured image positions. | Ch. 13 |
 | **CEOS** | Committee on Earth Observation Satellites | International coordination forum of space agencies harmonizing calibration standards, open-data access, and ARD specifications (CEOS-ARD). | Ch. 14, 15, 17, 19 |
+| **CESTEM** | CubeSat Enabled Spatio-Temporal Enhancement Method | Data-fusion workflow cross-calibrating daily PlanetScope CubeSat imagery against Landsat and MODIS reference reflectance. | Part 0, Ch. 17 |
 | **CFDP** | CCSDS File Delivery Protocol | Standardized protocol (`CCSDS 727.0-B`) providing reliable file transfer across intermittent, asymmetric space–ground links. | Ch. 11 |
 | **CFMask** | C Function of Mask | Production C-language operational implementation of the Fmask algorithm generating Collection 2 cloud, cloud-shadow, cirrus, and snow masks. | Ch. 12, 15 |
 | **CFP** | Cryogenic Focal Plane | Actively or passively cooled infrared detector assembly maintaining low dark-current thermal noise (e.g., ~91 K InSb/HgCdTe or ~43 K QWIP). | Ch. 6, 9, 10 |
@@ -106,6 +119,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **CHPS** | Compact Hyperspectral Prism Spectrometer | Compact prism-based imaging-spectrometer concept evaluated for future SLI/Landsat architectures (*preliminary technology concept*). | Ch. 18 |
 | **CHS** | Cloud Hosted Services | USGS enterprise cloud-operations program managing migration of Landsat processing, archive storage, and delivery into AWS. | Ch. 14 |
 | **CIA** | Central Intelligence Agency | U.S. intelligence agency involved in early Cold War reconnaissance debates and classification boundaries surrounding civilian ERTS resolution. | Ch. 2 |
+| **CIMIS** | California Irrigation Management Information System | State-operated automated agricultural weather-station network supplying reference ET measurements for California water management. | Part 0 |
 | **CMG** | Climate Modeling Grid | Global coarse-resolution (typically $0.05^\circ$) MODIS atmospheric and aerosol product grid providing auxiliary inputs to atmospheric correction. | Ch. 15 |
 | **CMOS** | Complementary Metal-Oxide-Semiconductor | Low-power integrated-circuit technology powering modern radiation-tolerant readout integrated circuits (ROICs) and focal-plane imaging arrays. | Ch. 8, 10 |
 | **CNES** | Centre National d'Études Spatiales | French national space agency leading SPOT, Sentinel-2 image-quality calibration, and the joint Indo-French TRISHNA thermal mission. | Ch. 12, 15, 17, 18 |
@@ -122,6 +136,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **CRESDA** | China Centre for Resources Satellite Data and Application | Chinese national archive and distribution center coordinating CBERS and land-observation satellite data alongside Brazil's INPE. | Ch. 17 |
 | **CRS** | Coordinate Reference System | Mathematical specification combining a geodetic datum, ellipsoid, and map projection (e.g., `EPSG:32610` for WGS 84 / UTM Zone 10N). | Ch. 13, 14 |
 | **CRSRA** | Commercial Remote Sensing Regulatory Affairs | NOAA office overseeing commercial satellite imaging licenses and national-security shutter-control policies under `P.L. 102-555`. | Ch. 3, 19 |
+| **CryoSat-2** | ESA CryoSat-2 Mission | European radar-altimetry satellite measuring polar sea-ice thickness and land ice-sheet elevation change. | Part 0 |
 | **CSDA** | Commercial Satellite Data Acquisition | NASA program evaluating and licensing commercial Earth-observation imagery for federally funded scientific research (formerly *Commercial Smallsat Data Acquisition*). | Ch. 18 |
 
 ## D
@@ -140,6 +155,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **DLT** | Digital Linear Tape / Data-Link Transfer | Context-dependent legacy magnetic tape medium used in pre-cloud archive storage (1990s–2000s) before disk/object-storage migration. | Ch. 12 |
 | **DMSP** | Defense Meteorological Satellite Program | U.S. military weather-satellite program sharing Tiros-N/Block 5D bus heritage relevant to Landsat 6/7 architecture lineage. | Ch. 5, 6 |
 | **DN** | Digital Number | Uncalibrated integer pixel value quantized by a sensor's ADC prior to conversion into physical spectral radiance or reflectance. | Ch. 1, 8–10, 14, 15 |
+| **DNB** | Day/Night Band | High-sensitivity 750 m low-light visible/NIR channel on VIIRS imaging nighttime urban illumination, fires, and moonlight-lit clouds. | Part 0, Ch. 17 |
 | **DOC** | U.S. Department of Commerce | Federal cabinet department housing NOAA; assumed interim Landsat operational responsibility in the 1980s prior to commercialization. | Ch. 3, 19 |
 | **DOI** | U.S. Department of the Interior | Federal cabinet department housing USGS; championed Project EROS (1966) and leads Landsat ground operations and archiving. | Ch. 2, 3, 18, 19 |
 | **DOS** | Dark Object Subtraction | Simple image-based atmospheric-correction heuristic subtracting the radiance/reflectance of deep shadow or clear-water pixels to approximate path haze. | Ch. 15 |
@@ -152,9 +168,11 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 
 | Term / Acronym | Full Name | Concise Definition | Primary Chapter(s) |
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
+| **Earth MRI** | Earth Mapping Resources Initiative | USGS-led national program integrating Landsat/ASTER targeting with airborne geophysical and lidar surveys to identify critical mineral resources. | Part 0 |
 | **ECAM** | GSFC Drawing Designation (`GF1308902`) | Auxiliary GSFC module housing the Advanced On-Board Processor (`AOP`) integrated on Landsats 1–3. [Archival gap: full expansion of ECAM is not reported in public primary documentation] | Ch. 4 |
 | **ECEF** | Earth-Centered, Earth-Fixed | Cartesian geodetic frame rotating with Earth (origin at center of mass, $Z$-axis along pole, $X$-axis toward Prime Meridian; m). | Ch. 13 |
 | **ECI** | Earth-Centered Inertial | Quasi-inertial Cartesian reference frame non-rotating relative to distant stars, used to propagate orbital equations of motion. | Ch. 13 |
+| **ECOSTRESS** | Ecosystem Spaceborne Thermal Radiometer Experiment on Space Station | NASA thermal infrared radiometer aboard the ISS measuring diurnal and nighttime 70 m land surface temperature and plant water stress. | Part 0 |
 | **EDAC** | Error Detection and Correction | Memory-protection hardware/coding (e.g., Hamming or Reed–Solomon scrubbers) mitigating single-event upsets caused by orbital radiation. | Ch. 6, 7, 11 |
 | **EDC** | EROS Data Center | Original name (1972–2005) of the USGS Sioux Falls facility before its renaming to the Earth Resources Observation and Science (EROS) Center. | Ch. 2, 12 |
 | **EDIPS** | EROS Digital Image Processing System | Late-1970s Sioux Falls digital processing pipeline ingesting high-density tapes from GSFC to generate rectified MSS and RBV products. | Ch. 12 |
@@ -164,10 +182,14 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **EFL** | Effective Focal Length | Distance (m or mm) from a telescope's rear principal plane to its focal plane, governing angular instantaneous field of view ($\mathrm{IFOV} = p / \mathrm{EFL}$). | Ch. 8, 9 |
 | **EGM96 / EGM2008** | Earth Gravitational Model 1996 / 2008 | Spherical-harmonic global geoid models published by NGA relating ellipsoidal heights (WGS 84) to orthometric elevations above mean sea level. | Ch. 13 |
 | **EIRP** | Effective Isotropic Radiated Power | Transmit power plus antenna gain minus feed losses (dBW), quantifying on-axis signal strength radiated toward a ground station or relay. | Ch. 11, App. A |
+| **EM** | Electromagnetic | Pertaining to coupled electric and magnetic wave radiation (or airborne geophysical electromagnetic induction surveys in mineral exploration). | Part 0, Ch. 1 |
+| **EMIT** | Earth Surface Mineral Dust Source Investigation | NASA/JPL 285-band VSWIR imaging spectrometer installed on the ISS (2022) mapping arid dust mineralogy and methane plumes. | Part 0, Ch. 17 |
+| **EnMAP** | Environmental Mapping and Analysis Program | Operational DLR 30 m hyperspectral satellite (launched 2022) measuring 200+ VSWIR bands for geology, soils, water, and vegetation. | Part 0, Ch. 17 |
 | **EO-1** | Earth Observing-1 | NASA New Millennium technology-demonstration mission (2000–2017) flying ALI and Hyperion in formation with Landsat 7. | Ch. 10, 13, 19 |
 | **EOL** | End of Life | Degraded subsystem performance specification after full mission duration, radiation dose, and battery-cycling limits. | Ch. 4–7, 11, 12, 18 |
 | **EOP** | Earth Orientation Parameters | Time-varying offsets (polar motion, $\mathrm{UT1}-\mathrm{UTC}$, precession/nutation) transforming precisely between inertial (ICRF/ECI) and terrestrial (ITRF/ECEF) frames. | Ch. 13 |
 | **EOSAT** | Earth Observation Satellite Company | Joint venture (Hughes Aircraft and RCA) awarded the 1984–1985 commercialization contract operating Landsats 4–5 and building failed Landsat 6. | Ch. 3, 5, 8, 9, 11, 12, 19 |
+| **EPA** | U.S. Environmental Protection Agency | Federal agency operating air-quality monitoring networks and enforcing environmental statutes (including Clean Water Act wetlands oversight). | Part 0 |
 | **EROS** | Earth Resources Observation and Science Center | USGS national archive and science facility near Sioux Falls, SD; also historical *Project EROS* (1966) and *EROS Data Center*. See Disambiguation Box. | Ch. 2, 3, 6, 11, 12, 14, 15, 17–19 |
 | **ERTS** | Earth Resources Technology Satellite | Original mission designation of Landsat 1 (`ERTS-A` pre-launch, `ERTS-1` on orbit, renamed Landsat 1 in January 1975) and `ERTS-B` (Landsat 2). | Ch. 2, 4, 12, 19 |
 | **ESA** | European Space Agency | Intergovernmental European space agency operating Sentinel-2, designing Sentinel-2 Next Generation and LSTM, and coordinating Copernicus calibration. | Ch. 6, 10–13, 15, 17, 18 |
@@ -190,11 +212,16 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **FDF** | Flight Dynamics Facility | NASA GSFC center providing precision orbit determination, maneuver planning, ephemeris generation, and station-keeping guidance. | Ch. 7, 12, 18 |
 | **FDS** | Flight Dynamics System | Operational software computing orbital propagation, drag-makeup burn sizing, WRS-2 ground-track drift, and conjunction predictions. | Ch. 7, 12 |
 | **FEC** | Forward Error Correction | Channel-coding redundancy (convolutional, Reed–Solomon, LDPC) enabling receivers to detect and correct bit errors without retransmission. | Ch. 11 |
+| **FEMA** | Federal Emergency Management Agency | U.S. agency coordinating domestic disaster response, flood-hazard mapping, and post-event aerial/satellite damage assessments. | Part 0, Ch. 16 |
+| **FEWS NET** | Famine Early Warning Systems Network | USAID-funded food-security monitoring network integrating satellite vegetation, rainfall, and ET anomalies with field reports. | Part 0 |
+| **FIA** | Forest Inventory and Analysis | U.S. Forest Service national ground-plot program measuring tree diameters, species, biomass, and carbon to calibrate remote-sensing maps. | Part 0 |
+| **FLUXNET** | Global Flux Tower Network | International confederation of regional eddy-covariance tower networks (e.g., AmeriFlux) measuring land–atmosphere water, carbon, and energy fluxes. | Part 0 |
 | **FM** | Frequency Modulation | Analog carrier modulation encoding baseband amplitude variations into instantaneous frequency shifts (used in legacy RBV/MSS downlinks). | Ch. 4, 8, 11 |
 | **Fmask** | Function of Mask | Physics-based multi-band algorithm detecting clouds, cloud shadows, snow/ice, and water using visible/SWIR/thermal tests; basis for CFMask. | Ch. 12, 15, 19 |
 | **FOV** | Field of View | Total angular or ground-swath width observed by a sensor across track (e.g., $\approx 15^\circ$ yielding a nominal 185 km swath from ~705 km altitude). | Ch. 9, 10, 13 |
 | **FPM** | Focal Plane Module | Modular sub-array mounting aligned detector chips and bandpass filters along a staggered pushbroom focal plane (e.g., 14 FPMs on OLI/OLI-2; contrast with SCAs on TIRS/TIRS-2 and EO-1 ALI). | Ch. 10, 13 |
 | **FSA** | Farm Service Agency | USDA agency utilizing satellite crop monitoring and annual aerial imagery (NAIP) alongside Landsat for agricultural compliance and disaster mapping. | Ch. 16 |
+| **fSCA** | Fractional Snow-Covered Area | Sub-pixel fraction ($[0, 1]$) of a satellite pixel covered by snowpack, derived from spectral unmixing of Landsat VSWIR reflectance. | Part 0 |
 | **FY** | Fiscal Year | U.S. federal budget accounting year (October 1 through September 30) governing NASA and USGS congressional appropriations. | Ch. 3, 18, 19 |
 
 ## G
@@ -207,8 +234,10 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **GDAL** | Geospatial Data Abstraction Library | Foundational open-source C/C++ (with Python bindings) translation and processing library underlying rasterio, QGIS, and cloud COG streaming. | Ch. 14, 15, App. D |
 | **GDEM** | Global Digital Elevation Model | Near-global 1 arc-second (~30 m) elevation product derived by stereo correlation of ASTER VNIR imagery, widely used in historic terrain correction. | Ch. 13 |
 | **GE** | General Electric | Prime spacecraft contractor (Space Division, Valley Forge, PA) building the Nimbus-derived buses for Landsats 1–3 and integrating Landsats 4–5. | Ch. 2, 4, 5, 19 |
+| **GEDI** | Global Ecosystem Dynamics Investigation | NASA full-waveform laser profiler on the ISS sampling vertical forest canopy structure and height, commonly fused with Landsat for 30 m maps. | Part 0 |
 | **GEE** | Google Earth Engine | Planetary-scale cloud geospatial computing platform hosting petabytes of public Landsat, Sentinel, and climate catalogs with JavaScript/Python APIs. | Ch. 14, 15, 19, App. D |
 | **GEO** | Group on Earth Observations / Geostationary Earth Orbit | Intergovernmental partnership coordinating GEOSS open Earth-observation policy (Ch. 17, 19); also equatorial orbit at ~35,786 km altitude (TDRSS; Ch. 11). | Ch. 11, 17, 19 |
+| **GEOGLAM** | Group on Earth Observations Global Agricultural Monitoring | International initiative coordinating satellite crop-condition monitoring and global agricultural food-security assessments. | Part 0 |
 | **GeoJSON** | Geographic JavaScript Object Notation | Lightweight open vector format encoding geometries, bounding boxes, and attributes; foundation of STAC Item footprints and API responses. | Ch. 14, 17 |
 | **GeoParquet** | Geospatial Apache Parquet | Columnar, cloud-friendly binary table format extending Apache Parquet with standardized geometry metadata for scalable vector/catalog analytics. | Ch. 14 |
 | **GEOSS** | Global Earth Observation System of Systems | Voluntary international framework linking national satellite and in situ networks under open data-sharing principles. | Ch. 17 |
@@ -222,8 +251,10 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **GMES** | Global Monitoring for Environment and Security | Original European program designation subsequently renamed **Copernicus**, encompassing the Sentinel satellite constellation. | Ch. 17 |
 | **GMTED2010** | Global Multi-resolution Terrain Elevation Data 2010 | Joint USGS–NGA global elevation dataset filling high-latitude gaps beyond SRTM's $\pm 60^\circ$ limit in historic Landsat processing. | Ch. 13 |
 | **GNSS** | Global Navigation Satellite System | Collective term for satellite positioning/timing constellations (GPS, Galileo, GLONASS, BeiDou) supporting onboard ephemeris and ground surveying. | Ch. 7, 13 |
+| **GOES** | Geostationary Operational Environmental Satellites | NOAA geostationary weather-satellite fleet providing 5–15 min thermal/optical views for active-fire tracking and diurnal ET modeling. | Part 0 |
 | **GoLIVE** | Global Land Ice Velocity Extraction | Automated Landsat 8 panchromatic feature-tracking product measuring glacier flow velocities globally from repeat-pass image pairs. | Ch. 16 |
 | **GPS** | Global Positioning System | U.S. Space Force GNSS providing meter-level onboard orbit determination and nanosecond UTC time stamping on Landsats 7–9. | Ch. 5, 7, 12, 13 |
+| **GRACE-FO** | Gravity Recovery and Climate Experiment Follow-On | Joint NASA–GFZ twin-satellite gravimetry mission tracking basin-scale terrestrial water storage and ice-sheet mass loss. | Part 0 |
 | **GRI** | Global Reference Image | Harmonized global control dataset (e.g., Sentinel-2 GRI) anchoring Collection 2 Landsat block triangulation for $\le 12\,\mathrm{m}$ CE90 interoperability. | Ch. 12, 13 |
 | **GSD** | Ground Sample Distance | Linear spacing (m) projected on Earth's surface between adjacent pixel centers at nadir (e.g., 30 m VNIR/SWIR, 15 m panchromatic, 100 m TIRS). | Ch. 8–10, 13, 17, 18 |
 | **GSFC** | Goddard Space Flight Center | NASA center in Greenbelt, Maryland leading Landsat spacecraft/sensor engineering, flight dynamics, integration, and project management since ERTS-1. | Ch. 2, 4–7, 9–12, 18, 19 |
@@ -242,6 +273,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **HPC** | High-Performance Computing | Large-scale parallel computing clusters supporting archive-wide calibration, atmospheric inversion, and continental time-series classification. | Ch. 14 |
 | **HRV** | High Resolution Visible | Pushbroom CCD optical instrument pioneered on France's SPOT 1 (1986), demonstrating commercial 10–20 m imagery without moving scan mirrors. | Ch. 17 |
 | **HTTP / HTTPS** | Hypertext Transfer Protocol (Secure) | Stateless web transport protocols underpinning cloud-native COG byte-range requests (`Range: bytes=...`), STAC APIs, and encrypted data access. | Ch. 12, 14, 17 |
+| **HyMap** | Hyperspectral Mapper | Commercial airborne whiskbroom imaging spectrometer (126+ VNIR/SWIR bands) used in mineral-exploration and calibration surveys. | Part 0 |
 
 ## I
 
@@ -249,7 +281,9 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **IAS** | Image Assessment System | USGS specialized calibration/characterization software monitoring radiometric drift, focal-plane geometry, MTF, and detector noise metrics. | Ch. 12, 13, 19 |
 | **IC** | Integrated Circuit / Instrument Controller | Miniaturized semiconductor device (Ch. 7, 11) or spacecraft interface unit commanding science sensors and formatting raw frames (Ch. 9, 12). | Ch. 7, 9, 11, 12 |
+| **ICESat-2** | Ice, Cloud, and land Elevation Satellite-2 | NASA photon-counting green-laser (532 nm) altimetry mission measuring ice-sheet elevation, canopy height, and clear-water bathymetry. | Part 0 |
 | **ICRF** | International Celestial Reference Frame | Extragalactic-quasar-defined inertial reference frame underlying modern precision ephemeris transformations into terrestrial coordinates. | Ch. 13 |
+| **IDWR** | Idaho Department of Water Resources | State agency that pioneered operational Landsat-based METRIC evapotranspiration for prior-appropriation water-rights administration. | Part 0, Ch. 16 |
 | **IERS** | International Earth Rotation and Reference Systems Service | International body publishing authoritative Earth orientation parameters (EOP) and maintaining ITRF/ICRF realization conventions. | Ch. 13 |
 | **IFD** | Image File Directory | Internal TIFF/GeoTIFF header table pointing to compressed image strips, tiles, and pyramid overviews enabling single-request COG indexing. | Ch. 14 |
 | **IFOV** | Instantaneous Field of View | Solid angle (rad or mrad) subtended by a single detector element projected through the telescope optics onto Earth's surface. | Ch. 2, 8, 9 |
@@ -258,11 +292,14 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **IM** | Instrument Module | Forward payload compartment of the Landsat 4–5/6 spacecraft separating sensors, radiators, and X-band antennas from the MMS bus. | Ch. 5, 19 |
 | **IMU** | Inertial Measurement Unit | Package of orthogonal gyroscopes and accelerometers sensing angular rates and specific force between optical star-tracker updates. | Ch. 5, 6 |
 | **INPE** | *Instituto Nacional de Pesquisas Espaciais* | Brazil's National Institute for Space Research; operates DETER/PRODES deforestation tracking and co-develops the CBERS mission series. | Ch. 16, 17 |
+| **InSAR** | Interferometric Synthetic Aperture Radar | Phase-differencing radar technique measuring millimeter-to-centimeter ground deformation (e.g., volcanoes, landslides, subsidence) across repeat passes. | Part 0 |
 | **InSb** | Indium Antimonide | Narrow-bandgap III–V semiconductor photovoltaic detector operated near 91 K to measure SWIR bands (`1.55–2.35 μm`) on TM and ETM+. | Ch. 8, 9 |
 | **IPF** | Image Processing Facility | Upgraded GSFC ground-segment system succeeding the NDPF in 1978 to handle higher-volume digital MSS and RBV processing. | Ch. 12 |
 | **ISRO** | Indian Space Research Organisation | India's national space agency operating ResourceSat (LISS-III/IV, AWiFS) and collaborating with NASA on NISAR and thermal-imaging concepts. | Ch. 17, 18 |
+| **ISS** | International Space Station | Crewed low-Earth-orbit laboratory hosting Earth-observing payloads including GEDI, ECOSTRESS, and EMIT. | Part 0, Ch. 17 |
 | **ITOS** | Integrated Test and Operations System | Legacy GSFC spacecraft command, telemetry, and test software environment preceding ASIST. | Ch. 12 |
 | **ITRF** | International Terrestrial Reference Frame | High-precision Earth-fixed geodetic frame realized from VLBI, SLR, GNSS, and DORIS networks, closely aligned with WGS 84 at the centimeter level. | Ch. 13 |
+| **ITS_LIVE** | Inter-mission Time Series of Land Ice Velocity and Elevation | NASA project compiling global glacier velocities from Landsat, Sentinel-1/2, and radar/laser altimetry. | Part 0, Ch. 16 |
 | **ITU** | International Telecommunication Union | United Nations specialized agency managing global RF spectrum allocations, orbital slots, and Earth Exploration-Satellite Service protections. | Ch. 11 |
 
 ## J
@@ -333,6 +370,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **MNDWI** | Modified Normalized Difference Water Index | Xu (2006) variant substituting SWIR1 for NIR in McFeeters's NDWI to suppress built-up urban noise when delineating open surface water. | Ch. 15, 16 |
 | **MOC** | Mission Operations Center | Ground-control facility housing operators, telemetry displays, and planning tools for active spacecraft operations. | Ch. 11, 12, 18 |
 | **MODIS** | Moderate Resolution Imaging Spectroradiometer | Flagship 36-band Terra (1999) and Aqua (2002) sensors supplying daily global BRDF, aerosol, snow, and thermal reference records (250–1000 m GSD). | Ch. 10, 15–19 |
+| **MODVOLC** | MODIS Volcanic Thermal Alert System | Automated near-real-time global system flagging active volcanic thermal anomalies from MODIS (and follow-on) infrared channels. | Part 0, Ch. 16 |
 | **MOU** | Memorandum of Understanding | Formal interagency agreement specifying governance, funding, development, and operational handoff roles between NASA, USGS, and NOAA. | Ch. 3, 18, 19 |
 | **MPC** | Microsoft Planetary Computer | Cloud-native open geospatial platform pairing Azure-hosted STAC catalogs (including Landsat C2) with Dask/Xarray compute hubs. | Ch. 14, 15, 17 |
 | **MPS** | Modular Power Subsystem | Standardized MMS power-regulation module housing batteries, charge regulators, and power-distribution electronics on Landsats 4–5. | Ch. 5 |
@@ -342,6 +380,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **MSS** | Multispectral Scanner | Iconic four-band (five-band thermal on Landsat 3) oscillating-mirror sensor on Landsats 1–5 establishing the continuous global land record since 1972. | Ch. 1–5, 8–15, 17, 19 |
 | **MTBS** | Monitoring Trends in Burn Severity | Interagency U.S. program mapping severity boundaries of large wildland fires back to 1984 using pre-/post-fire Landsat `dNBR` differencing. | Ch. 16 |
 | **MTF** | Modulation Transfer Function | Spatial-frequency contrast response function (dimensionless, $[0, 1]$) characterizing optical sharpness and detector/motion blur. | Ch. 2, 8, 13, 19 |
+| **MultiGAS** | Multi-Component Gas Analyzer System | Ground-based volcanic gas-sensing instrument measuring $\mathrm{CO_2}$, $\mathrm{SO_2}$, $\mathrm{H_2S}$, and $\mathrm{H_2O}$ plume ratios in situ. | Part 0 |
 
 ## N
 
@@ -349,6 +388,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **NAD83** | North American Datum of 1983 | Continental geodetic datum historically tied to North America; largely superseded by global WGS 84 / ITRF realizations in satellite archives. | Ch. 13 |
 | **NAE** | National Academy of Engineering | U.S. advisory institution recognizing major engineering contributions, including landmark Landsat systems pioneers. | Ch. 19 |
+| **NAIP** | National Agriculture Imagery Program | USDA Farm Service Agency high-resolution aerial orthophoto program providing sub-meter reference imagery across the conterminous U.S. | Part 0 |
 | **NASA** | National Aeronautics and Space Administration | U.S. civilian space agency responsible for designing, building, launching, and performing on-orbit checkout of Landsat observatories. | Ch. 1–19 |
 | **NASCOM** | NASA Communications Network | Historic global ground-data network linking NASA tracking stations to GSFC mission-control and processing centers. | Ch. 11 |
 | **NASS** | National Agricultural Statistics Service | USDA statistical agency producing the annual 30 m Cropland Data Layer (CDL) integrating Landsat, Sentinel-2, and field surveys. | Ch. 16 |
@@ -360,8 +400,11 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **NDWI** | Normalized Difference Water Index | Overloaded: McFeeters (1996) Green–NIR open-water index vs. Gao (1996) NIR–SWIR1 canopy-water index (`NDMI`/`LSWI`). See Disambiguation Box. | Ch. 15, 16 |
 | **NE$\Delta$L** | Noise-Equivalent Spectral Radiance | Radiometric noise floor ($\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$) producing a signal-to-noise ratio of 1 in reflective optical bands. | Ch. 8–10 |
 | **NE$\Delta$T** | Noise-Equivalent Delta Temperature | Thermal sensitivity metric (K) specifying the blackbody temperature change yielding a signal equal to detector RMS noise (e.g., $\le 0.4\,\mathrm{K}$ at 300 K). | Ch. 9, 10, 18 |
+| **NEON** | National Ecological Observatory Network | NSF continental-scale ecological network operating field plots, flux towers, and the Airborne Observation Platform (AOP). | Part 0 |
 | **NGA** | National Geospatial-Intelligence Agency | U.S. defense mapping agency co-producing EGM96/EGM2008 geoids, GMTED2010, and global geodetic reference standards. | Ch. 3, 13, 18 |
 | **NIR** | Near-Infrared | Reflective optical spectrum spanning roughly `0.7–1.1 μm`, strongly scattered by healthy spongy mesophyll leaf tissue. | Ch. 1, 2, 8–10, 12, 15–18 |
+| **NIROPS** | National Infrared Operations | U.S. Forest Service airborne program flying nighttime thermal line-scanners beneath smoke to map active wildfire perimeters. | Part 0 |
+| **NISAR** | NASA–ISRO Synthetic Aperture Radar | Dual-frequency (L-/S-band) radar mission launched July 30, 2025 for all-weather forest, flood, ice, and crustal-deformation monitoring. | Part 0 |
 | **NIST** | National Institute of Standards and Technology | U.S. metrology agency anchoring SI-traceable radiometric calibration standards and cryptographic guidelines (FIPS/AES) used by modern missions. | Ch. 10, 11 |
 | **NLCD** | National Land Cover Database | Multi-decadal 30 m U.S. land-cover and impervious-surface series coordinated by MRLC/USGS and derived primarily from Landsat. | Ch. 15, 16 |
 | **NOAA** | National Oceanic and Atmospheric Administration | U.S. agency operating polar/geostationary weather satellites, managing commercial remote-sensing licensing (CRSRA), and historically operating Landsats 4–5. | Ch. 3, 5, 8, 11, 12, 17, 19 |
@@ -370,6 +413,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **NRO** | National Reconnaissance Office | U.S. agency building and operating classified reconnaissance satellites; historically influenced ERTS-1 resolution and data-policy limits. | Ch. 2 |
 | **NSN** | Near Space Network | NASA unified communications network combining direct-to-Earth ground stations and relay services supporting LEO missions (Landsat 8–9, and *preliminary May 2026 baseline* Landsat 10). | Ch. 11, 18 |
 | **NTIA** | National Telecommunications and Information Administration | U.S. Commerce agency regulating federal-government RF spectrum allocations (e.g., NASA/USGS downlink bands) alongside the FCC. | Ch. 11 |
+| **NWIS** | National Water Information System | USGS public database distributing continuous real-time and historical stream-gauge, groundwater, and water-quality records. | Part 0 |
 
 ## O
 
@@ -381,6 +425,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **OGC** | Open Geospatial Consortium | International standards organization specifying interoperable web mapping, CRS, and API protocols (e.g., OGC API – Features, STAC alignment). | Ch. 14 |
 | **OGR** | OGR Simple Features Library | Vector I/O and geometry subsystem bundled inside GDAL supporting GeoJSON, GeoParquet, Shapefile, and GeoPackage workflows. | Ch. 15 |
 | **OIG** | Office of Inspector General | Independent audit office (NASA OIG / DOI OIG) publishing oversight reports on mission cost, schedule, and IT security. | Ch. 3, 18 |
+| **OLCI** | Ocean and Land Colour Instrument | Wide-swath 21-band medium-resolution (300 m) spectrometer aboard ESA's Sentinel-3 supporting near-daily aquatic water-quality monitoring. | Part 0 |
 | **OLI / OLI-2** | Operational Land Imager (1 / 2) | Nine-band pushbroom reflective optical sensor aboard Landsat 8 (12-bit, 2013) and Landsat 9 (14-bit, 2021) using Si:PIN and HgCdTe focal planes. | Ch. 1, 3, 7–19 |
 | **OMB** | Office of Management and Budget | Executive Office of the President agency reviewing NASA/USGS mission budgets, lifecycle funding baselines, and SLI cost caps (successor to BOB). | Ch. 2, 3, 18 |
 | **OpenET** | Open Evapotranspiration | Collaborative multi-model cloud platform delivering operational field-scale monthly ET estimates across the western U.S. from Landsat thermal/optical data. | Ch. 15, 16, 18 |
@@ -403,6 +448,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **PMT** | Photomultiplier Tube | Vacuum-tube photodetector multiplying photoelectrons via dynode cascades; used in MSS visible/NIR Bands 1–3 on Landsats 1–5. | Ch. 8 |
 | **POSIX** | Portable Operating System Interface | Family of Unix-like OS standards; cloud object stores (S3, GCS) differ from POSIX filesystems by lacking random byte-level file mutation. | Ch. 14 |
 | **PPD** | Presidential Policy Directive | Formal White House policy directive (e.g., National Space Policy) establishing interagency governance and Earth-observation priorities. | Ch. 3, 19 |
+| **PRODES** | *Programa de Cálculo do Desflorestamento da Amazônia* | INPE operational program producing annual dry-season Landsat-based clear-cut deforestation baselines for the Brazilian Amazon since 1988. | Part 0, Ch. 16 |
 | **PROJ** | Cartographic Projections Library | Open-source coordinate-transformation engine converting coordinates across thousands of EPSG datums, ellipsoids, and map projections. | Ch. 14, App. D |
 | **PSF** | Point Spread Function | Two-dimensional spatial impulse response of an imaging system describing how a point source spreads across detector pixels; Fourier dual of MTF. | Ch. 8, 13 |
 | **pystac** | Python STAC Library | Open-source Python package for constructing, validating, reading, and traversing SpatioTemporal Asset Catalog (STAC) items and collections. | Ch. 14, 15, App. D |
@@ -423,10 +469,14 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **RAAN** | Right Ascension of the Ascending Node | Classical orbital element ($\Omega$, deg) specifying the inertial longitude where a satellite crosses the equator heading northward; precesses $0.9856^\circ\,\mathrm{d^{-1}}$ in SSO. | Ch. 1, App. B |
 | **RAD750** | Radiation-Hardened PowerPC 750 | Single-board aerospace flight processor (BAE Systems) used in modern LEO/deep-space avionics buses such as Landsat 8 and 9. | Ch. 7 |
+| **RadCalNet** | Radiometric Calibration Network | Automated international network of instrumented desert/surface test sites delivering SI-traceable vicarious calibration spectra for optical satellites. | Part 0 |
+| **RADD** | Radar for Detecting Deforestation | Operational near-real-time tropical forest-disturbance alert system driven by cloud-penetrating Sentinel-1 C-band SAR. | Part 0 |
 | **RAP** | Rangeland Analysis Platform | Landsat-derived continental time-series platform quantifying fractional plant functional groups (annuals, perennials, shrubs, trees) across rangelands. | Ch. 16 |
 | **rasterio** | Rasterio Python Library | Pythonic GDAL wrapper enabling clean, window-aware reading, writing, warping, and COG streaming of georeferenced rasters. | Ch. 14, 15, App. D |
+| **RAWS** | Remote Automatic Weather Stations | U.S. interagency network of solar-powered wildland meteorological stations supporting fire-weather forecasting and post-fire debris-flow alerts. | Part 0 |
 | **RBV** | Return Beam Vidicon | Frame-based television-tube optical camera flown on Landsats 1–3 providing high-geometric-fidelity synoptic imagery alongside MSS. | Ch. 2, 4, 5, 8, 11, 19 |
 | **RCA** | Radio Corporation of America | Aerospace/electronics prime contractor building the RBV cameras, tape recorders, solar-array subsystems, and early Landsat ground components. | Ch. 2–5, 8, 12, 19 |
+| **REDD+** | Reducing Emissions from Deforestation and Forest Degradation | UNFCCC climate-finance framework relying on Landsat-anchored national MRV inventories to incentivize forest-carbon conservation. | Part 0, Ch. 16 |
 | **ResourceSat** | ISRO ResourceSat Series | Indian medium-resolution optical satellite constellation (LISS-III, LISS-IV, AWiFS) supporting agriculture and global land-monitoring continuity. | Ch. 17 |
 | **RF** | Radio Frequency / Random Forest | Overloaded: carrier electromagnetic waves for space–ground links (Ch. 5, 6, 11, App. A), or ensemble decision-tree ML model (Ch. 15). See Disambiguation Box. | Ch. 5, 6, 11, 15, App. A |
 | **RFP** | Request for Proposal | Formal competitive government solicitation inviting aerospace industry bids against detailed spacecraft, instrument, or ground-segment requirements. | Ch. 3, 18, 19 |
@@ -444,6 +494,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
 | **S3** | Simple Storage Service | Amazon Web Services object-storage protocol/API hosting the USGS Collection 2 `usgs-landsat` archive and widely emulated by open-source stores. | Ch. 14, 19 |
 | **SAM** | Spectral Angle Mapper | Supervised classification metric computing the vector angle (rad) between pixel reflectance spectra and reference endmembers, largely insensitive to illumination scaling. | Ch. 15 |
+| **SAR** | Synthetic Aperture Radar | Active microwave imaging radar operating through clouds, smoke, and darkness to sense surface structure, water, and deformation. | Part 0, Ch. 13, 17 |
 | **SAS** | Shared Access Signature | Time-limited tokenized authorization credential granting read access to cloud object-storage assets (used by Microsoft Planetary Computer). | Ch. 14 |
 | **SATCAT** | Satellite Catalog | Authoritative NORAD/Space-Track table assigning unique catalog IDs, COSPAR designators, orbital parameters, and decay dates to tracked objects. | Ch. 4, 5, App. B |
 | **SAVI** | Soil-Adjusted Vegetation Index | Modified NDVI incorporating a canopy-background adjustment factor ($L \approx 0.5$) suppressing bright-soil bias in sparse arid vegetation. | Ch. 15 |
@@ -452,14 +503,21 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **SBG** | Surface Biology and Geology | NASA Earth System Observatory mission concept pairing global VSWIR imaging spectroscopy with multi-band thermal infrared sensing. | Ch. 17, 18 |
 | **SBRC / SBRS** | Santa Barbara Research Center / Systems | Hughes/Raytheon electro-optical heritage unit designing and manufacturing MSS, TM, ETM, and ETM+ instruments in Goleta, California. | Ch. 2, 6, 8–10, 19 |
 | **SCA** | Sensor Chip Assembly | Individual linear detector module arranged in staggered alternating rows along a pushbroom focal plane (14 SCAs across OLI/OLI-2). | Ch. 10, 13 |
+| **SDB** | Satellite-Derived Bathymetry | Estimation of shallow clear-water depth from optical blue/green attenuation (e.g., Landsat Band 1/2) calibrated with lidar or sonar. | Part 0, Ch. 16 |
 | **SDR** | Software-Defined Radio | Digitally tunable RF receiver/transceiver performing demodulation, filtering, and decoding in software (e.g., GNU Radio) rather than fixed analog circuits. | Ch. 11, App. A |
 | **SEBAL** | Surface Energy Balance Algorithm for Land | Single-source radiative-energy-balance model using thermal infrared temperature and anchor pixels to map regional evapotranspiration. | Ch. 15, 16 |
+| **Sentinel-1** | Copernicus Sentinel-1 | ESA C-band ($\sim 5.6\,\mathrm{cm}$) synthetic aperture radar constellation providing all-weather day/night monitoring for forests, floods, ice, and InSAR. | Part 0 |
 | **Sentinel-2** | Copernicus Sentinel-2 (2A/2B/2C) | ESA operational twin-satellite optical constellation delivering 10–60 m global VNIR/SWIR imagery every ~5 days, harmonized with Landsat in HLS. | Ch. 3, 10, 12–19 |
+| **Sentinel-5P** | Copernicus Sentinel-5 Precursor | ESA atmospheric-monitoring satellite carrying TROPOMI for daily trace-gas ($\mathrm{NO_2}$, $\mathrm{SO_2}$, $\mathrm{O_3}$) and aerosol mapping. | Part 0 |
 | **SGP4** | Simplified General Perturbations 4 | Standard analytical orbital propagator computing satellite position and velocity from NORAD Two-Line Element (TLE) mean elements. | Ch. 1, App. B |
 | **SI** | International System of Units | Coherent global measurement system (meter, kilogram, second, kelvin, watt, steradian) anchoring physical equations and radiometric traceability. | Ch. 1–18 |
 | **Si:PIN** | Silicon Positive-Intrinsic-Negative Photodiode | High-linearity, room-temperature silicon photodetector used for OLI/OLI-2 panchromatic, coastal, visible, and NIR focal-plane bands. | Ch. 10 |
+| **SkySat** | Planet SkySat Constellation | Commercial agile sub-meter (0.5 m) optical imaging constellation delivering tasked multi-times-daily imagery and video. | Part 0, Ch. 17 |
 | **SLC** | Scan Line Corrector / Space Launch Complex | Overloaded: ETM+ optical wedge-mirror assembly whose 2003 failure created "SLC-off" stripes (Ch. 6, 9, 13), or Vandenberg launch pad (`SLC-2W`, `SLC-3E`). See Disambiguation Box. | Ch. 4, 6, 7, 9, 13, 19 |
 | **SLI** | Sustainable Land Imaging | Official joint NASA–USGS multi-decade partnership ensuring operational Landsat continuity beyond Landsat 9 (note: *Sustainable*, not *Sustained*). See Disambiguation Box. | Ch. 3, 7, 18, 19 |
+| **SMAP** | Soil Moisture Active Passive | NASA L-band microwave radiometer mission measuring global topsoil moisture complementing field-scale evapotranspiration budgets. | Part 0 |
+| **SNO** | Simultaneous Nadir Overpass | Orbital crossing geometry where two satellites observe the same target near-simultaneously at nadir for cross-sensor radiometric calibration. | Part 0 |
+| **SNOTEL** | Snow Telemetry | USDA NRCS automated mountain station network measuring snow pillow water equivalent, precipitation, and temperature. | Part 0 |
 | **SNR** | Signal-to-Noise Ratio | Dimensionless ratio of desired signal power or radiance to RMS noise floor, quantifying radiometric precision and subtle contrast detectability. | Ch. 1, 2, 7–11, 17, 18 |
 | **SNS** | Simple Notification Service | AWS publish/subscribe messaging service broadcasting real-time JSON alerts as new Landsat Collection 2 scenes arrive in S3. | Ch. 14 |
 | **SpaceWire** | ECSS-E-ST-50-12C SpaceWire | High-speed point-to-point serial onboard data-link standard connecting payload sensors, mass-memory SSRs, and flight processors on modern buses. | Ch. 7 |
@@ -470,13 +528,17 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **SSEBop** | Operational Simplified Surface Energy Balance | Operational thermal-based ET model estimating actual evapotranspiration by scaling reference ET with Landsat surface-temperature anomalies. | Ch. 15, 16 |
 | **SSM** | Scene Select Mechanism | Two-axis gimbaled mirror on TIRS/TIRS-2 directing the optical path between nadir Earth view, deep space, and an onboard blackbody calibrator. | Ch. 7, 10, 19 |
 | **SSO** | Sun-Synchronous Orbit | Near-polar orbit whose $J_2$-driven nodal precession matches Earth's solar orbital rate (~$0.9856^\circ\,\mathrm{d^{-1}}$), yielding consistent local solar illumination. | Ch. 1, 14, 17, 18, App. B |
+| **SST** | Sea-Surface Temperature | Temperature of the ocean surface skin layer (K or °C) retrieved from thermal infrared or microwave radiometers for reef and climate alerts. | Part 0 |
 | **SSR** | Solid State Recorder | Non-mechanical, radiation-tolerant semiconductor bulk-memory unit replacing legacy magnetic tape recorders (`WBVTR`) for onboard science storage. See Disambiguation Box. | Ch. 4, 6, 7, 9–12, 19 |
 | **ST** | Surface Temperature | Collection 2 Level-2 thermal product delivering per-pixel kinetic land surface temperature (K) retrieved via single-channel inversion and emissivity priors. | Ch. 10, 12, 14, 15 |
 | **STAC** | SpatioTemporal Asset Catalog | Open JSON specification describing geospatial scenes, timestamps, bounding boxes, and cloud COG asset links for standardized API discovery. | Ch. 5, 12, 14, 15, 17, 19 |
 | **stackstac** | Stackstac Python Library | Open-source library converting lists of STAC Items directly into lazy, Dask-backed multi-band Xarray DataCubes on target CRS/resolution grids. | Ch. 14, 15 |
+| **STARFM** | Spatial and Temporal Adaptive Reflectance Fusion Model | Spatiotemporal blending algorithm combining fine-resolution Landsat scenes with daily coarse MODIS/VIIRS reflectance. | Part 0 |
 | **STDN** | Spaceflight Tracking and Data Network | Legacy NASA ground-station network providing S-band/VHF tracking and telemetry support during the early ERTS-1 and Landsat 1–3 era. | Ch. 11 |
 | **SVM** | Support Vector Machine | Kernel-based supervised machine-learning classifier maximizing the separating margin between land-cover classes in multi-dimensional spectral space. | Ch. 15 |
+| **SWE** | Snow Water Equivalent | Depth of liquid water (mm or cm) that would result from melting a snowpack column, measured in situ at SNOTEL sites. | Part 0 |
 | **SWIR** | Shortwave Infrared | Reflective infrared spectrum spanning roughly `1.1–2.5 μm` (Landsat `SWIR1` ~1.6 μm, `SWIR2` ~2.2 μm), sensitive to moisture, clay minerals, and burn scars. | Ch. 1, 8–10, 12, 15–18 |
+| **SWOT** | Surface Water and Ocean Topography | Joint NASA–CNES Ka-band interferometric radar altimetry mission measuring global river, lake, and reservoir water-surface elevation. | Part 0 |
 
 ## T
 
@@ -487,7 +549,9 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **TCS** | Thermal Control Subsystem | Passive (MLI, radiators, coatings) and active (heaters, cryocoolers, heat pipes) spacecraft systems regulating component operating temperatures. | Ch. 5–7 |
 | **TDI** | Time Delay and Integration | Detector readout technique synchronizing charge-packet shifting with spacecraft ground velocity to boost effective SNR without reducing spatial resolution. | Ch. 8, 10 |
 | **TDRSS** | Tracking and Data Relay Satellite System | NASA constellation of geostationary relay satellites providing near-continuous Ku-/S-band tracking and telemetry links for LEO missions (Landsats 4–7). | Ch. 4–7, 11, 13, 19 |
+| **TEMPO** | Tropospheric Emissions: Monitoring of Pollution | NASA geostationary spectrometer measuring hourly daytime air-quality pollutants across North America. | Part 0 |
 | **TES** | Temperature and Emissivity Separation | Multi-band thermal inversion algorithm using spectral-contrast MMD scaling to jointly solve for unknown surface temperature and spectral emissivity. | Ch. 10, 18 |
+| **3DEP** | Three-Dimensional Elevation Program | USGS-led national program coordinating high-resolution airborne lidar bare-earth elevation models across the United States (alphabetized phonetically under **T**). | Part 0 |
 | **TIN** | Triangulated Irregular Network | Vector terrain mesh partitioning irregular elevation sample points into non-overlapping planar triangles for surface interpolation. | Ch. 13 |
 | **TIR** | Thermal Infrared | Emitted longwave infrared spectrum spanning roughly `8–14 μm` measuring terrestrial blackbody thermal radiance ($L_\lambda(T)$). | Ch. 1, 3, 8–10, 15–18 |
 | **TIROS-N** | Television Infrared Observation Satellite – Next | Operational NOAA polar-orbiting weather-satellite bus lineage modified for Landsat 6 and 7 spacecraft heritage (Lockheed Martin / Astro Space). | Ch. 4–6, 19 |
@@ -497,6 +561,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **TM** | Thematic Mapper / Telemetry | Overloaded: 7-band whiskbroom sensor on Landsats 4–5 (Ch. 5, 8, 9), or CCSDS `132.0-B` Telemetry Space Data Link Protocol (Ch. 11). See Disambiguation Box. | Ch. 5, 8–19 |
 | **TOA** | Top of Atmosphere | Radiance or reflectance measured at the spacecraft aperture prior to compensating for atmospheric scattering, absorption, and path emission. | Ch. 1, 7, 9, 10, 15 |
 | **TRISHNA** | Thermal infraRed Imaging Satellite for High-resolution Natural resource Assessment | Joint CNES–ISRO thermal-infrared mission targeting ~57 m GSD multi-day afternoon revisit complementary to Landsat 10 and LSTM. | Ch. 17, 18 |
+| **TROPOMI** | Tropospheric Monitoring Instrument | Hyperspectral UV–SWIR spectrometer aboard Copernicus Sentinel-5P measuring daily global air quality, ozone, methane, and volcanic $\mathrm{SO_2}$. | Part 0 |
 | **TT&C** | Telemetry, Tracking, and Command | Core operational RF link triad providing spacecraft health telemetry, range/Doppler orbit determination, and authenticated commanding. | Ch. 6, 11, 12, 18 |
 | **TWTA** | Traveling-Wave Tube Amplifier | High-efficiency vacuum-tube microwave power amplifier boosting spacecraft RF carrier power for high-rate X-/Ku-band downlinks. | Ch. 5, 7, 11 |
 
@@ -504,12 +569,14 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 
 | Term / Acronym | Full Name | Concise Definition | Primary Chapter(s) |
 | :-------------- | :------------------------ | :------------------------------------------------- | :----------- |
+| **UAV** | Uncrewed Aerial Vehicle | Remotely piloted or autonomous drone carrying optical, multispectral, thermal, or lidar payloads for centimeter-scale local mapping. | Part 0 |
 | **UHF** | Ultra High Frequency | Radio spectrum spanning `300 MHz–3 GHz` bridging VHF and S-band; used in legacy beacons, amateur satellites, and ancillary telemetry links. | Ch. 11, App. A |
 | **UHI** | Urban Heat Island | Elevated urban land-surface and canopy-air temperatures relative to surrounding vegetated rural areas, mapped extensively with Landsat thermal bands. | Ch. 16 |
 | **UN** | United Nations | International body codifying the 1967 Outer Space Treaty and 1986 Principles Relating to Remote Sensing of the Earth from Space. | Ch. 2, 3, 19 |
 | **URI** | Uniform Resource Identifier | Standardized string unambiguously naming cloud-hosted data resources (e.g., `s3://usgs-landsat/...` or `https://...`). | Ch. 14 |
 | **USB** | Unified S-Band | Integrated Apollo-era NASA RF system combining voice, ranging, telemetry, and commanding onto a single coherent S-band carrier pair. | Ch. 4, 11 |
 | **USDA** | U.S. Department of Agriculture | Federal department co-funding early ERTS agricultural experiments (LACIE) and publishing national Landsat-derived crop layers (NASS CDL). | Ch. 2, 16 |
+| **USFS** | U.S. Forest Service | USDA land-management agency co-operating MTBS, operating NIROPS wildfire thermal flights, and running the FIA national plot network. | Part 0, Ch. 16 |
 | **USGS** | U.S. Geological Survey | Civilian agency within DOI responsible for Landsat ground operations, calibration, Collection 2 archiving, and free public data distribution. | Ch. 1–19 |
 | **UTC** | Coordinated Universal Time | Primary international civil time standard synchronized to atomic clocks with leap seconds, stamping scene acquisition times and orbital epochs. | Ch. 2, 4–7, 9, 13 |
 | **UTM** | Universal Transverse Mercator | Conformal cylindrical map projection dividing Earth into 60 zones ($6^\circ$ longitude each); standard projection for global Landsat Collection 2 scenes. | Ch. 13, 17 |
@@ -521,6 +588,7 @@ Several acronyms recur in unrelated engineering, policy, software, or scientific
 | **VCDU** | Virtual Channel Data Unit | Fixed-length link-layer transfer frame defined in CCSDS AOS (`732.0-B`) encapsulating multiplexed packets for a specific virtual channel. | Ch. 11 |
 | **VCID** | Virtual Channel Identifier | 6-bit header field inside CCSDS transfer frames segregating real-time telemetry, recorded science, and fill frames over one RF link. | Ch. 11 |
 | **VHF** | Very High Frequency | Radio spectrum spanning `30–300 MHz` used for early ERTS-1/Landsat 1–3 omnidirectional command/beacon links and NOAA APT weather satellites. | Ch. 4, 11, App. A |
+| **VHR** | Very High Resolution | Sub-meter to ~4 m optical satellite imagery (e.g., WorldView-3, SkySat, PlanetScope) typically licensed commercially for fine-scale mapping. | Part 0, Ch. 17 |
 | **VIIRS** | Visible Infrared Imaging Radiometer Suite | Moderate-resolution (375 m/750 m) 22-band radiometer aboard Suomi NPP and JPSS extending daily global MODIS-class observation continuity. | Ch. 17 |
 | **Viterbi** | Viterbi Convolutional Decoder | Maximum-likelihood dynamic-programming decoding algorithm recovering bitstreams from rate-1/2 (or punctured) convolutional FEC codes. | Ch. 11 |
 | **VNIR** | Visible and Near-Infrared | Reflective solar spectrum spanning roughly `0.4–1.1 μm`, encompassing human-visible colors plus near-infrared vegetation reflectance. | Ch. 9, 17, 18 |
