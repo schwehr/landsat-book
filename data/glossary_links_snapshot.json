@@ -1,9 +1,9 @@
 {
   "counts": {
-    "gcmd": 125,
-    "rows_with_any_link": 299,
-    "total_links": 510,
-    "wikipedia": 279,
+    "gcmd": 130,
+    "rows_with_any_link": 310,
+    "total_links": 522,
+    "wikipedia": 286,
     "wiktionary": 106
   },
   "entries": {
@@ -21,6 +21,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "ACCA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "ACDS": {
       "gcmd": null,
       "wikipedia": {
@@ -28,6 +33,11 @@
         "title": "Spacecraft attitude determination and control",
         "url": "https://en.wikipedia.org/wiki/Spacecraft_attitude_determination_and_control"
       },
+      "wiktionary": null
+    },
+    "ACN": {
+      "gcmd": null,
+      "wikipedia": null,
       "wiktionary": null
     },
     "ACS": {
@@ -79,6 +89,11 @@
         "title": "Albers projection",
         "url": "https://en.wiktionary.org/wiki/Albers_projection"
       }
+    },
+    "AEM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "AERONET": {
       "gcmd": {
@@ -239,6 +254,16 @@
       },
       "wiktionary": null
     },
+    "ASTER GED": {
+      "gcmd": {
+        "label": "ASTER GED",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/3a7e051c-befd-4904-a36e-9e720b9471b8",
+        "uuid": "3a7e051c-befd-4904-a36e-9e720b9471b8"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "ATK": {
       "gcmd": null,
       "wikipedia": {
@@ -330,6 +355,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "B2B": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "BAE": {
       "gcmd": null,
       "wikipedia": {
@@ -362,6 +392,15 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "BIH": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "International Time Bureau",
+        "url": "https://en.wikipedia.org/wiki/International_Time_Bureau"
+      },
+      "wiktionary": null
+    },
     "BNC": {
       "gcmd": null,
       "wikipedia": {
@@ -384,6 +423,11 @@
       "wiktionary": null
     },
     "BOL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "BPF": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -685,6 +729,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "CMGDEM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "CMOS": {
       "gcmd": null,
       "wikipedia": {
@@ -829,6 +878,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "CRaM": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "CSDA": {
       "gcmd": {
         "label": "CSDA",
@@ -855,6 +909,16 @@
         "title": "calibration",
         "url": "https://en.wiktionary.org/wiki/calibration"
       }
+    },
+    "CalCR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ChKur": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "CryoSat-2": {
       "gcmd": {
@@ -893,6 +957,11 @@
         "title": "direct current",
         "url": "https://en.wiktionary.org/wiki/direct_current"
       }
+    },
+    "DCRS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "DDV": {
       "gcmd": null,
@@ -1023,6 +1092,15 @@
         "title": "DOI",
         "url": "https://en.wiktionary.org/wiki/DOI"
       }
+    },
+    "DOQ": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "",
+        "title": "Digital orthophoto quadrangle",
+        "url": "https://en.wikipedia.org/wiki/Digital_orthophoto_quadrangle"
+      },
+      "wiktionary": null
     },
     "DOS": {
       "gcmd": null,
@@ -1245,6 +1323,11 @@
       },
       "wiktionary": null
     },
+    "EPICS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "EROS": {
       "gcmd": {
         "label": "DOI/USGS/EROS",
@@ -1297,6 +1380,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "ESUN": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "ET": {
       "gcmd": {
         "label": "EVAPOTRANSPIRATION",
@@ -1335,6 +1423,11 @@
         "title": "Landsat 7",
         "url": "https://en.wikipedia.org/wiki/Landsat_7"
       },
+      "wiktionary": null
+    },
+    "ETOPO5": {
+      "gcmd": null,
+      "wikipedia": null,
       "wiktionary": null
     },
     "EULA": {
@@ -1393,6 +1486,16 @@
         "title": "FAO",
         "url": "https://en.wiktionary.org/wiki/FAO"
       }
+    },
+    "FASC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "FASCAL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "FCC": {
       "gcmd": null,
@@ -1511,12 +1614,26 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "FRB": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "FSA": {
       "gcmd": null,
       "wikipedia": {
         "description": "Agency of the US Department of Agriculture",
         "title": "Farm Service Agency",
         "url": "https://en.wikipedia.org/wiki/Farm_Service_Agency"
+      },
+      "wiktionary": null
+    },
+    "FWHM": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Concept in statistics and wave theory",
+        "title": "Full width at half maximum",
+        "url": "https://en.wikipedia.org/wiki/Full_width_at_half_maximum"
       },
       "wiktionary": null
     },
@@ -1657,6 +1774,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "GEOS FP-IT": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "GEOSS": {
       "gcmd": {
         "label": "GEOSS",
@@ -1712,12 +1834,22 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "GLAMR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "GLO-30": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
     },
     "GLS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "GLS2000": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -1901,6 +2033,30 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "HDF-EOS": {
+      "gcmd": {
+        "label": "HDF-EOS",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/7bd3e828-b70a-44cd-a222-222285cb862c",
+        "uuid": "7bd3e828-b70a-44cd-a222-222285cb862c"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "HDF5": {
+      "gcmd": {
+        "label": "HDF5",
+        "scheme": "DataFormat",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/DataFormat/1c406abc-104d-4517-96b8-dbbcf515f00f",
+        "uuid": "1c406abc-104d-4517-96b8-dbbcf515f00f"
+      },
+      "wikipedia": {
+        "description": "Set of file formats",
+        "title": "Hierarchical Data Format",
+        "url": "https://en.wikipedia.org/wiki/Hierarchical_Data_Format"
+      },
+      "wiktionary": null
+    },
     "HLS": {
       "gcmd": {
         "label": "HLS",
@@ -1962,6 +2118,11 @@
         "title": "HyMap",
         "url": "https://en.wikipedia.org/wiki/HyMap"
       },
+      "wiktionary": null
+    },
+    "IAD": {
+      "gcmd": null,
+      "wikipedia": null,
       "wiktionary": null
     },
     "IAS": {
@@ -2047,6 +2208,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "IIQS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "IM": {
       "gcmd": null,
       "wikipedia": null,
@@ -2084,6 +2250,11 @@
       "wiktionary": null
     },
     "IPF": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ISCCP-D2": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -2264,12 +2435,22 @@
       },
       "wiktionary": null
     },
+    "L0R / L1R": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "L1GS / L1GT / L1TP": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
     },
     "L2SP": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "L2SR": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -2286,6 +2467,11 @@
         "title": "Leaf area index",
         "url": "https://en.wikipedia.org/wiki/Leaf_area_index"
       },
+      "wiktionary": null
+    },
+    "LAM": {
+      "gcmd": null,
+      "wikipedia": null,
       "wiktionary": null
     },
     "LCLU": {
@@ -2312,6 +2498,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "LCR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "LDCM": {
       "gcmd": {
         "label": "LDCM",
@@ -2324,6 +2515,11 @@
         "title": "Landsat 8",
         "url": "https://en.wikipedia.org/wiki/Landsat_8"
       },
+      "wiktionary": null
+    },
+    "LDCMLUT": {
+      "gcmd": null,
+      "wikipedia": null,
       "wiktionary": null
     },
     "LDPC": {
@@ -2382,6 +2578,11 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "LMIN": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "LMOC": {
       "gcmd": null,
       "wikipedia": null,
@@ -2399,7 +2600,22 @@
         "url": "https://en.wiktionary.org/wiki/line_of_sight"
       }
     },
+    "LP DAAC": {
+      "gcmd": {
+        "label": "LP DAAC",
+        "scheme": "providers",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/providers/5612b95e-cc41-4286-9946-e78506f70f59",
+        "uuid": "5612b95e-cc41-4286-9946-e78506f70f59"
+      },
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "LPGS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "LPS": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -2450,6 +2666,11 @@
         "url": "https://en.wiktionary.org/wiki/Sun-synchronous_orbit"
       }
     },
+    "LXR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "LaSRC": {
       "gcmd": null,
       "wikipedia": null,
@@ -2472,6 +2693,21 @@
     },
     "MACS": {
       "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ME": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "MERRA-2": {
+      "gcmd": {
+        "label": "MERRA-2",
+        "scheme": "projects",
+        "url": "https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/7583957b-e902-4daf-a2b9-81b65c3f3b8f",
+        "uuid": "7583957b-e902-4daf-a2b9-81b65c3f3b8f"
+      },
       "wikipedia": null,
       "wiktionary": null
     },
@@ -2800,6 +3036,20 @@
       },
       "wiktionary": null
     },
+    "NEN": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Commercial orbital communications network",
+        "title": "Near Earth Network",
+        "url": "https://en.wikipedia.org/wiki/Near_Earth_Network"
+      },
+      "wiktionary": null
+    },
+    "NEOG": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "NEON": {
       "gcmd": null,
       "wikipedia": {
@@ -2857,6 +3107,11 @@
       },
       "wiktionary": null
     },
+    "NISN": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "NIST": {
       "gcmd": {
         "label": "DOC/NIST",
@@ -2873,6 +3128,11 @@
         "title": "NIST",
         "url": "https://en.wiktionary.org/wiki/NIST"
       }
+    },
+    "NLAPS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "NLCD": {
       "gcmd": null,
@@ -2971,6 +3231,11 @@
       "wiktionary": null
     },
     "ODC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "ODL": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -3102,6 +3367,16 @@
         "title": "PAR",
         "url": "https://en.wiktionary.org/wiki/PAR"
       }
+    },
+    "PASC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "PCD": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "PCM": {
       "gcmd": null,
@@ -3335,6 +3610,11 @@
         "url": "https://en.wiktionary.org/wiki/request_for_proposal"
       }
     },
+    "RLUT": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "RMS / RMSE": {
       "gcmd": null,
       "wikipedia": {
@@ -3412,6 +3692,15 @@
       },
       "wiktionary": null
     },
+    "SAA / SZA": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "Angle between the zenith and the centre of the Sun's disc",
+        "title": "Solar zenith angle",
+        "url": "https://en.wikipedia.org/wiki/Solar_zenith_angle"
+      },
+      "wiktionary": null
+    },
     "SAM": {
       "gcmd": null,
       "wikipedia": null,
@@ -3482,6 +3771,16 @@
       "wikipedia": null,
       "wiktionary": null
     },
+    "SCR": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SCS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "SDB": {
       "gcmd": null,
       "wikipedia": {
@@ -3533,12 +3832,32 @@
         "url": "https://en.wiktionary.org/wiki/SI"
       }
     },
+    "SIQS": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SIRU": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "SLC": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
     },
+    "SLCA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "SLI": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
+    "SLS": {
       "gcmd": null,
       "wikipedia": null,
       "wiktionary": null
@@ -3639,6 +3958,11 @@
         "title": "SRTM",
         "url": "https://en.wiktionary.org/wiki/SRTM"
       }
+    },
+    "SR_QA_AEROSOL": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
     },
     "SSEBop": {
       "gcmd": null,
@@ -3984,6 +4308,11 @@
       },
       "wiktionary": null
     },
+    "TMC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "TOA": {
       "gcmd": {
         "label": "TOP OF ATMOSPHERE (TOA) REFLECTANCE",
@@ -4194,6 +4523,11 @@
         "url": "https://en.wiktionary.org/wiki/UTM"
       }
     },
+    "VAA / VZA": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "VCDU": {
       "gcmd": null,
       "wikipedia": null,
@@ -4241,6 +4575,15 @@
         "description": "Portion of the electromagnetic spectrum between 400–1100 nm",
         "title": "VNIR",
         "url": "https://en.wikipedia.org/wiki/VNIR"
+      },
+      "wiktionary": null
+    },
+    "VSFB": {
+      "gcmd": null,
+      "wikipedia": {
+        "description": "United States Space Force Base in Santa Barbara County, California",
+        "title": "Vandenberg Space Force Base",
+        "url": "https://en.wikipedia.org/wiki/Vandenberg_Space_Force_Base"
       },
       "wiktionary": null
     },
@@ -4351,6 +4694,11 @@
       },
       "wiktionary": null
     },
+    "bLMOC": {
+      "gcmd": null,
+      "wikipedia": null,
+      "wiktionary": null
+    },
     "eeMETRIC": {
       "gcmd": null,
       "wikipedia": null,
@@ -4389,7 +4737,7 @@
   },
   "gcmd_keyword_version": "25.5",
   "gcmd_revision": "2026-12-22T14:40:38.794Z",
-  "row_count": 464,
+  "row_count": 523,
   "source": "NASA GCMD KMS v25.5 + en.wiktionary.org + en.wikipedia.org MediaWiki APIs",
-  "verified_utc": "2026-12-30T17:04:11Z"
+  "verified_utc": "2026-12-30T17:30:17Z"
 }

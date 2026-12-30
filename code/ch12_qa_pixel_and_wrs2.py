@@ -216,6 +216,33 @@ def decode_qa_radsat(value: int, sensor: str = "L8-9") -> dict[str, object]:
     }
 
 
+SR_QA_AEROSOL_LEVELS: dict[int, str] = {
+    0: "Climatology",
+    1: "Low",
+    2: "Medium",
+    3: "High",
+}
+
+
+def decode_sr_qa_aerosol(value: int) -> dict[str, object]:
+    """Decode an 8-bit Collection 2 ``SR_QA_AEROSOL`` pixel (LSDS-2082 Table 6-4)."""
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise TypeError(f"SR_QA_AEROSOL must be an int, got {type(value).__name__}.")
+    if not (0 <= value <= 0xFF):
+        raise ValueError(f"SR_QA_AEROSOL must be in [0, 255], got {value}.")
+    level_code = (value >> 6) & 0b11
+    return {
+        "raw": value,
+        "binary": f"{value:08b}",
+        "fill": bool((value >> 0) & 1),
+        "valid_aerosol_retrieval": bool((value >> 1) & 1),
+        "water": bool((value >> 2) & 1),
+        "interpolated_aerosol": bool((value >> 5) & 1),
+        "aerosol_level": level_code,
+        "aerosol_level_label": SR_QA_AEROSOL_LEVELS[level_code],
+    }
+
+
 # ---------------------------------------------------------------------------
 # WRS-2 Ground-Track Phase & Nominal Timing Helpers (Landsat 4-9)
 # ---------------------------------------------------------------------------

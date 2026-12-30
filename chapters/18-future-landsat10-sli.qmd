@@ -153,17 +153,17 @@ By flying **five TIR bands** spanning 8.175–12.275 µm—including three **AST
 ::: {.callout-note}
 ## Mathematical Deep Dive: Why Five TIR Bands Unlock TES
 
-After atmospheric correction removes upwelling path radiance ($L_{\mathrm{up},i}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$) and divides out atmospheric transmittance ($\tau_i$, dimensionless) while modeling downwelling sky radiance ($L_{\mathrm{down},i}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$), each LandIS thermal band $i \in \{22,\dots,26\}$ yields surface-leaving spectral radiance:
+After atmospheric correction removes upwelling path radiance ($L_{\mathrm{up},i}$, $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$) and divides out atmospheric transmittance ($\tau_i$, dimensionless) while modeling downwelling sky radiance ($L_{\mathrm{down},i}$, $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$), each LandIS thermal band $i \in \{22,\dots,26\}$ yields surface-leaving spectral radiance:
 
 $$L_{\mathrm{surf},i} = \varepsilon_i\, B(\lambda_i, T_s) + (1 - \varepsilon_i)\, L_{\mathrm{down},i}$$ {#eq-ch18-tes-radiance}
 
 | Symbol | Quantity | SI / Standard Units |
 |:---|:---|:---|
-| $L_{\mathrm{surf},i}$ | Atmospherically corrected surface-leaving spectral radiance in band $i$ | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_{\mathrm{surf},i}$ | Atmospherically corrected surface-leaving spectral radiance in band $i$ | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
 | $\varepsilon_i$ | Band-effective surface emissivity in band $i$ ($0 < \varepsilon_i \le 1$) | Dimensionless |
-| $B(\lambda_i, T_s)$ | Planck blackbody spectral radiance at effective wavelength $\lambda_i$ and temperature $T_s$ | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
-| $L_{\mathrm{down},i}$ | Downwelling atmospheric thermal radiance reaching the surface | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
-| $\lambda_i$ | Effective center wavelength of LandIS TIR band $i$ | $\mathrm{\mu m}$ |
+| $B(\lambda_i, T_s)$ | Planck blackbody spectral radiance at effective wavelength $\lambda_i$ and temperature $T_s$ | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
+| $L_{\mathrm{down},i}$ | Downwelling atmospheric thermal radiance reaching the surface | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
+| $\lambda_i$ | Effective center wavelength of LandIS TIR band $i$ | $\mu\mathrm{m}$ |
 | $T_s$ | Land surface thermodynamic temperature | $\mathrm{K}$ |
 
 With 5 bands, there are 5 measurements and 6 unknowns ($\varepsilon_{22},\dots,\varepsilon_{26}, T_s$). The **TES algorithm** [@gillespie1998tes] supplies the missing sixth constraint empirically: using normalized spectral shapes (Normalized Emissivity Method and Ratio modules), it computes the **Minimum–Maximum Difference (MMD)** across the 5 relative emissivities and relates MMD to absolute minimum emissivity via a laboratory-calibrated regression ($\varepsilon_{\min} = 0.994 - 0.687\,\mathrm{MMD}^{0.737}$ for canonical ASTER bands; band-specific coefficients will be re-derived for LandIS). Solving dynamically for both $T_s$ and the 5-band emissivity spectrum reduces temperature bias over arid soils, deserts, and urban minerals while directly mapping quartz, feldspars, carbonates, and volcanic $\mathrm{SO_2}$ plumes.

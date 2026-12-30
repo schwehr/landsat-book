@@ -62,8 +62,8 @@ In the MSS whiskbroom scanner ($N_{\mathrm{det}} = 1$ per cross-track pixel, $\s
 
 **SNR** ($\mathrm{SNR} = S / \sigma_N$) compares mean signal $S$ to root-mean-square (**RMS**) noise $\sigma_N$. Calibration teams express noise floors directly in physical units:
 
-- **Noise-Equivalent Differential Radiance ($\mathrm{NE\Delta L}$):** The smallest change in spectral radiance ($\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$) equal to RMS noise ($\mathrm{SNR} = L / \mathrm{NE\Delta L}$).
-- **Noise-Equivalent Differential Temperature ($\mathrm{NE\Delta T}$):** The smallest blackbody temperature change (in $\mathrm{K}$, typically at $300\,\mathrm{K}$) equal to RMS thermal noise.
+- **Noise-Equivalent Differential Radiance ($\mathrm{NE}\Delta\mathrm{L}$):** The smallest change in spectral radiance ($\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$) equal to RMS noise ($\mathrm{SNR} = L / \mathrm{NE}\Delta\mathrm{L}$).
+- **Noise-Equivalent Differential Temperature ($\mathrm{NE}\Delta\mathrm{T}$):** The smallest blackbody temperature change (in $\mathrm{K}$, typically at $300\,\mathrm{K}$) equal to RMS thermal noise.
 
 An **analog-to-digital converter (ADC)** then rounds detector voltage into $2^b$ integer levels (**quantization** at bit depth $b$): **6-bit** (`0–63` DN, MSS raw telemetry) [@norwood1972mss], **8-bit** (`0–255` DN, TM/ETM+), **12-bit** (`0–4,095` DN, Landsat 8 OLI/TIRS), and **14-bit** (`0–16,383` DN, Landsat 9 OLI-2/TIRS-2). Higher bit depth preserves dark water and bright cloud detail simultaneously without clipping.
 
@@ -72,7 +72,7 @@ An **analog-to-digital converter (ADC)** then rounds detector voltage into $2^b$
 To free a bound electron inside a photocathode or semiconductor, an incident photon's energy must equal or exceed the material's work-function or bandgap threshold $E_g$:
 
 $$
-E_{\mathrm{ph}} = \frac{h c}{\lambda} \ge E_g \implies \lambda_c = \frac{h c}{E_g} \approx \frac{1.24\,\mathrm{eV\cdot\mu m}}{E_g}
+E_{\mathrm{ph}} = \frac{h c}{\lambda} \ge E_g \implies \lambda_c = \frac{h c}{E_g} \approx \frac{1.24\,\mathrm{eV}\cdot\mu\mathrm{m}}{E_g}
 $$ {#eq-ch08-bandgap}
 
 | Symbol | Quantity | SI Units |
@@ -188,8 +188,8 @@ $$ {#eq-ch08-radcal}
 
 | Symbol | Quantity | SI / Standard Units |
 |:---|:---|:---|
-| $L_\lambda$ | At-sensor spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
-| $L_{\min,\lambda},\, L_{\max,\lambda}$ | Post-calibration spectral radiance endpoints | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_\lambda$ | At-sensor spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
+| $L_{\min,\lambda},\, L_{\max,\lambda}$ | Post-calibration spectral radiance endpoints | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
 | $Q_{\mathrm{cal}}$ | Calibrated integer pixel value | Dimensionless DN |
 | $Q_{\mathrm{cal,min}},\, Q_{\mathrm{cal,max}}$ | Minimum and maximum quantized calibrated pixel values | Dimensionless DN |
 :::

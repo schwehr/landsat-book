@@ -170,13 +170,15 @@ Tracing Landsat hardware to contemporary corporate owners illuminates how instit
 | **Feb 11, 2013** | **Landsat 8 (LDCM) launch** | Launch | Atlas V 401; debuts LEOStar-3 bus, Ball OLI & GSFC QWIP TIRS | @mann2012ascent; @roy2014landsat8 |
 | **Mar 29–30, 2013** | Landsat 7–8 underfly | Cal/Val | Cross-calibrates whiskbroom ETM+ to pushbroom OLI/TIRS | @mann2012ascent; @eoportal_landsat8 |
 | **Jun 5, 2013** | **Landsat 5 decommissioned** | End-of-Life | Final command after 29 yr, 3 mo, 4 d (Guinness record, Feb 2013) | @usgs_l5_decomm_2013; @nasa_l5_guinness_2013 |
-| **Dec 2014–Nov 2015** | Landsat 8 TIRS SSM anomalies | Anomaly | Side-B electronics switch (Mar 2015); encoder off / Mode-0 (Nov 3, 2015) | @usgs_tirs_ssm2015; @montanaro2014stray |
+| **Dec 2014–Apr 2016** | Landsat 8 TIRS Scene Select Mirror (SSM) anomalies | Anomaly | Side-A spike (Dec 19, 2014); Side-B switch (Mar 2, 2015); Mode-0 encoder off (Nov 1–2, 2015); reprocessing done Apr 25, 2016 | @usgs_tirs_ssm2015; @usgs2019l8handbook |
 | **Mar 2015** | **`landsat-pds` public S3 launch** | Cloud / Data | Planet, Development Seed, and AWS launch anonymous L8 Collection 1 bucket | @aws_usgs_landsat |
-| **Sep 27, 2016** | **NASA–DOI SLI MOU & Collection 1** | Policy / Data | Formalizes Sustainable Land Imaging; Collection 1 rollout (2016–2017) | @usgs_sli_mou_2016; @usgs_collection2_release |
+| **Sep 27, 2016** | **NASA–DOI SLI Memorandum of Understanding (MOU) & Collection 1** | Policy / Data | Formalizes Sustainable Land Imaging (SLI); Collection 1 rollout (2016–2017) | @usgs_sli_mou_2016; @usgs_collection2_release |
+| **Feb 2017** | TIRS Stray Light Correction (SLCA) | Cal/Val | Operational algorithm cuts Band 10/11 residual bias from $2.1/4.4\,\mathrm{K}$ to $0.3/0.19\,\mathrm{K}$ | @gerace2017stray; @usgs2019l8handbook |
+| **Nov 25, 2019** | ETM+ Calibration Lamp 1 failure | Anomaly | Redundant internal calibrator lamp sustains radiometric trending | @usgs2024l7handbook |
 | **Mar 9, 2020** | **100 millionth free scene download** | Milestone | Average one scene every 3.6 s since Oct 2008 | @usgs_100m_2020 |
 | **Dec 1, 2020** | **Landsat Collection 2 released** | Data | Adds AWS `usgs-landsat` cloud access, global Level-2 (L2) SR/ST, improved absolute geolocation | @usgs_collection2_release; @crawford2023c2 |
 | **Jul 1, 2021** | **`landsat-pds` bucket retired** | Cloud / Data | Legacy L8 Collection 1 bucket shut down ahead of Collection 1 retirement | @aws_usgs_landsat |
-| **Sep 27, 2021** | **Landsat 9 launch** | Launch | Atlas V 401; OLI-2 (14-bit), Class B TIRS-2; **L8–L9 underfly** Nov 11–17 | @masek2020landsat9; @gross2022underfly |
+| **Sep 27, 2021** | **Landsat 9 launch** | Launch | Atlas V 401; OLI-2 (14-bit), Class B TIRS-2; **First Light** Oct 31; **L8–L9 underfly** Nov 11–17 (core Table A-2: Nov 12–16, 100% Nov 14) | @masek2020landsat9; @gross2022underfly; @usgs2022l9handbook |
 | **Dec 31, 2021** | Collection 1 forward processing ends | Data | All new scenes generated exclusively in Collection 2 | @crawford2023c2 |
 | **May 5, 2022** | Landsat 7 lowered to 697 km ESM | Operations | Extended Science Mission begins below 705 km constellation | @usgs_l7_esm; @usgs2024l7handbook |
 | **Dec 30, 2022** | Collection 1 retired | Data | Archive transitions wholly to Collection 2 standards | @usgs_collection2_release; @crawford2023c2 |

@@ -107,6 +107,13 @@ def test_ch12_qa_pixel_and_wrs2():
     assert pid.wrs_path == eid.wrs_path == 44
     assert pid.wrs_row == eid.wrs_row == 34
     assert pid.acquisition_date == eid.acquisition_date
+    # LSDS-2082 Table 6-4 SR_QA_AEROSOL: valid low aerosol = bit1 (2) | level=1<<6 (64) = 66
+    aer = mod.decode_sr_qa_aerosol(66)
+    assert aer["valid_aerosol_retrieval"] is True and aer["fill"] is False
+    assert aer["aerosol_level"] == 1 and aer["aerosol_level_label"] == "Low"
+    aer_water_high = mod.decode_sr_qa_aerosol((3 << 6) | (1 << 5) | (1 << 2))
+    assert aer_water_high["water"] is True and aer_water_high["interpolated_aerosol"] is True
+    assert aer_water_high["aerosol_level_label"] == "High"
 
 
 def test_ch13_geolocation_raycast():

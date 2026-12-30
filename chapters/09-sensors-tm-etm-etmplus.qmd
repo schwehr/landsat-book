@@ -73,16 +73,16 @@ The out-of-order numbering of **Band 7 ($2.08\text{–}2.35\,\mu\mathrm{m}$)** r
 
 | Band | Regime | TM ($\mu\mathrm{m}$) | TM GSD / Det. (Mat.) | ETM+ ($\mu\mathrm{m}$) | ETM+ GSD / Det. (Mat.) | Primary Application |
 |:---:|:---|:---|:---|:---|:---|:---|
-| **1** | Blue | $0.45\text{–}0.52$ | $30\,\mathrm{m}$ / $16$ Si | $0.45\text{–}0.52$ | $30\,\mathrm{m}$ / $16$ Si | Bathymetry, soil/veg. |
-| **2** | Green | $0.52\text{–}0.60$ | $30\,\mathrm{m}$ / $16$ Si | $0.52\text{–}0.60$ | $30\,\mathrm{m}$ / $16$ Si | Green reflectance peak |
-| **3** | Red | $0.63\text{–}0.69$ | $30\,\mathrm{m}$ / $16$ Si | $0.63\text{–}0.69$ | $30\,\mathrm{m}$ / $16$ Si | Chlorophyll absorption |
-| **4** | NIR | $0.76\text{–}0.90$ | $30\,\mathrm{m}$ / $16$ Si | $0.77\text{–}0.90$ | $30\,\mathrm{m}$ / $16$ Si | Biomass, land–water |
-| **5** | SWIR-1 | $1.55\text{–}1.75$ | $30\,\mathrm{m}$ / $16$ InSb | $1.55\text{–}1.75$ | $30\,\mathrm{m}$ / $16$ InSb | Leaf/soil water, snow |
-| **7** | SWIR-2 | $2.08\text{–}2.35$ | $30\,\mathrm{m}$ / $16$ InSb | $2.09\text{–}2.35$ | $30\,\mathrm{m}$ / $16$ InSb | Clays, minerals, burn |
-| **6** | TIR | $10.4\text{–}12.5$ | $120\,\mathrm{m}$ / $4$ HgCdTe | $10.4\text{–}12.5$ | $60\,\mathrm{m}$ / $8$ HgCdTe (H+L) | Surface temperature |
-| **8** | Pan | *(absent)* | — | $0.52\text{–}0.90$ | $15\,\mathrm{m}$ / $32$ Si | Pan-sharpening, texture |
+| **1** | Blue | $0.45\text{–}0.52$ | $30\,\mathrm{m}$ / $16$ Si | $0.450\text{–}0.515$ | $30\,\mathrm{m}$ / $16$ Si | Bathymetry, soil/veg. |
+| **2** | Green | $0.52\text{–}0.60$ | $30\,\mathrm{m}$ / $16$ Si | $0.525\text{–}0.605$ | $30\,\mathrm{m}$ / $16$ Si | Green reflectance peak |
+| **3** | Red | $0.63\text{–}0.69$ | $30\,\mathrm{m}$ / $16$ Si | $0.630\text{–}0.690$ | $30\,\mathrm{m}$ / $16$ Si | Chlorophyll absorption |
+| **4** | NIR | $0.76\text{–}0.90$ | $30\,\mathrm{m}$ / $16$ Si | $0.775\text{–}0.900$ | $30\,\mathrm{m}$ / $16$ Si | Biomass, land–water |
+| **5** | SWIR-1 | $1.55\text{–}1.75$ | $30\,\mathrm{m}$ / $16$ InSb | $1.550\text{–}1.750$ | $30\,\mathrm{m}$ / $16$ InSb | Leaf/soil water, snow |
+| **7** | SWIR-2 | $2.08\text{–}2.35$ | $30\,\mathrm{m}$ / $16$ InSb | $2.080\text{–}2.350$ | $30\,\mathrm{m}$ / $16$ InSb | Clays, minerals, burn |
+| **6** | TIR | $10.4\text{–}12.5$ | $120\,\mathrm{m}$ / $4$ HgCdTe | $10.40\text{–}12.50$ | $60\,\mathrm{m}$ / $8$ HgCdTe (H+L) | Surface temperature |
+| **8** | Pan | *(absent)* | — | $0.520\text{–}0.900$ | $15\,\mathrm{m}$ / $32$ Si | Pan-sharpening, texture |
 
-: Spectral bands, ground sample distances (GSD), detector counts, and materials (Si, InSb, HgCdTe) for Landsat 4/5 TM and Landsat 7 ETM+ (snapshot December 30, 2026) [@engel1983tm; @markham1985spectral; @chander2009summary; @usgs2024l7handbook]. Band 7 precedes Band 6 by wavelength. {#tbl-ch09-bands}
+: Spectral bands, ground sample distances (GSD), detector counts, and materials (Si, InSb, HgCdTe) for Landsat 4/5 TM and Landsat 7 ETM+ (ETM+ edges shown as full-width half-maximum [FWHM] values per `LSDS-1927` v3.0; Band 7 is occasionally rounded to $2.09\,\mu\mathrm{m}$ from relative-spectral-response summaries; snapshot December 30, 2026) [@engel1983tm; @markham1985spectral; @chander2009summary; @usgs2024l7handbook]. Band 7 precedes Band 6 by wavelength. {#tbl-ch09-bands}
 
 ### Two-Stage Passive Radiative Cooler and Outgassing Ice Contamination
 
@@ -112,12 +112,12 @@ $$ {#eq-ch09-bt}
 
 | Symbol | Quantity | SI Units |
 |:---|:---|:---|
-| $L_\lambda$ | At-sensor TOA spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_\lambda$ | At-sensor TOA spectral radiance | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
 | $Q_{\mathrm{cal}}$ | Quantized calibrated pixel value (DN, $0\text{–}255$ or $1\text{–}255$) | dimensionless |
-| $L_{\min,\lambda}, L_{\max,\lambda}$ | Radiance scaled to $Q_{\mathrm{cal,min}}, Q_{\mathrm{cal,max}}$ | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
-| $G_{\mathrm{rescale}}, B_{\mathrm{rescale}}$ | Linear rescaling gain and bias | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}\,DN^{-1}}$, $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$ |
+| $L_{\min,\lambda}, L_{\max,\lambda}$ | Radiance scaled to $Q_{\mathrm{cal,min}}, Q_{\mathrm{cal,max}}$ | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
+| $G_{\mathrm{rescale}}, B_{\mathrm{rescale}}$ | Linear rescaling gain and bias | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}\,DN^{-1}}$, $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$ |
 | $T_B$ | Effective at-satellite brightness temperature | $\mathrm{K}$ |
-| $K_1, K_2$ | Thermal constants: L5 TM ($607.76$, $1260.56$); L7 ETM+ ($666.09$, $1282.71$) | $\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$, $\mathrm{K}$ |
+| $K_1, K_2$ | Thermal constants: L5 TM ($607.76$, $1260.56$); L7 ETM+ ($666.09$, $1282.71$) | $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$, $\mathrm{K}$ |
 
 For ETM+ Band 6, simultaneous Low-gain ($G_{\mathrm{rescale}} \approx 0.067087$, $B_{\mathrm{rescale}} \approx -0.07$) and High-gain ($G_{\mathrm{rescale}} \approx 0.037205$, $B_{\mathrm{rescale}} \approx +3.16$) outputs prevent desert/fire saturation while preserving thermal sensitivity over cool water [@chander2009summary].
 :::
@@ -144,12 +144,20 @@ Under commercial management by the Earth Observation Satellite Company (**EOSAT*
 
 Following the Land Remote Sensing Policy Act of 1992 (**P.L. 102-555**, Chapter 3), **Raytheon SBRS** upgraded ETM into **ETM+** [@williams1999overview; @goward2001landsat7; @usgs2024l7handbook]. Retaining the $40.6\,\mathrm{cm}$ $f/6$ Ritchey–Chrétien telescope, $6.997\,\mathrm{Hz}$ bidirectional scan mirror, and passive cooler ($91.4\,\mathrm{K}$ cold stage, $134\,\mathrm{K}$ intermediate stage, $318\,\mathrm{K}$ outgas heater [@usgs2024l7handbook]), ETM+ added:
 
-- **60 m Thermal Band 6:** Eight HgCdTe detectors ($85\,\mu\mathrm{rad}$ IFOV) halved TM's $120\,\mathrm{m}$ thermal footprint while **simultaneously acquiring High-gain (6H) and Low-gain (6L) 8-bit streams** on every scene [@usgs2024l7handbook; @barsi2003thermal].
-- **150 Mbps Aggregate Output:** Dual $75\,\mathrm{Mbps}$ streams feeding the $378\,\mathrm{Gbit}$ Solid State Recorder (**SSR**) and steerable X-band transmitters (Chapter 6) [@usgs2024l7handbook].
+- **60 m Thermal Band 6:** Eight HgCdTe detectors ($85\,\mu\mathrm{rad}$ IFOV) halved TM's $120\,\mathrm{m}$ thermal footprint while **simultaneously acquiring High-gain (6H) and Low-gain (6L) 8-bit streams** on every scene [@usgs2024l7handbook; @barsi2003thermal]. Optical upgrades included **ion-assisted deposition (IAD)** spectral filters (preventing TM-style outgassing band shifts), a $0.5\times$ $f/3.0$ Al+SiO relay lens, and a hygroscopic graphite-epoxy laminate telescope structure supporting a $40.64\,\mathrm{cm}$ outer / $16.66\,\mathrm{cm}$ inner Ultra-Low Expansion (**ULE**) glass enhanced-silver primary mirror ($1,020\,\mathrm{cm^2}$ clear area) [@usgs2024l7handbook]. Pre-launch characterization combined a $100\,\mathrm{cm}$ **Spherical Integrating Source (`SIS100`)** shared with Terra MODIS (August 1997), a $122\,\mathrm{cm}$ ($48\,\mathrm{in}$) **SIS**, a **Thematic Mapper Calibrator (TMC)** thermal-vacuum collimator, a Bench Test Cooler (**BTC**) at $105\,\mathrm{K}$, National Institute of Standards and Technology (**NIST**) **Landsat Transfer Radiometer (LXR)** traceability, and an internal Band 6 view-factor model covering five emissive surfaces (SLC, central baffle, secondary/mask, primary/mask, and scan mirror) [@usgs2024l7handbook].
+- **150 Mbps Aggregate Output & Timing Formats 1/2:** Dual $75\,\mathrm{Mbps}$ streams fed the $378\,\mathrm{Gbit}$ Solid State Recorder (**SSR**) and steerable X-band transmitters (Chapter 6) [@usgs2024l7handbook]. An **Auxiliary Electronics Module (AEM)** digitized each scan (one major frame) into **$6,313$ nominal minor frames of $85$ 8-bit words** (`16` groups of `5` words + `4` Band 6 words + `1` spare; minor frame `0` = Scan Line Start [**SLS**], next `6` = time code) split across **Format 1** (Bands `1–5` + **6L**) and **Format 2** (Bands `7–8` + **6H**)—explaining why dropped transmission lines strike those two groups independently [@usgs2024l7handbook].
 - **Three-Tier Calibration Suite:** To meet its **$<5\%$ absolute reflective radiometric accuracy** specification (achieving $\sim 3\text{–}5\%$ in orbit [@markham2004etmplus; @markham2012forty]), ETM+ combined three onboard systems [@usgs2024l7handbook; @markham2004etmplus]:
-  1. **Internal Calibrator (IC):** Two redundant tungsten lamps, shutter flag, and cavity blackbody executing per-scan checks [@usgs2024l7handbook].
-  2. **Partial Aperture Solar Calibrator (PASC):** Reduced-aperture auxiliary optics imaging the Sun directly (~daily) without saturating detectors [@markham2004etmplus].
-  3. **Full Aperture Solar Calibrator (FASC):** A white-painted diffuser plate on the inner aperture door, deployed roughly monthly near the northern terminator to illuminate the *entire* telescope and scan mirror with diffuse sunlight [@markham2004etmplus; @usgs2024l7handbook].
+  1. **Internal Calibrator (IC):** Two voltage-regulated tungsten lamps (4 states vs. TM's 3 radiance-stabilized lamps / 8 states; **Lamp 1 failed November 25, 2019**), sapphire light pipes, shutter flag ($8.2\,\mathrm{ms}$ / $750\text{-px}$ obscuration), toroidal mirror, and cavity blackbody at **`30°C`, `37°C`, and `46°C`** setpoints [@usgs2024l7handbook].
+  2. **Partial Aperture Solar Calibrator (PASC):** Permanently obscuring $\sim 0.5\%$ of the aperture via four facets (uncoated silica + $45^\circ$ mirror + $\sim 4\,\mathrm{mm}$ aperture), imaging the Sun every 17–29 orbits (`17` through Mar 2007; `25` Sep 2007–Jul 2015; `29` thereafter). On-orbit PASC performance was **anomalous**, partly reflecting a **$20^\circ$ vs. prescribed $18^\circ$ declination misalignment** [@usgs2024l7handbook].
+  3. **Full Aperture Solar Calibrator (FASC):** A $51\,\mathrm{cm}$ **YB71** (zinc orthotitanate inorganic white thermal-control paint) diffuser plate tilted $23.5^\circ$ from nadir on the inner aperture door, deployed roughly monthly near the northern terminator ($90^\circ\text{–}67^\circ$ solar zenith angle [**SZA**]) to fill the central $1,000$ pixels ($<1.5\%/\mathrm{yr}$ reflectance trend; $\sim 1^\circ$ panel-angle bias) [@markham2004etmplus; @usgs2024l7handbook].
+
+### On-Orbit Gain Strategy, `-4 s` Command Offset, and Artifact Taxonomy
+
+Unlike TM's fixed gains, ETM+ commanded High (`H`) or Low (`L`, $\sim 1.5\times$ wider dynamic range) gain per reflective band (B6 fixed `LH`, B8 fixed `L`) based on land-cover class and solar elevation (permanent **July 13, 2000** rules spanning Land, Desert [B1–3 low $>28^\circ$, B4 $>45^\circ$, B5/7 $>38^\circ$], Ice/Snow [B1–3 $>19^\circ$, B4 $>31^\circ$], Water/Coral Reefs, and Volcano/Night [`HHHHLLHLL`, ordered `123456678` repeating Format 1/2 Band 6]), refined in April 2001 (Mediterranean) and May 2002 (flywheel/cloudy scenes) [@usgs2024l7handbook].
+
+Minimum saturation radiances—the lowest guaranteed non-saturating upper limit ($L_{\max}$, Low / High, $\mathrm{W\,m^{-2}\,sr^{-1}}\,\mu\mathrm{m^{-1}}$, Table 3-1 of `LSDS-1927`)—are B1 `285.7/190.0`, B2 `291.3/193.7`, B3 `225.0/149.6`, B4 `225.0/149.6`, B5 `47.30/31.50`, B6 `17.21/12.78`, B7 `16.70/11.10`, and B8 `235.0/156.3`. Because gain-switch execution takes $0.1\,\mathrm{s/band} \times 8\text{ bands} = 0.8\,\mathrm{s}$ plus $1\,\mathrm{s}$ quantization and scene-center drift ($23.92 \pm 0.09\,\mathrm{s}$), controllers adopted a permanent **`-4 s` command offset** on **August 2, 1999** to keep switches out of scene centers [@usgs2024l7handbook]. During early **tandem cross-calibration with Landsat 5** (**June 1–4, 1999**, L7 at $699\,\mathrm{km}$ flying $10\text{–}30\,\mathrm{min}$ separation), $791$ matching scenes ($\sim 400$ usable pairs) were acquired; cross-calibration updates derived from two primary pairs—Railroad Valley Playa (NV, June 1) and Niobrara (NE, June 2)—exhibited **$1.6\%$ average repeatability** across 12 band cases (negligible in B4 to $\sim 4\%$ in B7) while revealing substantial pre-launch visible-band calibration discrepancies on Landsat 5 TM [@usgs2024l7handbook].
+
+On orbit, ETM+ eliminated TM's **SCS**, reflective **ME**, and permanently **dead detectors** (`0` on L7), though Appendix A of `LSDS-1927` documents five residual phenomena: **$20\,\mathrm{kHz}$ Anomalous Coherent Noise (ACN)** in Bands 1 and 8 (peaking at edges/IC and *reduced* after the May 2003 SLC failure), one **transient ("flaky")** event in Band 6 Detector 6, Side-B-only flat engineering detectors, **dropped Format 1 or 2 scan lines**, and **saturation striping** in gain-change scenes (when high-gain saturated pixels rescaled to low gain fall below DN 255) [@usgs2024l7handbook]. (Note: `LSDS-1927` v3.0 contains serious Table 2-4/2-5/2-7/5-1 errata—including missing minus signs on all 14 reflective minimum radiance [`LMIN`] values; see `BUGS.md` before copying raw handbook tables.)
 
 | Parameter | TM (Landsat 4 & 5) | ETM (Landsat 6, Lost) | ETM+ (Landsat 7) |
 |:---|:---|:---|:---|
@@ -194,8 +202,8 @@ Later, bumper wear degraded the primary scan mirror's optical **Scan Angle Monit
 
 Four generations of **gap-filling algorithms** reconstructed missing SLC-off stripes:
 
-1. **USGS Phase 1 (Single SLC-on Fill, 2004):** Filled gaps using one seasonal pre-2003 **SLC-on** scene via **Localized Linear Histogram Matching (LLHM)**, fitting local gain-and-bias regressions from valid collocated neighbors [@scaramuzza2004slc_phase1].
-2. **USGS Phase 2 (Multi-Scene SLC-off Fill, 2004):** Stacked **multiple post-2003 SLC-off scenes** whose shifted gap phases filled each other's stripes while reducing phenological mismatch and cloud contamination [@scaramuzza2004slc_phase2].
+1. **USGS Phase 1 (Single SLC-on Fill, June 1–November 18, 2004):** Filled gaps using one seasonal pre-2003 **SLC-on** scene via **Localized Linear Histogram Matching (LLHM)**, fitting local gain-and-bias regressions from valid collocated neighbors [@scaramuzza2004slc_phase1; @usgs2024l7handbook].
+2. **USGS Phase 2 (Multi-Scene SLC-off Fill, November 18, 2004–2008):** Stacked **multiple post-2003 SLC-off scenes** whose shifted gap phases filled each other's stripes while reducing phenological mismatch and cloud contamination (routine SLC-off imaging resumed July 14, 2003; no scenes exist for **May 31–July 14, 2003** or **September 3–17, 2003** recovery attempts) [@scaramuzza2004slc_phase2; @usgs2024l7handbook].
 3. **Neighborhood Similar Pixel Interpolator (NSPI, 2011):** Chen et al. [-@chen2011nspi] selected spectrally similar neighboring pixels in an auxiliary scene using distance-weighted linear regression, preserving sharp edges and rapid land-cover changes where LLHM faltered.
 4. **Geostatistical NSPI (GNSPI, 2012):** Zhu et al. [-@zhu2012gnspi] combined NSPI with **ordinary kriging** of spatial residual semivariograms, suppressing striping inside wide 14-pixel edge gaps and providing per-pixel uncertainty estimates.
 

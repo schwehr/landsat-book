@@ -20,6 +20,21 @@ Even perfect atmospheric correction fails when opaque clouds, wispy cirrus, or d
 - **CFMask (USGS C-language operational port):** To achieve deterministic, high-throughput global archive processing inside the U.S. Geological Survey (USGS) Landsat Product Generation System (LPGS), USGS ported Fmask to C as **C Function of Mask (CFMask)** and evaluated it across 96 globally distributed, analyst-interpreted Landsat 8 Biome validation scenes, where CFMask achieved the highest overall accuracy among tested operational algorithms (~89–91%) [@foga2017cfmask]. CFMask populates the bit-packed `QA_PIXEL` quality band in every Landsat Collection 2 scene (Chapter 12) [@crawford2023c2; @usgs2023c2l2guide].
 - **Fmask 4.0 (2019):** Incorporated digital elevation models (DEMs) to separate mountain snow and topographic shadows from clouds, global surface-water occurrence layers to prevent bright turbid water from triggering false cloud alarms, and improved spectral-contextual tests across Landsat 4–8 and Sentinel-2 [@qiu2019fmask4].
 
+### Level-2 Atmospheric Auxiliary Data Inputs
+
+Collection 2 operational SR (LaSRC) and **Surface Temperature (ST)** single-channel retrievals depend on six documented auxiliary sources (`LSDS-2082` Table 7-1 [@usgs2022l9handbook]; see Chapter 12 for historical Automated Cloud Cover Assessment [**ACCA**] and legacy Collection 1 Quality Assessment Band [**`BQA`**] crosswalks, and Chapter 10 for lower-truncation caveats [@usgs2019l8handbook]):
+
+| Auxiliary Dataset | Science Role in Collection 2 L2 | Applicable Era / Notes |
+| :--- | :--- | :--- |
+| **`ETOPO5` (`CMGDEM.hdf`)** | Surface atmospheric pressure / elevation (Earth Topography 5-arcminute grid in Climate Modeling Grid DEM format) | Global CMG grid |
+| **Landsat 8–9 Ratio Map** | Continental aerosol optical-depth retrieval | Band-ratio climatology |
+| **MODIS Fused Daily SR & Aerosol CMG** | Daily ozone and water-vapor inputs | Terra/Aqua fused |
+| **`LDCMLUT`** | Lambertian atmospheric correction lookup table (Landsat Data Continuity Mission Lookup Table) | Precomputed radiative-transfer (**RT**) **LUT** |
+| **`ASTER GED`** | Surface emissivity prior (Advanced Spaceborne Thermal Emission and Reflection Radiometer Global Emissivity Dataset) | Clamped at `0.988` over water |
+| **`GEOS FP-IT` / `MERRA-2`** | Vertical height, humidity, and air-temperature profiles (Goddard Earth Observing System Forward Processing for Instrument Teams; Modern-Era Retrospective analysis for Research and Applications, Version 2) | `GEOS FP-IT` (`2000+`); `MERRA-2` (`1982–1999`, L4–7 only) |
+
+: Landsat Collection 2 Level-2 atmospheric auxiliary inputs (`LSDS-2082` v1.0, Table 7-1; data cutoff: December 30, 2026) [@usgs2022l9handbook]. {#tbl-ch15-atmo-aux}
+
 Despite these advances, thin sub-pixel cumulus, bright urban rooftops, salt flats, and fresh wet snow remain classic failure modes for automated optical masking—making conservative temporal screening essential in downstream time-series algorithms (@sec-ch15-timeseries).
 
 **NASA GCMD Keywords:** *Science:* [ATMOSPHERIC CORRECTION](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e61ddb4c-c5ba-41a0-aadb-6cd912d640fd), [AEROSOL OPTICAL DEPTH/THICKNESS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/61c3b720-abc8-4430-866c-f1da35d2cd0b), [TOP OF ATMOSPHERE (TOA) REFLECTANCE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/c1cb99a3-67a4-4ad8-855a-e98a1e0b23ac), [REFLECTANCE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/f043c0a8-9cee-4c51-bf64-a4aaa34ab75d), [CLOUD BASE HEIGHT](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/1f0765e3-4ea3-42be-8ed5-3e26bdebb219), [CIRRUS REFLECTANCE](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/sciencekeywords/e4b6010e-e618-434e-9562-6376135b85ca); *Instruments:* [MODIS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/instruments/2878f334-35dc-47a7-a3ae-8c5da1adccd3); *Projects:* [LEDAPS](https://gkv-keyword.earthdatacloud.nasa.gov/scheme/projects/4d703a80-e5c6-4476-86f8-81e778d1197c).
