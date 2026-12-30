@@ -5,7 +5,7 @@ project:
 book:
   title: "The Landsat Program: Politics, Engineering, Data Systems, and Global Earth Observation"
   subtitle: "A Comprehensive Academic Reference from ERTS-1 (1972) to Landsat 10"
-  author: "Landsat Reference Book Working Group"
+  author: "Kurt Schwehr"
   date: "2026-12-30"
   output-file: "landsat"
   chapters:
