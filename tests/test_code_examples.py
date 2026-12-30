@@ -130,3 +130,49 @@ def test_ch13_geolocation_raycast():
     dr = mod.relief_displacement(3000.0, theta_view)
     assert 435.0 < dr < 440.0
     assert (ROOT / "figures" / "fig13_geolocation_relief_displacement.png").exists()
+
+
+def test_ch14_cloud_access_examples():
+    mod = _load_module("code/ch14_cloud_access_examples.py", "ch14_cloud_access_examples")
+    pid = "LC08_L2SP_044034_20210815_20210824_02_T1"
+    parsed = mod.parse_c2_product_id(pid)
+    assert parsed.wrs_path == 44 and parsed.wrs_row == 34
+    prefix = mod.resolve_usgs_s3_prefix(pid)
+    assert prefix.startswith("s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2021/044/034/")
+    urls = mod.resolve_cog_urls(pid, "SR_B4.TIF")
+    assert mod.landsatlook_http_to_s3(urls["https_landsatlook_url"]) == urls["s3_uri"]
+    assert mod.s3_to_landsatlook_http(urls["s3_uri"]) == urls["https_landsatlook_url"]
+    assert abs(mod.scale_surface_reflectance(14545) - 0.1999875) < 1e-6
+    assert abs(mod.scale_surface_temperature_k(44180) - 300.0081236) < 1e-5
+    assert mod.qa_pixel_is_clear_l89(21824) is True
+    assert mod.qa_pixel_is_clear_l89(22280) is False
+    ratio = mod.estimate_cog_transfer_ratio()
+    assert ratio["reduction_factor"] > 100.0
+    assert (ROOT / "code" / "gee" / "landsat_c2_composite.js").exists()
+
+
+def test_ch15_indices_and_ccdc():
+    import numpy as np
+    mod = _load_module("code/ch15_indices_and_ccdc.py", "ch15_indices_and_ccdc")
+    nir = np.array([0.42, 0.05])
+    red = np.array([0.04, 0.06])
+    green = np.array([0.05, 0.12])
+    blue = np.array([0.03, 0.08])
+    swir1 = np.array([0.15, 0.03])
+    swir2 = np.array([0.08, 0.02])
+    assert mod.ndvi(nir, red)[0] > 0.8
+    assert np.all(np.isfinite(mod.evi(nir, red, blue)))
+    assert np.all(np.isfinite(mod.savi(nir, red)))
+    assert mod.ndwi(green, nir)[1] > 0.0
+    assert mod.mndwi(green, swir1)[1] > 0.0
+    assert mod.nbr(nir, swir2)[0] > 0.6
+    assert mod.ndsi(green, swir1)[1] > 0.5
+    tm_stack = np.vstack([blue, green, red, nir, swir1, swir2])
+    tct_tm = mod.tasseled_cap_tm(tm_stack)
+    assert {"brightness", "greenness", "wetness"} <= set(tct_tm.keys())
+    tct_oli = mod.tasseled_cap_oli(tm_stack)
+    assert {"brightness", "greenness", "wetness"} <= set(tct_oli.keys())
+    t, y, true_break = mod.make_synthetic_forest_ndvi(seed=42)
+    res = mod.detect_change_break(t, y)
+    assert abs(res["break_year"] - true_break) < 0.25
+    assert (ROOT / "figures" / "fig15_ccdc_change_detection.png").exists()

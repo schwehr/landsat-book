@@ -1,5 +1,195 @@
-# Community Science Domains, Forensics, Disaster Response, and Cultural Legacy
+# Community Science Domains, Forensics, Disaster Response, and Cultural Legacy {#sec-ch16}
 
-<!-- STUB:stage-5 -->
+The engineering continuity, radiometric cross-calibration, and open-access distribution examined in Chapters 4–15 exist to serve one end: converting photons measured at roughly 705 km altitude into defensible knowledge about the changing Earth system and actionable evidence for human institutions. Once the 2008 free-and-open data policy eliminated per-scene pricing [@woodcock2008free; @wulder2012opening; @zhu2019benefits], the dominant unit of analysis shifted from isolated single-scene photointerpretation to multi-decadal, continental-to-global pixel time series [@wulder2022fifty]. Across more than five decades of observation, Landsat has become the foundational reference archive for global forest accounting, surface-water dynamics, agricultural water-rights adjudication, polar glaciology, urban climate assessment, mineral exploration, wildfire and disaster response, human-rights forensics, and environmental art.
 
-Section pending completion in stage-5.
+This chapter synthesizes Landsat's major community science domains and societal impacts—linking the spectral band physics established earlier to operational datasets, legal milestones, economic valuations, and cultural legacy.
+
+## Global Forests, Carbon, and Land Cover {#sec-ch16-forests}
+
+### Wall-to-Wall Global Forest Change and REDD+
+
+For decades, global forest-area estimates relied on heterogeneous national inventories reported to the Food and Agriculture Organization of the United Nations (FAO), combining differing definitions of "forest" with inconsistent survey intervals. That paradigm changed in 2013 with the publication of @hansen2013global in *Science*, which harnessed cloud-scale processing in Google Earth Engine to analyze more than 654,000 Landsat 7 Enhanced Thematic Mapper Plus (ETM+) scenes at 30 m spatial resolution across the 2000–2012 period. Treating every terrestrial pixel's growing-season spectral trajectory as input to bagged decision trees, Hansen and colleagues produced the first globally consistent, locally relevant record of annual tree-cover loss and net gain—defined by canopy cover and height thresholds rather than national administrative boundaries.
+
+Over 2000–2012, the study documented approximately $2.3 \times 10^{6}\ \mathrm{km^2}$ of gross global forest loss and $0.8 \times 10^{6}\ \mathrm{km^2}$ of forest gain [@hansen2013global]. Crucially, the data exposed both tropical deforestation dynamics—such as Brazil's steep policy-driven reduction in Amazon clearing alongside concurrent surges in Indonesia—and intensive disturbance-and-regrowth cycles across boreal forests and subtropical forestry plantations. Subsequent annual updates served through Global Forest Watch (GFW) and the University of Maryland's Global Land Analysis and Discovery (GLAD) laboratory transformed supply-chain auditing, tropical carbon budgeting, and international climate reporting.
+
+In policy terms, Landsat underpins national Measuring, Reporting, and Verification (MRV) systems under the United Nations Framework Convention on Climate Change (UNFCCC) mechanism for Reducing Emissions from Deforestation and forest Degradation (REDD+). In Brazil, the National Institute for Space Research (INPE) launched the Program for the Estimation of Deforestation in the Brazilian Amazon (PRODES) in 1988, systematically digitizing clear-cut polygons greater than 6.25 ha from annual dry-season Landsat imagery [@shimabukuro2013prodes; @almeida2016amazon]. Paired later with coarser-resolution near-real-time alert systems such as *Detecção de Desmatamento em Tempo Real* (DETER), PRODES established the canonical multi-decadal benchmark against which Amazon conservation policies and bilateral performance-based finance are evaluated.
+
+### National and Global Land Cover Time Series
+
+While forest-loss products isolate canopy disturbance, multi-class land cover and land use (LCLU) datasets track transitions among urban, agricultural, wetland, shrubland, grassland, barren, and forested surfaces:
+
+- **National Land Cover Database (NLCD):** Produced by the Multi-Resolution Land Characteristics (MRLC) Consortium led by the U.S. Geological Survey (USGS), NLCD maps the conterminous United States at 30 m resolution across a modified Anderson Level II legend, supplemented by fractional percent impervious surface and tree-canopy products [@yang2018nlcd; @homer2020nlcd]. Beginning with the 2001 baseline and updated across epochs from 2001 through 2016 and subsequent operational releases, NLCD serves as a standardized input to hydrologic modeling, habitat connectivity analyses, air-quality inventories, and regional planning.
+- **Land Change Monitoring, Assessment, and Projection (LCMAP):** Moving beyond multi-year epochal mapping, the USGS deployed LCMAP to classify every U.S. Landsat Analysis Ready Data (ARD) pixel *continuously* using the Continuous Change Detection and Classification (CCDC) algorithm [@brown2020lcmap]. By fitting harmonic regression models to all cloud-free surface-reflectance observations, LCMAP identifies exact break dates for abrupt disturbances (wildfire, harvest, urbanization) as well as gradual trends (insect defoliation, woody encroachment) back to 1985.
+- **GLAD Global LCLU (2000–2020):** Extending thematic land-cover mapping globally at 30 m, @potapov2022glad combined dense Landsat Collection 2 time-series metrics to map cropland expansion, built-up growth, wetland dynamics, permanent snow/ice retreat, and forest-height change every five years from 2000 to 2020. These harmonized global strata make it possible to quantify land-system conversion uniformly across continents lacking national statistical surveys.
+
+## Global Surface Water and Hydrology {#sec-ch16-water}
+
+Mapping inland water poses distinct physical challenges: pure liquid water absorbs strongly in the near-infrared (NIR) and shortwave-infrared (SWIR) wavelengths, yielding low reflectance relative to soil and vegetation, yet suspended sediment, submerged macrophytes, dark volcanic soils, mountain shadows, and seasonal ice frequently confound simple single-band thresholds.
+
+In a landmark *Nature* study, @pekel2016global—combining the European Commission's Joint Research Centre (JRC) remote sensing expertise with Google Earth Engine—classified more than 3 million Landsat 5 Thematic Mapper (TM), Landsat 7 ETM+, and Landsat 8 Operational Land Imager (OLI) scenes spanning 1984 to 2015 at 30 m resolution. Using an expert decision-tree classifier trained on multispectral signatures across every continent and bioclimatic zone, the Global Surface Water Explorer (GSWE) decomposed planetary hydrology into water occurrence, seasonality, recurrence, transitions (e.g., permanent-to-seasonal or new-permanent), and maximum extent.
+
+Between 1984 and 2015, @pekel2016global quantified nearly $90{,}000\ \mathrm{km^2}$ of lost permanent surface water—an area comparable to Lake Superior—alongside $184{,}000\ \mathrm{km^2}$ of newly formed permanent water bodies driven primarily by reservoir impoundment and high-latitude glacier/snow melt. Critically, more than 70% of global net permanent water loss occurred in the Middle East and Central Asia, linked to drought, river diversion, damming, and unregulated groundwater and surface-water withdrawals (epitomized by the desiccation of the Aral Sea and shrinkage of Lake Urmia).
+
+Complementary operational products deepen sub-pixel and regional hydrological fidelity:
+
+- **Dynamic Surface Water Extent (DSWE):** Developed by the USGS, DSWE [@jones2019dswe] applies a battery of spectral tests—incorporating the Modified Normalized Difference Water Index (MNDWI), vegetation indices, and raw blue/NIR/SWIR reflectance thresholds—to classify each 30 m pixel into open water (high or moderate confidence) as well as *partial surface water* (inundated wetlands, vegetated marshes, and sub-pixel stream channels). DSWE enables routine tracking of prairie pothole hydrology, floodplain inundation, and coastal marsh loss inside the USGS Analysis Ready Data framework.
+- **Fluvial Geomorphology and Reservoir Storage:** Multi-decadal Landsat stacks reveal river migration rates, avulsions, sandbar dynamics, and delta progradation across unmonitored basins. Combined with satellite radar altimetry or digital elevation models (DEMs), Landsat water-surface area histories reconstruct historical reservoir storage anomalies—turning the archive into a retroactive global stream-gauge proxy for regions where in situ gauges are sparse or politically sensitive.
+
+## Agriculture, Food Security, and Western U.S. Water Rights {#sec-ch16-agriculture}
+
+Agriculture accounts for roughly 70% of global freshwater withdrawals, making 30 m multispectral and thermal monitoring indispensable to both food-security forecasting and basin-scale water governance.
+
+### Crop Classification and Phenology
+
+Since 1997 (and wall-to-wall across the conterminous United States since 2008), the U.S. Department of Agriculture (USDA) National Agricultural Statistics Service (NASS) has produced the annual 30 m Cropland Data Layer (CDL) [@boryan2011cdl]. By fusing multi-date Landsat (and partner moderate-resolution) reflectance imagery with extensive ground-truth records collected through the Farm Service Agency (FSA) Common Land Unit database, CDL classifies more than 100 crop and land-cover categories each growing season. Phenological metrics—green-up timing, peak Normalized Difference Vegetation Index (NDVI), senescence rate, and bare-soil SWIR tillage signatures—allow analysts to distinguish corn from soybeans, winter wheat from spring wheat, and fallow fields from active irrigation, informing commodity outlooks, crop-insurance verification, and pollinator-habitat assessments.
+
+### Evapotranspiration and Western U.S. Water Rights Law
+
+In the arid western United States, legal water rights under the doctrine of *prior appropriation* govern consumptive use—the water evaporated from soil and transpired by crops, collectively termed evapotranspiration (ET)—rather than merely gross diversions that partially return to streams or aquifers. Traditional water-rights administration relied on sparse weather-station networks and idealized crop-coefficient tables that could not observe deficit irrigation, salinity stress, or unauthorized expansion of irrigated acreage.
+
+Thermal infrared (TIR) bands on Landsat TM (Band 6, 120 m native), ETM+ (Band 6, 60 m native), and Thermal Infrared Sensor (TIRS/TIRS-2) (Band 10, 100 m native), resampled to 30 m for fusion with visible–NIR–SWIR reflectance, made field-scale surface energy balance feasible. Solving for latent heat flux as the residual of the surface energy balance yields actual ET:
+
+$$\lambda E = R_n - G - H$$ {#eq-ch16-energy-balance}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\lambda$ | Latent heat of vaporization of water ($\approx 2.45 \times 10^{6}\,\mathrm{J\,kg^{-1}}$ at $20^\circ\mathrm{C}$) | $\mathrm{J\,kg^{-1}}$ |
+| $E$ | Mass flux of evaporated and transpired water vapor | $\mathrm{kg\,m^{-2}\,s^{-1}}$ |
+| $\lambda E$ | Latent heat flux consumed by evapotranspiration | $\mathrm{W\,m^{-2}}$ |
+| $R_n$ | Net all-wave radiation at the land surface | $\mathrm{W\,m^{-2}}$ |
+| $G$ | Soil heat flux into or out of the subsurface | $\mathrm{W\,m^{-2}}$ |
+| $H$ | Sensible heat flux transferred to the atmosphere | $\mathrm{W\,m^{-2}}$ |
+
+Working with the Idaho Department of Water Resources (IDWR), Richard Allen and colleagues at the University of Idaho developed Satellite-Based Energy Balance for Mapping Evapotranspiration with Internalized Calibration (METRIC) [@allen2007metric; @allen2007metric_apps]. By anchoring $H$ internally to well-watered ("cold") and dry, bare ("hot") calibration pixels within each Landsat scene, METRIC cancels systematic biases in atmospheric correction and surface emissivity. IDWR became the first state water agency to operationalize Landsat-derived METRIC ET for water-rights administration, transfer reviews ("no enlargement" findings), and conjunctive management of the Eastern Snake Plain Aquifer—integrating satellite ET evidence into administrative proceedings and judicial records reviewed across Idaho water-law litigation.
+
+To scale field-level ET across the 17 western U.S. states, a public–private consortium led by the National Aeronautics and Space Administration (NASA), the Desert Research Institute (DRI), the Environmental Defense Fund (EDF), USGS, USDA, and Google launched **OpenET** [@melton2022openet]. Built on Google Earth Engine and anchored by 30 m Landsat optical and thermal records (supplemented by Sentinel-2 for revisit densification), OpenET runs an *ensemble* of six peer-reviewed satellite ET models simultaneously:
+
+1. **eeMETRIC** (Earth Engine implementation of METRIC with internalized calibration),
+2. **SSEBop** (Operational Simplified Surface Energy Balance, USGS),
+3. **SIMS** (Satellite Irrigation Management Support, crop-coefficient reflectance),
+4. **DisALEXI** (two-source thermal disaggregation),
+5. **PT-JPL** (modified Priestley–Taylor Jet Propulsion Laboratory thermodynamic formulation), and
+6. **geeSEBAL** (Google Earth Engine implementation of the Surface Energy Balance Algorithm for Land, SEBAL).
+
+Providing both individual model outputs and an outlier-filtered ensemble value at 30 m field resolution has transformed water governance across the drought-stressed Colorado River Basin, enabling Upper Basin states (Colorado, New Mexico, Utah, and Wyoming) and irrigation districts to audit consumptive use transparently, design compensated fallowing and conservation programs, and settle groundwater-pumping disputes with verifiable satellite baselines.
+
+## Cryosphere, Glaciers, and Permafrost {#sec-ch16-cryosphere}
+
+Although sun-synchronous orbital inclination ($98.2^\circ$) leaves a data hole poleward of roughly $82.7^\circ$ latitude, Landsat covers the vast majority of Earth's glaciers, ice shelves, and coastal Antarctic outlet streams—offering a sharp optical record of cryospheric change.
+
+- **Landsat Image Mosaic of Antarctica (LIMA):** Produced for the 2007–2008 International Polar Year by a NASA, USGS, British Antarctic Survey (BAS), and National Science Foundation (NSF) partnership, LIMA stitched more than 1,000 virtually cloud-free Landsat 7 ETM+ scenes into a seamless, true-color, pansharpened 15 m reference mosaic of Antarctica [@bindschadler2008lima]. LIMA dramatically improved coastal grounding-line mapping, blue-ice field identification, and logistical route planning across the continent's least-mapped terrain.
+- **Glacier Velocity via Optical Feature Tracking (GoLIVE and ITS_LIVE):** Repeating image pairs over textured crevasses and supraglacial debris allow automated cross-correlation to track ice displacement without interferometric radar coherence loss. Using Landsat 8 OLI's 12-bit radiometric quantization—which prevents bright snow saturation that crippled earlier 8-bit sensors—@fahnestock2016golive launched the Global Land Ice Velocity Extraction from Landsat 8 (GoLIVE) dataset at the National Snow and Ice Data Center (NSIDC). Subsequent integration into NASA's Inter-mission Time Series of Land Ice Velocity and Elevation (ITS_LIVE) project documented sustained acceleration and increased ice discharge across West Antarctic outlet glaciers (such as Pine Island and Thwaites) alongside relatively stable East Antarctic sectors [@gardner2018antarctica], while capturing rapid tidewater-glacier retreat across Alaska and Greenland.
+- **Supraglacial Lakes and Permafrost Thaw:** Optical band ratios and blue-to-red attenuation models measure seasonal meltwater ponding and abrupt lake drainage events atop the Greenland Ice Sheet, which lubricate the ice–bed interface and transiently accelerate ice flow. Across Arctic tundra, multi-decadal Landsat trend analyses detect retrogressive thaw slumps, thermokarst lake expansion and drainage, and "Arctic greening" or shrubification tied to rising summer warmth and deepening active layers.
+
+## Coasts, Coral Reefs, Urban Heat, and Geology {#sec-ch16-coasts-urban-geo}
+
+### Coastal Bathymetry and Coral Reef Mapping
+
+The addition of the Coastal/Aerosol band (Band 1, $0.43\text{--}0.45\ \mu\mathrm{m}$) on Landsat 8 OLI and Landsat 9 OLI-2 improved water-column penetration in clear tropical seas, supporting satellite-derived bathymetry (SDB) to depths of roughly 15–25 m depending on turbidity. Building a multiscale Earth-observation hierarchy that combines Landsat/Sentinel-2 context with higher-resolution commercial imagery (PlanetScope), underwater photogrammetry, and benthic field surveys, the **Allen Coral Atlas** [@lyons2020coral] delivered the first globally consistent geomorphic and benthic maps of shallow tropical coral reefs alongside near-real-time bleaching-alert monitoring. At temperate latitudes, 30 m Landsat archives document shoreline accretion and erosion, barrier-island migration, and kelp-forest canopy fluctuations.
+
+### Urban Expansion and the Urban Heat Island (UHI)
+
+By linking impervious-surface expansion in visible–NIR–SWIR bands with land surface temperature (LST) retrieved from thermal Band 6 (TM/ETM+) and Band 10 (TIRS/TIRS-2), Landsat provides the primary observational backbone for Urban Heat Island (UHI) science [@weng2009uhi]. Neighborhood-scale thermal anomalies routinely reach 3–8 K higher over dark asphalt, rooftops, and dense industrial zones compared to vegetated parks and riparian corridors. Paired with census demographics, 30 m Landsat LST maps expose stark intra-urban heat-exposure disparities—guiding municipal investments in urban tree canopy, cool-roof mandates, and emergency cooling-center placement.
+
+### Geologic Mapping, Mineral Exploration, and Volcanology
+
+Geologic remote sensing was one of Landsat's earliest commercial and scientific breakthroughs [@goetz1981geologic]. When Landsat 4 TM added two SWIR bands—shortwave-infrared 1 (SWIR1, 1.55–1.75 $\mu\mathrm{m}$) and shortwave-infrared 2 (SWIR2, 2.08–2.35 $\mu\mathrm{m}$)—exploration geologists gained diagnostic spectral contrast for hydrothermal alteration zones associated with porphyry copper, epithermal gold, and base-metal deposits [@sabins1999mineral]. Band ratios exploit electronic and vibrational absorption features:
+
+- **Iron-oxide ratio ($\rho_{\mathrm{Red}} / \rho_{\mathrm{Blue}}$):** Highlights ferric iron ($\mathrm{Fe^{3+}}$) gossans and red-bed staining created by sulfide oxidation (where $\rho$ denotes top-of-atmosphere or surface reflectance in the subscripted band, dimensionless).
+- **Hydroxyl/clay-mineral ratio ($\rho_{\mathrm{SWIR1}} / \rho_{\mathrm{SWIR2}}$):** Separates unaltered bedrock from clay, mica, and alunite minerals (which absorb strongly near 2.2 $\mu\mathrm{m}$ in SWIR2) characteristic of hydrothermal ore alteration.
+
+In active **volcanology**, high-temperature lava flows, lava lakes, and fumarole fields emit intense shortwave- and thermal-infrared radiance governed by Planck's law. Even when lava occupies a small fraction of a 30 m SWIR pixel, its radiant exitance can dramatically elevate Band 6/7 reflectance or saturate detector elements. Dual-band sub-pixel thermal unmixing extracts effective temperature and active radiating area, allowing reconstruction of lava-flow field emplacement and effusion rates at targets such as Mount Etna and Kīlauea [@wright2001etna; @harris2013volcanoes], complementing high-cadence global thermal alert systems such as Moderate Resolution Imaging Spectroradiometer (MODIS) Volcanic Thermal Alert System (MODVOLC) [@wright2004modvolc].
+
+## Public Health, Disasters, Forensics, and Litigation {#sec-ch16-health-forensics}
+
+### Vector-Borne and Water-Borne Disease Ecology
+
+Because pathogens and arthropod vectors depend on microclimate, standing water, and habitat edges, Landsat serves as an ecological proxy in spatial epidemiology. In malaria-endemic settings, combining 30 m vegetation indices, irrigated rice-paddy seasonality, and soil-moisture proxies identifies *Anopheles* breeding habitat and informs targeted larval control [@masuoka2003malaria]. In temperate forests, habitat fragmentation derived from Landsat-based land-cover products tracks white-footed mouse and deer-tick (*Ixodes scapularis*) exposure zones linked to Lyme disease risk. Along coastal estuaries, multidecadal observations of river discharge, water temperature, turbidity, and chlorophyll—integrated across Landsat and ocean-color sensors—clarify environmental conditions preceding seasonal *Vibrio cholerae* outbreaks, such as in the Bay of Bengal [@jutla2012cholera].
+
+### Wildfire Burn Severity and Disaster Response
+
+Wildfire ecology relies heavily on the **Normalized Burn Ratio (NBR)**, formulated from NIR (low in burned ash, high in healthy green foliage) and SWIR2 (high in dry charred soil and exposed rock, low in moist canopy) surface reflectance [@key2006nbr]:
+
+$$\mathrm{NBR} = \frac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{SWIR2}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{SWIR2}}}, \qquad \mathrm{dNBR} = \mathrm{NBR}_{\mathrm{pre}} - \mathrm{NBR}_{\mathrm{post}}$$ {#eq-ch16-nbr}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\rho_{\mathrm{NIR}},\, \rho_{\mathrm{SWIR2}}$ | Surface reflectance in NIR and $2.2\,\mu\mathrm{m}$ SWIR2 bands | Dimensionless |
+| $\mathrm{NBR}_{\mathrm{pre}},\, \mathrm{NBR}_{\mathrm{post}}$ | Pre-fire and post-fire Normalized Burn Ratio | Dimensionless |
+| $\mathrm{dNBR}$ | Differenced NBR (positive values indicate greater burn severity) | Dimensionless |
+
+Since 1984, the interagency **Monitoring Trends in Burn Severity (MTBS)** project—jointly operated by USGS and the USDA Forest Service—has mapped fire perimeters and burn-severity classes across all large U.S. wildfires (generally $\ge 405\ \mathrm{ha}$ in the West and $\ge 202\ \mathrm{ha}$ in the East) using 30 m Landsat dNBR paired with field-calibrated Composite Burn Index (CBI) plots [@eidenshink2007mtbs]. MTBS anchors post-fire debris-flow hazard modeling, watershed-rehabilitation funding, and multi-decadal analyses of Western U.S. wildfire intensification.
+
+For acute disasters—major floods, earthquakes, landslides, hurricanes, and volcanic eruptions—Landsat operates alongside partner constellations within the **International Charter: Space and Major Disasters** [@disasters_charter], with rapid staging and public distribution through the USGS Hazards Data Distribution System (HDDS) [@usgs_hdds_charter]. Although Landsat's 8-day combined revisit (Landsat 8 + 9) cannot match daily-revisit commercial constellations for tactical search-and-rescue, its wide 185 km swath, precise geolocation, and pre-event baseline archive make it uniquely valuable for regional damage baselines and multi-year recovery tracking.
+
+### Environmental Forensics, Human Rights, and Litigation
+
+Earth observation entered legal scholarship early [@latin1976remote], but free, openly archived, radiometrically calibrated Landsat records gave courtroom and regulatory evidence unprecedented reproducibility and chain-of-custody transparency. Unlike proprietary tasking images whose acquisition parameters or pricing may restrict independent audit, any opposing expert can retrieve the exact USGS Collection 2 scene, inspect its quality-assurance mask, and replicate spectral change detection.
+
+Operational forensic applications span four broad domains:
+
+1. **Illegal Logging, Mining, and Encroachment:** Multi-year NIR/SWIR change trajectories document clandestine logging roads, artisanal gold-mining pits, mercury-laden tailings ponds, and unpermitted boundary clearing across protected tropical reserves and Indigenous territories.
+2. **Wetlands and Clean Water Act (CWA) Enforcement:** Historical Landsat imagery establishes pre-disturbance inundation and vegetation presence in litigation over unpermitted dredge-and-fill violations, levee construction, and agricultural waste runoff, supporting both federal enforcement and judicial review of jurisdictional wetland boundaries.
+3. **Industrial Releases and Oil Spills:** Optical sun-glint anomalies, SWIR hydrocarbon signatures, and thermal discharge plumes assist environmental agencies in characterizing surface oil-slick extent and thermal-pollution footprints over inland lakes and coastal shelves.
+4. **Human Rights and Conflict Monitoring:** Research led by the University of Maryland and partners demonstrated that moderate-resolution Landsat ETM+ time series—evaluating burned-thatch albedo shifts and post-abandonment vegetation regrowth—could systematically document the destruction and abandonment of villages during the Darfur conflict in Sudan across vast regions at low cost [@marx2013goward; @marx2013darfur]. Similar retrospective archival methods track border deforestation, forced displacement, and cultural-heritage looting where on-the-ground access is denied.
+
+## Economic Valuation and Cultural Legacy {#sec-ch16-value-culture}
+
+### Economic Valuation of the Open Archive
+
+Quantifying the societal return of a free public good requires contingent-valuation surveys, willingness-to-pay (WTP) econometrics, and avoided-cost accounting across public, academic, and commercial sectors. In 2019, @straub2019economic estimated the annual economic value of Landsat imagery accessed in 2017 (approximately 18.1 million scene-equivalents) at roughly **$3.45 billion** (2017 U.S. dollars).
+
+Five years later, the USGS commissioned an updated assessment—*Economic Valuation of Landsat and Landsat Next (2023)* [@loomis2024economic]—authored by John B. Loomis, Stephen R. Koontz, and Aravind Ravichandran. Drawing on user surveys and EarthExplorer download statistics reflecting **65.65 million scene-equivalents** accessed in 2023, the report calculated a blended average WTP value of **$390.41 per scene** (comprising **$378 per scene** for U.S. users, who accounted for roughly 69% of accessed scenes, and **$418 per scene** for international users, roughly 31%). Multiplying scene volume by blended WTP yielded a headline direct economic value of **$25.63 billion** (commonly rounded to **$25.6 billion**) for 2023 alone—augmented by more than **$1 billion** in additional indirect benefits—an order-of-magnitude expansion driven largely by cloud-native processing, automated global products, and multi-sensor interoperability.
+
+Looking ahead, @loomis2024economic projected that the earlier three-satellite **Landsat Next** mission architecture (26 spectral bands, finer spatial resolution down to $10\,\mathrm{m}$ in visible–NIR bands, and faster constellation revisit) would deliver an incremental 30–35% capability gain, potentially elevating annual global economic value past **$33 billion** once operational in the early 2030s. Following the May 2026 restructuring into the single-observatory **Landsat 10** *preliminary/target baseline as of May 2026* [@usgs_landsat10_baseline]—retaining 26 bands on an 18-day WRS-3 repeat cycle at $653\,\mathrm{km}$ altitude—realized economic returns will reflect single-observatory revisit cadence rather than the earlier triplet's revisit rate. (Note that total indirect economic value accrued via third-party cloud platforms that cache and serve Landsat pixels without direct USGS EarthExplorer hits remains partially uncounted: [Archival gap: exact global download-equivalent volume served exclusively via third-party commercial cloud mirrors is not systematically aggregated in public primary valuation reports.].)
+
+### *Earth as Art* and the Overview Effect at 30 Meters
+
+Beyond econometrics and legal briefs, Landsat reshaped how humanity sees its own planet. In 2001, the USGS and NASA inaugurated ***Earth as Art***, selecting scenes purely for their abstract aesthetic beauty—braided river deltas, desert sand seas, volcanic calderas, glacial moraines, and swirling Baltic Sea phytoplankton blooms rendered with inventive combinations of visible and infrared bands. The inaugural exhibition, *Earth As Art: A Landsat Perspective*, opened at the Library of Congress in 2002 to mark Landsat's 30th anniversary [@loc2002earthasart], and prints from subsequent editions (including *Earth as Art 3* in 2011 and *Earth as Art 5*, published as USGS General Information Product 186 in 2018 [@usgs2018gip186]) entered the permanent collection of the Library of Congress Geography and Map Division.
+
+Astronauts describe the *Overview Effect* as the cognitive shift triggered by viewing Earth whole from orbit—borderless, luminous, and fragile. Landsat delivers an enduring, democratic variation of that perspective at 30 m resolution: close enough to resolve a single farm field, city block, clear-cut road, or retreating glacier terminus, yet broad enough to bind five decades of planetary change into one coherent record.
+
+## Synthesis Matrix of Community Science Domains {#sec-ch16-matrix}
+
+@tbl-ch16-domains summarizes Landsat's benchmark community science domains, primary bands, temporal coverage, and operational beneficiaries as of December 30, 2026.
+
+| Science / Societal Domain | Landmark Dataset / Paper | Primary Bands Used | Temporal Span | Key Beneficiaries |
+| --- | --- | --- | --- | --- |
+| Global forest cover & carbon | Global Forest Change [@hansen2013global]; PRODES [@shimabukuro2013prodes] | Red, NIR, SWIR1, SWIR2 | 1988–present (PRODES); 2000–present (Global Forest Change) | UNFCCC/REDD+, conservation nongovernmental organizations, supply-chain auditors |
+| National & global land cover | NLCD [@yang2018nlcd; @homer2020nlcd]; LCMAP [@brown2020lcmap]; GLAD [@potapov2022glad] | Blue, Green, Red, NIR, SWIR1, SWIR2, TIR | 1985–present (LCMAP); 2000–2020 (GLAD); 2001–present (NLCD) | Federal/state planners, hydrologists, climate modelers |
+| Global surface water | GSWE [@pekel2016global]; USGS DSWE [@jones2019dswe] | Green, Red, NIR, SWIR1, SWIR2 | 1984–present | Water agencies, dam operators, wetland ecologists |
+| Crop mapping & phenology | USDA NASS CDL [@boryan2011cdl] | Blue, Green, Red, NIR, SWIR1, SWIR2 | 1997–present (conterminous U.S. wall-to-wall 2008+) | USDA, commodity markets, insurers, agronomists |
+| Evapotranspiration & water rights | IDWR METRIC [@allen2007metric]; OpenET [@melton2022openet] | Red, NIR, SWIR, TIR (Band 6/10) | 1984–present (operational ET) | 17 Western U.S. states, Colorado River Basin districts, courts |
+| Polar & glacier dynamics | LIMA [@bindschadler2008lima]; GoLIVE/ITS_LIVE [@fahnestock2016golive; @gardner2018antarctica] | Pan, Blue, Green, Red, NIR | 1999–present (LIMA/velocity) | Glaciologists, sea-level modelers, polar logistics |
+| Coral reefs & coasts | Allen Coral Atlas [@lyons2020coral] | Coastal/Aerosol, Blue, Green, Red | 2013–present (OLI/OLI-2 era) | Marine protected areas, coastal managers, island nations |
+| Urban climate & heat | Landsat LST / UHI [@weng2009uhi] | Red, NIR, SWIR, TIR (Band 6/10) | 1982–present | Municipalities, public-health departments, urban planners |
+| Geology & volcanology | Hydrothermal alteration [@sabins1999mineral]; Lava flow tracking [@wright2001etna] | Blue, Red, NIR, SWIR1, SWIR2, TIR | 1982–present (TM+) | Geological surveys, mining sector, volcano observatories |
+| Public health & epidemiology | Malaria/cholera habitat studies [@masuoka2003malaria; @jutla2012cholera] | Blue, Green, Red, NIR, SWIR, TIR | 1984–present | Ministries of health, epidemiologists, World Health Organization partners |
+| Wildfire & disasters | MTBS / dNBR [@key2006nbr; @eidenshink2007mtbs]; Disasters Charter [@disasters_charter] | NIR, SWIR2, visible composite | 1984–present (MTBS) | U.S. Forest Service, USGS, Federal Emergency Management Agency, global emergency responders |
+| Forensics & human rights | Village-destruction detection [@marx2013darfur]; legal evidence [@latin1976remote] | Blue, Green, Red, NIR, SWIR1, SWIR2 | 1972–present | Environmental regulators, courts, human-rights investigators |
+| Economic & cultural legacy | Economic Valuation [@loomis2024economic]; *Earth as Art* [@usgs2018gip186; @loc2002earthasart] | Full visible, NIR, SWIR, and TIR archive | 1972–present | U.S. Congress, Office of Management and Budget, museums, educators, general public |
+
+: Summary matrix of major Landsat community science domains, benchmark datasets, primary spectral bands, temporal coverage, and key societal beneficiaries (data cutoff: December 30, 2026). {#tbl-ch16-domains}
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch16-resources}
+
+### Primary Scholarly Literature
+
+- @hansen2013global — Foundational global 30 m annual tree-cover loss and gain dataset derived from Landsat 7 time series (2000–2012).
+- @pekel2016global — *Nature* landmark study mapping global surface water occurrence, seasonality, and long-term changes across more than 3 million Landsat scenes.
+- @melton2022openet — Technical architecture, validation, and ensemble modeling design of OpenET across the 17 western U.S. states.
+- @bindschadler2008lima — Overview of the pansharpened Landsat Image Mosaic of Antarctica (LIMA) and its scientific legacy.
+- @eidenshink2007mtbs — Interagency methodology and baseline framework for the Monitoring Trends in Burn Severity (MTBS) program.
+- @loomis2024economic — USGS-commissioned 2023 economic valuation report quantifying $25.63 billion in annual direct value and projected Landsat Next benefits.
+
+### Wikipedia Background Articles
+
+- [Global Forest Watch](https://en.wikipedia.org/wiki/Global_Forest_Watch) — Overview of the open-access global forest monitoring platform built upon Landsat tree-cover change datasets.
+- [Evapotranspiration](https://en.wikipedia.org/wiki/Evapotranspiration) — Accessible primer on the physical balance of evaporation and plant transpiration underlying METRIC and OpenET.
+- [Urban heat island](https://en.wikipedia.org/wiki/Urban_heat_island) — Background on surface and atmospheric urban warming processes mapped via Landsat thermal infrared bands.
+- [Overview effect](https://en.wikipedia.org/wiki/Overview_effect) — Context on the cognitive shift associated with viewing Earth from orbit, echoed culturally by *Earth as Art*.
+
+### Verified Video Resources
+
+- [NASA | Best of "Earth As Art" — Top Five](https://www.youtube.com/watch?v=Tq88dRFokgg) — *NASA Goddard* (2012). Showcases five landmark false-color Landsat scenes highlighting the aesthetic power of multispectral Earth observation.
+- [Earth as Art 6](https://www.youtube.com/watch?v=_lnA8ADKNiQ) — *USGS* (2019). Highlights the sixth edition of the USGS *Earth as Art* gallery celebrating Landsat's global imagery.

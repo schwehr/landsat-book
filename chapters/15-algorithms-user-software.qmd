@@ -1,5 +1,207 @@
-# Preprocessing Pipelines, Community Algorithms, and User-Created Software
+# Preprocessing Pipelines, Community Algorithms, and User-Created Software {#sec-ch15-algorithms}
 
-<!-- STUB:stage-5 -->
+Calibrated, orthorectified satellite pixels are the starting point of Earth observation science rather than its finished product. Even after a Landsat scene passes precision geometric correction (Chapter 13) and enters a cloud-native archive (Chapter 14), its recorded signal still mixes ground properties with atmospheric haze, scattered sunlight, cloud shadows, and seasonal phenology. Turning those raw multispectral and thermal grids into quantitative maps of forest loss, wildfire severity, crop water consumption, or open-water extent requires two mutually reinforcing pillars: **physically based preprocessing and analytical algorithms**, and an **open, interoperable software ecosystem** built largely by scientists, agencies, and volunteer developers.
 
-Section pending completion in stage-5.
+This chapter surveys the community algorithms and user-created tools that transformed Landsat from a collection of visual photographs into a quantitative planetary monitoring engine. It begins with atmospheric correction and cloud/shadow screening (@sec-ch15-atmo-cloud), moves through spectral indices and Tasseled Cap transformations (@sec-ch15-indices), examines thermal surface energy balance and evapotranspiration modeling (@sec-ch15-et), traces the post-2008 revolution in dense time-series change detection and machine learning (@sec-ch15-timeseries), and concludes with the foundational open-source and commercial software stack (@sec-ch15-software). Core spectral indices, Tasseled Cap matrices, and a harmonic-regression change-break detector are implemented offline in `code/ch15_indices_and_ccdc.py`.
+
+## Atmospheric Correction and Cloud/Shadow Screening {#sec-ch15-atmo-cloud}
+
+A satellite orbiting $705\,\mathrm{km}$ above Earth does not measure the true brightness of a cornfield or lake directly. Before solar photons reach the ground and bounce back into a telescope, they pass twice through a column of air molecules, water vapor, ozone, and suspended dust, smoke, or urban haze (**aerosols**). The dimensionless **top-of-atmosphere (TOA) reflectance** derived directly from calibrated radiance scales out solar irradiance and Earth–Sun distance, making scenes from different latitudes roughly comparable—yet TOA reflectance remains contaminated by **atmospheric path radiance** (sunlight scattered straight back to the sensor without touching the surface, which makes dark forests and deep water look washed-out blue) and **atmospheric attenuation** (absorption and outward scattering along the ground-to-sensor path).
+
+To compare a 1986 Thematic Mapper (TM) pixel over a smoky basin with a 2026 Operational Land Imager-2 (OLI-2) pixel on a crisp autumn morning, analysts need **surface reflectance (SR)**—the fraction of incident sunlight reflected by Earth's surface itself after removing atmospheric effects [@usgs2023c2l2guide; @crawford2023c2]. Two operational radiative-transfer pipelines anchor Landsat Collection 2 Level-2 SR production:
+
+- **Landsat Ecosystem Disturbance Adaptive Processing System (LEDAPS) — Landsat 4–7:** Developed at the National Aeronautics and Space Administration (NASA) Goddard Space Flight Center and University of Maryland by Jeffrey Masek, Eric Vermote, and colleagues, LEDAPS adapts the **Second Simulation of a Satellite Signal in the Solar Spectrum (6S)** scalar radiative-transfer code [@vermote1997second; @masek2006ledaps]. Because TM and Enhanced Thematic Mapper Plus (ETM+) lack a dedicated blue-violet aerosol band, LEDAPS estimates aerosol optical depth per pixel using **dense dark vegetation (DDV)** targets—leveraging an empirical correlation between shortwave infrared (SWIR) reflectance at $2.2\,\mu\mathrm{m}$ and blue/red surface reflectance over dark vegetated canopies—combined with auxiliary atmospheric water vapor, ozone, and surface pressure fields from meteorological reanalysis [@masek2006ledaps; @usgs2023c2l2guide].
+- **Land Surface Reflectance Code (LaSRC) — Landsat 8–9:** Built specifically for OLI and OLI-2, LaSRC replaces 6S with an internal **vector radiative-transfer model** (accounting for atmospheric polarization) and exploits the narrower spectral bandpasses, 12-bit radiometric quantization, and dedicated **Coastal/Aerosol Band 1** ($0.43\text{–}0.45\,\mu\mathrm{m}$) introduced on Landsat 8 [@vermote2016lasrc; @usgs2023c2l2guide]. By inverting Band 1 together with the blue and red bands over continental pixels against a global MODIS-derived climatological ratio database, LaSRC retrieves aerosol optical thickness far more reliably over bright deserts and urban areas where DDV targets are scarce, and incorporates daily Moderate Resolution Imaging Spectroradiometer (MODIS) climate modeling grid (CMG) ozone and water vapor auxiliary inputs [@vermote2016lasrc]. In Landsat Collection 2, LaSRC also feeds the single-channel surface temperature workflow alongside thermal emissivity datasets [@crawford2023c2].
+
+Even perfect atmospheric correction fails when opaque clouds, wispy cirrus, or dark cloud shadows block the surface. A single unmasked cloud edge biases a multi-decade vegetation trend, while a missed cloud shadow mimics burned forest or open water. Because manual digitization is impossible at archive scale, the community converged on the **Function of Mask (Fmask)** family developed by Zhe Zhu and Curtis Woodcock:
+
+- **Fmask 1.0 (2012):** Combined physical spectral rules (whiteness, brightness temperature, normalized vegetation/snow tests, and haze-optimized transformation tests) with **object-based cloud-shadow matching**. Rather than classifying shadows solely by darkness—which confuses them with lakes and dark terrain—Fmask treats each candidate cloud as a 3D object over a range of plausible cloud-base heights, projects its geometry along the solar illumination vector, and selects the height that maximizes spatial overlap with darkened surface pixels [@zhu2012fmask].
+- **Fmask 3.2 (2015):** Extended Fmask across Landsat 4–7, Landsat 8, and European Space Agency (ESA) Sentinel-2, integrating Landsat 8's $1.375\,\mu\mathrm{m}$ **cirrus band** (Band 9) for high-altitude ice-cloud detection and adding improved snow probability filtering [@zhu2015fmask].
+- **CFMask (USGS C-language operational port):** To achieve deterministic, high-throughput global archive processing inside the U.S. Geological Survey (USGS) Landsat Product Generation System (LPGS), USGS ported Fmask to C as **C Function of Mask (CFMask)** and evaluated it across 96 globally distributed, analyst-interpreted Landsat 8 Biome validation scenes, where CFMask achieved the highest overall accuracy among tested operational algorithms (~89–91%) [@foga2017cfmask]. CFMask populates the bit-packed `QA_PIXEL` quality band in every Landsat Collection 2 scene (Chapter 12) [@crawford2023c2; @usgs2023c2l2guide].
+- **Fmask 4.0 (2019):** Incorporated digital elevation models (DEMs) to separate mountain snow and topographic shadows from clouds, global surface-water occurrence layers to prevent bright turbid water from triggering false cloud alarms, and improved spectral-contextual tests across Landsat 4–8 and Sentinel-2 [@qiu2019fmask4].
+
+Despite these advances, thin sub-pixel cumulus, bright urban rooftops, salt flats, and fresh wet snow remain classic failure modes for automated optical masking—making conservative temporal screening essential in downstream time-series algorithms (@sec-ch15-timeseries).
+
+## Spectral Indices and Tasseled Cap Transformations {#sec-ch15-indices}
+
+A single reflectance band rarely isolates one biophysical property cleanly, because topography, soil brightness, and illumination geometry scale all bands up and down together. **Spectral indices** solve this problem by forming algebraic ratios or normalized differences between bands that react *oppositely* to the target material. For green vegetation, chlorophyll strongly absorbs visible red light ($\sim 0.66\,\mu\mathrm{m}$) to drive photosynthesis, while spongy leaf mesophyll cell walls strongly scatter near-infrared (NIR) radiation ($\sim 0.86\,\mu\mathrm{m}$). For liquid water and snow, shortwave infrared (SWIR) photons ($\sim 1.6\text{–}2.2\,\mu\mathrm{m}$) are strongly absorbed, whereas visible green light reflects more readily from open water or snow grains.
+
+@tbl-ch15-indices summarizes the canonical spectral indices applied across the Landsat 4–9 reflective archive (band symbols denote reflectance $\rho$ in the named spectral region; specific numeric band indices shift between TM/ETM+ and OLI/OLI-2 because OLI added Coastal/Aerosol Band 1).
+
+| Index | Formula (Surface / TOA Reflectance) | Range | Physical Basis & Primary Application | Primary Source |
+|:---|:---|:---:|:---|:---|
+| **NDVI** *(Normalized Difference Vegetation Index)* | $\dfrac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{Red}}}$ | $[-1, 1]$ | Chlorophyll absorption vs. leaf-cell NIR scattering; greenness and canopy vigor (saturates in dense forests) | @rouse1974ndvi |
+| **SAVI** *(Soil-Adjusted Vegetation Index)* | $(1 + L)\dfrac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{Red}} + L}$ ($L = 0.5$) | $[-1, 1]$ | Soil-adjustment factor $L$ minimizes bright/dark soil background bias in sparse rangelands and arid regions (normalized over $\rho \in [0, 1]$) | @huete1988savi |
+| **EVI** *(Enhanced Vegetation Index)* | $G\dfrac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + C_1\rho_{\mathrm{Red}} - C_2\rho_{\mathrm{Blue}} + L_c}$ | $[-1, 1]$ (typical) | Standard coefficients $G=2.5, C_1=6, C_2=7.5, L_c=1$; reduces aerosol and canopy-saturation bias in high-biomass forests | @huete2002evi |
+| **NDWI** *(Normalized Difference Water Index, McFeeters)* | $\dfrac{\rho_{\mathrm{Green}} - \rho_{\mathrm{NIR}}}{\rho_{\mathrm{Green}} + \rho_{\mathrm{NIR}}}$ | $[-1, 1]$ | Enhances open-water bodies while suppressing terrestrial vegetation; can confuse built-up urban surfaces with water | @mcfeeters1996ndwi |
+| **NDWI** *(Normalized Difference Water Index, Gao)* | $\dfrac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{SWIR1}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{SWIR1}}}$ | $[-1, 1]$ | Also called Normalized Difference Moisture Index (NDMI) / Land Surface Water Index (LSWI); originally $0.86$ vs. $1.24\,\mu\mathrm{m}$, adapted to Landsat $1.6\,\mu\mathrm{m}$ SWIR1 for canopy water content | @gao1996ndwi |
+| **MNDWI** *(Modified NDWI)* | $\dfrac{\rho_{\mathrm{Green}} - \rho_{\mathrm{SWIR1}}}{\rho_{\mathrm{Green}} + \rho_{\mathrm{SWIR1}}}$ | $[-1, 1]$ | Substitutes SWIR1 for NIR in McFeeters NDWI, strongly suppressing built-up urban noise around open water | @xu2006mndwi |
+| **NBR** / **dNBR** *(Normalized Burn Ratio / differenced NBR)* | $\mathrm{NBR} = \dfrac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{SWIR2}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{SWIR2}}}$; $\mathrm{dNBR} = \mathrm{NBR}_{\mathrm{pre}} - \mathrm{NBR}_{\mathrm{post}}$ | $[-1, 1]$ (NBR) | Fire chars canopy (dropping NIR) and exposes dry ash/soil (raising SWIR2); dNBR maps wildfire burn severity | @key2006nbr |
+| **NDSI** *(Normalized Difference Snow Index)* | $\dfrac{\rho_{\mathrm{Green}} - \rho_{\mathrm{SWIR1}}}{\rho_{\mathrm{Green}} + \rho_{\mathrm{SWIR1}}}$ | $[-1, 1]$ | Separates snow (high green, very low SWIR1) from bright optically thick clouds (high green and high SWIR1) | @hall1995ndsi |
+
+: Core multispectral indices used across Landsat TM, ETM+, OLI, and OLI-2 science products (note that MNDWI and NDSI share the identical algebraic formula with distinct interpretation domains requiring complementary reflectance/thermal thresholds to separate snow from water). Data cutoff: December 30, 2026. {#tbl-ch15-indices}
+
+Two subtle disambiguations trip up newcomers routinely. First, **"NDWI" names two completely different indices** introduced independently in 1996: @mcfeeters1996ndwi contrasts *Green* and *NIR* to map open lakes and rivers, whereas @gao1996ndwi contrasts *NIR* and *SWIR1* to sense liquid water *inside plant leaves* (commonly labeled **Normalized Difference Moisture Index [NDMI]** or **Land Surface Water Index [LSWI]** in Landsat literature to eliminate ambiguity). Second, **MNDWI** [@xu2006mndwi] and **NDSI** [@hall1995ndsi] share the exact same algebraic expression $(\rho_{\mathrm{Green}} - \rho_{\mathrm{SWIR1}})/(\rho_{\mathrm{Green}} + \rho_{\mathrm{SWIR1}})$: both snow and open water are dark in SWIR1 relative to green, so operational workflows separate them using absolute reflectance thresholds (snow is bright in visible/NIR; water is dark) and brightness temperature.
+
+### The Tasseled Cap Transformation (MSS → TM → OLI)
+
+Whereas two-band indices collapse an image onto a single scalar axis, the **Tasseled Cap Transformation (TCT)** applies a fixed, physically orthogonal **linear rotation** across all reflective bands simultaneously, analogous to Principal Component Analysis (PCA) but with *sensor-specific, scene-independent axes* whose physical meanings stay constant from decade to decade:
+
+1. **Origins — MSS (1976):** Richard Kauth and George Thomas examined four-band Landsat Multispectral Scanner (MSS) agricultural trajectories plotted in 3D spectral space and noticed they formed the silhouette of a knitted wool cap with a tassel. Rotating the coordinate system yielded **Soil Brightness Index (SBI)**, **Green Vegetation Index (GVI)**, and a yellowness/senescence component [@kauth1976tct].
+2. **Thematic Mapper (1984–1985):** Eric Crist and Richard Cicone expanded the transform to the six reflective bands of Landsat TM (adding blue and two SWIR bands), revealing a third dominant ecological plane perpendicular to vegetation brightness and greenness: **Wetness**, driven primarily by strong SWIR1/SWIR2 water absorption [@crist1984tct]. Crist subsequently derived equivalent coefficients specifically for **reflectance factor data** rather than raw digital numbers (DN), ensuring physical portability across calibrated archives [@crist1985tct].
+3. **Operational Land Imager (2014):** Following Landsat 8's launch with narrower bandpasses and 12-bit radiometry, Muhammad Baig and colleagues derived OLI at-satellite (TOA) reflectance coefficients for Bands 2–7 [@baig2014tct] (note: users applying TCT to surface reflectance rather than TOA reflectance should verify sensor- and product-specific coefficients to avoid systematic bias, especially in atmospheric-sensitive blue wavelengths).
+
+Each Tasseled Cap component $TC_i$ is computed as a weighted dot product of the six reflective band reflectances:
+
+$$
+TC_i = \sum_{b=1}^{6} c_{i,b}\,\rho_b
+$$ {#eq-ch15-tct}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $TC_i$ | $i$-th Tasseled Cap component ($i \in \{\text{Brightness}, \text{Greenness}, \text{Wetness}\}$) | $\mathrm{dimensionless}$ |
+| $c_{i,b}$ | Orthogonal sensor-specific transformation coefficient for component $i$, band $b$ | $\mathrm{dimensionless}$ |
+| $\rho_b$ | Reflectance of reflective band $b$ (OLI Bands 2–7; TM/ETM+ Bands 1–5, 7) | $\mathrm{dimensionless}$ |
+
+| TCT Component | B2 (Blue) | B3 (Green) | B4 (Red) | B5 (NIR) | B6 (SWIR1) | B7 (SWIR2) | Vector Norm $\|c_i\|_2$ |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| **Brightness** | $+0.3029$ | $+0.2786$ | $+0.4733$ | $+0.5599$ | $+0.5080$ | $+0.1872$ | $1.0000$ |
+| **Greenness** | $-0.2941$ | $-0.2430$ | $-0.5424$ | $+0.7276$ | $+0.0713$ | $-0.1608$ | $1.0000$ |
+| **Wetness** | $+0.1511$ | $+0.1973$ | $+0.3283$ | $+0.3407$ | $-0.7117$ | $-0.4559$ | $1.0000$ |
+
+: Landsat 8 OLI Tasseled Cap Transformation (TCT) coefficients for at-satellite (TOA) reflectance from @baig2014tct (Bands 2–7; Coastal/Aerosol Band 1 and Cirrus Band 9 excluded). Vector Euclidean norms equal unity to four decimal places. Data cutoff: December 30, 2026. {#tbl-ch15-tct-oli}
+
+Notice the unmistakable physical signatures in @tbl-ch15-tct-oli: **Brightness** weights every band positively, tracking overall albedo and bare soil; **Greenness** contrasts large positive NIR ($+0.7276$) against negative visible red ($-0.5424$); and **Wetness** contrasts visible/NIR positively against steep negative SWIR1 ($-0.7117$) and SWIR2 ($-0.4559$) weights, making it sensitive to soil moisture, flooded wetlands, and mature closed-canopy forest structure. Both Crist (1985) and Baig et al. (2014) transforms are implemented in `code/ch15_indices_and_ccdc.py`.
+
+## Thermal Surface Energy Balance and Evapotranspiration (ET) {#sec-ch15-et}
+
+No single feature distinguishes Landsat from most commercial high-resolution optical constellations more powerfully than its **thermal infrared (TIR)** channels (Chapter 10). Thermal bands unlock one of Earth science's most economically valuable measurements: **evapotranspiration (ET)**—the combined loss of liquid water from bare soil (**evaporation**) and plant leaf stomata (**transpiration**) into the atmosphere.
+
+The physical intuition is identical to human sweating. On a hot sunny afternoon, incoming solar radiation strikes an irrigated alfalfa field and an adjacent dry fallow field at nearly the exact same rate. Yet the alfalfa field stays remarkably **cool** while the dry soil turns scorching hot. Why? Because the irrigated crop uses solar energy to break hydrogen bonds and convert liquid water into water vapor (**latent heat flux**, $\lambda E$), carrying heat invisibly into the sky. Where water is scarce, stomata close and the same solar energy heats the ground and boundary-layer air directly (**sensible heat flux**, $H$) and warms the subsurface (**soil heat flux**, $G$). Conservation of energy at the land surface therefore obeys:
+
+$$
+R_n = G + H + \lambda E
+$$ {#eq-ch15-energy-balance}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $R_n$ | Net all-wave radiation (downwelling minus upwelling shortwave and longwave) | $\mathrm{W\,m^{-2}}$ |
+| $G$ | Soil heat flux conducted into or out of the ground surface | $\mathrm{W\,m^{-2}}$ |
+| $H$ | Sensible heat flux transferred to the atmosphere via turbulent convection | $\mathrm{W\,m^{-2}}$ |
+| $\lambda$ | Latent heat of vaporization of water ($\approx 2.45 \times 10^{6}\,\mathrm{J\,kg^{-1}}$ at $20^\circ\mathrm{C}$) | $\mathrm{J\,kg^{-1}}$ |
+| $E$ | Mass flux of evaporated/transpired water vapor ($1\,\mathrm{kg\,m^{-2}\,s^{-1}} \equiv 1\,\mathrm{mm\,s^{-1}}$) | $\mathrm{kg\,m^{-2}\,s^{-1}}$ |
+| $\lambda E$ | Latent heat flux consumed by evapotranspiration (solved as $R_n - G - H$) | $\mathrm{W\,m^{-2}}$ |
+
+Solving @eq-ch15-energy-balance operationally from a polar-orbiting satellite is challenging because land surface temperature (LST) carries absolute radiometric and atmospheric uncertainties of $1\text{–}3\,\mathrm{K}$ while air temperature varies rapidly across landscapes. Five complementary modeling families overcame this obstacle and propelled Landsat thermal science into operational water management:
+
+- **SEBAL (Surface Energy Balance Algorithm for Land):** Formulated and validated by Wim Bastiaanssen and colleagues, SEBAL pioneered the **"hot/cold anchor pixel"** strategy inside each Landsat scene [@bastiaanssen1998sebal1; @bastiaanssen1998sebal2]. By identifying a wet, actively transpiring "cold" pixel (where $H \approx 0$) and a dry, bare "hot" pixel (where $\lambda E \approx 0$), SEBAL calibrates a near-surface vertical temperature gradient linearly against radiometric surface temperature—canceling systematic biases in LST and atmospheric correction internally without needing dense weather-station networks.
+- **METRIC (Mapping Evapotranspiration with Internalized Calibration):** Developed by Richard Allen, Masahiro Tasumi, and Ricardo Trezza, METRIC adapts SEBAL's internal calibration for irrigated agriculture by anchoring the cold pixel to **reference crop evapotranspiration ($ET_r$)** computed from local hourly weather data via the Penman–Monteith equation [@allen2007metric]. That anchor accounts explicitly for dry-air advection (oasis effects), allowing seasonal water-rights accounting over individual fields.
+- **SSEBop (Operational Simplified Surface Energy Balance):** Created by Gabriel Senay and collaborators at USGS, SSEBop eliminates the need to solve turbulent sensible-heat aerodynamic resistance directly for every scene [@senay2013ssebop]. Instead, it estimates a pre-defined hot-boundary temperature difference from daily maximum air temperature and net radiation, computing an **evaporative fraction** directly from pixel LST relative to idealized wet and dry limits—ideal for fast, continental-scale operational mapping.
+- **ALEXI / DisALEXI (Atmosphere–Land Exchange Inverse):** Developed by Martha Anderson, William Kustas, John Norman, and colleagues, ALEXI operates a **two-source (soil + canopy)** energy balance model using *mid-morning temperature rise* measured by geostationary weather satellites (eliminating absolute LST bias via temporal differencing), and then **DisALEXI** spatially disaggregates those coarse $\sim 4\text{–}10\,\mathrm{km}$ regional fluxes down to $30\,\mathrm{m}$ field scale using Landsat LST [@anderson2011alexi].
+- **OpenET (Multi-Model Operational Ensemble):** Because individual ET models carry distinct strengths across arid deserts, humid forests, orchards, and fog-prone coasts, a NASA–USGS–academic–nonprofit consortium launched **OpenET** to run **six independent satellite-driven ET models** (including **eeMETRIC**, **SSEBop**, **DisALEXI**, **geeSEBAL**, **Satellite Irrigation Management Support [SIMS]**, and **Priestley–Taylor Jet Propulsion Laboratory [PT-JPL]**) simultaneously on Google Earth Engine over the western United States using Landsat, Sentinel-2, and gridded meteorology [@melton2022openet]. Evaluated against 147 ground eddy-covariance flux towers, the OpenET **ensemble value** consistently outperformed individual models, providing field-scale ($30\,\mathrm{m}$, monthly and daily) water-consumption data directly to farmers, irrigation districts, and state water agencies [@melton2022openet].
+
+## Time-Series Change Detection and Machine Learning {#sec-ch15-timeseries}
+
+Before 2008, Landsat scene pricing forced most scientists to buy **two cloud-free images**—say, one from 1990 and one from 2000—and subtract them. That "bi-temporal" paradigm confused genuine land-cover change with drought years, shifted planting dates, or phenological timing differences. When USGS opened the entire Landsat archive at zero cost in 2008 (Chapter 3) [@woodcock2008free; @wulder2012opening], remote sensing underwent a profound paradigm shift: analysts moved from comparing *pairs of pictures* to modeling the **complete temporal trajectory of every single $30\,\mathrm{m}$ pixel** across decades of observations [@wulder2019current].
+
+### Classical Time-Series Change-Detection Algorithms
+
+Five influential algorithms illustrate how the community unlocked temporal depth across Landsat archives:
+
+1. **VCT (Vegetation Change Tracker):** Chengquan Huang and colleagues introduced one of the first fully automated disturbance-reconstruction workflows using annual/near-annual clear-sky Landsat stacks [@huang2010vct]. VCT computes an **Integrated Forest Z-score (IFZ)** quantifying how many standard deviations each pixel lies from the spectral signature of persistent mature forest pixels in the same scene; sharp sustained excursions flag harvest, fire, or clearing events.
+2. **LandTrendr (Landsat-based Detection of Trends in Disturbance and Recovery):** Developed by Robert Kennedy, Zhiqiang Yang, and Warren Cohen, LandTrendr compresses irregular annual growing-season composites into a **piecewise-linear trajectory of straight-line segments and vertices** [@kennedy2010landtrendr]. It excels equally at capturing abrupt events (clearcuts, wildfires) and slow multi-year processes (insect defoliation, drought stress, and decades-long forest regrowth), making it a workhorse in both regional forestry and Google Earth Engine (GEE).
+3. **BFAST (Breaks For Additive Season and Trend):** Jan Verbesselt and colleagues decomposed dense satellite time series explicitly into **trend, seasonal, and remainder** components using iterative structural-change testing, separating gradual phenological shifts from abrupt ecosystem breaks [@verbesselt2010bfast].
+4. **CCDC (Continuous Change Detection and Classification):** Pioneered by Zhe Zhu and Curtis Woodcock, CCDC uses **all available clear-sky Landsat observations**—no annual compositing required—to fit piecewise **harmonic linear regression models** simultaneously across spectral bands [@zhu2014ccdc]. Because the fitted curve captures both intra-annual seasonality and inter-annual slope, any pixel departing significantly from its predicted seasonal trajectory over consecutive observations triggers a **spectral break**, ending one temporal segment and initializing a new one:
+
+$$
+\hat{\rho}(i, t) = c_{0,i} + c_{1,i}\,t + \sum_{k=1}^{K}\left[a_{k,i}\cos\!\left(\frac{2\pi k t}{T}\right) + b_{k,i}\sin\!\left(\frac{2\pi k t}{T}\right)\right]
+$$ {#eq-ch15-ccdc}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\hat{\rho}(i, t)$ | Model-predicted reflectance (or spectral index) for band $i$ at time $t$ | $\mathrm{dimensionless}$ |
+| $t$ | Observation date expressed in decimal years (or Julian days when $T = 365.25\,\mathrm{d}$) | $\mathrm{yr}$ |
+| $T$ | Fundamental annual period ($T = 1.0\,\mathrm{yr}$ for decimal years) | $\mathrm{yr}$ |
+| $c_{0,i},\, c_{1,i}$ | Intercept and linear inter-annual trend slope for band $i$ | $1,\; \mathrm{yr}^{-1}$ |
+| $a_{k,i},\, b_{k,i}$ | Cosine and sine harmonic amplitude coefficients at frequency $k/T$ | $\mathrm{dimensionless}$ |
+| $K$ | Maximum harmonic order ($K = 1\text{–}3$; intra-annual, bimodal, trimodal cycles) | $\mathrm{integer}$ |
+
+Once a break is confirmed, CCDC classifies each stable temporal segment using its harmonic coefficients (which encode land-cover phenology far more distinctly than any single snapshot date). @fig-ch15-ccdc reproduces this mechanism offline using `code/ch15_indices_and_ccdc.py`: on a synthetic 10-year temperate forest NDVI trajectory disturbed at decimal year `2021.55`, the harmonic detector learns pre-disturbance seasonality with root mean square error (RMSE) $\sigma = 0.026$, flags three consecutive observations exceeding $-3\sigma = -0.079$, detects the break at **`2021.563`** (rounded `2021.56` in @fig-ch15-ccdc; within $\sim 5$ days of the true event), and fits a new post-disturbance recovery segment.
+
+![Two-panel offline reproduction of CCDC-style harmonic regression change detection generated by `code/ch15_indices_and_ccdc.py`. (A) Synthetic 10-year irregular clear-sky Landsat-like NDVI trajectory showing a mature forest baseline (blue harmonic fit), its forward extrapolation with a $\pm 3\sigma$ stability envelope, the disturbance event at $2021.55$, the detected break at $2021.563$, and the fitted regrowth segment (red). (B) Sequential prediction residuals relative to Segment 1, highlighting the three consecutive observations breaching the $-3\sigma = -0.079$ threshold that confirm a persistent structural break.](../figures/fig15_ccdc_change_detection.png){#fig-ch15-ccdc fig-alt="Two-panel plot showing a synthetic forest NDVI time series with harmonic regression fit before and after a disturbance break, and residuals crossing a 3-sigma threshold."}
+
+5. **COLD (Continuous Monitoring of Land Disturbance):** Building directly on CCDC, Zhe Zhu and collaborators introduced COLD to focus specifically on *land disturbance* rather than general land-cover transition [@zhu2020cold]. COLD adopts a **chi-squared ($\chi^2$) multi-band change statistic**, enforces stricter disturbance-direction filtering, removes transient regrowth false alarms, and uses a rolling temporal probability approach—substantially improving both omission and commission errors over original CCDC for forest harvest, fire, and urban development monitoring [@zhu2020cold].
+
+### From Decision Trees to Deep Learning and Geospatial Foundation Models
+
+Modern Landsat mapping blends physically grounded time-series features (spectral indices, harmonic coefficients, terrain derivatives, and radar/optical fusion) with statistical and deep learning classifiers:
+
+- **Ensemble Decision Trees — Random Forest & XGBoost:** **Random Forest** [@breiman2001rf] became the default baseline classifier in Landsat land-cover mapping (including USGS National Land Cover Database [NLCD] and Landscape Change Monitoring System [LCMS] workflows) because bagged decision trees resist overfitting, handle mixed continuous/categorical inputs effortlessly, require minimal feature scaling, and tolerate moderate label noise. Gradient-boosted tree frameworks such as **XGBoost** [@chen2016xgboost] frequently edge out Random Forest on structured tabular feature stacks when carefully regularized and tuned.
+- **Convolutional Neural Networks (CNNs) & U-Net:** Pixel-based classifiers ignore *spatial context*—the fact that a road is a thin ribbon, a center-pivot field is circular, and a river forms a connected network. Encoder–decoder segmentation architectures exemplified by **U-Net** [@ronneberger2015unet] ingest multi-band image patches and combine fine local texture with broad multi-scale context via skip connections, excelling at burn-scar delineation, building footprints, water mapping, and cloud/shadow segmentation.
+- **Geospatial Foundation Models (2023–2026):** Rather than training a separate neural network from scratch for every downstream task, **self-supervised foundation models** pre-train large transformers on millions of unlabeled satellite patches to learn general-purpose Earth representations that adapt rapidly with sparse labels. Prominent examples leveraging Landsat and Harmonized Landsat Sentinel-2 (HLS) data include NASA and IBM's **Prithvi** masked-autoencoder series (trained on HLS time series for flood, burn-scar, and crop segmentation) [@jakubik2023prithvi], the open-source sensor-agnostic **Clay Foundation Model** [@clay_foundation_model], and Google DeepMind's **AlphaEarth Foundations** embedding field model—which fuses multi-modal optical, radar, and auxiliary observations into compact annual global embedding vectors tailored for low-label planetary mapping [@brown2025alphaearth].
+
+## User-Created and Open-Source Software Ecosystem {#sec-ch15-software}
+
+Algorithms remain academic curiosities until reliable software puts them in the hands of hydrologists, foresters, students, and policy analysts. Perhaps the single greatest force multiplier of the Landsat open-data era is a layered stack of **open-source geospatial libraries** (complemented by venerable commercial suites) created and maintained by a global community of engineers and researchers.
+
+At the bedrock sits the **Geospatial Data Abstraction Library (GDAL/OGR)**, originally created by **Frank Warmerdam** in 1998 and long led by principal maintainer **Even Rouault** under the Open Source Geospatial Foundation (OSGeo) [@gdal_contributors]. Almost every modern geospatial package—whether Python, R, C++, QGIS, GRASS, or proprietary GIS—reads Cloud-Optimized GeoTIFFs (COGs), applies coordinate transformations, and warps map projections through GDAL under the hood. Layered above GDAL, Python's scientific stack (`rasterio`, `xarray`, `rioxarray`, `Dask`, `pystac`, `stackstac`, `odc-stac`) lets analysts stream petabyte-scale SpatioTemporal Asset Catalog (STAC) collections lazily as labeled multi-dimensional arrays without downloading terabytes locally [@hoyer2017xarray; @lewis2017agdc]. Meanwhile, interactive cloud-wrapper libraries (`geemap` in Python, `rgee` in R) lower the barrier to Google Earth Engine, desktop suites (`QGIS`, `GRASS GIS`, `ESA SNAP`, `Orfeo ToolBox`) serve interactive cartography and preprocessing, and specialized high-throughput engines (`FORCE`, `pyccd`) operationalize continental Analysis Ready Data (ARD) and change monitoring.
+
+@tbl-ch15-software catalogs the core software ecosystem serving Landsat users worldwide.
+
+| Software / Library | Primary Domain & Role | Language / License | Key Creators / Maintainers & Institutions | Official / Primary Reference |
+|:---|:---|:---|:---|:---|
+| **GDAL/OGR** | Foundational raster & vector I/O, COG streaming, reprojection, CLI utilities | C/C++ (MIT/X11) | Frank Warmerdam (creator); Even Rouault (lead maintainer); OSGeo | @gdal_contributors |
+| **rasterio** | Pythonic GDAL wrapper for raster reads, windowing, coordinate reference systems (CRS), and affine transforms | Python / Cython (BSD-3) | Sean Gillies (creator); Mapbox & open-source contributors | `rasterio.readthedocs.io` |
+| **xarray / rioxarray / Dask** | Labeled $N$-D array cubes, geospatial CRS binding, lazy out-of-core parallel compute | Python (Apache-2.0 / BSD-3) | Stephan Hoyer, Joe Hamman, & Pangeo/PyData community | @hoyer2017xarray |
+| **Open Data Cube / `odc-stac`** | Spatio-temporal ARD cube indexing and STAC-to-xarray loading | Python (Apache-2.0) | Geoscience Australia, Committee on Earth Observing Satellites (CEOS), & ODC contributors (A. Lewis, B. Killough) | @lewis2017agdc |
+| **`pystac` / `stackstac`** | STAC catalog authoring/traversal and lazy Dask/xarray raster stacking | Python (Apache-2.0 / MIT) | STAC / Radiant Earth & open-source Python contributors | `pystac.readthedocs.io` |
+| **geemap** | Interactive Jupyter mapping, visualization, & Earth Engine Python utilities | Python (MIT) | Qiusheng Wu (Univ. of Tennessee) | @wu2020geemap |
+| **rgee** | R bindings bridging tidyverse/sf spatial workflows with Google Earth Engine | R (Apache-2.0) | Cesar Aybar, Qiusheng Wu, L. Bautista, R. Yali, & A. Barja | @aybar2020rgee |
+| **QGIS** (+ **SCP** plugin) | Flagship desktop GIS; **Semi-Automatic Classification Plugin** adds download, Dark Object Subtraction (DOS), & classification | C++ / Python (GPLv2+) | Gary Sherman (QGIS founder); Luca Congedo (SCP author) | `qgis.org` |
+| **GRASS GIS** | Venerable raster/vector GIS, terrain analysis, hydrology, & time-series modules | C / Python (GPLv2+) | Originally U.S. Army Construction Engineering Research Laboratory (CERL, 1982); GRASS Development Team / OSGeo | `grass.osgeo.org` |
+| **ESA SNAP** *(Sentinel Application Platform)* | Optical / synthetic aperture radar (SAR) satellite toolbox (Sentinel-1/2/3 + Landsat support) via Science Toolbox Exploitation Platform (STEP) | Java / Python (GPLv3) | European Space Agency (ESA) / STEP community | `step.esa.int` |
+| **Orfeo ToolBox (OTB)** | Large-scale optical/SAR remote sensing, segmentation, & machine learning (ML) classification library | C++ / Python (Apache-2.0) | Centre National d'Études Spatiales (CNES, French Space Agency) & OTB contributors | `orfeo-toolbox.org` |
+| **FORCE** *(Framework for Operational Radiometric Correction for Environmental monitoring)* | High-throughput Landsat + Sentinel-2 ARD generation, bidirectional reflectance distribution function (BRDF), & time-series engine | C / Shell (GPLv3) | David Frantz (Trier Univ. / Humboldt-Univ. zu Berlin) | @frantz2019force |
+| **pyccd / LCMS** | Python CCDC implementation powering operational USGS Earth Resources Observation and Science (EROS) / U.S. Forest Service (USFS) change monitoring | Python (Public Domain / CC0) | USGS EROS (Land Change Monitoring, Assessment, and Projection [LCMAP]) & USFS (LCMS) teams | `github.com/USGS-EROS/lcmap-pyccd` |
+| **GEE Community Catalogs** | Curated open datasets, UI widgets, & algorithms (e.g., LandTrendr-GEE, CCDC-GEE) | JavaScript / Python (varied OSS) | Google Earth Engine open-source community contributors | Chapter 14 |
+| **ENVI** | Commercial multispectral/hyperspectral image analysis & spectral libraries | Proprietary (Commercial) | NV5 Geospatial (formerly L3Harris / Exelis / RSI) | `nv5geospatialsoftware.com` |
+| **ERDAS IMAGINE** | Commercial photogrammetry, orthorectification, & enterprise remote sensing | Proprietary (Commercial) | Hexagon Geospatial (formerly ERDAS / Leica Geosystems) | `hexagon.com` |
+
+: Core open-source and commercial software ecosystem supporting Landsat preprocessing, time-series analysis, and mapping. Data cutoff: December 30, 2026. {#tbl-ch15-software}
+
+Two architectural trends unite nearly every row of @tbl-ch15-software. First, **separation of storage from compute**: instead of forcing scientists to download zip archives to local spinning disks, modern STAC + COG + Dask pipelines (`pystac`, `odc-stac`, `stackstac`) and cloud-native platforms (Google Earth Engine, Microsoft Planetary Computer) push computation directly to cloud object storage. Second, **cross-mission harmonization**: tools such as **FORCE** [@frantz2019force], **Open Data Cube** [@lewis2017agdc], and **Fmask 4.0** [@qiu2019fmask4] deliberately treat Landsat 4–9 and Sentinel-2A/B/C as one unified virtual constellation—extending the analytical legacy of Chapter 13's HLS grids into practical everyday code.
+
+### From Algorithm to Operational Impact
+
+Taken together, the preprocessing pipelines, spectral transformations, thermal energy-balance models, temporal break detectors, and open-source software tools in this chapter explain *why* opening the Landsat archive in 2008 generated tens of billions of dollars in societal value (Chapter 3). Free pixels alone are insufficient without standardized atmospheric correction (LEDAPS/LaSRC), trustworthy cloud masks (CFMask/Fmask), transparent biophysical indices, ensemble ET platforms (OpenET), automated disturbance trackers (LandTrendr, CCDC, COLD), and permissive software libraries (GDAL, xarray, QGIS, FORCE) that let any researcher worldwide reproduce global science on a laptop or in the cloud. Chapter 16 traces how those exact capabilities reshaped global hydrology, forestry, agriculture, cryosphere science, and disaster response.
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch15-resources}
+
+### Primary Scholarly Literature
+
+- @masek2006ledaps — Original formulation of LEDAPS atmospheric correction using 6S radiative transfer for Landsat TM/ETM+ surface reflectance.
+- @vermote2016lasrc — Primary technical paper describing LaSRC vector radiative transfer and Coastal/Aerosol-band aerosol inversion for Landsat 8–9.
+- @zhu2012fmask — Seminal object-based Fmask cloud and cloud-shadow detection algorithm underpinning USGS CFMask.
+- @foga2017cfmask — Global validation benchmark comparing cloud-masking algorithms and establishing CFMask for operational Landsat archives.
+- @baig2014tct — Primary derivation of the Landsat 8 OLI at-satellite reflectance Tasseled Cap transformation coefficients.
+- @melton2022openet — Comprehensive architecture, ensemble design, and flux-tower validation of the OpenET operational evapotranspiration platform.
+- @kennedy2010landtrendr — Foundational description of LandTrendr annual temporal segmentation for disturbance and recovery monitoring.
+- @zhu2014ccdc — Landmark harmonic-regression framework for Continuous Change Detection and Classification (CCDC) across all available Landsat data.
+- @frantz2019force — Architecture of FORCE for high-throughput Landsat and Sentinel-2 Analysis Ready Data generation and time-series processing.
+
+### Wikipedia Background Articles
+
+- [Atmospheric correction](https://en.wikipedia.org/wiki/Atmospheric_correction) — Accessible overview of path radiance, aerosol scattering, and converting TOA measurements to surface reflectance.
+- [Normalized difference vegetation index](https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index) — Concise physical background, historical context, and limitations of NDVI in optical remote sensing.
+- [Tasseled cap transformation](https://en.wikipedia.org/wiki/Tasseled_cap_transformation) — Summary of Brightness, Greenness, and Wetness axes across MSS, TM, and OLI sensors.
+- [Evapotranspiration](https://en.wikipedia.org/wiki/Evapotranspiration) — Introductory hydrology article connecting soil evaporation, plant transpiration, and surface energy partitioning.
+- [GDAL](https://en.wikipedia.org/wiki/GDAL) — Overview of the Geospatial Data Abstraction Library's history, architecture, and role across GIS software.
+- [QGIS](https://en.wikipedia.org/wiki/QGIS) — Background on the leading open-source desktop GIS platform and its remote sensing plugin ecosystem.
+- [GRASS GIS](https://en.wikipedia.org/wiki/GRASS_GIS) — History and capabilities of one of the earliest open-source geospatial and image-processing systems.
+- [Random forest](https://en.wikipedia.org/wiki/Random_forest) — Clear primer on ensemble decision-tree learning widely applied to multispectral land-cover classification.
+
+### Verified Video Resources
+
+- [CCDC Simple Time Series Viewer](https://www.youtube.com/watch?v=3qHTAa7ptaA) — *Open MRV* (2021). Practical demonstration of exploring Landsat pixel time series, seasonal harmonic curves, and spectral change breaks using CCDC.
+- [LandTrendr GUI: Pixel time-series](https://www.youtube.com/watch?v=RdQvxTbi37E) — *Open MRV* (2021). Interactive walkthrough showing how LandTrendr fits piecewise-linear disturbance and recovery segments to Landsat pixel histories.
+- [OpenET: Transforming Water Management in the American West](https://www.youtube.com/watch?v=l1W8HRTg4Gw) — *NASA Video* (2021). Overview of how NASA, USGS, and partner organizations turn Landsat thermal imagery into field-scale evapotranspiration data for water managers.

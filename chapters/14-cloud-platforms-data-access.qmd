@@ -1,5 +1,253 @@
-# Cloud-Native Earth Observation: Google Earth Engine, Microsoft Planetary Computer, and AWS
+# Cloud-Native Earth Observation: Google Earth Engine, Microsoft Planetary Computer, and AWS {#sec-ch14-cloud}
 
-<!-- STUB:stage-5 -->
+For the first four decades after the launch of Earth Resources Technology Satellite 1 (ERTS-1) in 1972, analyzing Landsat imagery meant executing the same labor-intensive sequence: search a catalog, request a magnetic tape or download a compressed archive bundle, unpack individual band files onto a local hard drive, write custom preprocessing scripts, and wait. That **"download-then-compute"** paradigm worked when a graduate student studied a single county using three cloud-free scenes. After the U.S. Geological Survey (USGS) opened the archive free of charge in 2008 [@woodcock2008free] (Chapter 3) and scientists began building continental, multi-decadal time series across millions of scenes [@wulder2019current; @wulder2022fifty], the model collapsed under its own byte volume.
 
-Section pending completion in stage-5.
+This chapter introduces the **cloud-native geospatial** architecture that replaced bulk downloading with streaming, server-side, and co-located computation. Following a beginner-first primer on object storage, **Cloud-Optimized GeoTIFFs (COGs)**, **SpatioTemporal Asset Catalogs (STAC)**, and **Zarr** datacubes, the chapter surveys the official USGS access ecosystem, **Google Earth Engine (GEE)**, **Microsoft Planetary Computer**, **Amazon Web Services (AWS)** Open Data and requester-pays economics, and complementary platforms including Element 84 Earth Search, Sentinel Hub, and the Open Data Cube. Every workflow is anchored to official Landsat Collection 2 conventions [@crawford2023c2; @usgs2023c2l2guide] and accompanied by reproducible Python and Earth Engine JavaScript examples containing no embedded credentials or secret keys.
+
+## First-Principles Primer: Why Download-Then-Compute Broke at Petabyte Scale {#sec-ch14-primer}
+
+Imagine asking a librarian a simple question—*"What was the average summer temperature of Central Park from 1984 to 2025?"*—and being handed 900 shipping crates containing every photograph of the entire Eastern Seaboard. Before answering a question about a few hundred pixels, you have to rent a warehouse, unpack millions of irrelevant square kilometers, and discard 99.9% of the bytes you just moved across the internet.
+
+That analogy captures the quantitative crisis of modern Earth observation. A single Landsat 8 or 9 Collection 2 Level-2 scene spans roughly $7{,}600 \times 7{,}800$ pixels at $30\,\mathrm{m}$ ground sample distance; packaged across ten unsigned 16-bit bands (surface reflectance, surface temperature, and quality flags), the uncompressed raster volume approaches $1.2\,\mathrm{GB}$ per scene. Across more than half a century of global acquisitions [@wulder2022fifty], the full Landsat archive spans **multiple petabytes** ($1\,\mathrm{PB} = 10^{15}\,\mathrm{bytes}$). Even over a fast $1\,\mathrm{Gbps}$ ($125\,\mathrm{MB/s}$) institutional link, pulling a single petabyte locally would take roughly three months of continuous saturation—before any scientific calculation begins.
+
+Cloud-native Earth observation flips the equation: **move the computation to the data**, not the data to the laptop. Three foundational technologies make that inversion possible: cloud object storage, self-describing streaming file formats, and machine-readable spatiotemporal catalogs.
+
+### Object Storage vs. POSIX Filesystems
+
+Traditional laptops and high-performance computing (HPC) clusters rely on **Portable Operating System Interface (POSIX)** filesystems, where files live in nested directory trees and applications can seek to any byte offset, overwrite bytes in place, or lock files for concurrent mutation. Commercial cloud object stores—such as **Amazon Simple Storage Service (S3)**, **Google Cloud Storage (GCS)**, and **Microsoft Azure Blob Storage**—sacrifice POSIX semantics to gain massive horizontal scalability and eleven-nines durability.
+
+In an object store, there are no true folders; instead, each immutable file is an *object* stored in a flat namespace called a *bucket* (or *container* in Azure) and identified by a unique string *key* (slashes like `collection02/level-2/` are simply naming conventions). Clients interact exclusively through stateless **Hypertext Transfer Protocol (HTTP)** requests (`GET`, `HEAD`, `PUT`, `LIST`). Because objects cannot be modified in place and each round-trip HTTP request carries tens of milliseconds of latency—orders of magnitude higher than reading from a local solid-state drive—software built naively for POSIX drives performs poorly on object storage. Cloud-native formats solve this latency mismatch by organizing bytes so that clients issue a *small number* of well-aligned HTTP byte-range requests instead of downloading entire files or polling millions of tiny fragments.
+
+### Cloud-Optimized GeoTIFF (COG) and HTTP Byte-Range Streaming
+
+A standard GeoTIFF stores pixel values sequentially in horizontal strips from top to bottom. If you want a small $512 \times 512$ pixel window in the middle of a $7{,}600 \times 7{,}800$ scene, a strip-organized file forces your computer to scan across almost the entire width of every row touching your window. Worse, if the GeoTIFF sits inside a `.tar` archive bundle—as USGS distributed Landsat data for years—you must download and decompress the whole gigabyte archive before reading a single pixel.
+
+A **Cloud-Optimized GeoTIFF (COG)**—formally standardized by the Open Geospatial Consortium (OGC) as **OGC 21-026 (Version 1.0)** in July 2023 [@ogc2023cog; @cogeo_spec]—is a *strictly valid, backward-compatible GeoTIFF* with three structural constraints designed for HTTP servers:
+
+1. **Header and Image File Directory (IFD) placement at the front of the file:** The byte offsets pointing to every internal tile and overview level sit near byte `0`, so a client retrieves the full internal index in a single tiny initial HTTP request.
+2. **Internal tiling:** Full-resolution imagery is partitioned into square blocks (commonly $512 \times 512$ pixels for Landsat Collection 2 COGs) rather than long horizontal strips, keeping spatially neighboring pixels adjacent on disk.
+3. **Internal overview pyramids:** Pre-computed downsampled copies ($2\times$, $4\times$, $8\times$, ...) are embedded inside the same file. Zooming out to view an entire continent in QGIS or a web map pulls only coarse overview tiles rather than gigabytes of full-resolution pixels.
+
+When paired with **HTTP `Range` requests** (e.g., `Range: bytes=1048576-1572863`, known as *byte serving*), a cloud client downloads *only* the exact compressed tile blocks intersecting an Area of Interest (AOI). All USGS Landsat Collection 2 bands are distributed individually as COGs inside object storage [@crawford2023c2; @aws_usgs_landsat].
+
+::: {.callout-note title="Mathematical Deep Dive: COG Byte-Range Savings Ratio"}
+Consider reading an aligned square window of $W \times W$ pixels across $B_{\mathrm{req}}$ bands from a scene of dimensions $N_x \times N_y$ pixels packaged in a legacy uncompressed bundle of $B_{\mathrm{tot}}$ bands, where each pixel occupies $b$ bytes. If each COG uses square internal tiles of side length $T$ pixels and requires $H_{\mathrm{IFD}}$ bytes of header/IFD metadata per band, the bytes transferred via COG range requests versus a full bundle satisfy:
+
+$$
+\begin{aligned}
+D_{\mathrm{COG}} &= B_{\mathrm{req}} \left( H_{\mathrm{IFD}} + \left\lceil \frac{W}{T} \right\rceil^{2} T^{2} b \right), \\
+D_{\mathrm{bundle}} &= B_{\mathrm{tot}}\, N_x\, N_y\, b, \qquad
+R_{\mathrm{save}} = \frac{D_{\mathrm{bundle}}}{D_{\mathrm{COG}}}.
+\end{aligned}
+$$
+
+| Symbol | Definition | SI / Data Unit |
+|:---|:---|:---|
+| $B_{\mathrm{req}}, B_{\mathrm{tot}}$ | Requested bands and total bands in full scene bundle | $\mathrm{dimensionless}$ (count) |
+| $N_x, N_y$ | Scene raster width and height | $\mathrm{pixels}$ |
+| $W$ | Side length of requested square AOI window | $\mathrm{pixels}$ |
+| $T$ | Internal COG square tile side length | $\mathrm{pixels}$ |
+| $b$ | Storage size per pixel (e.g., $2$ for `uint16`) | $\mathrm{bytes\,pixel^{-1}}$ |
+| $H_{\mathrm{IFD}}$ | Header and IFD index overhead per band | $\mathrm{bytes}$ |
+| $D_{\mathrm{COG}}, D_{\mathrm{bundle}}$ | Ideal bytes transferred (COG vs. full bundle) | $\mathrm{bytes}$ |
+| $R_{\mathrm{save}}$ | Transfer reduction factor ($>1$ favors COG) | $\mathrm{dimensionless}$ |
+
+For the concrete Landsat 8/9 example implemented in `code/ch14_cloud_access_examples.py` ($N_x = 7{,}600$, $N_y = 7{,}800$, $B_{\mathrm{tot}} = 10$, $B_{\mathrm{req}} = 3$, $W = T = 512$, $b = 2\,\mathrm{bytes\,pixel^{-1}}$, $H_{\mathrm{IFD}} = 16{,}384\,\mathrm{bytes}$), $D_{\mathrm{COG}} \approx 1.62\,\mathrm{MB}$ compared with $D_{\mathrm{bundle}} \approx 1{,}185.6\,\mathrm{MB}$—a **$730.9\times$ reduction** ($0.14\%$ of the bundle transferred). Real-world savings depend on tile alignment (an unaligned window may touch up to four tiles per band instead of one) and lossless compression ratios (Deflate/Zstandard).
+:::
+
+### SpatioTemporal Asset Catalog (STAC)
+
+COGs make individual files streamable, but they do not answer a discovery question: *"Which Landsat scenes over the Amazon Basin between June and August 2025 have less than $15\%$ cloud cover?"* Historically, every space agency invented its own proprietary Extensible Markup Language (XML) metadata schema and search Application Programming Interface (API). **SpatioTemporal Asset Catalog (STAC)**—released at version **1.1.0** in September 2024 [@stac2024v110]—solved that fragmentation with a lightweight, interoperable **JavaScript Object Notation (JSON)** specification built on four hierarchical concepts:
+
+- **Catalog:** The top-level root object linking child catalogs or collections.
+- **Collection:** A logical dataset (e.g., `landsat-c2-l2`) sharing temporal/spatial extents, licensing, and summary metadata. In STAC 1.1.0, the `item_assets` dictionary moved directly into core Collections to advertise expected asset templates [@stac2024v110].
+- **Item:** A single GeoJSON `Feature` representing one scene or tile, carrying its footprint geometry, bounding box (`bbox`), acquisition timestamp (`datetime`), cloud cover (`eo:cloud_cover`), and mission properties (such as `landsat:wrs_path`, `landsat:wrs_row`, and `landsat:collection_category`).
+- **Asset:** A named pointer (`href`, media type, roles) inside an Item linking to a downloadable or streamable file—such as `red` (`SR_B4.TIF`), `lwir11` (`ST_B10.TIF`), or `qa_pixel` (`QA_PIXEL.TIF`). STAC 1.1.0 also unified separate `eo:bands` and `raster:bands` extension fields into a single common `bands` array [@stac2024v110].
+
+When served over an HTTP search endpoint conforming to the **STAC API** specification (built on Open Geospatial Consortium API — Features), users filter millions of Landsat scenes in milliseconds using open-source clients such as Python's `pystac-client` before fetching a single raster byte. Notably, STAC Items may also carry an `alternate.s3.href` extension pointing to the same object via a native `s3://` Uniform Resource Identifier (URI) alongside its Hypertext Transfer Protocol Secure (HTTPS) Uniform Resource Locator (URL)—vital for zero-egress in-region cloud workflows.
+
+### Zarr and Multi-Dimensional Datacubes
+
+COGs excel at **2D single-band scene files** stacked dynamically at query time into virtual time series. However, dense N-dimensional scientific arrays—such as continental climate reanalyses, hyperspectral cubes, or pre-stacked decades-long Landsat **Analysis Ready Data (ARD)** datacubes (dimensions: `time × band × y × x`)—often benefit from **Zarr**, an open specification for chunked, compressed N-dimensional arrays stored directly as object-store keys [@zarr2025v3].
+
+With **Zarr Version 3.0** (whose core specification and Python v3 ecosystem reached maturity in 2025 [@zarr2025v3]), **chunk sharding** allows thousands of small logical array chunks to be packed inside larger physical storage objects—avoiding the excessive HTTP request overhead of millions of tiny files—while **GeoZarr** conventions standardize coordinate reference systems (CRS), affine transforms, and multi-scale pyramids [@geozarr_spec]. In practice, modern Earth observation architectures are hybrid: COGs plus STAC serve as the authoritative *distribution format* for individual satellite acquisitions like Landsat Collection 2, while Zarr and **Open Data Cube (ODC)** frameworks [@lewis2017agdc; @odc_portal] accelerate repeated multi-dimensional *analysis* over fixed regional grids.
+
+## Official USGS Portals, APIs, and Cloud Hosting Solutions {#sec-ch14-usgs}
+
+As the steward of the Landsat archive at the Earth Resources Observation and Science (EROS) Center in Sioux Falls, South Dakota, the USGS modernized its entire distribution architecture between 2020 and 2025 through **USGS Cloud Hosting Solutions (CHS)**—shifting processing and dissemination from on-premises spinning disks and tape robots onto commercial AWS cloud infrastructure in the `us-west-2` (Oregon) region [@crawford2023c2; @aws_usgs_landsat]. Collection 1 forward processing ended on December 31, 2021, and legacy Collection 1 products were formally retired on December 30, 2022, completing the transition to Collection 2 [@crawford2023c2].
+
+The USGS now operates a layered ecosystem serving casual visual browsers, institutional bulk downloaders, and cloud-native engineers:
+
+- **EarthExplorer** [@usgs_earthexplorer]: The flagship web portal for interactive graphic search across Landsat Collection 2 Level-1/Level-2, U.S. ARD tiles [@dwyer2018ard; @usgs_c2_ard], digital elevation models, and over 100 ancillary USGS remote sensing archives. Free USGS EROS Registration System (ERS) credentials are required to initiate downloads.
+- **Global Visualization Viewer (GloVis)** [@usgs_glovis]: A fast, map-centric visual browser tailored for stepping chronologically through scene quick-looks across overlapping Landsat and Sentinel-2 footprints.
+- **LandsatLook Viewer and STAC Server API** [@usgs_stac_server]: Redesigned in 2020 as EROS's first cloud-native visualization interface, the dedicated **LandsatLook Viewer web application was officially retired on March 13, 2025**, with users redirected to EarthExplorer, GloVis, and direct cloud tools. Crucially, the underlying **LandsatLook STAC Server API** (`https://landsatlook.usgs.gov/stac-server`) remains active and free to query programmatically without an AWS account.
+- **Machine-to-Machine (M2M) API** [@usgs_m2m_api]: The official programmatic JSON API for automated searching, inventory checking, and bulk downloading (replacing legacy Simple Object Access Protocol [SOAP] and bulk interfaces). Workflows follow a strict three-phase protocol: (1) authenticate via `/login` using an ERS application token to receive a session header, (2) query datasets such as `landsat_ot_c2_l2` via `/scene-search`, and (3) request temporary download URLs via `/download-request` and `/download-retrieve`.
+- **EROS Science Processing Architecture (ESPA)** [@usgs_espa]: An on-demand processing system allowing researchers to order customized higher-level products—such as spectral indices, reprojections, spatial clipping, and format conversions—derived from Collection 2 Level-1/Level-2 inputs. (Collection 1 ordering via ESPA closed on December 16, 2022.)
+
+For harmonized multi-mission workflows discussed in Chapter 13, NASA's **Harmonized Landsat and Sentinel-2 (HLS)** products (`HLSL30` and `HLSS30` on the $109.8\,\mathrm{km}$ Military Grid Reference System [MGRS] grid [@claverie2018hls]) and USGS U.S. ARD Albers tiles [@dwyer2018ard] are likewise distributed as cloud-optimized rasters discoverable via STAC APIs.
+
+## Google Earth Engine (GEE) {#sec-ch14-gee}
+
+**Google Earth Engine (GEE)** pioneered the "move compute to the data" paradigm before COG and STAC existed. Unveiled on **December 2, 2010** at the United Nations Climate Change Conference (COP16) in Cancun, Mexico, Earth Engine grew out of Google Earth Outreach under the leadership of **Rebecca Moore**, with core architectural leadership from **Noel Gorelick**, **Matt Hancher**, **Mike Dixon**, **Simon Ilyushchenko**, and **Dave Thau** [@gorelick2017gee]. Instead of exposing raw bucket keys to users, GEE co-locates a multi-petabyte curated public catalog directly alongside Google's internal planetary-scale compute fabric.
+
+### System Architecture and Execution Model
+
+As documented in @gorelick2017gee, Earth Engine achieves interactive global analysis by coupling three Google infrastructure layers:
+
+1. **Storage and tiling:** Ingested raster assets (including the complete USGS Landsat archive) are pre-converted into **256 × 256 pixel** tiles across multi-resolution pyramids and replicated on Google's distributed filesystem (**Colossus**). Small tiles minimize wasted bytes when reading irregular polygons while amortizing disk and network seek overhead.
+2. **Cluster orchestration:** Compute workers are scheduled by **Borg**, Google's large-scale container orchestration engine (the internal predecessor to Kubernetes). Interactive pan-and-zoom map requests hit a pool of low-latency tile servers, whereas continent-scale exports invoke batch pipelines built on **FlumeJava** [@gorelick2017gee].
+3. **Lazy computation graph:** When a user writes `image.normalizedDifference(['SR_B5', 'SR_B4'])`, *zero pixels are computed immediately*. Client libraries in JavaScript or Python construct an abstract **directed acyclic graph (DAG)** describing the requested operations and transmit that lightweight JSON graph to GEE servers. Evaluation happens strictly **on demand** for the exact bounding box, map zoom level, and projection requested—pruning unused bands and masked scenes automatically.
+
+Access evolved from its early subsidy model—free exclusively for research, education, and nonprofit environmental monitoring—to a unified **Google Cloud project** governance model supporting both **noncommercial** (academic/public-good) and **commercial** (metered Cloud billing) tiers. Every modern API initialization therefore names a registered project ID (represented safely in our code templates as `<YOUR_GCP_PROJECT>`).
+
+### Landsat Collection 2 Catalog Identifiers
+
+Google deprecated legacy Collection 1 Earth Engine assets and the historical `gs://gcp-public-data-landsat` Cloud Storage bucket following the USGS Collection 1 sunset, migrating active workflows to Collection 2 [@gee_c2_l2_catalog]. @tbl-ch14-gee-catalog lists the principal Collection 2 catalog IDs. Note a critical distinction for beginners: **Multispectral Scanner System (MSS)** missions (Landsat 1–5) have *no* Collection 2 Level-2 surface reflectance or surface temperature products and are distributed as Level-1 Tier 1/Tier 2 digital number (DN) collections only.
+
+| Mission / Sensor | Primary GEE Asset ID | Product Level & Bands | Temporal Span (Nominal) |
+|:---|:---|:---|:---|
+| **Landsat 9 OLI-2/TIRS-2** | `LANDSAT/LC09/C02/T1_L2` | L2 SR (`SR_B1`–`B7`) + ST (`ST_B10`) | Oct 2021 – Present |
+| **Landsat 8 OLI/TIRS** | `LANDSAT/LC08/C02/T1_L2` | L2 SR (`SR_B1`–`B7`) + ST (`ST_B10`) | Mar 2013 – Present |
+| **Landsat 7 ETM+** | `LANDSAT/LE07/C02/T1_L2` | L2 SR (`SR_B1`–`B5`, `B7`) + ST (`ST_B6`) | May 1999 – Apr 2022 (nominal science orbit) |
+| **Landsat 5 TM** | `LANDSAT/LT05/C02/T1_L2` | L2 SR (`SR_B1`–`B5`, `B7`) + ST (`ST_B6`) | Mar 1984 – May 2012 |
+| **Landsat 4 TM** | `LANDSAT/LT04/C02/T1_L2` | L2 SR (`SR_B1`–`B5`, `B7`) + ST (`ST_B6`) | Aug 1982 – Jun 1993 |
+| **Landsat 1–5 MSS** | `LANDSAT/LM01/C02/T2`–`LM05/C02/T2` (and `T1` where RMSE $\le 12\,\mathrm{m}$) | L1 DN only (no C2 L2 SR/ST products) | Jul 1972 – Jan 2013 (intermittent) |
+
+: Principal USGS Landsat Collection 2 image collections in the Google Earth Engine Data Catalog (OLI/OLI-2 = Operational Land Imager; TIRS/TIRS-2 = Thermal Infrared Sensor; ETM+ = Enhanced Thematic Mapper Plus; TM = Thematic Mapper; DN = digital number; SR = surface reflectance; ST = surface temperature; RMSE = root mean square error; Tier 1 = $\le 12\,\mathrm{m}$ radial RMSE; Tier 2 = non-Tier 1 scenes; Real-Time `RT` variants also exist for L8/L9 pending final ephemeris). Source: @gee_c2_l2_catalog; @crawford2023c2. Data cutoff: December 30, 2026. {#tbl-ch14-gee-catalog}
+
+*(Note: Outside Earth Engine, Google also maintains BigQuery metadata index tables pointing to Collection 2 asset locations for hybrid SQL-plus-raster cloud pipelines, while GEE remains the primary hosted compute environment.)*
+
+### `QA_PIXEL` Bitmasking and Collection 2 Scaling in Practice
+
+In Collection 2 Level-2 products, physical surface reflectance ($\rho_{\mathrm{SR}}$, unitless) and surface temperature ($T_s$, in kelvin) are packed as unsigned 16-bit integers ($\mathrm{DN}$) to cut storage in half relative to floating-point rasters [@usgs2023c2l2guide; @gee_c2_l2_catalog]:
+
+$$
+\rho_{\mathrm{SR}} = 0.0000275\,\mathrm{DN}_{\mathrm{SR}} - 0.2, \qquad
+T_s = 0.00341802\,\mathrm{DN}_{\mathrm{ST}} + 149.0.
+$$ {#eq-ch14-c2-scaling}
+
+| Symbol | Quantity | SI / Standard Units |
+|:---|:---|:---|
+| $\mathrm{DN}_{\mathrm{SR}}, \mathrm{DN}_{\mathrm{ST}}$ | Stored Collection 2 Level-2 `uint16` digital number | $\mathrm{dimensionless}$ (counts) |
+| $\rho_{\mathrm{SR}}$ | Surface reflectance (`SR_B.*`) | $\mathrm{dimensionless}$ (nominally $[0, 1]$) |
+| $T_s$ | Land surface temperature (`ST_B10` on L8/L9, `ST_B6` on L4–L7) | $\mathrm{K}$ (subtract $273.15$ for $^{\circ}\mathrm{C}$) |
+
+Unscaled raw digital numbers will silently corrupt indices such as the **Normalized Difference Vegetation Index (NDVI)** because the $-0.2$ reflectance offset shifts the origin of every band! The companion script `code/gee/landsat_c2_composite.js` implements the canonical USGS masking and scaling workflow for merged Landsat 8 and 9 Tier 1 collections:
+
+- **Bitmasking `QA_PIXEL`:** Consistent with the full bit-level specification in Chapter 12 (`code/ch12_qa_pixel_and_wrs2.py`), the script clears bits `0` (fill), `1` (dilated cloud), `2` (high-confidence cirrus, L8/L9 only), `3` (cloud), and `4` (cloud shadow) using `bitwiseAnd(qaMaskBits).eq(0)`, with an optional toggle for bit `5` (snow).
+- **Saturation filtering:** Combining `QA_RADSAT.eq(0)` drops pixels where any reflective band saturated or experienced terrain occlusion (bit `11` on L8/L9).
+- **Harmonized L8 + L9 compositing:** Because OLI and OLI-2 share identical band names (`SR_B1`–`SR_B7`, `ST_B10`) and radiometric scaling in Collection 2, merging `l8.merge(l9)` yields an ~8-day combined revisit cadence. A pixel-wise `.median()` reducer suppresses residual unmasked cloud fringes or dark shadow outliers without requiring local downloads.
+
+For Python users embedded in Jupyter notebooks, the open-source **`geemap`** package created by **Qiusheng Wu** [@wu2020geemap] bridges the Earth Engine Python API (`import ee`) with interactive `ipyleaflet`/`folium` maps, JavaScript-to-Python script conversion, and publication-grade cartographic exports—removing the historical language barrier between GEE's browser Code Editor and the broader Python data-science stack.
+
+## Microsoft Planetary Computer {#sec-ch14-mpc}
+
+While Google Earth Engine excels through tight vertical integration, its proprietary execution model limits arbitrary third-party C/C++/Python libraries inside server-side map functions. **Microsoft Planetary Computer**—announced in April 2020 and opened in private preview in April 2021—took the opposite philosophical path: pair **open, cloud-native standards** (COGs, STAC, Zarr) with **open-source Python computing** (**Dask**, **xarray**, **Geospatial Data Abstraction Library [GDAL]**, **scikit-learn**, **PyTorch**) running directly beside petabytes of Azure Blob Storage [@msft_pc_landsat].
+
+Planetary Computer evolved out of Microsoft's **AI for Earth** program under then-Chief Environmental Officer **Lucas Joppa**, with core technical architecture and open-source ecosystem leadership from **Rob Emanuele** and **Tom Augspurger**, both deeply involved in the Pangeo and STAC communities. Its `landsat-c2-l2` STAC collection mirrors global Landsat 4–9 Collection 2 Level-2 scenes as COGs inside Azure Blob Storage and exposes them through a fast, anonymous STAC API (`https://planetarycomputer.microsoft.com/api/stac/v1`) [@msft_pc_landsat].
+
+### Shared Access Signature (SAS) Token Authentication
+
+Unlike anonymous HTTP reads, Azure Blob containers backing the Planetary Computer require short-lived **Shared Access Signature (SAS)** tokens appended as URL query parameters to read COG assets (otherwise Azure returns HTTP `403 Forbidden`) [@msft_pc_sas]. In Python, the `planetary-computer` package automates signing seamlessly as a `pystac-client` modifier:
+
+```python
+import planetary_computer
+import pystac_client
+
+catalog = pystac_client.Client.open(
+    "https://planetarycomputer.microsoft.com/api/stac/v1",
+    modifier=planetary_computer.sign_inplace,
+)
+items = catalog.search(
+    collections=["landsat-c2-l2"],
+    bbox=[-122.6, 37.3, -121.6, 38.1],
+    datetime="2025-06-01/2025-09-30",
+).item_collection()
+signed_red_url = items[0].assets["red"].href
+```
+
+Non-Python clients can fetch a collection-scoped JSON token directly from `https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2` [@msft_pc_sas]. Anonymous SAS tokens expire rapidly (typically within 24 hours, encoded in the token's `se` expiry field), preventing stale hard-coded links from bypassing rate limits. An optional subscription key (`PC_SDK_SUBSCRIPTION_KEY`) raises throttling quotas for large batch workflows.
+
+### Dask, JupyterHub, and Co-Located Compute
+
+Once asset URLs are signed, researchers stream intersecting COG tiles straight into labeled multi-dimensional **`xarray.Dataset`** objects via `odc-stac` or `stackstac`, backed lazily by **Dask** task graphs executing across distributed worker pools inside the Planetary Computer's managed **JupyterHub / Dask Hub** environment (co-located in Azure's `westus2` region alongside the data). [Archival gap: exact long-term public-subsidy funding commitments and commercial pricing tiers beyond prevailing Microsoft Planetary Computer service documentation are not fixed in peer-reviewed archival literature.]
+
+## Amazon Web Services (AWS) Open Data and Requester-Pays Economics {#sec-ch14-aws}
+
+Amazon Web Services catalyzed the first public-cloud Landsat ecosystem in **March 2015**, when AWS—in collaboration with **Planet** and **Development Seed** (creators of the influential `landsat-util` command-line tool)—launched the **`landsat-pds`** public S3 bucket holding Landsat 8 Collection 1 scenes. For the first time, anyone on the internet could fetch individual uncompressed bands anonymously over HTTP or with `aws s3 ls --no-sign-request`, paying zero fees and downloading zero gigabyte `.tar` archives.
+
+That era ended when the USGS stood up its official authoritative mirror under CHS and the **AWS Open Data Sponsorship Program** [@aws_usgs_landsat]. Collection 2 COGs began populating **`s3://usgs-landsat`** in **December 2020** (region **`us-west-2`**, Oregon); the legacy **`landsat-pds` bucket was deprecated and shut down on July 1, 2021**, roughly 18 months ahead of USGS's **December 30, 2022** archive-wide retirement of Collection 1. All active AWS workflows must target `s3://usgs-landsat`, structured deterministically by processing level, category, sensor family, year, and Worldwide Reference System-2 (WRS-2) path/row:
+
+```text
+s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2021/044/034/
+  LC08_L2SP_044034_20210815_20210824_02_T1/
+  LC08_L2SP_044034_20210815_20210824_02_T1_SR_B4.TIF
+```
+
+Sensor-family directory segments map Landsat 8/9 (`LC`, `LO`, `LT`) to `oli-tirs`, Landsat 7 (`LE`) to `etm`, Landsat 4/5 (`LT`) to `tm`, and Landsat 1–5 (`LM`) to `mss`. The USGS also publishes **Amazon Simple Notification Service (SNS)** topics broadcasting newly ingested scene metadata in near real time, enabling event-driven agricultural, wildfire, and coastal monitoring pipelines [@aws_usgs_landsat].
+
+### Why `usgs-landsat` Uses Requester Pays
+
+A frequent surprise for newcomers migrating old tutorials is that running `aws s3 ls s3://usgs-landsat/ --no-sign-request` fails with `AccessDenied`. Unlike `landsat-pds` (or Sentinel-2's open `s3://sentinel-cogs` bucket), **`usgs-landsat` is configured as an AWS Requester-Pays bucket** [@aws_usgs_landsat]:
+
+- **Storage** (petabytes at rest) is sponsored by USGS / AWS Open Data.
+- **Data transfer (egress) and S3 API request fees** are billed directly to the *caller's AWS account*.
+- **In-region advantage:** Compute resources (Elastic Compute Cloud [EC2], Elastic Container Service [ECS], Elastic Kubernetes Service [EKS], AWS Lambda, or Elastic MapReduce [EMR]) running inside **`us-west-2`** incur **zero S3 data-transfer egress fees** when reading from `s3://usgs-landsat`, paying only negligible per-thousand `GET`/`LIST` request fractions. Pulling terabytes out of `us-west-2` to another region or to a local university server, by contrast, incurs standard AWS internet/cross-region egress charges—creating a strong economic incentive to run compute inside Oregon.
+
+Every direct S3 call must authenticate with valid AWS credentials (Identity and Access Management [IAM] role, Single Sign-On [SSO] session, or standard environment chain—*never* hardcoded keys) and explicitly acknowledge billing responsibility via `--request-payer requester` (AWS CLI), `RequestPayer="requester"` (`boto3`), or `AWS_REQUEST_PAYER="requester"` (GDAL / `rasterio`).
+
+### Element 84 Earth Search, Sentinel Hub, and Open Data Cube
+
+Three additional cloud-native platforms frequently appear alongside the big three in operational Landsat architectures:
+
+- **Element 84 Earth Search** [@element84_earth_search]: A free, community-critical **STAC API** (`https://earth-search.aws.element84.com/v1`) maintained by geospatial engineering firm Element 84. Its `landsat-c2-l2` collection provides rich, fast metadata search with `alternate.s3.href` pointers straight into `s3://usgs-landsat`. *Important nuance:* querying Earth Search metadata is completely free and anonymous, and Sentinel-2 COGs indexed there sit in anonymous public buckets (`sentinel-cogs`), **but underlying Landsat Collection 2 COGs still reside in the requester-pays `usgs-landsat` bucket** and therefore still require AWS requester-pays acknowledgment when pixels are read.
+- **Sentinel Hub (Sinergise / Planet Labs)** [@sentinel_hub_api]: A commercial, multi-mission cloud API (`services-uswest2.sentinel-hub.com`) offering on-the-fly mosaicking, band math (`evalscripts`), cloud masking, and OGC Web Map Service (WMS) / Web Coverage Service (WCS) streaming for Landsat Collection 2 (`landsat-ot-l2`, `landsat-tm-l2`), Sentinel, and commercial constellations. Billing runs on **Processing Units (PUs)**—a normalized compute currency scaled by output pixels, input bands, and resampling operations (1 PU corresponds roughly to a $512 \times 512$ pixel, 3-band request)—with limited free tiers and Copernicus Browser integration for Sentinel missions.
+- **Open Data Cube (ODC)** [@lewis2017agdc; @odc_portal]: An open-source (Apache 2.0) software framework spun out of the **Australian Geoscience Data Cube (AGDC)** (with foundational leadership from **Adam Lewis**, **Stuart Minchin**, **Trevor Dhu**, and **Brian Killough** via the Committee on Earth Observing Satellites [CEOS]) that powers operational continental platforms such as **Digital Earth Australia**, **Digital Earth Africa**, and the **Swiss Data Cube**. Paired with `odc-stac`, ODC indexes STAC-cataloged COGs directly from `usgs-landsat` or Planetary Computer into lazy `xarray`/Dask datacubes without duplicating terabytes of imagery.
+
+## Cross-Platform Comparison {#sec-ch14-comparison}
+
+No single platform dominates every use case: choosing wisely depends on whether you prioritize zero-setup browser scripting, full open-source Python/deep-learning flexibility, sovereign/on-premises control, or event-driven operational microservices. @tbl-ch14-platforms summarizes the seven primary access pathways.
+
+| Platform / Pathway | Auth & Access | Cost Model | C2 Coverage | Compute Model | Best Use Case |
+|:---|:---|:---|:---|:---|:---|
+| **USGS EarthExplorer / M2M / ESPA** [@usgs_earthexplorer; @usgs_m2m_api; @usgs_espa] | Free USGS ERS account + M2M app token | Free data & egress (rate-limited) | Complete L1, L2, ARD, MSS–L9 | Download / on-demand batch ESPA | Archival downloads, custom ESPA orders, offline GIS |
+| **USGS STAC + AWS `usgs-landsat`** [@usgs_stac_server; @aws_usgs_landsat] | STAC anonymous; S3 requires AWS IAM + `requester` payer | Free STAC; in-region `us-west-2` transfer free; egress billed to requester | Complete L1 & L2 COGs (MSS–L9) | Bring-your-own (EC2, Lambda, EKS, EMR) | Production pipelines, event-driven SNS workflows |
+| **Google Earth Engine** [@gorelick2017gee; @gee_c2_l2_catalog] | Google account + Cloud project (`<YOUR_GCP_PROJECT>`) | Free noncommercial; metered Cloud tiers for commercial | L2 (L4–L9), L1 (MSS–L9), `RT` | Managed Borg DAG tile/batch engine | Planetary-scale prototyping, interactive mapping, `geemap` |
+| **Microsoft Planetary Computer** [@msft_pc_landsat; @msft_pc_sas] | Anonymous STAC; short-lived SAS token (optional sub. key) | Free anonymous STAC/SAS (rate-limited); Azure compute billed if scaled | L2 & L1 COGs (L4–L9) | Dask / `xarray` on managed JupyterHub | Open Python machine learning / artificial intelligence (ML/AI) stacks, reproducible notebooks |
+| **Element 84 Earth Search** [@element84_earth_search] | Free anonymous STAC; S3 pixel reads need requester-pays | Free STAC API; USGS S3 egress rules apply to Landsat | L2 COGs (`landsat-c2-l2` index) | Bring-your-own (`odc-stac`, `stackstac`) | Cross-mission STAC search (Landsat + Sentinel-2) |
+| **Sentinel Hub (Sinergise / Planet)** [@sentinel_hub_api] | OAuth2 client ID/secret (account required) | Metered Processing Units (PUs); tiered subscriptions | L2 (`landsat-ot-l2`, `tm-l2`, etc.) | Managed server-side `evalscript` API | Lightweight web apps, WMS/WCS tiles, commercial fusion |
+| **Open Data Cube (ODC)** [@lewis2017agdc; @odc_portal] | Self-hosted or regional hub credentials | Apache 2.0 open source; user/agency pays cloud/HPC | Any STAC-indexed C2 archive | PostgreSQL/STAC index + `xarray`/Dask | National/continental digital-earth observatories |
+
+: Comparison of major Landsat Collection 2 cloud platforms and data-access pathways. Data cutoff: December 30, 2026. {#tbl-ch14-platforms}
+
+## Reproducible Offline Code and Interactive Script {#sec-ch14-code}
+
+Two companion files accompany this chapter and adhere strictly to credential-safety hygiene (no API keys, tokens, or secret-like literals):
+
+1. **`code/ch14_cloud_access_examples.py` (offline-testable Python, standard library only):** Provides deterministic parsing of Collection 2 Product IDs into canonical `s3://usgs-landsat/collection02/...` URIs and LandsatLook HTTPS mirror URLs, a STAC 1.0/1.1 Item JSON parser supporting unified `bands` and `alternate.s3.href`, Collection 2 scaling and `QA_PIXEL` masking helpers, the COG byte-range transfer calculator cited in @sec-ch14-primer, and clearly documented non-executing reference templates for `boto3`, AWS CLI (`--request-payer requester` vs. `--no-sign-request`), `pystac-client` + `planetary-computer` SAS signing, and `ee` Python API initialization with `<YOUR_GCP_PROJECT>`. Run offline with `python3 code/ch14_cloud_access_examples.py`.
+2. **`code/gee/landsat_c2_composite.js` (Google Earth Engine Code Editor script):** Builds a cloud-, shadow-, cirrus-, and saturation-masked temporal median composite over the San Francisco Bay / Central Valley margin (WRS-2 Path 044 / Row 034) by merging `LANDSAT/LC08/C02/T1_L2` and `LANDSAT/LC09/C02/T1_L2`, applying exact Collection 2 scale factors (`0.0000275, -0.2` and `0.00341802, 149.0`), computing NDVI and Celsius surface temperature, and providing a commented cloud-optimized GeoTIFF export template.
+
+## Further Reading, Wikipedia, and Video Resources {#sec-ch14-resources}
+
+### Primary Scholarly Literature
+
+- @gorelick2017gee — Foundational architecture paper describing Google Earth Engine's Borg scheduling, Colossus storage, 256 × 256 tiling, and lazy computation graph execution model.
+- @crawford2023c2 — Authoritative USGS overview of Landsat Collection 2 processing improvements, cloud-native COG/STAC distribution, and retirement of Collection 1.
+- @lewis2017agdc — Design foundations and operational lessons from the Australian Geoscience Data Cube, the precursor to the global Open Data Cube initiative.
+- @wu2020geemap — Open-source software paper introducing `geemap`, bridging the Google Earth Engine Python API with interactive Jupyter mapping workflows.
+- @ogc2023cog — Official Open Geospatial Consortium Implementation Standard (OGC 21-026, Version 1.0) formalizing the Cloud-Optimized GeoTIFF format.
+
+### Wikipedia Background Articles
+
+- [Google Earth Engine](https://en.wikipedia.org/wiki/Google_Earth_Engine) — Overview of the platform's history, public catalog, and planetary-scale environmental applications.
+- [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) — Technical background on georeferenced TIFF tags, internal tiling, and the Cloud-Optimized GeoTIFF profile.
+- [Object storage](https://en.wikipedia.org/wiki/Object_storage) — Accessible comparison of cloud object stores (S3, GCS, Azure Blob) against traditional POSIX filesystems.
+- [Byte serving](https://en.wikipedia.org/wiki/Byte_serving) — Mechanics of HTTP `Range` requests enabling partial raster streaming over standard web connections.
+- [Amazon S3](https://en.wikipedia.org/wiki/Amazon_S3) — Overview of the object-storage service hosting the official USGS Landsat Collection 2 archive (`usgs-landsat`) and historical `landsat-pds` dataset.
+- [Distributed computing](https://en.wikipedia.org/wiki/Distributed_computing) — Conceptual background on parallel task scheduling and cluster architectures underpinning Google Earth Engine, Dask, and Open Data Cube.
+
+### Verified Video Resources
+
+- [GEE Tutorial #38 - How to use Cloud Optimized GeoTIFF with Earth Engine](https://www.youtube.com/watch?v=2P2PGSMj-wM) — *Open Geospatial Solutions* (2020). Practical walkthrough by Qiusheng Wu demonstrating how to stream and analyze external Cloud-Optimized GeoTIFFs inside Google Earth Engine without downloading local copies.
+- [GEE Tutorial #44 - How to use Cloud Optimized GeoTIFF (COG) and SpatioTemporal Asset Catalog (STAC)](https://www.youtube.com/watch?v=yLlYoy01RxA) — *Open Geospatial Solutions* (2020). Companion tutorial connecting STAC item metadata discovery with COG tile streaming in Python and Jupyter notebooks.
+- [Google Earth Engine Tutorial-15: Landsat LST Product](https://www.youtube.com/watch?v=D_F4Fw1ykos) — *Google Earth Engine with Amirhossein Ahrari* (2024). Step-by-step demonstration of working with Landsat Collection 2 Level-2 thermal bands and scale factors in the Earth Engine Code Editor.
