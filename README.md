@@ -4,7 +4,7 @@ An academic, beginner-to-expert reference covering the entirety of the NASA/USGS
 
 ## Final Release Metrics (December 30, 2026)
 
-- **Rendered Outputs:** 422-page PDF (`_book/The-Landsat-Program--Politics,-Engineering,-Data-Systems,-and-Global-Earth-Observation.pdf`) and 25 HTML pages (`_book/index.html`)
+- **Rendered Outputs:** 422-page PDF (`_book/landsat.pdf`) and 25 HTML pages (`_book/index.html`)
 - **Structure:** Preface + 19 chapters across Parts I–VI + Appendices A–E
 - **Bibliography:** 407 unique BibTeX entries compiled from 24 per-chapter/appendix fragments
 - **Code, Figures & Tests:** 10 Python scripts, 1 Google Earth Engine JavaScript script, 9 matplotlib PNG figures, 11/11 `pytest` tests passing
